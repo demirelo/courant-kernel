@@ -1,0 +1,5 @@
+/.lake/
+/.worktrees/
+/default.profraw
+*.olean
+*.ilean
