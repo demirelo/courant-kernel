@@ -1,8 +1,11 @@
 # Certified Numerics: Machine-Checked Numerical-Analysis Certificates for Generated FV Schemes
 
-**R&D plan — v1.1, 2026-07-18**  
-**Operator:** Ömer Demirel — intent, mathematical scope, statement approval, publication  
-**Production:** LLM proof engineers — Lean formalization, proof search, experiments, documentation  
+**R&D plan — v1.1 amended 2026-07-19**
+
+**Operator:** Ömer Demirel — intent, mathematical scope, statement approval, publication
+
+**Production:** LLM proof engineers — Lean formalization, proof search, experiments, documentation
+
 **Project type:** Engineering artifact with an instrumented AI-assisted formalization protocol; not a claim of new numerical analysis
 
 ---
@@ -28,12 +31,12 @@ Lanyon's public certificates predominantly establish local structural and algebr
 
 This project engineers that missing analysis layer. The mathematics is classical, and R1–R5 are not presented as novel numerical analysis or unusually difficult mechanization. The primary output is a zero-placeholder engineering artifact: reusable metatheorems, explicit hypotheses, traceable scheme instantiations, and adversarial semantic audits suitable for a generation pipeline.
 
-The potential research value lies in two narrower questions:
+The only two modest research questions are:
 
 1. whether the generator-facing certificate interface survives several materially different scheme instantiations without redesign; and
-2. where AI-assisted formalization fails between informal intent and approved formal statement, measured through a pre-specified production protocol.
+2. where AI-assisted formalization produces measured intent-to-statement failures, using a pre-specified production protocol.
 
-The second question is treated as an instrumented case study. With the expected small sample, v1 will not claim a general empirical evaluation of LLM reliability.
+The second question is an instrumented case study, not a statistically powered LLM study or a general reliability evaluation.
 
 ### Claim boundary
 
@@ -44,12 +47,16 @@ The public Lanyon files currently expose fluxes, wave decompositions, reconstruc
 - Verified C correspondence and IEEE-754 behavior remain out of scope for v1.
 - If Lanyon supplies or publishes the missing update and time-integration definition, an exact conformance theorem becomes a separate, explicitly scoped rung.
 
+### Current status
+
+The CN-00 source map, prior-art log, R1/R2/R5 statement-ready specifications, frozen production protocol, empty primary and companion logs, pinned Lean/Mathlib bootstrap, and CI were completed by 2026-07-19 and are included in the merged CN-00 freeze at commit `d21917d`. This is the completed toolchain/source/spec freeze, not a certificate release. No theorem statement or proof production begins before 2026-08-01; the current bootstrap files are not certificates.
+
 ### Minimum publishable unit
 
 The minimum publishable unit contains:
 
 1. A Lean 4 repository with no `sorry`/`admit`, no project-defined axioms, and a passing public-theorem axiom audit.
-2. The generic convex-update results, signed upwind instantiation, combined advection-diffusion instantiation, Harten TVD metatheorem, and one minmod-limited instantiation.
+2. The broad same-state convex-hull/range results and the separate fixed/global-weight shifted-convex certificates, followed by the signed upwind instantiation, combined advection-diffusion instantiation, Harten TVD metatheorem, and one minmod-limited instantiation.
 3. A source-conformance matrix stating exactly which Lanyon components are reused, reconstructed, or still unavailable.
 4. Semantic and non-vacuity audits for every public theorem.
 5. A theorem inventory mapping each certificate to both its mathematical source and the corresponding gap in the public Lanyon artifact.
@@ -102,7 +109,7 @@ Any extension requires a new rung, a named deliverable, a dependency statement, 
 
 ## 3. Source and terminology discipline
 
-Before formal proof work, create `specs/SOURCE-MAP.md` with one row per relevant component:
+CN-00 created and froze `specs/SOURCE-MAP.md`. Before formal proof work, maintain it with one row per relevant component:
 
 | Item | Upstream source + SHA | Local mathematical definition | Correspondence status | Open issue |
 |---|---|---|---|---|
@@ -129,11 +136,13 @@ Each rung produces an informal spec, a Lean file, an audit record, and an invent
 
 ### R0 — Due diligence, calibration, and source freeze
 
-1. Freeze the Lanyon upstream commit used by the project.
-2. Complete the source-conformance matrix.
-3. Run a documented prior-art search across Lean, Rocq/Coq, Isabelle/HOL, HOL Light, PVS, arXiv, Mathlib, and relevant community forums. Include empirical and methodological work on AI-assisted theorem proving, statement formalization, specification errors, and human review.
-4. Freeze the production-telemetry schema and defect taxonomy before the first statement-only formalization pass.
-5. Re-prove two public Lanyon component-level results from local definitions:
+The CN-00 source/protocol freeze is complete as of 2026-07-19. Items 1–4 below were completed in that freeze; the remaining calibration work begins only on 2026-08-01.
+
+1. The Lanyon upstream commit used by the project is frozen.
+2. The source-conformance matrix is complete.
+3. A documented prior-art search across Lean, Rocq/Coq, Isabelle/HOL, HOL Light, PVS, arXiv, Mathlib, and relevant community forums was run. It includes empirical and methodological work on AI-assisted theorem proving, statement formalization, specification errors, and human review.
+4. The production-telemetry schema and defect taxonomy were frozen before the first statement-only formalization pass.
+5. Beginning 2026-08-01, re-prove two public Lanyon component-level results from local definitions:
    - a flux-jump/fluctuation identity; and
    - minmod linearity preservation.
 
@@ -141,21 +150,38 @@ R0 calibrates notation and workflow. It is not presented as new numerical analys
 
 **Gate:** No public use of "first," "nobody has data," "exact Lanyon solver," or "end-to-end" unless supported by the relevant prior-art log and source map.
 
+
 ### R1 — Periodic-grid and convex-update foundation
 
 Define grid functions over a nonempty finite cyclic index type. The formal interface must carry the assumption that the cell count is positive; `ZMod 0` is not a finite periodic grid.
 
-Prove generic lemmas for updates that are pointwise convex combinations of finitely many shifted grid values:
+For the broad interface, require a finite nonempty shift-index type \(K\), and require each \(\sigma_k\) to be a cyclic shift of the nonempty finite cyclic grid. First formalize the broad state-dependent, output-cell-dependent pointwise convex update
+\[
+U(u)_j=\sum_{k\in K}w_{j,k}(u)\,u_{\sigma_k(j)},
+\]
+where the weights are nonnegative and sum to one for every input state \(u\) and output cell \(j\). For this broad interface, derive only:
+
+- the pointwise convex-hull/range fact for the values used at that output cell;
+- the same-state discrete maximum/minimum (global range) principle; and
+- positivity preservation from nonnegative input values.
+
+These are same-state conclusions. This broad interface does **not** by itself derive two-state order preservation, translation equivariance, \(L^\infty\) nonexpansiveness, or conservation.
+
+Then formalize the separate fixed/global-weight shifted-convex specialization
+\[
+U(u)_j=\sum_{k\in K}\alpha_k\,u_{\sigma_k(j)},
+\]
+which inherits the same finite nonempty shift-index type \(K\), with state- and output-cell-independent weights satisfying \(\alpha_k\ge0\) and \(\sum_k\alpha_k=1\), and requires each \(\sigma_k\) to be a cyclic permutation shift. From these hypotheses derive:
 
 - order preservation;
-- discrete maximum principle;
-- positivity preservation;
-- sup-norm nonexpansiveness;
-- conservation when the shifts are permutations and the weights sum to one.
+- translation equivariance;
+- two-state \(L^\infty\) nonexpansiveness; and
+- periodic mass conservation.
 
-The conservation theorem must not carry a CFL hypothesis if it does not need one.
+The fixed/global-weight conclusions are a separate specialization, not an automatic consequence of the broad state-dependent interface. Broader state-dependent Harten/minmod schemes require separate operator contracts—either monotonicity together with translation equivariance or direct two-state \(L^\infty\) nonexpansiveness—and direct mass preservation or sufficient column-stochastic/bistochastic coefficient contracts; they do not inherit the fixed specialization automatically. The conservation theorem must not carry a CFL hypothesis if it does not need one.
 
-**Architectural purpose:** R2 and R3 should mostly be coefficient-instantiation proofs, not duplicate analysis.
+**Architectural purpose:** R2 and R3 should mostly be coefficient-instantiation proofs against the fixed/global-weight specialization, while R4 and R5 use their explicitly state-dependent operator/coefficient contracts rather than inheriting R1's fixed conclusions.
+
 
 ### R2 — Signed upwind advection
 
@@ -244,16 +270,17 @@ This is the core reusable metatheorem.
 
 ### R5 — Minmod-limited instantiation
 
-Before stating a CFL constant, freeze the exact fully discrete scheme:
+The exact fully discrete R5 scheme is already frozen by CN-00 in `specs/R5-minmod.md`. August work must audit and use that canonical scheme, including its:
 
 - reconstruction convention;
-- left/right interface state;
-- numerical flux;
+- left/right interface states;
+- signed-upwind numerical flux;
 - spatial operator;
-- forward-Euler update; and
-- sign convention for \(a\).
+- forward-Euler update;
+- sign convention for \(a\); and
+- \(a=0\) behavior.
 
-Do not retain the provisional guess \(\nu\le1/2\). Derive a sufficient bound from the frozen update, then test whether it is sharp.
+Do not schedule another scheme freeze or scheme selection, and do not retain the provisional guess \(\nu\le1/2\). Construct the state-dependent incremental coefficients for the canonical update, derive a sufficient CFL bound from it, and test whether that bound is sharp.
 
 The proof should proceed through reusable minmod lemmas rather than one monolithic branch explosion:
 
@@ -317,7 +344,7 @@ Write a short, precise boundary document covering:
 ### Layers
 
 1. **Finite cyclic grid layer:** indexing, shifts, finite sums, sup norm, and total variation.
-2. **Generic property layer:** convex updates, conservation under permutations, incremental form, Harten TVD, and SSP transfer.
+2. **Generic property layer:** broad row-stochastic same-state range facts, the fixed/global-weight shifted-convex contracts, incremental form, Harten TVD, and SSP transfer.
 3. **Concrete scheme layer:** signed upwind, centered diffusion, combined advection-diffusion, Lax-Friedrichs/Rusanov variant, and minmod-limited update.
 4. **Conformance layer:** upstream source map, frozen definitions, and scheme-realization statements.
 5. **Audit layer:** theorem inventory, semantic restatements, counterexamples, and axiom reports.
@@ -351,6 +378,7 @@ certified-numerics/
   experiments/
   logs/
     formalization-events.csv
+    process-events.csv
   docs/
     INSTRUMENTED-CASE-STUDY.md
     REAL-VS-FLOAT.md
@@ -414,53 +442,27 @@ The operator owns theorem meaning, scope, and publication claims. LLMs produce m
 
 ### Instrumentation protocol
 
-Freeze `specs/PRODUCTION-PROTOCOL.md` before the first statement-only formalization pass. The unit of observation is a theorem statement entering operator review, not a selectively chosen successful theorem or tactic attempt.
+`specs/PRODUCTION-PROTOCOL.md` is the canonical frozen protocol; this plan does not define a second CSV schema or a looser substitute. It binds two schemas with distinct observation units:
 
-For every such statement, record:
+- **CN-00-v9 primary** in `logs/formalization-events.csv`: one row per review of one immutable theorem-statement version at one controlled audit gate. Every primary row is a `statement-review` with only `outcome=defect` or `outcome=no-defect`, including clean gates.
+- **CN-00-process-v3 companion** in `logs/process-events.csv`: one row per non-review process observation. Build, release, inventory/source-map, timebox, setup, dependency-hydration, schema, instrumentation, and other non-review observations belong only here.
 
-- rung and theorem identifier;
-- informal-spec version and formal-statement version;
-- model/session provenance sufficient to reproduce the workflow;
-- timestamps and approximate human-review, audit, and proof-search effort;
-- every audit gate run, including gates that found no defect;
-- defect category, finder, and whether the defect was caught before proof search;
-- the resulting amendment or explicit no-change decision;
-- proof-search attempts and final completion status; and
-- any change forced in the generic certificate interface.
+Each proof-search batch attaches to exactly one owner review/checkpoint in the primary log. Proof-search-only rows are forbidden. Process observations are excluded from statement-review denominators, primary proof-search totals, and primary review-effort totals.
 
-Pre-register the initial defect taxonomy:
-
-1. source or scheme mismatch;
-2. wrong quantifier order or dependency;
-3. missing, excessive, or unused hypothesis;
-4. vacuous, trivial, or wrong conclusion;
-5. incorrect constant, sign, or bound;
-6. missing degenerate or boundary case;
-7. terminology or plain-English interpretation mismatch;
-8. certificate-interface mismatch; and
-9. no defect found.
-
-Taxonomy changes are allowed, but must be versioned and applied transparently. Do not silently recode earlier events to improve the story.
+The frozen protocol's identity and correction rules are binding: defects use stable ASCII delimiter-safe IDs, with per-ID class, origin, and severity mappings; amendments create immutable statement versions; and corrections form linear append-only chains that preserve stable identities. A later incompatible primary or companion schema rotates to its own versioned log file. Protocol versions are reported separately and are never silently pooled. The exact field rules, frozen defect labels, denominator formulas, missing-measurement rules, and validation requirements remain in `specs/PRODUCTION-PROTOCOL.md`.
 
 ### Reporting rules
 
-Report denominators, not just memorable catches:
+Report the protocol-defined primary denominators, including all reviewed statement versions, no-defect outcomes, amendments, per-ID defect classifications and severities, detection timing, effort coverage, and interface changes. Report companion process observations separately by process kind, gate, outcome, status, and coverage; never include them in statement-review denominators or primary effort totals.
 
-- total statements reviewed;
-- total statement versions and amendments;
-- total defects by category and audit gate;
-- statements for which no defect was found;
-- defects caught before versus after proof search;
-- human time spent on statement sign-off and audit versus proof search; and
-- number and nature of certificate-interface changes across instantiations.
-
-Treat the output as a small, instrumented case study. State the sample size, selection process, model/toolchain versions, missing measurements, and lack of statistical power. The write-up may generate hypotheses for a later study; it must not generalize beyond the observed workflow.
+Treat the output as a small, descriptive instrumented case study. State the sample size, selection process, model/toolchain versions, missing measurements, instrumentation overhead, and lack of statistical power. The write-up may generate hypotheses for a later study; it must not generalize beyond the observed workflow.
 
 ### Production principle
 
 "The operator never writes tactic proofs" is a workflow preference, not a research claim or release gate. Minimal human glue edits are allowed if they preserve the signed-off statement and accelerate delivery. Proof provenance may be logged separately.
 
-Instrumentation must remain lightweight and contemporaneous. Use one fixed event schema at existing review gates; do not build a dashboard or retrospective annotation project before the August release.
+Instrumentation must remain lightweight and contemporaneous. Use the two frozen schemas at existing controlled gates; do not build a dashboard or retrospective annotation project before the August release.
+
 
 ---
 
@@ -523,12 +525,12 @@ Until the full Lanyon simulation driver is available, call these **independent r
 
 | Deliverable | Contents | Gate |
 |---|---|---|
-| D0 | Source map, upstream SHA, prior-art log, calibrated definitions, frozen production protocol | R0 |
-| D1 | Generic convex certificates + signed upwind + advection-diffusion + first telemetry snapshot | R3 |
+| D0 | CN-00 source map, prior-art log, R1/R2/R5 specs, frozen two-log protocol, empty logs, pinned bootstrap, and CI | completed 2026-07-19 (d21917d) |
+| D1 | R1 same-state range facts + fixed/global-weight convex certificates + signed upwind + advection-diffusion + first telemetry snapshot | R3 |
 | D2 | Harten metatheorem + minmod instantiation + audits + figures + complete v1 production log | R5 |
 | D3 | SSP-RK2 transfer | R6, optional before first publication |
 | D4 | Engineering write-up, instrumented case study, and theorem inventory | after D2 |
-| D5 | Advisor/Lanyon outreach: mechanization, interface design, and measured workflow—not new numerics | after D2 |
+| D5 | Approved low-commitment advisor signal before D1; later outreach on mechanization, interface design, and measured workflow—not new numerics | before D1 / after D2 |
 | D6 | Real-vs-float/code-correspondence survey | with D4 or later |
 | D7 | Quantitative convergence note | R7, stretch |
 
@@ -546,46 +548,46 @@ The instrumentation studies the observed intent-to-formal-statement workflow: wh
 
 Avoid "the certificates generated solvers are missing" as a headline until the scope is qualified. Prefer "the numerical-analysis layer beyond component consistency."
 
-For numerics audiences, including Ivo, pitch the work as mechanization, generator–certificate interface design, and measurement of specification failure modes. Do not pitch R1–R5 as new numerical analysis.
+For numerics advisors, pitch only mechanization, generator–certificate interface design, and measurement of specification failure modes. Never pitch R1–R5 as novel mathematics.
 
 ---
 
 ## 9. Timeline and timeboxes
 
-Hard constraints remain unchanged: the Zero raise through July has priority, and income work through August must not be displaced.
+**Hard operator constraint:** the Zero raise through July has priority, and income work through August must not be displaced.
 
-### Phase 0 — Due diligence only, now through July 31
+The July no-proof boundary is hard; August targets are soft except for the August 31 publication gate, and September remains a stretch phase.
+The July no-proof boundary, August 8 soft target, August 12 D1 window, and August 31 publication gate coexist with and do not outrank that constraint.
 
-**Budget: at most half a day total. No proof-production campaign.**
+### Phase 0 — CN-00 freeze, completed 2026-07-19
 
-- 60 minutes: freeze upstream SHA and build the source-conformance matrix.
-- 60 minutes: numerical-analysis and AI-formalization prior-art triage.
-- 45 minutes: settle signed-velocity, nonempty-grid, and scheme-terminology decisions.
-- 30 minutes: freeze the telemetry schema, defect taxonomy, and reporting denominators.
-- Remaining time, if any: draft the R1/R2 informal specs.
+The source map, prior-art log, R1/R2/R5 specifications, frozen production protocol, empty primary and companion logs, pinned Lean/Mathlib bootstrap, and CI were completed and merged on 2026-07-19 at `d21917d`. No theorem statement or proof production occurred in this phase.
 
 ### Phase 1 — Foundation and first-order schemes, August 1–12
 
+Phase 1 starts from the completed toolchain/source/spec freeze. Repository setup and already-completed CN-00 work are not on the August critical path.
+
 - August 1–8 target:
-  - repository/toolchain setup and R0 calibration;
-  - R1 generic convex-update foundation;
+  - begin R0 calibration and R1 statement work only on August 1;
+  - R1 broad same-state convex-hull/range facts and the fixed/global-weight shifted-convex specialization;
   - R2 signed upwind; and
   - begin R3 diffusion and combined advection-diffusion.
 - August 9–12 completion window:
   - finish R3;
   - complete the D1 release candidate; and
-  - send the early advisor signal.
+  - send the approved low-commitment advisor signal.
 
-**Timebox:** August 8 is a target for the foundation, not a release promise. D1 landing by August 12 is on plan and is not treated as a slip. If the generic abstraction consumes disproportionate time, prove the concrete R2/R3 results first and extract only the abstraction they actually share. The controlling external date is the August 31 publication gate.
+**Timebox:** August 8 is a soft target for the foundation, not a release promise. D1 landing by August 12 remains the completion window and is not treated as a slip. If the broad convex abstraction consumes disproportionate time, retain its same-state range facts and land the concrete R2/R3 results under their explicit fixed/global-weight contracts first. The controlling external date is the August 31 publication gate.
+
 
 ### Phase 2 — TVD centerpiece, August 12–25
 
 - R4 Harten metatheorem.
-- Freeze the exact R5 fully discrete minmod scheme.
-- R5 coefficient construction and instantiation.
-- Formal boundary cases and numerical figures.
+- Audit and use the CN-00-frozen canonical R5 fully discrete minmod scheme in `specs/R5-minmod.md`.
+- Construct its state-dependent incremental coefficients and prove the realization and coefficient obligations.
+- Derive a sufficient CFL bound from the canonical update, test its sharpness, and complete the formal boundary cases and numerical figures.
 
-**Timebox:** approximately two weeks part-time. Reserve the first two days for the scheme derivation and coefficient design; do not spend the entire phase on blind branch splitting. If R3 lands before August 12, R4 may begin early without changing any milestone commitment.
+**Timebox:** approximately two weeks part-time. Reserve the first two days for the canonical-scheme audit and coefficient design; do not spend the entire phase on blind branch splitting. If R3 lands before August 12, R4 may begin early without changing any milestone commitment.
 
 ### Phase 2b — Release, August 25–31
 
@@ -606,13 +608,13 @@ Hard constraints remain unchanged: the Zero raise through July has priority, and
 - **Full Lanyon update unavailable after two focused hours:** proceed with a clearly labeled reconstructed scheme; remove all "exact solver" language.
 - **Prior art weakens novelty:** reposition around generator-facing certificate interfaces and the concrete Lanyon-component instantiation; never defend a priority claim for its own sake.
 - **`ZMod`/finite-sum friction exceeds one working day:** switch to a nonempty `Fin`-based cyclic representation with explicit shift permutations.
-- **Generic convex abstraction threatens the August 12 D1 window:** land concrete upwind and advection-diffusion proofs first, then extract only the shared lemmas justified by those proofs.
+- **R1 abstraction threatens the August 12 D1 window:** land concrete R2/R3 proofs under their fixed/global-weight contracts first; retain only the broad same-state range facts and add no order, translation, two-state sup-norm, or conservation conclusion without its separate contract.
 - **Harten coefficient interface is wrong for nonlinear schemes:** stop and repair the state dependence before proving downstream lemmas.
 - **Minmod CFL derivation remains unsettled after two days:** pause Lean work and settle the mathematics on paper and with exact arithmetic.
 - **Minmod proof exceeds August 25:** publish R4 plus the completed first-order and advection-diffusion instantiations; mark R5 open and do not claim the default limited scheme is certified.
 - **R6 threatens the August release:** defer it; R5 is the publication gate.
 - **R7 requires broad new analysis infrastructure:** keep it as a separate September project rather than destabilizing v1.
-- **Instrumentation becomes a second project:** retain only the fixed event log and gate-level effort fields; defer dashboards, statistical claims, and retrospective annotation.
+- **Instrumentation becomes a second project:** retain only the two frozen gate-level logs and required fields; defer dashboards, statistical claims, and retrospective annotation.
 - **The sample is too small for a research claim:** publish it as a transparent case study or omit the empirical claim while retaining the protocol as engineering documentation.
 
 ---
@@ -622,17 +624,17 @@ Hard constraints remain unchanged: the Zero raise through July has priority, and
 | Risk | Likelihood | Mitigation |
 |---|---:|---|
 | Public artifacts do not determine the exact fully discrete Lanyon solver | High | Source map, commit freeze, reconstructed-scheme wording, separate conformance rung |
-| Wrong choice of minmod flux/update or CFL constant | Medium–High | Freeze the fully discrete scheme before theorem statements; derive rather than guess |
-| State-independent Harten interface excludes nonlinear schemes | High if uncorrected | Make coefficient witnesses functions of the input grid |
+| Wrong choice of minmod flux/update or CFL constant | Medium–High | Audit and use the CN-00-frozen canonical scheme in `specs/R5-minmod.md` before theorem statements; derive rather than guess |
+| Fixed/global-weight convex specialization is insufficient for nonlinear limited schemes | High if uncorrected | Keep broad range facts separate; use state-dependent Harten coefficients and explicit operator/mass contracts |
 | Misformalized or vacuous statements | Medium | Human sign-off, semantic audit, concrete instantiations, independent review |
 | Periodic indexing and finite-sum reindexing friction | Medium | Positive cell-count invariant; shift-permutation lemmas; `Fin` fallback |
 | Minmod branch explosion | Medium–High | Reusable slope lemmas, safe zero-difference handling, coefficient-first proof design |
-| Overclaiming novelty | Medium until search complete | Multi-prover prior-art log; qualify all priority language |
-| Post-hoc or selection-biased protocol evidence | Medium | Freeze schema/taxonomy first; log all reviewed statements and no-defect outcomes |
+| Overclaiming novelty | Medium | Maintain the completed multi-prover prior-art log; qualify all priority language |
+| Post-hoc or selection-biased protocol evidence | Medium | Maintain the frozen schema/taxonomy; log all reviewed statements and no-defect outcomes |
 | Instrumentation overhead threatens delivery | Low–Medium | Record at existing gates; fixed fields only; report overhead; no dashboard |
 | Small sample is overgeneralized | High communication risk | Use "instrumented case study"; publish denominators and limitations |
 | Real-number certificate mistaken for executable-code verification | High communication risk | Dedicated claim boundary and R8 survey |
-| Time collision with Zero/income priorities | High | July half-day cap, August publication gate, September stretch isolation |
+| Competing commitments during the campaign | High | the Zero raise through July has priority, and income work through August must not be displaced; preserve the July no-proof boundary and its half-day cap, treat August 8 as a soft target, keep August 12 as a D1 window, keep August 31 as the publication gate, and isolate September as stretch work |
 
 ---
 
@@ -646,17 +648,16 @@ Primary references to pin in the specs:
 - S. Gottlieb, C.-W. Shu, and E. Tadmor, *Strong Stability-Preserving High-Order Time Discretization Methods*, SIAM Review 43 (2001).
 - S. Boldo et al., mechanized proofs of the one-dimensional acoustic wave-equation scheme and C program.
 - The frozen `lanyonai/AdvectionDiffusion` repository commit and accompanying Lanyon research note.
-- Prior empirical and methodological work on AI-assisted theorem proving, autoformalization, specification errors, and human review, to be recorded in `specs/PRIOR-ART.md` before novelty claims.
+- Prior empirical and methodological work on AI-assisted theorem proving, autoformalization, specification errors, and human review, recorded in `specs/PRIOR-ART.md`.
 
 The Crandall–Majda material should be described carefully: conservative monotone schemes yield contraction results under appropriate hypotheses, and TVD can be obtained through translation/shift arguments. Do not publish an informal implication chain without stating those conditions.
 
 ---
 
-## 13. Immediate next actions
+## 13. Next actions
 
-1. Freeze the Lanyon commit SHA and complete `specs/SOURCE-MAP.md`.
-2. Freeze `specs/PRODUCTION-PROTOCOL.md`: observation unit, event fields, defect taxonomy, denominators, and reporting limitations.
-3. Write a one-page fully discrete scheme specification for signed upwind and for the intended minmod method, explicitly marking every choice not fixed by the public Lanyon files.
-4. Run and record both prior-art searches—numerical mechanization and AI-assisted formalization—and change novelty language before any public message.
-5. Draft the R1 and R2 informal theorem statements with a positive cell-count assumption and signed velocity.
-6. Send only a low-commitment advisor update before D1: "I am building a checked engineering artifact around the missing global analysis layer, with an instrumented statement-audit protocol, and will share it when the scheme mapping is complete."
+1. Hold the July no-proof boundary through 2026-07-31.
+2. Prepare the August statement-signoff queue from the frozen R1/R2/R5 specifications.
+3. Begin R0 calibration and R1 work only on 2026-08-01; no theorem statement or proof production begins before that date.
+4. Record every gate under the CN-00-v9 primary and CN-00-process-v3 companion schemas, keeping non-review process observations out of statement denominators.
+5. Send only the already-approved low-commitment advisor signal before D1.
