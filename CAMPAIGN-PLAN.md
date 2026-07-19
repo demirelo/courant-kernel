@@ -1,8 +1,20 @@
 # Certified Numerics implementation campaign
 
-Normalized from `RESEARCH-PLAN-v1.1.md` on 2026-07-18. This file is the PR-sized execution contract
-for `/implement`; the research plan remains authoritative on mathematical meaning, claim boundaries,
-timeboxes, and descope rules.
+## Status and authority
+
+This is a scheduling and PR-queue document. `RESEARCH-PLAN-v1.1.md` remains authoritative
+for mathematical meaning, claim boundaries, timeboxes, and descope decisions.
+
+CN-00 is complete at `d21917d`; the research-plan alignment is complete at
+`73a5ebcec079da376d6acc5d837d52ea32d026c0`. The exact Lean/Mathlib pins, package
+bootstrap, committed Lake manifest, hydrated controller dependency closure, source map,
+R1/R2/R5 statement-ready specifications, frozen two-log protocol, empty base-generation
+logs, and CI are complete and are reused by the August campaign. These are engineering
+scaffolding, not theorem certificates, and establish none of the planned stability claims.
+
+Through 2026-07-31, no theorem statement or proof production may begin. CN-01 begins on
+2026-08-01 with R0 calibration and release-hygiene work; it does not repeat setup or
+bootstrap work.
 
 ## Campaign policy
 
@@ -10,35 +22,79 @@ timeboxes, and descope rules.
 - One item below becomes exactly one PR.
 - Core release scope is CN-00 through CN-07. CN-08 is optional before the first release. CN-09 is a
   September stretch item and is not part of the current core campaign.
-- No proof-production item starts before 2026-08-01. Through 2026-07-31, work is limited to CN-00
-  and at most the non-proof setup portion of CN-01, within the half-day Phase-0 budget.
+- No theorem statement or proof-production item starts before 2026-08-01. CN-00 and the
+  bootstrap/setup foundations are complete; no July CN-01 setup is scheduled.
 - Every theorem statement follows the signed-off statement/audit protocol before proof search.
 - Every code PR must pass `lake build`, elaborate all Lean acceptance modules, contain no
   `sorry`/`admit`, introduce no project-defined axioms, and pass the public-theorem axiom audit.
-- The exact configured Best-of-2 Builders are used without substitution; the configured Reviewer is
-  fresh and independent for every initial implementation and code-changing repair.
+- The active Best-of-2 Builders are GPT-5.6 Luna xhigh and GLM 5.2, with GLM 5.2 dispatched
+  through Venice's private lane. Grok/OpenRouter is excluded by the 2026-07-19 operator
+  revision; configured Kimi K3 is inactive at width 2 and cannot substitute for either Builder.
+- Every final review uses a fresh GPT-5.6 Sol xhigh pass without substitution, including
+  documentation, process, release-only, implementation, and code-changing-repair reviews.
+  When a review supplies theorem-statement evidence, it is recorded separately per immutable
+  statement under the controlled `independent-review` gate; there is no `final-review` value
+  in the CN-00-v9 schema.
+- The Zero raise through July has priority, income work through August must not be displaced,
+  August 8 is a soft target, August 12 is the D1 window, and August 31 is the publication gate.
+  The operator and income constraints outrank all three dates.
+- Public framing is “an engineering artifact with an instrumented production protocol.” The
+  mathematics is classical; the complete updates are reconstructed project schemes assembled
+  from published components. The empirical output is a small descriptive instrumented case
+  study, not a statistically powered or generally applicable reliability evaluation. No exact
+  generated-solver, verified-C, or IEEE-754 correspondence is claimed.
 
 ## Dependency graph
 
 ```text
-CN-00 source/protocol freeze
-  -> CN-01 Lean bootstrap and R0 calibration
-      -> CN-02 R1 cyclic grid and convex-update foundation
+CN-00 completed: source/protocol/toolchain/CI freeze
+  -> CN-01 R0 calibration and release hygiene
+      -> CN-02 R1 cyclic grids and separated convex-update contracts
           -> CN-03 R2 signed upwind
               -> CN-04 R3 advection-diffusion
                   -> CN-05 R4 Harten TVD interface
                       -> CN-06 R5 minmod instantiation
                           -> CN-07 audits, experiments, and release write-up
                           -> CN-08 SSP-RK2 transfer (optional, parallel with CN-07)
-          -> CN-09 quantitative convergence (September stretch; also depends on CN-03)
+              -> CN-09 quantitative convergence (September stretch; also requires the
+                 completed core-release decision)
 ```
+
+## August statement-signoff queue
+
+This queue records intent only. It contains no Lean syntax, theorem signature,
+quantifier-complete proposition, definition, or proof. Statement drafting, controlled
+`operator-sign-off`, and every other statement-review event begin no earlier than
+2026-08-01. Proof search begins only after the applicable statement version is signed off
+and adversarially audited.
+
+The controlled CN-00-v9 gates used below are `operator-sign-off`,
+`adversarial-statement-audit`, `independent-review`, `axiom-audit`, `semantic-audit`, and
+`counterexample-boundary-audit`. Source-conformance is required evidence within the
+appropriate review record, not a separate `audit_gate`. An implementation-level Sol review
+is not automatically a statement-review row: any statement-level evidence is recorded per
+immutable statement version under `independent-review`.
+
+| Queue ID | Target rung | Plain-English intent | Authoritative frozen spec section | Dependencies | Required audit gates/evidence | Earliest start | Status |
+|---|---|---|---|---|---|---|---|
+| SQ-R0-01 | R0 | Re-prove the flux-jump/fluctuation identity from local, source-annotated component definitions. | `RESEARCH-PLAN-v1.1.md` §4, R0 item 5; `specs/SOURCE-MAP.md` §Component matrix, “Left/right fluctuations” and “Flux-conservative component property” | Completed CN-00 freeze; date gate | All six controlled gates; source-map and source-conformance evidence | 2026-08-01 | queued |
+| SQ-R0-02 | R0 | Re-prove minmod linearity preservation from the local minmod definition. | `RESEARCH-PLAN-v1.1.md` §4, R0 item 5; `specs/SOURCE-MAP.md` §Component matrix, “Minmod DSL” and “Minmod linearity preservation” | Completed CN-00 freeze; date gate | All six controlled gates; source-map and source-conformance evidence | 2026-08-01 | queued |
+| SQ-R1-01 | R1 | Establish only the broad state-dependent row-stochastic same-state consequences: pointwise convex hull/range, global range/maximum/minimum, and positivity. | `specs/R1-foundation.md` §Generic convex-update interface and §Sign-off obligations for later formalization | CN-01 complete | All six controlled gates; non-vacuity and state-dependent negative-control evidence | After CN-01, no earlier than 2026-08-01 | queued |
+| SQ-R1-02 | R1 | Establish the separate fixed/global-weight cyclic-permutation consequences: order preservation, translation equivariance, two-state sup-norm nonexpansiveness, and periodic mass conservation. | `specs/R1-foundation.md` §Fixed/global-weight shifted-convex specialization and §Sign-off obligations for later formalization | CN-01 complete; SQ-R1-01 domain/shift layer available | All six controlled gates; fixed-weight instantiation, boundary evidence, and confirmation that conservation carries no irrelevant CFL hypothesis | After CN-01, no earlier than 2026-08-01 | queued |
+| SQ-R1-03 | R1 | Specify and validate the broader state-dependent two-state contract: monotonicity plus translation equivariance, or a direct nonexpansiveness contract; row-stochastic weights alone are insufficient. | `specs/R1-foundation.md` §Two-state \(L^\infty\) nonexpansiveness and §Separate operator-level contracts | CN-01 complete; SQ-R1-01 interface available | All six controlled gates; counterexample showing the broad interface alone is insufficient | After CN-01, no earlier than 2026-08-01 | queued |
+| SQ-R1-04 | R1 | Specify and validate the broader state-dependent conservation contract: direct mass preservation or a sufficient column-stochastic/bistochastic condition; row-stochasticity alone is insufficient. | `specs/R1-foundation.md` §Conservation and §Separate operator-level contracts | CN-01 complete; SQ-R1-01 interface available | All six controlled gates; mass-balance and negative-control evidence | After CN-01, no earlier than 2026-08-01 | queued |
+| SQ-R2-01 | R2 | Instantiate the fixed/global-weight specialization for signed upwind and obtain the planned stability and conservation properties for both velocity signs, including the zero-velocity identity case. | `specs/R2-upwind.md` §Signed first-order upwind and §Planned property boundary | CN-02/R1 complete | All six controlled gates; both-sign, CFL-endpoint, zero-velocity, and small-grid counterexample evidence | After CN-02, no earlier than 2026-08-01 | queued |
+| SQ-R2-02 | R2 | Establish the all-velocity Rusanov/signed-upwind algebraic bridge while keeping the published wave-decomposition nonzero-velocity precondition out of the stability result. | `specs/R2-upwind.md` §All-\(a\) Rusanov identity and §Planned property boundary; `specs/SOURCE-MAP.md` corresponding component rows | CN-02/R1 complete | All six controlled gates; source-conformance matrix and direct zero-velocity evidence | After CN-02, no earlier than 2026-08-01 | queued |
+| SQ-R5-01 | R5 | Audit and realize the already-frozen canonical project scheme, preserving the boundary that minmod and reconstruction are published components while interface composition, signed-upwind flux, spatial operator, and forward-Euler update are reconstructed project choices. | `specs/R5-minmod.md` §Grid and minmod slope, §Interface states, numerical flux, and update, and §Sign-off and stability boundary; `specs/SOURCE-MAP.md` “Complete project-selected reconstructed minmod scheme” | CN-05/R4 complete | All six controlled gates; source-conformance, both-sign, zero-slope, extremum, and zero-velocity evidence | After R4 completion, no earlier than 2026-08-12 | dependency-blocked until R4 |
+| SQ-R5-02 | R5 | Establish the reusable minmod lemmas needed by the realization: sign agreement, zero at extrema, slope bounded by each same-sign neighboring difference, and safe treatment of zero differences. | `RESEARCH-PLAN-v1.1.md` §4, R5 reusable-lemma list; `specs/R5-minmod.md` §Grid and minmod slope and §Sign-off and stability boundary | CN-05/R4 complete; SQ-R5-01 approved | All six controlled gates; same-sign, extremum, zero-difference, and neighboring-slope-bound evidence | After R4 completion, no earlier than 2026-08-12 | dependency-blocked until R4 |
+| SQ-R5-03 | R5 | Construct state-dependent incremental coefficients for that canonical update, derive a sufficient CFL condition, discharge the Harten obligations, and retain the explicit open-obligation descope if the timebox is missed. | `RESEARCH-PLAN-v1.1.md` §4, R4 and R5; `specs/R5-minmod.md` §Sign-off and stability boundary | CN-05/R4 complete; SQ-R5-01 and SQ-R5-02 approved | All six controlled gates; realization, coefficient-bound, CFL-boundary, and axiom-audit evidence | After R4 completion, no earlier than 2026-08-12 | dependency-blocked until R4 |
 
 ## PR items
 
-### CN-00 — Freeze sources, schemes, and production protocol
+### CN-00 — Freeze sources, schemes, and production protocol (complete)
 
 - Dependencies: none.
-- Earliest start: immediately; no Lean proof production.
+- Completed: `d21917d` on 2026-07-19; the aligned research plan is merged at `73a5ebc`.
 - Predicted areas: `specs/SOURCE-MAP.md`, `specs/PRIOR-ART.md`,
   `specs/PRODUCTION-PROTOCOL.md`, `specs/R1-foundation.md`, `specs/R2-upwind.md`,
   `specs/R5-minmod.md`, `logs/formalization-events.csv`, `README.md`.
@@ -56,40 +112,52 @@ CN-00 source/protocol freeze
      formalization begins.
   5. The source and terminology claims stay within the boundary in §1 and §3 of the research plan.
 
-### CN-01 — Bootstrap Lean/Mathlib, CI, and R0 calibration
+### CN-01 — R0 calibration and release-hygiene foundations
 
-- Dependencies: CN-00.
-- Earliest start: setup may occur in July; proof production not before 2026-08-01.
-- Predicted areas: `lean-toolchain`, `lakefile.toml` or `lakefile.lean`, `lake-manifest.json`,
-  `.github/workflows/ci.yml`, `CertifiedNumerics/Lanyon/*.lean`, `CertifiedNumerics/AxiomAudit.lean`,
-  `Tests/R0*.lean`, repository hygiene files.
-- Tests required: yes; protected Lean acceptance modules for both calibration results and audit
+- Dependencies: CN-00 complete.
+- Earliest start: 2026-08-01; no July setup or bootstrap work is scheduled here.
+- Predicted areas: `CertifiedNumerics/Lanyon/*.lean`, `CertifiedNumerics/AxiomAudit.lean`,
+  `Tests/R0*.lean`, theorem inventory, audit records, and logs.
+- Scope: re-prove the two public Lanyon component-level calibration results from local,
+  source-annotated definitions; initialize the theorem inventory and audit infrastructure;
+  and perform protocol-compliant statement reviews.
+- Tests required: yes; protected acceptance modules for both calibration results and audit
   failure fixtures where practical.
 - Acceptance:
-  1. Lean, Mathlib, and the Lanyon source SHA are exact pins; the dependency manifest is committed
-     and the local `.lake` closure is hydrated before model spend.
-  2. `lake build` is green locally and in CI; all declared acceptance modules elaborate separately.
-  3. CI fails on `sorry`/`admit` or a project-defined axiom and runs the public-theorem axiom audit.
-  4. Local definitions reproduce the frozen public physical-flux/wave and minmod components with
-     source annotations.
-  5. The flux-jump/fluctuation identity and minmod linearity-preservation calibration theorems are
-     proved with no placeholders and recorded in the theorem inventory and event log.
+  1. The completed Lean/Mathlib pins, Lake closure, source map, and CI are reused exactly;
+     CN-01 does not recreate or relabel them as new work.
+  2. The **flux-jump/fluctuation identity** and **minmod linearity preservation** results
+     are proved without placeholders and tied to `specs/SOURCE-MAP.md`.
+  3. The theorem inventory, audit records, and event log identify the source, local
+     definition, statement version, and required sign-off gates.
+  4. No theorem statement or proof-production activity is recorded before 2026-08-01.
 
-### CN-02 — R1 nonempty cyclic grids and generic convex updates
+### CN-02 — R1 nonempty cyclic grids and separated convex-update contracts
 
-- Dependencies: CN-01.
+- Dependencies: CN-01 complete.
 - Earliest start: 2026-08-01.
 - Predicted areas: `CertifiedNumerics/Grid.lean`, `CertifiedNumerics/ConvexUpdate.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R1*.lean`, `specs/R1-foundation.md`, inventory/logs.
-- Tests required: yes; tiny positive cell counts, shifts/permutations, boundary weights, and
-  non-vacuity examples.
+- Tests required: yes; positive cell counts, tiny cyclic grids, shifts/permutations, boundary
+  weights, non-vacuity examples, and state-dependent negative controls.
 - Acceptance:
-  1. The grid type carries a strictly positive cell count; no theorem treats `ZMod 0` as a grid.
-  2. Finitely supported shifted convex updates prove order preservation, maximum principle,
-     positivity, sup-norm nonexpansiveness, and conservation under permutation shifts and unit sum.
-  3. Conservation has no irrelevant CFL hypothesis.
-  4. Every public theorem has a plain-English restatement, concrete instantiation, audit record,
-     inventory entry, and axiom report.
+  1. The grid has a strictly positive cell count, a finite nonempty shift index, explicit cyclic
+     shifts, real-valued states, and state/output-cell-dependent nonnegative weights summing to
+     one for every input state and output cell.
+  2. The broad state-dependent interface proves only same-state pointwise convex-hull/range,
+     same-state global range/maximum/minimum, and positivity consequences.
+  3. A separate fixed/global-weight specialization explicitly assumes state- and output-cell-
+     independent nonnegative weights summing to one and permutation shifts, then proves order
+     preservation, translation equivariance, two-state sup-norm nonexpansiveness, and periodic
+     mass conservation.
+  4. The broad interface does not inherit those two-state or global conclusions. Any broader
+     state-dependent operator must state monotonicity plus translation equivariance or direct
+     two-state nonexpansiveness, and must state direct mass preservation or a sufficient
+     column-stochastic/bistochastic contract for conservation.
+  5. Periodic mass conservation carries no CFL hypothesis when the proof does not require one.
+  6. Each public result has a plain-language statement, concrete non-vacuity instantiation,
+     adversarial and boundary audit, source/provenance record, theorem-inventory entry, and
+     axiom report.
 
 ### CN-03 — R2 signed upwind and the Lanyon/Rusanov bridge
 
@@ -100,8 +168,12 @@ CN-00 source/protocol freeze
 - Tests required: yes; both velocity signs, `a = 0`, CFL endpoints, constant/one-cell states, and
   exact small-grid CFL-violation counterexamples.
 - Acceptance:
-  1. Under `0 <= |a| Δt/Δx <= 1`, the update realizes the R1 convex interface and proves
-     monotonicity, maximum principle, positivity, sup-norm stability, and conservation.
+  1. Under `0 <= |a| Δt/Δx <= 1`, each signed-upwind branch explicitly instantiates the R1
+     fixed/global-weight shifted-convex specialization: its weights are state-independent and
+     output-cell-independent, nonnegative, sum to one, and its shifts are cyclic permutations.
+     It therefore proves monotonicity, maximum principle, positivity, sup-norm stability, and
+     conservation through that fixed/global contract; the broad state-dependent row-stochastic
+     interface alone is insufficient.
   2. The Rusanov flux equals signed upwind for both sign branches and at `a = 0`.
   3. The published wave-decomposition bridge retains its `a != 0` precondition without infecting
      the stability theorem; zero velocity is proved as the identity update.
@@ -112,16 +184,21 @@ CN-00 source/protocol freeze
 
 - Dependencies: CN-03.
 - Earliest start: 2026-08-01.
+- Release status: minimum deliverable, not a stretch item.
 - Predicted areas: `CertifiedNumerics/AdvectionDiffusion.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R3*.lean`, `specs/R3-advection-diffusion.md`,
   inventory/logs.
 - Tests required: yes; diffusion-only, both advection signs, `D = 0`, `a = 0`, combined CFL
   endpoints, positivity and mass examples.
 - Acceptance:
-  1. Centered diffusion realizes the convex interface under `μ >= 0` and `2 μ <= 1`.
-  2. Signed upwind plus centered diffusion realizes it under `μ >= 0` and `|ν| + 2 μ <= 1`, with
-     the velocity-sign split explicit.
-  3. Both schemes inherit the R1 order, maximum, positivity, sup-norm, and conservation results.
+  1. Centered diffusion realizes the R1 fixed/global-weight shifted-convex specialization under
+     `μ >= 0` and `2 μ <= 1`.
+  2. Signed upwind plus centered diffusion realizes the same fixed/global-weight specialization
+     under `μ >= 0` and `|ν| + 2 μ <= 1`, with the velocity-sign split explicit.
+  3. Their maximum/minimum and positivity conclusions agree with the broad R1 same-state range
+     consequences. Order preservation, translation equivariance, two-state sup-norm
+     nonexpansiveness, and conservation come only from the explicit fixed/global-weight contract,
+     not from the broad state-dependent row-stochastic interface alone.
   4. D1 documentation and the first telemetry snapshot are complete without presenting the
      classical mathematics as novel.
 
@@ -144,20 +221,22 @@ CN-00 source/protocol freeze
 ### CN-06 — R5 minmod-limited TVD instantiation
 
 - Dependencies: CN-05.
-- Earliest start: after the exact scheme in CN-00 is frozen; target window 2026-08-14 onward.
+- Earliest start: after CN-05/R4 completion; target window 2026-08-12 onward.
 - Predicted areas: `CertifiedNumerics/Minmod.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R5*.lean`, `specs/R5-minmod.md`, inventory/logs.
 - Tests required: yes; linear data, extrema, zero slopes/differences, both signs of velocity,
   constant states, CFL endpoints, and exact/numerical probes beyond the sufficient bound.
 - Acceptance:
   1. Reusable minmod sign, extremum, and slope-bound lemmas avoid unsafe division by a difference.
-  2. State-dependent incremental coefficients realize the frozen fully discrete update.
+  2. State-dependent incremental coefficients realize the frozen reconstructed project update;
+     published component reuse and project-selected flux/update choices remain separately labeled.
   3. Their nonnegativity and sum bound are proved under a derived sufficient CFL restriction; no
      provisional `1/2` bound or sharpness claim survives without proof.
   4. The Harten metatheorem yields the advertised TVD certificate with no placeholders or
      project-defined axioms.
-  5. If the August 25 timebox is exceeded, the PR remains explicitly open/blocked and the release
-     follows the research plan's R4-only descope wording.
+  5. CN-06 records only whether the R5 certificate and its theorem-level evidence are complete;
+     a timebox miss leaves this item incomplete/blocked. CN-07 exclusively owns the resulting
+     release/descope decision and public fallback wording.
 
 ### CN-07 — Release audits, reproductions, case study, and real-vs-float boundary
 
@@ -169,14 +248,18 @@ CN-00 source/protocol freeze
 - Acceptance:
   1. Sine, flat-top, pulse, CFL-violation, diffusion-only, and combined scenarios report TV,
      extrema, mass error, and max-norm error where an exact solution exists.
-  2. Every public theorem has semantic, boundary/non-vacuity, source, placeholder, and axiom audit
-     evidence consistent with its claim.
+  2. The release audit aggregates references to the theorem-level evidence produced and owned by
+     CN-01 through CN-06, then verifies inventory, log, source-map, placeholder, and axiom-report
+     completeness without regenerating or re-owning those artifacts.
   3. The case study reports all reviewed statements, no-defect outcomes, amendments, defect classes,
      before/after-proof catches, effort split, interface changes, instrumentation overhead, and
      limitations with denominators.
   4. The write-up uses “engineering artifact with an instrumented production protocol,” makes no
      unsupported novelty/general-reliability claim, and distinguishes real arithmetic from C/IEEE-754.
-  5. D2/D4 are release-ready by the August 31 gate, with any R5 or R6 descope stated plainly.
+  5. If CN-06/R5 completes, D2 and then D4 are release-ready by the August 31 gate; R6 may
+     still be deferred. If R5 is descoped, publish only the documented R4-based fallback with
+     the minmod obligation explicitly open: D2 and D4 remain incomplete and are not labeled
+     release-ready.
 
 ### CN-08 — R6 SSP-RK2 transfer (optional before release)
 
