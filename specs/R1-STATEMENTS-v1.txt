@@ -1,0 +1,198 @@
+namespace CertifiedNumerics
+
+noncomputable section
+
+structure PeriodicGrid where
+  cells : ℕ
+  positive : 0 < cells
+
+namespace PeriodicGrid
+
+instance (G : PeriodicGrid) : NeZero G.cells :=
+  ⟨Nat.ne_of_gt G.positive⟩
+
+abbrev Cell (G : PeriodicGrid) := ZMod G.cells
+abbrev State (G : PeriodicGrid) := Cell G → ℝ
+
+end PeriodicGrid
+
+abbrev GridOperator (G : PeriodicGrid) :=
+  PeriodicGrid.State G → PeriodicGrid.State G
+
+namespace GridOperator
+
+def translate {G : PeriodicGrid}
+    (u : PeriodicGrid.State G) (c : ℝ) : PeriodicGrid.State G :=
+  fun i => u i + c
+
+def supNorm {G : PeriodicGrid} (u : PeriodicGrid.State G) : ℝ :=
+  ‖u‖
+
+def mass {G : PeriodicGrid} (u : PeriodicGrid.State G) : ℝ :=
+  ∑ i, u i
+
+def OrderPreserving {G : PeriodicGrid} (U : GridOperator G) : Prop :=
+  ∀ ⦃u v⦄, (∀ i, u i ≤ v i) → ∀ i, U u i ≤ U v i
+
+def TranslationEquivariant {G : PeriodicGrid} (U : GridOperator G) : Prop :=
+  ∀ u c, U (translate u c) = translate (U u) c
+
+def SupNormNonexpansive {G : PeriodicGrid} (U : GridOperator G) : Prop :=
+  ∀ u v, supNorm (U u - U v) ≤ supNorm (u - v)
+
+def MassPreserving {G : PeriodicGrid} (U : GridOperator G) : Prop :=
+  ∀ u, mass (U u) = mass u
+
+theorem supNormNonexpansive_of_orderPreserving_of_translationEquivariant
+    {G : PeriodicGrid} (U : GridOperator G)
+    (horder : OrderPreserving U)
+    (htranslation : TranslationEquivariant U) :
+    SupNormNonexpansive U
+
+end GridOperator
+
+structure ShiftFamily (G : PeriodicGrid) (K : Type*) where
+  offset : K → PeriodicGrid.Cell G
+
+namespace ShiftFamily
+
+def shiftEquiv {G : PeriodicGrid} {K : Type*}
+    (S : ShiftFamily G K) (k : K) :
+    PeriodicGrid.Cell G ≃ PeriodicGrid.Cell G :=
+  Equiv.addRight (S.offset k)
+
+end ShiftFamily
+
+structure StateDependentStencil
+    (G : PeriodicGrid) (K : Type*) [Fintype K] [Nonempty K]
+    (S : ShiftFamily G K) where
+  weight : PeriodicGrid.State G → PeriodicGrid.Cell G → K → ℝ
+  weight_nonnegative : ∀ u j k, 0 ≤ weight u j k
+  weight_sum : ∀ u j, ∑ k, weight u j k = 1
+
+namespace StateDependentStencil
+
+variable {G : PeriodicGrid} {K : Type*}
+variable [Fintype K] [Nonempty K]
+variable {S : ShiftFamily G K}
+
+def update (W : StateDependentStencil G K S) : GridOperator G :=
+  fun u j => ∑ k, W.weight u j k * u (j + S.offset k)
+
+def coefficientMatrix (W : StateDependentStencil G K S)
+    (u : PeriodicGrid.State G) :
+    Matrix (PeriodicGrid.Cell G) (PeriodicGrid.Cell G) ℝ :=
+  fun j i => ∑ k, if j + S.offset k = i then W.weight u j k else 0
+
+def InducedColumnStochastic (W : StateDependentStencil G K S) : Prop :=
+  ∀ u i, ∑ j, W.coefficientMatrix u j i = 1
+
+theorem update_local_range
+    (W : StateDependentStencil G K S)
+    (u : PeriodicGrid.State G)
+    (j : PeriodicGrid.Cell G)
+    (lower upper : ℝ)
+    (hlower : ∀ k, lower ≤ u (j + S.offset k))
+    (hupper : ∀ k, u (j + S.offset k) ≤ upper) :
+    lower ≤ W.update u j ∧ W.update u j ≤ upper
+
+theorem update_global_range
+    (W : StateDependentStencil G K S)
+    (u : PeriodicGrid.State G)
+    (lower upper : ℝ)
+    (hlower : ∀ i, lower ≤ u i)
+    (hupper : ∀ i, u i ≤ upper) :
+    ∀ j, lower ≤ W.update u j ∧ W.update u j ≤ upper
+
+theorem update_nonnegative
+    (W : StateDependentStencil G K S)
+    (u : PeriodicGrid.State G)
+    (hu : ∀ i, 0 ≤ u i) :
+    ∀ j, 0 ≤ W.update u j
+
+theorem update_eq_coefficientMatrix
+    (W : StateDependentStencil G K S)
+    (u : PeriodicGrid.State G)
+    (j : PeriodicGrid.Cell G) :
+    W.update u j = ∑ i, W.coefficientMatrix u j i * u i
+
+theorem coefficientMatrix_rowStochastic
+    (W : StateDependentStencil G K S)
+    (u : PeriodicGrid.State G)
+    (j : PeriodicGrid.Cell G) :
+    ∑ i, W.coefficientMatrix u j i = 1
+
+theorem update_massPreserving_of_inducedColumnStochastic
+    (W : StateDependentStencil G K S)
+    (hcolumn : W.InducedColumnStochastic) :
+    GridOperator.MassPreserving W.update
+
+end StateDependentStencil
+
+structure FixedStencil
+    (G : PeriodicGrid) (K : Type*) [Fintype K] [Nonempty K]
+    (S : ShiftFamily G K) where
+  weight : K → ℝ
+  weight_nonnegative : ∀ k, 0 ≤ weight k
+  weight_sum : ∑ k, weight k = 1
+
+namespace FixedStencil
+
+variable {G : PeriodicGrid} {K : Type*}
+variable [Fintype K] [Nonempty K]
+variable {S : ShiftFamily G K}
+
+def update (A : FixedStencil G K S) : GridOperator G :=
+  fun u j => ∑ k, A.weight k * u (j + S.offset k)
+
+def toStateDependent (A : FixedStencil G K S) :
+    StateDependentStencil G K S where
+  weight := fun _ _ k => A.weight k
+  weight_nonnegative := fun _ _ k => A.weight_nonnegative k
+  weight_sum := fun _ _ => A.weight_sum
+
+theorem update_orderPreserving (A : FixedStencil G K S) :
+    GridOperator.OrderPreserving A.update
+
+theorem update_translationEquivariant (A : FixedStencil G K S) :
+    GridOperator.TranslationEquivariant A.update
+
+theorem update_supNormNonexpansive (A : FixedStencil G K S) :
+    GridOperator.SupNormNonexpansive A.update
+
+theorem update_massPreserving (A : FixedStencil G K S) :
+    GridOperator.MassPreserving A.update
+
+end FixedStencil
+
+namespace StateDependentNegativeControl
+
+def grid : PeriodicGrid :=
+  ⟨2, Nat.zero_lt_succ 1⟩
+
+def shifts : ShiftFamily grid Bool :=
+  ⟨fun k => if k then 1 else 0⟩
+
+def switchingWeight
+    (u : PeriodicGrid.State grid)
+    (j : PeriodicGrid.Cell grid)
+    (k : Bool) : ℝ :=
+  if 0 < u j then (if k then 0 else 1) else (if k then 1 else 0)
+
+def IsSwitchingStencil
+    (W : StateDependentStencil grid Bool shifts) : Prop :=
+  ∀ u j k, W.weight u j k = switchingWeight u j k
+
+theorem exists_switchingStencil_with_contract_failures :
+    ∃ W : StateDependentStencil grid Bool shifts,
+      IsSwitchingStencil W ∧
+      ¬ GridOperator.OrderPreserving W.update ∧
+      ¬ GridOperator.TranslationEquivariant W.update ∧
+      ¬ GridOperator.SupNormNonexpansive W.update ∧
+      ¬ GridOperator.MassPreserving W.update
+
+end StateDependentNegativeControl
+
+end
+
+end CertifiedNumerics

@@ -40,3 +40,35 @@ proof status from completion of the six controlled statement-review gates.
 - **Audit record:** `audits/R0-MINMOD-LINEARITY.md`
 - **Claim boundary:** component-level reconstruction identity only; no fully discrete,
   generated-driver, C, or IEEE-754 claim
+
+## R1-FOUNDATION v1
+
+- **Declarations:**
+  `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant`;
+  `StateDependentStencil.update_local_range`, `update_global_range`, `update_nonnegative`,
+  `update_eq_coefficientMatrix`, `coefficientMatrix_rowStochastic`, and
+  `update_massPreserving_of_inducedColumnStochastic`;
+  `FixedStencil.update_orderPreserving`, `update_translationEquivariant`,
+  `update_supNormNonexpansive`, and `update_massPreserving`;
+  `StateDependentNegativeControl.exists_switchingStencil_with_contract_failures`
+- **Informal spec:** `specs/R1-foundation.md`
+- **Statement identity:** SQ-R1-01 through SQ-R1-04, version 1
+- **Signed bundle:** `specs/R1-STATEMENTS-v1.txt`, SHA-256
+  `cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f`
+- **Provenance:** project-defined real-arithmetic periodic-grid and convex-update interfaces; no
+  upstream complete update is claimed
+- **Hypothesis boundary:** positive grid size; finite nonempty shift family; state- and
+  output-cell-dependent row-stochastic weights for same-state consequences; fixed global weights
+  for the four fixed-stencil contracts; explicit monotonicity plus translation equivariance for
+  the general sup-norm implication; explicit induced column stochasticity for state-dependent mass
+  preservation
+- **Lean status:** all twelve signed theorem targets proved locally without placeholders
+- **Controlled-gate status:** all six statement-review gates complete with no defect recorded;
+  release-order axiom audit rerun after independent review
+- **Acceptance:** `Tests/R1Grid.lean`, `Tests/R1Convex.lean`,
+  `Tests/R1OperatorContracts.lean`
+- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
+  `Tests/R1AxiomAudit.lean`
+- **Audit record:** `audits/R1-FOUNDATION.md`
+- **Claim boundary:** classical real finite-grid interface results and a formal boundary
+  counterexample only; no TVD, convergence, generated-solver, C, or IEEE-754 claim

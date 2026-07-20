@@ -26,3 +26,7 @@ jobs:
           lake env lean -E warning Tests/R0Flux.lean
           lake env lean -E warning Tests/R0Minmod.lean
           lake env lean -E warning Tests/R0AxiomAudit.lean
+          lake env lean -E warning Tests/R1Grid.lean
+          lake env lean -E warning Tests/R1Convex.lean
+          lake env lean -E warning Tests/R1OperatorContracts.lean
+          lake env lean -E warning Tests/R1AxiomAudit.lean

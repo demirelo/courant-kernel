@@ -22,6 +22,20 @@ Both R0 bindings use `proofs/linear_advection_1d.lean` at the frozen commit abov
 | `R0-FLUX-FLUCTUATION` | `CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum` | physical flux 24–30; waves 156–172; speeds 240–250; fluctuations 264–278; flux jump/sum 310–332; `xFluxConservative` 340–364 | 1 | all six gate categories complete; release axiom audit rerun after independent review |
 | `R0-MINMOD-LINEARITY` | `CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity` | reconstructions 377–403; linearity theorems 429–458 | 1 | all six gate categories complete; release axiom audit rerun after independent review |
 
+## R1 certificate bindings
+
+R1 is a project-defined formalization interface for classical finite-grid analysis. It is not
+transcribed from a complete Lanyon update and therefore has no upstream source-line correspondence.
+The exact public declarations are frozen in `specs/R1-STATEMENTS-v1.txt` at SHA-256
+`cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R1-01` | `StateDependentStencil.update_local_range`, `update_global_range`, `update_nonnegative` | Project-defined realization of the classical same-state convex-combination argument in `specs/R1-foundation.md` | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+| `SQ-R1-02` | `FixedStencil.update_orderPreserving`, `update_translationEquivariant`, `update_supNormNonexpansive`, `update_massPreserving` | Project-defined fixed/global-weight specialization using cyclic shifts as permutations | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+| `SQ-R1-03` | `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` and the switching negative control | Classical monotone-plus-translation operator argument with a project-defined two-cell boundary witness | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+| `SQ-R1-04` | `StateDependentStencil.update_eq_coefficientMatrix`, `coefficientMatrix_rowStochastic`, `update_massPreserving_of_inducedColumnStochastic` and the switching negative control | Project-defined induced-matrix interface for the classical bistochastic conservation argument | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+
 ## Component matrix
 
 | Component | Commit-pinned evidence | Local mathematical use | Status | Boundary or open issue |
