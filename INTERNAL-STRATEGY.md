@@ -43,8 +43,11 @@ The narrative is strongest when it follows the proof rather than leading it. Avo
 
 ## 5. Priority constraints
 
-- The Zero raise remains untouchable through July.
-- Income work remains the controlling constraint through August.
-- August 31 is the only meaningful v1 publication deadline.
-- Internal D1 dates are coordination targets, not reasons to compromise statement quality or claim discipline.
-- If the project conflicts materially with the two higher priorities, publish the strongest honest partial result and stop.
+The following calendar constraints are superseded historical context: the Zero raise through July,
+income-work control through August, and the August 31 publication target. They explain the original
+sequencing but no longer authorize or block campaign work.
+
+Current execution is controlled by dependency completion, exact statement sign-off, audit evidence,
+and available effort. External commitments still take priority when they actually conflict with the
+campaign. If such a conflict becomes material, publish the strongest honest partial result and stop;
+never compromise statement quality or claim discipline to satisfy a calendar target.
