@@ -36,6 +36,21 @@ The exact public declarations are frozen in `specs/R1-STATEMENTS-v1.txt` at SHA-
 | `SQ-R1-03` | `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` and the switching negative control | Classical monotone-plus-translation operator argument with a project-defined two-cell boundary witness | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
 | `SQ-R1-04` | `StateDependentStencil.update_eq_coefficientMatrix`, `coefficientMatrix_rowStochastic`, `update_massPreserving_of_inducedColumnStochastic` and the switching negative control | Project-defined induced-matrix interface for the classical bistochastic conservation argument | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
 
+## R3 certificate bindings
+
+R3 combines the already certified reconstructed signed-upwind operator with a centered diffusion
+term sourced from the frozen diffusive-flux component. The complete spatial operator and
+forward-Euler update remain explicit project choices because the frozen generated repository has
+no simulation driver. The exact public declarations are frozen in `specs/R3-STATEMENTS-v1.txt` at
+SHA-256 `b1930a6cf03262edd586ac2f60cc8961edd7497dd5d47b568b0ed4333c330d5b`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R3-01` | exact diffusion and signed combined affine forms, stencil weights, and three fixed-stencil realization theorems in `CertifiedNumerics.AdvectionDiffusion` | Project reconstruction using the R2 signed-upwind update and the frozen Lanyon diffusive-flux component | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+| `SQ-R3-02` | five zero-parameter update reductions and two CFL reduction equivalences | Direct exact-real algebra for the project-selected definitions | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+| `SQ-R3-03` | diffusion and combined order, global range, positivity, sup-norm, and mass certificates | Classical fixed-stencil consequences through the R1 interface; conservation uses cyclic-sum algebra without an upper CFL bound | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+| `SQ-R3-04` | the two exact high-number controls | Project-defined two-cell witnesses that make no general necessity or sharpness claim | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+
 ## Component matrix
 
 | Component | Commit-pinned evidence | Local mathematical use | Status | Boundary or open issue |

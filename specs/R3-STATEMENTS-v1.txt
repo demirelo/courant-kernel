@@ -1,0 +1,258 @@
+namespace CertifiedNumerics
+
+noncomputable section
+
+namespace AdvectionDiffusion
+
+/-- Dimensionless diffusion number for the reconstructed centered-diffusion step. -/
+def diffusionNumber (D dt dx : ℝ) : ℝ :=
+  D * dt / dx ^ 2
+
+/-- Sufficient centered-diffusion CFL condition. -/
+def DiffusionCFL (D dt dx : ℝ) : Prop :=
+  SignedUpwind.StepAdmissible dt dx ∧
+    0 ≤ diffusionNumber D dt dx ∧
+    2 * diffusionNumber D dt dx ≤ 1
+
+/-- Sufficient signed-upwind-plus-centered-diffusion CFL condition. -/
+def CombinedCFL (a D dt dx : ℝ) : Prop :=
+  SignedUpwind.StepAdmissible dt dx ∧
+    0 ≤ diffusionNumber D dt dx ∧
+    SignedUpwind.courant a dt dx + 2 * diffusionNumber D dt dx ≤ 1
+
+/-- Reconstructed centered second-difference spatial operator. -/
+def diffusionSpatialOperator {G : PeriodicGrid} (D dx : ℝ) : GridOperator G :=
+  fun u j =>
+    D * (u (j + 1) - 2 * u j + u (j - 1)) / dx ^ 2
+
+/-- Project-selected forward-Euler centered-diffusion update. -/
+def diffusionUpdate {G : PeriodicGrid} (D dt dx : ℝ) : GridOperator G :=
+  fun u j => u j + dt * diffusionSpatialOperator D dx u j
+
+/-- Sum of the signed-upwind and centered-diffusion spatial operators. -/
+def combinedSpatialOperator {G : PeriodicGrid}
+    (a D dx : ℝ) : GridOperator G :=
+  fun u j =>
+    SignedUpwind.spatialOperator a dx u j +
+      diffusionSpatialOperator D dx u j
+
+/-- Project-selected forward-Euler signed-upwind-plus-centered-diffusion update. -/
+def combinedUpdate {G : PeriodicGrid}
+    (a D dt dx : ℝ) : GridOperator G :=
+  fun u j => u j + dt * combinedSpatialOperator a D dx u j
+
+inductive StencilPoint where
+  | left
+  | center
+  | right
+  deriving DecidableEq, Fintype, Nonempty
+
+/-- Left, center, and right cyclic shifts shared by all R3 stencils. -/
+def shifts (G : PeriodicGrid) : ShiftFamily G StencilPoint :=
+  ⟨fun
+    | .left => -1
+    | .center => 0
+    | .right => 1⟩
+
+-- The three definitions below freeze their public types. Their bodies are proof-search targets.
+def diffusionStencil {G : PeriodicGrid}
+    (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx) :
+    FixedStencil G StencilPoint (shifts G)
+
+def nonnegativeVelocityStencil {G : PeriodicGrid}
+    (a D dt dx : ℝ) (hCFL : CombinedCFL a D dt dx) :
+    FixedStencil G StencilPoint (shifts G)
+
+def negativeVelocityStencil {G : PeriodicGrid}
+    (a D dt dx : ℝ) (hCFL : CombinedCFL a D dt dx) :
+    FixedStencil G StencilPoint (shifts G)
+
+theorem diffusionStencil_weight
+    {G : PeriodicGrid} (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx) :
+    ∀ k, (diffusionStencil (G := G) D dt dx hCFL).weight k =
+      match k with
+      | .left => diffusionNumber D dt dx
+      | .center => 1 - 2 * diffusionNumber D dt dx
+      | .right => diffusionNumber D dt dx
+
+theorem nonnegativeVelocityStencil_weight
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (hCFL : CombinedCFL a D dt dx) :
+    ∀ k, (nonnegativeVelocityStencil (G := G) a D dt dx hCFL).weight k =
+      match k with
+      | .left => SignedUpwind.courant a dt dx + diffusionNumber D dt dx
+      | .center =>
+          1 - SignedUpwind.courant a dt dx - 2 * diffusionNumber D dt dx
+      | .right => diffusionNumber D dt dx
+
+theorem negativeVelocityStencil_weight
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (hCFL : CombinedCFL a D dt dx) :
+    ∀ k, (negativeVelocityStencil (G := G) a D dt dx hCFL).weight k =
+      match k with
+      | .left => diffusionNumber D dt dx
+      | .center =>
+          1 - SignedUpwind.courant a dt dx - 2 * diffusionNumber D dt dx
+      | .right => SignedUpwind.courant a dt dx + diffusionNumber D dt dx
+
+theorem diffusionUpdate_eq_affine
+    {G : PeriodicGrid} (D dt dx : ℝ)
+    (hstep : SignedUpwind.StepAdmissible dt dx)
+    (u : PeriodicGrid.State G) (j : PeriodicGrid.Cell G) :
+    diffusionUpdate D dt dx u j =
+      diffusionNumber D dt dx * u (j - 1) +
+        (1 - 2 * diffusionNumber D dt dx) * u j +
+        diffusionNumber D dt dx * u (j + 1)
+
+theorem combinedUpdate_of_nonnegativeVelocity
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (ha : 0 ≤ a) (hstep : SignedUpwind.StepAdmissible dt dx)
+    (u : PeriodicGrid.State G) (j : PeriodicGrid.Cell G) :
+    combinedUpdate a D dt dx u j =
+      (SignedUpwind.courant a dt dx + diffusionNumber D dt dx) * u (j - 1) +
+        (1 - SignedUpwind.courant a dt dx - 2 * diffusionNumber D dt dx) * u j +
+        diffusionNumber D dt dx * u (j + 1)
+
+theorem combinedUpdate_of_negativeVelocity
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (ha : a < 0) (hstep : SignedUpwind.StepAdmissible dt dx)
+    (u : PeriodicGrid.State G) (j : PeriodicGrid.Cell G) :
+    combinedUpdate a D dt dx u j =
+      diffusionNumber D dt dx * u (j - 1) +
+        (1 - SignedUpwind.courant a dt dx - 2 * diffusionNumber D dt dx) * u j +
+        (SignedUpwind.courant a dt dx + diffusionNumber D dt dx) * u (j + 1)
+
+theorem diffusionUpdate_eq_stencil
+    {G : PeriodicGrid} (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx) :
+    diffusionUpdate (G := G) D dt dx =
+      (diffusionStencil (G := G) D dt dx hCFL).update
+
+theorem combinedUpdate_eq_nonnegativeVelocityStencil
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (ha : 0 ≤ a) (hCFL : CombinedCFL a D dt dx) :
+    combinedUpdate (G := G) a D dt dx =
+      (nonnegativeVelocityStencil (G := G) a D dt dx hCFL).update
+
+theorem combinedUpdate_eq_negativeVelocityStencil
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (ha : a < 0) (hCFL : CombinedCFL a D dt dx) :
+    combinedUpdate (G := G) a D dt dx =
+      (negativeVelocityStencil (G := G) a D dt dx hCFL).update
+
+theorem diffusionUpdate_zeroDiffusivity
+    {G : PeriodicGrid} (dt dx : ℝ) :
+    diffusionUpdate (G := G) 0 dt dx = id
+
+theorem diffusionUpdate_zeroTime
+    {G : PeriodicGrid} (D dx : ℝ) :
+    diffusionUpdate (G := G) D 0 dx = id
+
+theorem combinedUpdate_zeroDiffusivity
+    {G : PeriodicGrid} (a dt dx : ℝ) :
+    combinedUpdate (G := G) a 0 dt dx =
+      SignedUpwind.update a dt dx
+
+theorem combinedUpdate_zeroVelocity
+    {G : PeriodicGrid} (D dt dx : ℝ) :
+    combinedUpdate (G := G) 0 D dt dx =
+      diffusionUpdate D dt dx
+
+theorem combinedUpdate_zeroTime
+    {G : PeriodicGrid} (a D dx : ℝ) :
+    combinedUpdate (G := G) a D 0 dx = id
+
+theorem combinedCFL_zeroDiffusivity_iff (a dt dx : ℝ) :
+    CombinedCFL a 0 dt dx ↔ SignedUpwind.CFL a dt dx
+
+theorem combinedCFL_zeroVelocity_iff (D dt dx : ℝ) :
+    CombinedCFL 0 D dt dx ↔ DiffusionCFL D dt dx
+
+theorem diffusionUpdate_orderPreserving
+    {G : PeriodicGrid} (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx) :
+    GridOperator.OrderPreserving (diffusionUpdate (G := G) D dt dx)
+
+theorem diffusionUpdate_global_range
+    {G : PeriodicGrid} (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx)
+    (u : PeriodicGrid.State G) (lower upper : ℝ)
+    (hlower : ∀ i, lower ≤ u i)
+    (hupper : ∀ i, u i ≤ upper) :
+    ∀ j,
+      lower ≤ diffusionUpdate D dt dx u j ∧
+        diffusionUpdate D dt dx u j ≤ upper
+
+theorem diffusionUpdate_nonnegative
+    {G : PeriodicGrid} (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx)
+    (u : PeriodicGrid.State G) (hu : ∀ i, 0 ≤ u i) :
+    ∀ j, 0 ≤ diffusionUpdate D dt dx u j
+
+theorem diffusionUpdate_supNormNonexpansive
+    {G : PeriodicGrid} (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx) :
+    GridOperator.SupNormNonexpansive (diffusionUpdate (G := G) D dt dx)
+
+/-- Conservation uses the physical step domain but no diffusion CFL upper bound. -/
+theorem diffusionUpdate_massPreserving
+    {G : PeriodicGrid} (D dt dx : ℝ)
+    (hstep : SignedUpwind.StepAdmissible dt dx) :
+    GridOperator.MassPreserving (diffusionUpdate (G := G) D dt dx)
+
+theorem combinedUpdate_orderPreserving
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (hCFL : CombinedCFL a D dt dx) :
+    GridOperator.OrderPreserving (combinedUpdate (G := G) a D dt dx)
+
+theorem combinedUpdate_global_range
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (hCFL : CombinedCFL a D dt dx)
+    (u : PeriodicGrid.State G) (lower upper : ℝ)
+    (hlower : ∀ i, lower ≤ u i)
+    (hupper : ∀ i, u i ≤ upper) :
+    ∀ j,
+      lower ≤ combinedUpdate a D dt dx u j ∧
+        combinedUpdate a D dt dx u j ≤ upper
+
+theorem combinedUpdate_nonnegative
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (hCFL : CombinedCFL a D dt dx)
+    (u : PeriodicGrid.State G) (hu : ∀ i, 0 ≤ u i) :
+    ∀ j, 0 ≤ combinedUpdate a D dt dx u j
+
+theorem combinedUpdate_supNormNonexpansive
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (hCFL : CombinedCFL a D dt dx) :
+    GridOperator.SupNormNonexpansive (combinedUpdate (G := G) a D dt dx)
+
+/-- Conservation uses the physical step domain but no combined CFL upper bound. -/
+theorem combinedUpdate_massPreserving
+    {G : PeriodicGrid} (a D dt dx : ℝ)
+    (hstep : SignedUpwind.StepAdmissible dt dx) :
+    GridOperator.MassPreserving (combinedUpdate (G := G) a D dt dx)
+
+namespace Counterexample
+
+def grid : PeriodicGrid :=
+  ⟨2, by decide⟩
+
+def state10 : PeriodicGrid.State grid :=
+  fun j => if j = 0 then 1 else 0
+
+/-- At `mu = 1`, the physical two-cell diffusion step leaves the unit range. -/
+theorem diffusionNumberOne_breaks_range_and_positivity :
+    SignedUpwind.StepAdmissible 1 1 ∧
+      diffusionNumber 1 1 1 = 1 ∧
+      (∀ i, 0 ≤ state10 i ∧ state10 i ≤ 1) ∧
+      diffusionUpdate (G := grid) 1 1 1 state10 0 = -1
+
+/-- At `|nu| + 2*mu = 3`, a mixed physical two-cell step leaves the unit range. -/
+theorem combinedNumberThree_breaks_range_and_positivity :
+    SignedUpwind.StepAdmissible 1 1 ∧
+      SignedUpwind.courant 1 1 1 + 2 * diffusionNumber 1 1 1 = 3 ∧
+      (∀ i, 0 ≤ state10 i ∧ state10 i ≤ 1) ∧
+      combinedUpdate (G := grid) 1 1 1 1 state10 0 = -2
+
+end Counterexample
+
+end AdvectionDiffusion
+
+end
+
+end CertifiedNumerics
