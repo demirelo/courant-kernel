@@ -7,7 +7,7 @@ Certified Numerics is a Lean 4 formalization scaffold and engineering artifact f
 - **Name:** CertifiedNumerics
 - **Lean:** v4.31.0 (see `lean-toolchain`)
 - **Mathlib:** v4.31.0 (see `lakefile.toml`)
-- **Library root:** `CertifiedNumerics.lean` → `CertifiedNumerics.Prelude`
+- **Library root:** `CertifiedNumerics.lean` → prelude, R0 Lanyon calibration, and public axiom audit
 
 ## CN-00 scope
 
@@ -24,18 +24,30 @@ No scheme proofs or executable numerics are required at CN-00 beyond the bootstr
 
 - `lake build`
 - `lake env lean Tests/Bootstrap.lean`
+- `lake env lean Tests/R0Flux.lean`
+- `lake env lean Tests/R0Minmod.lean`
+- `lake env lean Tests/R0AxiomAudit.lean`
 
-## CN-00 status and schedule
+## Status and execution order
 
-As of 2026-07-19, the repository is at the pre-proof CN-00 source, scheme, and production-protocol freeze. This item adds documentation and the empty, schema-frozen event logs; it adds no Lean theorem statements or proofs. The current bootstrap Lean files are not evidence that the later certificates have been produced.
+CN-00 completed the source, scheme, toolchain, CI, and production-protocol freeze on 2026-07-19.
+CN-01 adds the two signed R0 component-level calibration proofs, executable acceptance modules, a
+machine-failing axiom audit, inventory, and per-statement audit records. These R0 results do not
+establish any later stability, conservation, or TVD certificate.
 
-The July boundary is explicit: through 2026-07-31, work is limited to CN-00 and at most the non-proof setup portion of CN-01. Statement formalization and proof production begin no earlier than 2026-08-01. R1 through R5 are the August campaign target, subject to the research plan's gates and descope rules.
+The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
+dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
+controlled gates determine when work advances. R1 through R5 remain the core mathematical target.
 
 ## Frozen specifications
 
 - [Source map and claim boundary](specs/SOURCE-MAP.md)
 - [Prior-art log](specs/PRIOR-ART.md)
 - [Production protocol and CSV schemas](specs/PRODUCTION-PROTOCOL.md)
+- [R0 calibration specification](specs/R0-calibration.md)
+- [Theorem inventory](docs/THEOREM-INVENTORY.md)
+- [R0 flux audit](audits/R0-FLUX-FLUCTUATION.md)
+- [R0 minmod audit](audits/R0-MINMOD-LINEARITY.md)
 - [Primary formalization review log](logs/formalization-events.csv)
 - [Companion process telemetry log](logs/process-events.csv)
 - [R1 periodic-grid foundation](specs/R1-foundation.md)

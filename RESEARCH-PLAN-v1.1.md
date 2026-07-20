@@ -49,7 +49,7 @@ The public Lanyon files currently expose fluxes, wave decompositions, reconstruc
 
 ### Current status
 
-The CN-00 source map, prior-art log, R1/R2/R5 statement-ready specifications, frozen production protocol, empty primary and companion logs, pinned Lean/Mathlib bootstrap, and CI were completed by 2026-07-19 and are included in the merged CN-00 freeze at commit `d21917d`. This is the completed toolchain/source/spec freeze, not a certificate release. No theorem statement or proof production begins before 2026-08-01; the current bootstrap files are not certificates.
+The CN-00 source map, prior-art log, R1/R2/R5 statement-ready specifications, frozen production protocol, empty primary and companion logs, pinned Lean/Mathlib bootstrap, and CI were completed by 2026-07-19 and are included in the merged CN-00 freeze at commit `d21917d`. This is the completed toolchain/source/spec freeze, not a certificate release. The Operator has removed calendar dates as execution gates: theorem work begins only after exact statement sign-off and follows the dependency graph. The current bootstrap files are not certificates.
 
 ### Minimum publishable unit
 
@@ -136,13 +136,13 @@ Each rung produces an informal spec, a Lean file, an audit record, and an invent
 
 ### R0 — Due diligence, calibration, and source freeze
 
-The CN-00 source/protocol freeze is complete as of 2026-07-19. Items 1–4 below were completed in that freeze; the remaining calibration work begins only on 2026-08-01.
+The CN-00 source/protocol freeze is complete as of 2026-07-19. Items 1–4 below were completed in that freeze; the remaining calibration work begins after exact statement sign-off.
 
 1. The Lanyon upstream commit used by the project is frozen.
 2. The source-conformance matrix is complete.
 3. A documented prior-art search across Lean, Rocq/Coq, Isabelle/HOL, HOL Light, PVS, arXiv, Mathlib, and relevant community forums was run. It includes empirical and methodological work on AI-assisted theorem proving, statement formalization, specification errors, and human review.
 4. The production-telemetry schema and defect taxonomy were frozen before the first statement-only formalization pass.
-5. Beginning 2026-08-01, re-prove two public Lanyon component-level results from local definitions:
+5. After exact statement sign-off, re-prove two public Lanyon component-level results from local definitions:
    - a flux-jump/fluctuation identity; and
    - minmod linearity preservation.
 
@@ -270,7 +270,7 @@ This is the core reusable metatheorem.
 
 ### R5 — Minmod-limited instantiation
 
-The exact fully discrete R5 scheme is already frozen by CN-00 in `specs/R5-minmod.md`. August work must audit and use that canonical scheme, including its:
+The exact fully discrete R5 scheme is already frozen by CN-00 in `specs/R5-minmod.md`. R5 work must audit and use that canonical scheme, including its:
 
 - reconstruction convention;
 - left/right interface states;
@@ -437,6 +437,8 @@ The operator owns theorem meaning, scope, and publication claims. LLMs produce m
    - semantic audit;
    - counterexample/boundary audit;
    - inventory and source-map update.
+   Preliminary machine checks may run earlier, but the controlled release axiom audit must be
+   rerun after the independent review before the rung can close.
 7. **Timebox decision**
    - complete, narrow, defer, or publish with an explicit open obligation.
 
@@ -461,7 +463,7 @@ Treat the output as a small, descriptive instrumented case study. State the samp
 
 "The operator never writes tactic proofs" is a workflow preference, not a research claim or release gate. Minimal human glue edits are allowed if they preserve the signed-off statement and accelerate delivery. Proof provenance may be logged separately.
 
-Instrumentation must remain lightweight and contemporaneous. Use the two frozen schemas at existing controlled gates; do not build a dashboard or retrospective annotation project before the August release.
+Instrumentation must remain lightweight and contemporaneous. Use the two frozen schemas at existing controlled gates; do not build a dashboard or retrospective annotation project before the core release.
 
 
 ---
@@ -552,50 +554,45 @@ For numerics advisors, pitch only mechanization, generator–certificate interfa
 
 ---
 
-## 9. Timeline and timeboxes
+## 9. Execution order and effort controls
 
-**Hard operator constraint:** the Zero raise through July has priority, and income work through August must not be displaced.
-
-The July no-proof boundary is hard; August targets are soft except for the August 31 publication gate, and September remains a stretch phase.
-The July no-proof boundary, August 8 soft target, August 12 D1 window, and August 31 publication gate coexist with and do not outrank that constraint.
+**Operator revision:** calendar dates are not execution gates. External commitments retain priority,
+but dependency completion, exact statement sign-off, and controlled audit evidence determine when
+work advances. Previously recorded August and September dates are historical planning context only.
 
 ### Phase 0 — CN-00 freeze, completed 2026-07-19
 
 The source map, prior-art log, R1/R2/R5 specifications, frozen production protocol, empty primary and companion logs, pinned Lean/Mathlib bootstrap, and CI were completed and merged on 2026-07-19 at `d21917d`. No theorem statement or proof production occurred in this phase.
 
-### Phase 1 — Foundation and first-order schemes, August 1–12
+### Phase 1 — Foundation and first-order schemes
 
-Phase 1 starts from the completed toolchain/source/spec freeze. Repository setup and already-completed CN-00 work are not on the August critical path.
+Phase 1 starts from the completed toolchain/source/spec freeze. Repository setup and already-completed CN-00 work are not on the critical path.
 
-- August 1–8 target:
-  - begin R0 calibration and R1 statement work only on August 1;
-  - R1 broad same-state convex-hull/range facts and the fixed/global-weight shifted-convex specialization;
-  - R2 signed upwind; and
-  - begin R3 diffusion and combined advection-diffusion.
-- August 9–12 completion window:
-  - finish R3;
-  - complete the D1 release candidate; and
-  - send the approved low-commitment advisor signal.
+- Complete R0 calibration after statement sign-off.
+- Complete R1 broad same-state convex-hull/range facts and the fixed/global-weight shifted-convex specialization.
+- Complete R2 signed upwind.
+- Complete R3 diffusion and combined advection-diffusion as part of D1.
+- Send the approved low-commitment advisor signal only after the relevant artifact evidence exists.
 
-**Timebox:** August 8 is a soft target for the foundation, not a release promise. D1 landing by August 12 remains the completion window and is not treated as a slip. If the broad convex abstraction consumes disproportionate time, retain its same-state range facts and land the concrete R2/R3 results under their explicit fixed/global-weight contracts first. The controlling external date is the August 31 publication gate.
+**Effort control:** If the broad convex abstraction consumes disproportionate effort, retain its same-state range facts and land the concrete R2/R3 results under their explicit fixed/global-weight contracts first. D1 completion is evidence-based, not calendar-based.
 
 
-### Phase 2 — TVD centerpiece, August 12–25
+### Phase 2 — TVD centerpiece
 
 - R4 Harten metatheorem.
 - Audit and use the CN-00-frozen canonical R5 fully discrete minmod scheme in `specs/R5-minmod.md`.
 - Construct its state-dependent incremental coefficients and prove the realization and coefficient obligations.
 - Derive a sufficient CFL bound from the canonical update, test its sharpness, and complete the formal boundary cases and numerical figures.
 
-**Timebox:** approximately two weeks part-time. Reserve the first two days for the canonical-scheme audit and coefficient design; do not spend the entire phase on blind branch splitting. If R3 lands before August 12, R4 may begin early without changing any milestone commitment.
+**Effort control:** Reserve the initial focused work for the canonical-scheme audit and coefficient design; do not spend the entire phase on blind branch splitting. R4 begins as soon as R3 and the required statements are complete.
 
-### Phase 2b — Release, August 25–31
+### Phase 2b — Release
 
 - R6 SSP-RK2 if it lands without threatening release.
 - Final theorem inventory, source map, audit records, and write-up.
 - External review and D2–D5 publication.
 
-### Phase 3 — September, conditional
+### Phase 3 — Post-core, conditional
 
 - R7 direct convergence bound.
 - R8 real-vs-float and code-correspondence survey.
@@ -608,12 +605,12 @@ Phase 1 starts from the completed toolchain/source/spec freeze. Repository setup
 - **Full Lanyon update unavailable after two focused hours:** proceed with a clearly labeled reconstructed scheme; remove all "exact solver" language.
 - **Prior art weakens novelty:** reposition around generator-facing certificate interfaces and the concrete Lanyon-component instantiation; never defend a priority claim for its own sake.
 - **`ZMod`/finite-sum friction exceeds one working day:** switch to a nonempty `Fin`-based cyclic representation with explicit shift permutations.
-- **R1 abstraction threatens the August 12 D1 window:** land concrete R2/R3 proofs under their fixed/global-weight contracts first; retain only the broad same-state range facts and add no order, translation, two-state sup-norm, or conservation conclusion without its separate contract.
+- **R1 abstraction threatens D1:** land concrete R2/R3 proofs under their fixed/global-weight contracts first; retain only the broad same-state range facts and add no order, translation, two-state sup-norm, or conservation conclusion without its separate contract.
 - **Harten coefficient interface is wrong for nonlinear schemes:** stop and repair the state dependence before proving downstream lemmas.
 - **Minmod CFL derivation remains unsettled after two days:** pause Lean work and settle the mathematics on paper and with exact arithmetic.
-- **Minmod proof exceeds August 25:** publish R4 plus the completed first-order and advection-diffusion instantiations; mark R5 open and do not claim the default limited scheme is certified.
-- **R6 threatens the August release:** defer it; R5 is the publication gate.
-- **R7 requires broad new analysis infrastructure:** keep it as a separate September project rather than destabilizing v1.
+- **Minmod proof exceeds its focused effort bound:** publish R4 plus the completed first-order and advection-diffusion instantiations; mark R5 open and do not claim the default limited scheme is certified.
+- **R6 threatens the core release:** defer it; R5 is the publication gate.
+- **R7 requires broad new analysis infrastructure:** keep it as a separate post-core project rather than destabilizing v1.
 - **Instrumentation becomes a second project:** retain only the two frozen gate-level logs and required fields; defer dashboards, statistical claims, and retrospective annotation.
 - **The sample is too small for a research claim:** publish it as a transparent case study or omit the empirical claim while retaining the protocol as engineering documentation.
 
@@ -634,7 +631,7 @@ Phase 1 starts from the completed toolchain/source/spec freeze. Repository setup
 | Instrumentation overhead threatens delivery | Low–Medium | Record at existing gates; fixed fields only; report overhead; no dashboard |
 | Small sample is overgeneralized | High communication risk | Use "instrumented case study"; publish denominators and limitations |
 | Real-number certificate mistaken for executable-code verification | High communication risk | Dedicated claim boundary and R8 survey |
-| Competing commitments during the campaign | High | the Zero raise through July has priority, and income work through August must not be displaced; preserve the July no-proof boundary and its half-day cap, treat August 8 as a soft target, keep August 12 as a D1 window, keep August 31 as the publication gate, and isolate September as stretch work |
+| Competing commitments during the campaign | High | external commitments retain priority; use dependency/sign-off gates and focused effort bounds rather than calendar pressure, and isolate R7 as post-core stretch work |
 
 ---
 
@@ -656,8 +653,8 @@ The Crandall–Majda material should be described carefully: conservative monoto
 
 ## 13. Next actions
 
-1. Hold the July no-proof boundary through 2026-07-31.
-2. Prepare the August statement-signoff queue from the frozen R1/R2/R5 specifications.
-3. Begin R0 calibration and R1 work only on 2026-08-01; no theorem statement or proof production begins before that date.
+1. Complete the CN-01 implementation review and release gate; all six R0 statement gates are closed.
+2. Prepare the next dependency-ready statement-signoff entries from the frozen R1/R2/R5 specifications.
+3. Advance theorem work only after exact statement sign-off and the required adversarial audit; calendar dates do not authorize or block work.
 4. Record every gate under the CN-00-v9 primary and CN-00-process-v3 companion schemas, keeping non-review process observations out of statement denominators.
-5. Send only the already-approved low-commitment advisor signal before D1.
+5. Send only the already-approved low-commitment advisor signal after the relevant D1 evidence exists.
