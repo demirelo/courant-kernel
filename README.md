@@ -7,7 +7,8 @@ Certified Numerics is a Lean 4 formalization scaffold and engineering artifact f
 - **Name:** CertifiedNumerics
 - **Lean:** v4.31.0 (see `lean-toolchain`)
 - **Mathlib:** v4.31.0 (see `lakefile.toml`)
-- **Library root:** `CertifiedNumerics.lean` → prelude, R0 Lanyon calibration, and public axiom audit
+- **Library root:** `CertifiedNumerics.lean` → prelude, R0 Lanyon calibration, R1 grid/convex-update
+  certificates, and public axiom audit
 
 ## CN-00 scope
 
@@ -27,13 +28,23 @@ No scheme proofs or executable numerics are required at CN-00 beyond the bootstr
 - `lake env lean Tests/R0Flux.lean`
 - `lake env lean Tests/R0Minmod.lean`
 - `lake env lean Tests/R0AxiomAudit.lean`
+- `lake env lean Tests/R1Grid.lean`
+- `lake env lean Tests/R1Convex.lean`
+- `lake env lean Tests/R1OperatorContracts.lean`
+- `lake env lean Tests/R1AxiomAudit.lean`
 
 ## Status and execution order
 
 CN-00 completed the source, scheme, toolchain, CI, and production-protocol freeze on 2026-07-19.
-CN-01 adds the two signed R0 component-level calibration proofs, executable acceptance modules, a
+CN-01 added the two signed R0 component-level calibration proofs, executable acceptance modules, a
 machine-failing axiom audit, inventory, and per-statement audit records. These R0 results do not
 establish any later stability, conservation, or TVD certificate.
+
+CN-02 implements the signed R1 periodic-grid foundation. The broad state-dependent interface proves
+only same-state range and positivity properties; fixed global weights separately obtain order,
+translation, sup-norm, and mass contracts. Explicit operator and induced-column-stochastic
+contracts cover broader two-state and conservation claims, and a two-cell switching stencil is the
+formal negative control against accidental interface widening.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
@@ -51,6 +62,8 @@ controlled gates determine when work advances. R1 through R5 remain the core mat
 - [Primary formalization review log](logs/formalization-events.csv)
 - [Companion process telemetry log](logs/process-events.csv)
 - [R1 periodic-grid foundation](specs/R1-foundation.md)
+- [R1 signed declaration bundle](specs/R1-STATEMENTS-v1.txt)
+- [R1 audit record](audits/R1-FOUNDATION.md)
 - [R2 signed upwind](specs/R2-upwind.md)
 - [R5 minmod scheme](specs/R5-minmod.md)
 

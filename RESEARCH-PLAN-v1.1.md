@@ -49,7 +49,7 @@ The public Lanyon files currently expose fluxes, wave decompositions, reconstruc
 
 ### Current status
 
-The CN-00 source map, prior-art log, R1/R2/R5 statement-ready specifications, frozen production protocol, empty primary and companion logs, pinned Lean/Mathlib bootstrap, and CI were completed by 2026-07-19 and are included in the merged CN-00 freeze at commit `d21917d`. This is the completed toolchain/source/spec freeze, not a certificate release. The Operator has removed calendar dates as execution gates: theorem work begins only after exact statement sign-off and follows the dependency graph. The current bootstrap files are not certificates.
+The CN-00 source map, prior-art log, R1/R2/R5 statement-ready specifications, frozen production protocol, empty primary and companion logs, pinned Lean/Mathlib bootstrap, and CI were completed by 2026-07-19 and are included in the merged CN-00 freeze at commit `d21917d`. CN-01 is merged at `e23ba813f9117be4d7fbb669c29666506b21fd8d`; the CN-02 release candidate implements the exact Operator-approved R1 v1 declaration bundle and has closed all six controlled statement-review gates. The Operator has removed calendar dates as execution gates: theorem work begins only after exact statement sign-off and follows the dependency graph. No completed rung is relabeled as a generated-solver or floating-point certificate.
 
 ### Minimum publishable unit
 
@@ -653,8 +653,8 @@ The Crandall–Majda material should be described carefully: conservative monoto
 
 ## 13. Next actions
 
-1. Complete the CN-01 implementation review and release gate; all six R0 statement gates are closed.
-2. Prepare the next dependency-ready statement-signoff entries from the frozen R1/R2/R5 specifications.
+1. Complete only the remaining green-gated PR publication and merge lifecycle for the fully audited CN-02 signed R1 v1 bundle.
+2. Prepare the dependency-ready R2 statement-signoff entries only after CN-02 merges.
 3. Advance theorem work only after exact statement sign-off and the required adversarial audit; calendar dates do not authorize or block work.
 4. Record every gate under the CN-00-v9 primary and CN-00-process-v3 companion schemas, keeping non-review process observations out of statement denominators.
 5. Send only the already-approved low-commitment advisor signal after the relevant D1 evidence exists.

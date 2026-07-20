@@ -1,7 +1,28 @@
 # R1 foundation specification: periodic real grids and convex updates
 
-**Status:** CN-00 statement-ready specification; no Lean theorem statements or proofs are added by this rung.
+**Status:** CN-02 release candidate complete against the Operator-approved R1 v1 declaration bundle; all six controlled statement-review gates are closed.
 **Dependencies:** source and protocol freeze in [`SOURCE-MAP.md`](SOURCE-MAP.md) and [`PRODUCTION-PROTOCOL.md`](PRODUCTION-PROTOCOL.md).
+
+## Signed R1 v1 declaration bundle
+
+The canonical UTF-8 declaration bundle is [`R1-STATEMENTS-v1.txt`](R1-STATEMENTS-v1.txt), with
+SHA-256 digest `cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f`.
+The Operator approved these exact bytes at `2026-07-20T10:20:42Z`; fresh GPT-5.6 Sol xhigh
+adversarial review returned `APPROVE` with complete coverage of SQ-R1-01 through SQ-R1-04 and the
+negative control at `2026-07-20T09:11:30Z`. The implementation may add comments and private proof
+helpers, but it may not amend any public declaration in that bundle without a new statement version
+and a new sign-off cycle.
+
+The v1 interface deliberately separates four claims:
+
+- state-dependent row-stochastic weights yield only same-state range and positivity results;
+- fixed global weights yield order, translation, sup-norm, and periodic-mass contracts;
+- monotonicity plus translation equivariance is a sufficient operator contract for sup-norm
+  nonexpansiveness; and
+- induced column stochasticity is a sufficient conservation contract for a state-dependent stencil.
+
+The signed two-cell switching counterexample is part of the bundle. It prevents the fixed-weight
+conclusions from being silently attached to the broader state-dependent interface.
 
 ## Fixed domain and notation
 
@@ -45,7 +66,8 @@ U(u)_j=\sum_{k\in K}\alpha_k\,u_{\sigma_k(j)}.
 \]
 This is the fixed/global-weight specialization \(w_{j,k}(u)=\alpha_k\), not an automatic consequence for the generic state-dependent interface.
 
-For this specialization, the following are later formalization targets and sign-off obligations, not completed Lean proofs:
+For this specialization, CN-02 proves the following signed Lean results; the listed arguments remain
+their informal reasoning obligations:
 
 - **Order preservation:** \(u\le v\) coordinatewise implies \(U(u)\le U(v)\) coordinatewise. The reasoning obligation is termwise comparison \(u_{\sigma_k(j)}\le v_{\sigma_k(j)}\), followed by multiplication by \(\alpha_k\ge0\) and summation.
 - **Translation equivariance:** \(U(u+c\mathbf 1)=U(u)+c\mathbf 1\). The reasoning obligation is to distribute the finite sum and use \(\sum_k\alpha_k=1\).
@@ -110,4 +132,7 @@ Before proof search, a statement reviewer must check:
 7. For the fixed/global-weight shifted-convex specialization, conservation may be derived from its explicit nonnegative-weight, unit-sum, and permutation-shift hypotheses and the stated finite-sum/permutation reasoning obligation, rather than assumed as a separate contract; for the broader state-dependent interface, every conservation claim names direct mass preservation or the induced column-stochastic/bistochastic condition for every input state.
 8. All conclusions quantify over the intended states and cells, and no conclusion silently introduces boundary conditions, CFL conditions, or floating-point claims.
 
-R1 is an interface specification for later certificates. Its statement-sign-off boundary ends after these data, hypotheses, and separately labeled contracts are fixed. This CN-00 artifact does not add Lean theorem statements or proofs, and it does not claim that any later contract has already been validated.
+R1 is an interface specification for later certificates. Its statement-sign-off boundary ends after
+these data, hypotheses, and separately labeled contracts are fixed. CN-00 froze the informal
+obligations; CN-02 owns the separately audited Lean realization and must not widen its real-arithmetic
+claim boundary to generated C or IEEE-754 execution.
