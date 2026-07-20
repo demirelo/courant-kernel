@@ -72,3 +72,32 @@ proof status from completion of the six controlled statement-review gates.
 - **Audit record:** `audits/R1-FOUNDATION.md`
 - **Claim boundary:** classical real finite-grid interface results and a formal boundary
   counterexample only; no TVD, convergence, generated-solver, C, or IEEE-754 claim
+
+## R2-UPWIND v2
+
+- **Declarations:** the eighteen public theorems in `CertifiedNumerics.SignedUpwind`, from
+  `courant_nonnegative` through the two `Counterexample` boundary witnesses
+- **Informal spec:** `specs/R2-upwind.md`
+- **Statement identity:** SQ-R2-01 and SQ-R2-02 in bundle version 2; the primary telemetry keeps
+  seventeen textually unchanged theorem identities at version 1 and advances only
+  `R2-NONNEG-STENCIL-WEIGHT` to version 2 after its recorded pre-proof interface defect
+- **Signed bundle:** `specs/R2-STATEMENTS-v2.txt`, SHA-256
+  `d89ea98e6ab39cbddfbd59b2f19f1b0b6b7fcb1e6014812f3845c52b5fced606`
+- **Amendment:** v1 was rejected before proof search because `StencilPoint` lacked the `Nonempty`
+  instance required by the R1 `FixedStencil` interface; v2 adds that instance
+- **Provenance:** project-selected signed-upwind flux and forward-Euler periodic update,
+  reconstructed from frozen Lanyon physical-flux and fluctuation components
+- **Hypothesis boundary:** `dt ≥ 0`, `dx > 0`, and `|a|dt/dx ≤ 1` for order/range/positivity/sup-norm;
+  physical step domain only for mass conservation; all real `a` for Rusanov/upwind; `a ≠ 0` only
+  for the published divided-by-`|a|` fluctuation bridge
+- **Lean status:** all eighteen signed targets proved locally without placeholders
+- **Controlled-gate status:** all six statement-review gates complete with no retained defect;
+  release-order build and all thirteen fatal-warning acceptance modules passed after review
+- **Acceptance:** `Tests/R2Upwind.lean`, `Tests/R2Stability.lean`,
+  `Tests/R2FluxBridge.lean`, `Tests/R2Counterexamples.lean`
+- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
+  `Tests/R2AxiomAudit.lean`
+- **Audit record:** `audits/R2-UPWIND.md`
+- **Claim boundary:** exact-real finite-periodic-grid certificates for a reconstructed project
+  scheme; the negative-Courant result concerns only an affine coefficient extension; no general
+  CFL sharpness, TVD, convergence, generated-solver, C, IEEE-754, or novelty claim
