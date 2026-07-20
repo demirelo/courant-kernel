@@ -4,3 +4,4 @@ import CertifiedNumerics.AxiomAudit
 import CertifiedNumerics.Grid
 import CertifiedNumerics.ConvexUpdate
 import CertifiedNumerics.Upwind
+import CertifiedNumerics.AdvectionDiffusion

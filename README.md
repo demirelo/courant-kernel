@@ -8,7 +8,8 @@ Certified Numerics is a Lean 4 formalization scaffold and engineering artifact f
 - **Lean:** v4.31.0 (see `lean-toolchain`)
 - **Mathlib:** v4.31.0 (see `lakefile.toml`)
 - **Library root:** `CertifiedNumerics.lean` → prelude, R0 Lanyon calibration, R1 grid/convex-update
-  certificates, R2 signed-upwind certificates, and public axiom audit
+  certificates, R2 signed-upwind certificates, R3 diffusion and combined advection--diffusion
+  certificates, and public axiom audit
 
 ## CN-00 scope
 
@@ -37,6 +38,12 @@ No scheme proofs or executable numerics are required at CN-00 beyond the bootstr
 - `lake env lean Tests/R2FluxBridge.lean`
 - `lake env lean Tests/R2Counterexamples.lean`
 - `lake env lean Tests/R2AxiomAudit.lean`
+- `lake env lean Tests/R3Signatures.lean`
+- `lake env lean Tests/R3Diffusion.lean`
+- `lake env lean Tests/R3Combined.lean`
+- `lake env lean Tests/R3Stability.lean`
+- `lake env lean Tests/R3Counterexamples.lean`
+- `lake env lean Tests/R3AxiomAudit.lean`
 
 ## Status and execution order
 
@@ -57,8 +64,17 @@ identity cases, and periodic mass conservation needs only the physical step doma
 Rusanov identity holds for every real velocity, while the bridge to Lanyon's divided-by-`|a|` wave
 family retains `a != 0`. Exact two-cell witnesses test one above-one Courant value and a separate
 negative-Courant coefficient extension without asserting general CFL sharpness. All six controlled
-statement-review gates and the release-order Lean checks are complete; PR CI still gates merge and
-release.
+statement-review gates and the release-order Lean checks are complete in merged `main`.
+
+CN-04 implements the Operator-approved R3 v1 bundle. Centered diffusion and both signed combined
+branches realize the R1 fixed-stencil interface under the sufficient conditions `2μ ≤ 1` and
+`|ν| + 2μ ≤ 1`. Order, global range, positivity, and two-state sup-norm results use that fixed
+interface. Periodic mass conservation deliberately needs only the physical step domain, not an
+upper CFL bound. Exact zero-parameter reductions and two named high-number controls are included;
+they do not assert CFL necessity or sharpness. The artifact remains exact-real and reconstructed,
+with no generated-solver, C, floating-point, TVD, convergence, or novelty claim. All six controlled
+statement-review gates, the protected/public all-28 axiom audits, and the release-order Lean checks
+are complete in the CN-04 release candidate.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
@@ -81,6 +97,9 @@ controlled gates determine when work advances. R1 through R5 remain the core mat
 - [R2 signed upwind](specs/R2-upwind.md)
 - [R2 signed declaration bundle](specs/R2-STATEMENTS-v2.txt)
 - [R2 audit record](audits/R2-UPWIND.md)
+- [R3 diffusion and combined advection--diffusion](specs/R3-advection-diffusion.md)
+- [R3 signed declaration bundle](specs/R3-STATEMENTS-v1.txt)
+- [R3 audit record](audits/R3-ADVECTION-DIFFUSION.md)
 - [R5 minmod scheme](specs/R5-minmod.md)
 
 The primary log has one row per review of one immutable theorem-statement version, including no-defect reviews, and only `defect` or `no-defect` outcomes. Proof-search attempt batches attach to exactly one designated review/checkpoint row. Non-review build, release, inventory, timebox, schema, and instrumentation telemetry belongs in the companion process log and is excluded from all statement-review denominators. Amendments create new versions; corrections append superseding rows.

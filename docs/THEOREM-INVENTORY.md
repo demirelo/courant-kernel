@@ -101,3 +101,30 @@ proof status from completion of the six controlled statement-review gates.
 - **Claim boundary:** exact-real finite-periodic-grid certificates for a reconstructed project
   scheme; the negative-Courant result concerns only an affine coefficient extension; no general
   CFL sharpness, TVD, convergence, generated-solver, C, IEEE-754, or novelty claim
+
+## R3-ADVECTION-DIFFUSION v1
+
+- **Declarations:** the twenty-eight public theorems in
+  `CertifiedNumerics.AdvectionDiffusion`, from `diffusionStencil_weight` through the two
+  `Counterexample` high-number controls
+- **Informal spec:** `specs/R3-advection-diffusion.md`
+- **Statement identity:** SQ-R3-01 through SQ-R3-04, version 1
+- **Signed bundle:** `specs/R3-STATEMENTS-v1.txt`, SHA-256
+  `b1930a6cf03262edd586ac2f60cc8961edd7497dd5d47b568b0ed4333c330d5b`
+- **Provenance:** project-selected centered diffusion and combined signed-upwind-plus-diffusion
+  forward-Euler updates, reconstructed from frozen Lanyon components because the public generated
+  repository supplies no complete simulation driver
+- **Hypothesis boundary:** physical step domain plus `μ ≥ 0` and `2μ ≤ 1` for diffusion stability;
+  physical step domain plus `μ ≥ 0` and `|ν| + 2μ ≤ 1` for combined stability; physical step domain
+  only for both conservation theorems
+- **Lean status:** all twenty-eight signed targets proved locally without placeholders
+- **Controlled-gate status:** all six statement-review gates complete with no retained defect;
+  release-order protected/public axiom audit rerun after the final oracle repair
+- **Acceptance:** `Tests/R3Signatures.lean`, `Tests/R3Diffusion.lean`,
+  `Tests/R3Combined.lean`, `Tests/R3Stability.lean`, `Tests/R3Counterexamples.lean`
+- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by
+  `Tests/R3AxiomAudit.lean`
+- **Audit record:** `audits/R3-ADVECTION-DIFFUSION.md`
+- **Claim boundary:** exact-real finite-periodic-grid certificates for reconstructed project
+  updates; exact point controls at `μ = 1` and `|ν| + 2μ = 3`; no general CFL sharpness, TVD,
+  convergence, generated-solver, C, IEEE-754, or novelty claim

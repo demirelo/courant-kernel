@@ -35,3 +35,9 @@ jobs:
           lake env lean -E warning Tests/R2FluxBridge.lean
           lake env lean -E warning Tests/R2Counterexamples.lean
           lake env lean -E warning Tests/R2AxiomAudit.lean
+          lake env lean -E warning Tests/R3Signatures.lean
+          lake env lean -E warning Tests/R3Diffusion.lean
+          lake env lean -E warning Tests/R3Combined.lean
+          lake env lean -E warning Tests/R3Stability.lean
+          lake env lean -E warning Tests/R3Counterexamples.lean
+          lake env lean -E warning Tests/R3AxiomAudit.lean
