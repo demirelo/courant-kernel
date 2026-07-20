@@ -8,7 +8,7 @@ Certified Numerics is a Lean 4 formalization scaffold and engineering artifact f
 - **Lean:** v4.31.0 (see `lean-toolchain`)
 - **Mathlib:** v4.31.0 (see `lakefile.toml`)
 - **Library root:** `CertifiedNumerics.lean` → prelude, R0 Lanyon calibration, R1 grid/convex-update
-  certificates, and public axiom audit
+  certificates, R2 signed-upwind certificates, and public axiom audit
 
 ## CN-00 scope
 
@@ -32,6 +32,11 @@ No scheme proofs or executable numerics are required at CN-00 beyond the bootstr
 - `lake env lean Tests/R1Convex.lean`
 - `lake env lean Tests/R1OperatorContracts.lean`
 - `lake env lean Tests/R1AxiomAudit.lean`
+- `lake env lean Tests/R2Upwind.lean`
+- `lake env lean Tests/R2Stability.lean`
+- `lake env lean Tests/R2FluxBridge.lean`
+- `lake env lean Tests/R2Counterexamples.lean`
+- `lake env lean Tests/R2AxiomAudit.lean`
 
 ## Status and execution order
 
@@ -45,6 +50,15 @@ only same-state range and positivity properties; fixed global weights separately
 translation, sup-norm, and mass contracts. Explicit operator and induced-column-stochastic
 contracts cover broader two-state and conservation claims, and a two-cell switching stencil is the
 formal negative control against accidental interface widening.
+
+CN-03 implements the Operator-approved R2 v2 statement bundle locally. Both velocity signs realize
+the fixed R1 stencil contract under the sufficient CFL condition; zero velocity and zero time are
+identity cases, and periodic mass conservation needs only the physical step domain. The scalar
+Rusanov identity holds for every real velocity, while the bridge to Lanyon's divided-by-`|a|` wave
+family retains `a != 0`. Exact two-cell witnesses test one above-one Courant value and a separate
+negative-Courant coefficient extension without asserting general CFL sharpness. All six controlled
+statement-review gates and the release-order Lean checks are complete; PR CI still gates merge and
+release.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
@@ -65,6 +79,8 @@ controlled gates determine when work advances. R1 through R5 remain the core mat
 - [R1 signed declaration bundle](specs/R1-STATEMENTS-v1.txt)
 - [R1 audit record](audits/R1-FOUNDATION.md)
 - [R2 signed upwind](specs/R2-upwind.md)
+- [R2 signed declaration bundle](specs/R2-STATEMENTS-v2.txt)
+- [R2 audit record](audits/R2-UPWIND.md)
 - [R5 minmod scheme](specs/R5-minmod.md)
 
 The primary log has one row per review of one immutable theorem-statement version, including no-defect reviews, and only `defect` or `no-defect` outcomes. Proof-search attempt batches attach to exactly one designated review/checkpoint row. Non-review build, release, inventory, timebox, schema, and instrumentation telemetry belongs in the companion process log and is excluded from all statement-review denominators. Amendments create new versions; corrections append superseding rows.

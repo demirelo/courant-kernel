@@ -1,0 +1,20 @@
+import CertifiedNumerics.AxiomAudit
+
+#check @CertifiedNumerics.SignedUpwind.courant_nonnegative
+#check @CertifiedNumerics.SignedUpwind.nonnegativeVelocityStencil_weight
+#check @CertifiedNumerics.SignedUpwind.negativeVelocityStencil_weight
+#check @CertifiedNumerics.SignedUpwind.update_of_nonnegativeVelocity
+#check @CertifiedNumerics.SignedUpwind.update_of_negativeVelocity
+#check @CertifiedNumerics.SignedUpwind.update_zeroVelocity
+#check @CertifiedNumerics.SignedUpwind.update_zeroTime
+#check @CertifiedNumerics.SignedUpwind.update_eq_nonnegativeVelocityStencil
+#check @CertifiedNumerics.SignedUpwind.update_eq_negativeVelocityStencil
+#check @CertifiedNumerics.SignedUpwind.update_orderPreserving
+#check @CertifiedNumerics.SignedUpwind.update_global_range
+#check @CertifiedNumerics.SignedUpwind.update_nonnegative
+#check @CertifiedNumerics.SignedUpwind.update_supNormNonexpansive
+#check @CertifiedNumerics.SignedUpwind.update_massPreserving
+#check @CertifiedNumerics.SignedUpwind.rusanovFlux_eq_numericalFlux
+#check @CertifiedNumerics.SignedUpwind.rusanovFlux_eq_fluctuationFluxes
+#check @CertifiedNumerics.SignedUpwind.Counterexample.negativeCourant_breaks_positivity
+#check @CertifiedNumerics.SignedUpwind.Counterexample.courantAboveOne_breaks_range_and_positivity

@@ -1,5 +1,6 @@
 import CertifiedNumerics.Lanyon.LinearAdvection1D
 import CertifiedNumerics.ConvexUpdate
+import CertifiedNumerics.Upwind
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
@@ -38,5 +39,23 @@ audit_axioms
   CertifiedNumerics.FixedStencil.update_supNormNonexpansive
   CertifiedNumerics.FixedStencil.update_massPreserving
   CertifiedNumerics.StateDependentNegativeControl.exists_switchingStencil_with_contract_failures
+  CertifiedNumerics.SignedUpwind.courant_nonnegative
+  CertifiedNumerics.SignedUpwind.nonnegativeVelocityStencil_weight
+  CertifiedNumerics.SignedUpwind.negativeVelocityStencil_weight
+  CertifiedNumerics.SignedUpwind.update_of_nonnegativeVelocity
+  CertifiedNumerics.SignedUpwind.update_of_negativeVelocity
+  CertifiedNumerics.SignedUpwind.update_zeroVelocity
+  CertifiedNumerics.SignedUpwind.update_zeroTime
+  CertifiedNumerics.SignedUpwind.update_eq_nonnegativeVelocityStencil
+  CertifiedNumerics.SignedUpwind.update_eq_negativeVelocityStencil
+  CertifiedNumerics.SignedUpwind.update_orderPreserving
+  CertifiedNumerics.SignedUpwind.update_global_range
+  CertifiedNumerics.SignedUpwind.update_nonnegative
+  CertifiedNumerics.SignedUpwind.update_supNormNonexpansive
+  CertifiedNumerics.SignedUpwind.update_massPreserving
+  CertifiedNumerics.SignedUpwind.rusanovFlux_eq_numericalFlux
+  CertifiedNumerics.SignedUpwind.rusanovFlux_eq_fluctuationFluxes
+  CertifiedNumerics.SignedUpwind.Counterexample.negativeCourant_breaks_positivity
+  CertifiedNumerics.SignedUpwind.Counterexample.courantAboveOne_breaks_range_and_positivity
 
 end CertifiedNumerics
