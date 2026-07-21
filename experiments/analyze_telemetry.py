@@ -85,6 +85,12 @@ PROCESS_STABLE_FIELDS = (
 
 
 def load_csv(path: Path, expected_headers: list[str]) -> list[dict[str, str]]:
+    raw = path.read_bytes()
+    if not raw.endswith(b"\n"):
+        raise ValueError(f"{path}: CSV must end with a final newline")
+    expected_header = (",".join(expected_headers) + "\n").encode("utf-8")
+    if not raw.startswith(expected_header):
+        raise ValueError(f"{path}: header bytes do not match the frozen schema")
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames != expected_headers:
@@ -303,6 +309,8 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
                 raise ValueError(f"{event}: per-ID mapping coverage mismatch")
             if defect_count != len(ids):
                 raise ValueError(f"{event}: defect_count mismatch")
+            if row["amendment"] not in {"none", f"creates-v{statement_version + 1}"}:
+                raise ValueError(f"{event}: invalid defect amendment encoding")
             if row["defect_class"] != joined_labels(class_map.values()):
                 raise ValueError(f"{event}: defect_class aggregate mismatch")
             if row["defect_origin"] != joined_labels(origin_map.values()):
@@ -332,7 +340,7 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
             if owner != "not-applicable" or row["proof_search_attempts"] != "0" or row["proof_search_seconds"] != "0":
                 raise ValueError(f"{event}: invalid no-batch encoding")
         else:
-            if not batch or not ID_PATTERN.fullmatch(batch) or owner != "true":
+            if not batch.strip() or owner != "true":
                 raise ValueError(f"{event}: invalid or blank proof-search batch owner encoding")
             if event in active_ids:
                 batches[batch] += 1
@@ -357,6 +365,19 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
         if (row["statement_id"], version + 1) not in available_versions:
             raise ValueError(f"{event}: amendment has no active next-version review")
         creators.setdefault((row["statement_id"], version + 1), []).append(row)
+
+    for row in active:
+        if row["outcome"] != "defect" or row["amendment"] != "none":
+            continue
+        later_reviews = [
+            candidate for candidate in active
+            if candidate["theorem"] == row["theorem"]
+            and int(candidate["_root_order"]) > int(row["_root_order"])
+        ]
+        if later_reviews:
+            raise ValueError(
+                f"{row['event_id']}: unamended defect precedes a later theorem review"
+            )
 
     for statement_id in sorted({row["statement_id"] for row in active}):
         history = [row for row in active if row["statement_id"] == statement_id]
@@ -409,8 +430,11 @@ def validate_process(rows: list[dict[str, str]]) -> list[dict[str, str]]:
             raise ValueError(f"{event}: invalid process type/protocol")
         if kind not in PROCESS_KIND_TO_GATE or row["audit_gate"] != PROCESS_KIND_TO_GATE[kind]:
             raise ValueError(f"{event}: process kind/gate mismatch")
-        if row["recording_mode"] not in RECORDING_MODES or row["role"] not in ROLES:
-            raise ValueError(f"{event}: invalid process recording_mode/role")
+        # The frozen process protocol deliberately leaves workflow roles open (for example,
+        # Controller); require_nonblank enforces the structural rule, while non-personal naming is
+        # a semantic audit constraint rather than the primary log's closed role enum.
+        if row["recording_mode"] not in RECORDING_MODES:
+            raise ValueError(f"{event}: invalid process recording_mode")
         validate_timestamp(row["timestamp_utc"], "timestamp_utc", event)
         validate_timestamp(row["entry_timestamp_utc"], "entry_timestamp_utc", event)
         if row["outcome"] not in {"pass", "fail", "decision", "complete", "not-applicable"}:

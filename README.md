@@ -124,13 +124,15 @@ candidate. PR CI and post-merge `main` CI passed, and CN-06 is merged at
 CN-07 packages the release evidence without changing the proved Lean layer. Its frozen scenario
 matrix separates exact-rational controls from illustrative binary64 sine runs, validates the
 campaign telemetry before computing denominators, and documents the real-vs-float boundary. Eleven
-scenarios and eighteen freshness/mutation tests pass. A GPT-5.6 Luna Builder audit closed strict-schema,
+scenarios and twenty-four freshness/mutation tests pass. A GPT-5.6 Luna Builder audit closed strict-schema,
 row-width, and reporting-precision findings; Venice GLM was unavailable, so no Builder or Best-of-2
 credit is claimed. The first independent release review found incomplete frozen correction,
 amendment, and batch-rule enforcement, an underspecified rung domain, and stale CN-06 campaign text;
-those findings are repaired. The release gate remains open until a fresh retry approves the exact
-snapshot and PR CI, merge, and post-merge `main` CI pass. The local aggregate audit, 8,568-job build,
-all 30 Lean modules, and all eighteen Python gates are green.
+those findings are repaired. A second fresh review found four further contract gaps in byte-exact
+CSV validation, the process-role domain, unamended-defect history, and minmod closed-form references;
+those are repaired with focused negative checks. The release gate remains open until another fresh
+retry approves the exact snapshot and PR CI, merge, and post-merge `main` CI pass. The local aggregate
+audit, 8,568-job build, all 30 Lean modules, and all twenty-four Python gates are green.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

@@ -71,8 +71,8 @@
       "initial_max": "1",
       "final_max": "1",
       "mass_error": "0",
-      "max_norm_error": "not-applicable",
-      "reference_kind": "not-applicable: boundary witness"
+      "max_norm_error": "0",
+      "reference_kind": "closed-form one-step values"
     },
     {
       "scenario": "minmod-cfl-violation",
@@ -89,8 +89,8 @@
       "initial_max": "1",
       "final_max": "9/8",
       "mass_error": "0",
-      "max_norm_error": "not-applicable",
-      "reference_kind": "not-applicable: above-bound witness"
+      "max_norm_error": "0",
+      "reference_kind": "closed-form one-step values"
     },
     {
       "scenario": "diffusion-only-flat-top",

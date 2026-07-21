@@ -162,6 +162,8 @@ def exact_runs() -> list[Run]:
     four_cell = [q(0), q(1), q(0), q(-1)]
     endpoint = minmod_step(four_cell, q(2, 3))
     above = minmod_step(four_cell, q(3, 4))
+    endpoint_reference = [q(-1), q(2, 3), q(1), q(-2, 3)]
+    above_reference = [q(-9, 8), q(5, 8), q(9, 8), q(-5, 8)]
     diffusion_final = evolve(flat, 16, lambda u: diffusion_step(u, q(1, 4)))
     combined_final = evolve(flat, 16, lambda u: combined_step(u, q(1, 4), q(1, 4)))
 
@@ -174,9 +176,9 @@ def exact_runs() -> list[Run]:
             q(5, 4), q(0), alternating, upwind_bad, None,
             "not-applicable: noninteger unstable extension"),
         Run("minmod-cfl-endpoint", "minmod-advection", "exact-rational", 4, 1, q(2, 3), q(0),
-            four_cell, endpoint, None, "not-applicable: boundary witness"),
+            four_cell, endpoint, endpoint_reference, "closed-form one-step values"),
         Run("minmod-cfl-violation", "minmod-advection", "exact-rational", 4, 1, q(3, 4), q(0),
-            four_cell, above, None, "not-applicable: above-bound witness"),
+            four_cell, above, above_reference, "closed-form one-step values"),
         Run("diffusion-only-flat-top", "centered-diffusion", "exact-rational", n, 16, q(0),
             q(1, 4), flat, diffusion_final, None,
             "not-applicable: discontinuous diffusion profile"),
@@ -247,6 +249,8 @@ def validate_runs(runs: Sequence[Run]) -> None:
         if run.arithmetic == "exact-rational":
             if mass_error != 0:
                 raise AssertionError(f"{run.scenario}: exact mass was not preserved")
+            if run.reference_kind == "closed-form one-step values" and run.final != run.reference:
+                raise AssertionError(f"{run.scenario}: exact reference mismatch")
         elif abs(float(mass_error)) > 2e-13:
             raise AssertionError(f"{run.scenario}: binary64 mass drift exceeds tolerance")
 
@@ -265,6 +269,8 @@ def validate_runs(runs: Sequence[Run]) -> None:
     above = by_name["minmod-cfl-violation"]
     if total_variation(endpoint.final) != Fraction(4):
         raise AssertionError("minmod endpoint TV must equal 4")
+    if min(endpoint.final) < min(endpoint.initial) or max(endpoint.final) > max(endpoint.initial):
+        raise AssertionError("minmod endpoint violated the certified input range")
     if total_variation(above.final) != Fraction(9, 2):
         raise AssertionError("minmod above-bound TV must equal 9/2")
 

@@ -48,20 +48,27 @@ their two frozen CSV logs.
 - The repair at `82b071994276fc04795bdca6499b3804e01f1961` validates all rows before selecting active tips, enforces both frozen stable tuples
   with only the verified Git-object canonicalization exception, closes the amendment and batch
   rules, admits exactly `CN-00` and `R0`--`R7`, and adds focused negative tests. Fresh independent
-  retry approval remains required.
+  retry approval remained required.
+- The next fresh Sol xhigh review at `9e712641366dc74d93351bbdb142af800c66226b`
+  found four additional release-contract gaps: parsed rather than byte-exact CSV headers and no
+  final-newline check; reuse of the primary closed role enum for the open process-role domain; no
+  rejection of an unamended defect followed by a later theorem review; and missing exact references,
+  max error, and endpoint range checks for the minmod boundary pair. The failed review grants no
+  release credit. All four findings are repaired with focused negative or exact-reference tests;
+  another fresh exact-snapshot review remains required.
 
 ## Frozen evidence hashes
 
 | Artifact | SHA-256 |
 |---|---|
 | `specs/CN07-RELEASE-SCOPE-v1.md` | `410f7983d6eff58c2913ab3aaaf7e943ad3ccf6502f5156889cd7af4a62e9b90` |
-| `experiments/reproduce.py` | `3880b6c348c0cad81f8f9c86ce4e32500e039b64c86d0f73832d339e4bdea3a9` |
-| `experiments/analyze_telemetry.py` | `63438f86ea8e2a96ed325cbe43dfec067396cda0ef006d1c312068139c133125` |
-| `experiments/test_reproductions.py` | `fc23b4493e81653fafd1291c008a81408a596640a328c8a8b74d1aae3ffd7342` |
-| `experiments/results/summary.csv` | `3a81bd77a5d6f31e0a56b6f3630b7803136677c3f3ba32f48a4a457af83505d5` |
-| `experiments/results/summary.json` | `db95aacfbe4df970fb8c31ed26b082bdb8f4f0b1b38ccdf6ada6a8f062580589` |
+| `experiments/reproduce.py` | `457202135792e1d5161a9061dbedab15de2ae95729d921cb0ffbac8f215825f2` |
+| `experiments/analyze_telemetry.py` | `763dcd71e4cde8f1f668b9d082f7924255bbaabfe624061a5fa20959a8b210f5` |
+| `experiments/test_reproductions.py` | `418da6662330f6b53ea7841803daa8f5f3d50d5e5b02bc09f5aa2c823e53398a` |
+| `experiments/results/summary.csv` | `24b235081d468f8e4796cf0c336be2e90b13d461acc5942c6fe7a73142ecbc8d` |
+| `experiments/results/summary.json` | `18c5f6ce1752b4da1247309ffd28f8b7de97fa53f17f77088710a8eaceb86265` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `9702f8af7c3f1aa210e462387f110ef5680a0139aa0ac8f1ba803ee4b8519f4c` |
+| `experiments/results/telemetry-summary.json` | `06931a1f09b744ebcb2ce2d33c8b5d87bbe206c61ca8e20c89f368c8b4291b81` |
 
 ## Gate record
 
@@ -69,8 +76,8 @@ The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
 - telemetry chain/schema/denominator validation: pass after the first independent review repair;
-  925 active primary and 79 active process chains
-- committed-output byte comparison: pass; eighteen focused tests
+  925 active primary and 80 active process chains
+- committed-output byte comparison: pass; twenty-four focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
 - theorem inventory/source-map cross-check: pass after the aggregate check found and repaired the
@@ -79,8 +86,8 @@ The following fields are finalized only on the exact release snapshot:
 - warning-fatal `lake build`: pass; 8,568 jobs on exact repaired pre-metadata commit
   `91aa67abb476b983e06aae802a3883d71b625490`
 - all 30 Lean acceptance modules: pass with warnings fatal on the same exact repaired snapshot
-- fresh independent release review: first review blocked and is retained as process evidence; the
-  repaired exact snapshot requires a fresh retry
+- fresh independent release review: two reviews blocked and are retained as process evidence; the
+  twice-repaired exact snapshot requires another fresh retry
 - PR CI, merge, and post-merge `main` CI: pending
 
 Until those entries are replaced by exact evidence, CN-07 is not release-authorized. A failed review

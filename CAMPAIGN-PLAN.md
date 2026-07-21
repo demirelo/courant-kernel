@@ -287,8 +287,10 @@ immutable statement version under `independent-review`.
   defects and one reporting-precision mismatch; Venice GLM remained unavailable, so no Builder or
   Best-of-2 credit is claimed. The first independent release review found incomplete correction,
   amendment, and batch-rule enforcement, an underspecified rung domain, and stale CN-06 status text.
+  The next fresh review found missing byte-exact CSV/final-newline enforcement, an over-restricted
+  process-role domain, an unamended-defect history gap, and missing minmod closed-form references.
   Those findings are repaired; the 8,568-job warning-fatal build, all thirty Lean modules, and all
-  eighteen Python gates pass. A fresh independent retry remains before PR publication.
+  twenty-four Python gates pass. Another fresh independent retry remains before PR publication.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless
