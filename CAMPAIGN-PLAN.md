@@ -294,8 +294,9 @@ immutable statement version under `independent-review`.
   eight historical release audits/reviews misclassified in the generic process bucket. Their active
   tips are now append-only corrections under the dedicated `release` gate, and three focused tests
   prevent recurrence or wider stable-identity drift. The 8,568-job warning-fatal build, all thirty
-  Lean modules, and all twenty-seven Python gates pass. Another fresh independent retry remains
-  before PR publication.
+  Lean modules, and all twenty-seven Python gates pass. A fifth fresh Sol xhigh review approved exact
+  commit `ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. CN-07 is
+  release-authorized pending PR CI, merge, and post-merge `main` CI.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless

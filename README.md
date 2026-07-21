@@ -136,9 +136,10 @@ The fourth fresh review approved every numerical, Lean, provenance, freshness, a
 found eight historical release audits/reviews in the generic process bucket. The append-only repair
 reclassifies those active tips under the dedicated `release` gate, records the bounded protocol
 exception, and prevents future release audits from using `other-non-review`.
-The release gate remains open until another fresh retry approves the exact snapshot and PR CI, merge,
-and post-merge `main` CI pass. The local aggregate audit, 8,568-job build, all 30 Lean modules, and all
-twenty-seven Python gates are green.
+A fifth fresh Sol xhigh review approved exact commit
+`ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. CN-07 is
+release-authorized; PR CI, merge, and post-merge `main` CI remain. The local aggregate audit,
+8,568-job build, all 30 Lean modules, and all twenty-seven Python gates are green.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

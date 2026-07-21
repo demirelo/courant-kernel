@@ -68,6 +68,13 @@ their two frozen CSV logs.
   original row, supersedes the eight active tips under `release`/`release-gate`, documents the
   bounded category-correction exception, and adds three regression tests. Another fresh exact-
   snapshot review remains required.
+- The fifth fresh Sol xhigh review at exact commit
+  `ed3e3d2e31598d446ab300ca7efb847dc842384c` independently reconciled all eight corrections,
+  976/99 physical rows, 925/86 active chains, 138 proof-batch owners, 128 theorem/axiom identities,
+  30 README/CI modules, nine frozen hashes, all eleven numerical rows, claim boundaries, protected
+  tree invariance, secrets, and Git integrity. It returned APPROVE with zero Standards and Spec
+  findings and authorized only the successful review row plus derived telemetry/status closure,
+  push, PR, merge after green CI, and post-merge `main` verification.
 
 ## Frozen evidence hashes
 
@@ -81,7 +88,7 @@ their two frozen CSV logs.
 | `experiments/results/summary.csv` | `24b235081d468f8e4796cf0c336be2e90b13d461acc5942c6fe7a73142ecbc8d` |
 | `experiments/results/summary.json` | `18c5f6ce1752b4da1247309ffd28f8b7de97fa53f17f77088710a8eaceb86265` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `85c38edbe7c0a47b565f647789dc8528e44d55bfc89ba5d38714278d6fb507ea` |
+| `experiments/results/telemetry-summary.json` | `86c77e88999b72355e2151d580d2c93a913304bca4dcb69fb2525f2ecdc9cd49` |
 
 ## Gate record
 
@@ -89,7 +96,7 @@ The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
 - telemetry chain/schema/denominator validation: pass after the first independent review repair;
-  925 active primary and 86 active process chains
+  925 active primary and 87 active process chains after the authorized successful review row
 - committed-output byte comparison: pass; twenty-seven focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
@@ -99,12 +106,13 @@ The following fields are finalized only on the exact release snapshot:
 - warning-fatal `lake build`: pass; 8,568 jobs on exact twice-repaired pre-metadata commit
   `a82554704596a5fe4a3ae2d56fe1f8965f107c1e`
 - all 30 Lean acceptance modules: pass with warnings fatal on the same exact twice-repaired snapshot
-- fresh independent release review: four reviews blocked and are retained as process evidence; the
-  release-category-repaired exact snapshot requires another fresh retry
+- fresh independent release review: pass on exact repaired commit
+  `ed3e3d2e31598d446ab300ca7efb847dc842384c`; four earlier blocks remain as process evidence
 - PR CI, merge, and post-merge `main` CI: pending
 
-Until those entries are replaced by exact evidence, CN-07 is not release-authorized. A failed review
-or build is retained as process evidence and receives no release credit.
+CN-07 is release-authorized for PR publication. Merge remains conditional on green PR CI, followed
+by post-merge `main` CI verification. A failed review or build is retained as process evidence and
+receives no release credit.
 
 ## Claim decision
 
