@@ -12,24 +12,34 @@ grids.
 | Signed upwind | Stability and mass preservation under the usual CFL condition |
 | Advection–diffusion | Stability for `|ν| + 2μ ≤ 1` |
 | Harten interface | TVD from state-dependent incremental coefficients |
-| Minmod scheme | TVD for `3 |a| dt / dx ≤ 2`, with an exact boundary family |
+| Minmod scheme | TVD for `3 |a| dt / dx ≤ 2`, periodic mass preservation, and an exact boundary family |
 
 The library also includes zero-velocity and zero-time cases, small-grid edge cases, negative
 controls, and a public axiom audit.
 
 ## Build and test
 
-The pinned toolchain is Lean and Mathlib `v4.31.0`.
+The repository pins Lean `v4.31.0` and the Mathlib revision in `lake-manifest.json`. On a fresh
+checkout, hydrate the declared dependencies first:
+
+```sh
+lake update
+```
+
+Then run the full local gate:
 
 ```sh
 lake build --wfail
-for test in Tests/*.lean; do lake env lean -E warning "$test"; done
+while IFS= read -r -d '' test_file; do
+  lake env lean -E warning "$test_file"
+done < <(find Tests -type f -name '*.lean' -print0 | sort -z)
 python3 experiments/reproduce.py --check
 python3 -m unittest -v experiments/test_reproductions.py
 ```
 
-CI runs the same warning-fatal Lean build, all 30 acceptance modules, and the numerical
-reproduction checks.
+The warning-fatal build checks the library; the `Tests/**/*.lean` loop checks every acceptance
+module, including newly added modules. CI runs this same dynamically discovered Lean surface,
+the frozen contract checks, and the numerical reproduction checks.
 
 ## Repository guide
 
