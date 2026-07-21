@@ -29,7 +29,7 @@ elab "audit_axioms " expected:num " : " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 128 :
+audit_axioms 129 :
   CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
   CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
   CertifiedNumerics.GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant
@@ -131,6 +131,7 @@ audit_axioms 128 :
   CertifiedNumerics.Minmod.update_zeroVelocity
   CertifiedNumerics.Minmod.update_zeroTime
   CertifiedNumerics.Minmod.update_constant
+  CertifiedNumerics.Minmod.update_massPreserving
   CertifiedNumerics.Minmod.sourceMinmod_eq_zero_of_product_nonpositive
   CertifiedNumerics.Minmod.sourceMinmod_between_zero_left
   CertifiedNumerics.Minmod.sourceMinmod_between_zero_right

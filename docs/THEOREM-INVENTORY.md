@@ -1,6 +1,6 @@
 # Theorem inventory
 
-This inventory lists the 128 public theorem identities, their hypotheses, source boundaries, and
+This inventory lists the 129 public theorem identities, their hypotheses, source boundaries, and
 acceptance modules.
 
 ## R0-FLUX-FLUCTUATION v1
@@ -142,8 +142,9 @@ acceptance modules.
 
 ## R5-MINMOD v1
 
-- **Declarations:** the thirty-seven public theorems in `CertifiedNumerics.Minmod`, from
-  `leftReconstruction_eq_slope` through `Counterexample.aboveCFL_not_tvd`
+- **Declarations:** the thirty-seven signed public theorems in `CertifiedNumerics.Minmod`, from
+  `leftReconstruction_eq_slope` through `Counterexample.aboveCFL_not_tvd`, plus the
+  conservation extension `Minmod.update_massPreserving`
 - **Informal spec:** `specs/R5-minmod.md`
 - **Statement identity:** SQ-R5-01 through SQ-R5-03, version 1
 - **Signed bundle:** `specs/R5-STATEMENTS-v1.txt`, SHA-256
@@ -154,13 +155,13 @@ acceptance modules.
 - **Hypothesis boundary:** positive periodic grid; exact-real arithmetic; physical step domain plus
   `3 * |a| * dt / dx <= 2` for the sufficient Harten certificate; exact four-cell sharpness only
   for the uniform CFL boundary of this frozen reconstructed update
-- **Lean status:** all thirty-seven signed targets and the proof-bearing certificate definition
-  proved locally without placeholders
+- **Lean status:** all thirty-seven signed targets, the proof-bearing certificate definition, and
+  the conservation extension proved locally without placeholders
 - **Acceptance:** `Tests/R5Signatures.lean`, `Tests/R5Scheme.lean`, `Tests/R5Limiter.lean`,
-  `Tests/R5Certificate.lean`, `Tests/R5Boundary.lean`
+  `Tests/R5Certificate.lean`, `Tests/R5Boundary.lean`, `Tests/R5Mass.lean`
 - **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by
   `Tests/R5AxiomAudit.lean`
-- **Claim boundary:** exact-real TVD certification and a sharp uniform `2/3` CFL boundary for this
-  specific reconstructed forward-Euler scheme; no necessity theorem for Harten coefficients,
-  generated-driver or C/IEEE-754 correspondence, convergence, accuracy order, SSP-RK2, diffusion,
-  or mathematical novelty claim
+- **Claim boundary:** exact-real TVD certification, a sharp uniform `2/3` CFL boundary for this
+  specific reconstructed forward-Euler scheme, and periodic flux-difference mass preservation;
+  no necessity theorem for Harten coefficients, generated-driver or C/IEEE-754 correspondence,
+  convergence, accuracy order, SSP-RK2, diffusion, or mathematical novelty claim
