@@ -82,6 +82,16 @@ PROCESS_STABLE_FIELDS = (
     "event_type", "process_event_kind", "artifact", "repository_revision", "toolchain_version",
     "model_id", "model_session_id", "audit_gate", "timestamp_utc",
 )
+RELEASE_CATEGORY_CORRECTIONS = {
+    "PE-CN04-RELEASE-AUDIT-20260720-001": "PE-CN04-RELEASE-AUDIT-20260720-002",
+    "PE-CN05-RELEASE-AUDIT1-20260721-001": "PE-CN05-RELEASE-AUDIT1-20260721-002",
+    "PE-CN05-RELEASE-AUDIT2-20260721-001": "PE-CN05-RELEASE-AUDIT2-20260721-002",
+    "PE-CN06-RELEASE-AUDIT1-20260721-001": "PE-CN06-RELEASE-AUDIT1-20260721-002",
+    "PE-CN06-RELEASE-AUDIT2-20260721-001": "PE-CN06-RELEASE-AUDIT2-20260721-002",
+    "PE-CN07-RELEASE-REVIEW1-20260721-001": "PE-CN07-RELEASE-REVIEW1-20260721-002",
+    "PE-CN07-RELEASE-REVIEW2-20260721-001": "PE-CN07-RELEASE-REVIEW2-20260721-002",
+    "PE-CN07-RELEASE-REVIEW3-20260721-001": "PE-CN07-RELEASE-REVIEW3-20260721-002",
+}
 
 
 def load_csv(path: Path, expected_headers: list[str]) -> list[dict[str, str]]:
@@ -146,11 +156,32 @@ def is_canonical_git_expansion(predecessor: dict[str, str], correction: dict[str
     )
 
 
+def is_release_audit_or_review(row: dict[str, str]) -> bool:
+    pattern = r"-RELEASE-(?:AUDIT|REVIEW)[0-9]*-"
+    return all(re.search(pattern, row[field]) for field in ("event_id", "logical_process_event_id"))
+
+
+def is_release_category_correction(
+    predecessor: dict[str, str], correction: dict[str, str]
+) -> bool:
+    return (
+        RELEASE_CATEGORY_CORRECTIONS.get(predecessor["event_id"]) == correction["event_id"]
+        and is_release_audit_or_review(predecessor)
+        and is_release_audit_or_review(correction)
+        and predecessor["process_event_kind"] == "other-non-review"
+        and predecessor["audit_gate"] == "other-process-gate"
+        and correction["process_event_kind"] == "release"
+        and correction["audit_gate"] == "release-gate"
+        and "release-category" in correction["notes"].lower()
+    )
+
+
 def active_tips(
     rows: list[dict[str, str]],
     logical_field: str,
     stable_fields: Iterable[str] = (),
     allow_git_expansion: bool = False,
+    allow_release_category_correction: bool = False,
 ) -> list[dict[str, str]]:
     by_event: dict[str, dict[str, str]] = {}
     successor: dict[str, str] = {}
@@ -176,6 +207,12 @@ def active_tips(
                     allow_git_expansion
                     and field == "repository_revision"
                     and is_canonical_git_expansion(predecessor, row)
+                ):
+                    continue
+                if (
+                    allow_release_category_correction
+                    and field in {"process_event_kind", "audit_gate"}
+                    and is_release_category_correction(predecessor, row)
                 ):
                     continue
                 raise ValueError(f"{event}: stable correction identity drift in {field}")
@@ -416,8 +453,13 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
 
 def validate_process(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     active = active_tips(
-        rows, "logical_process_event_id", PROCESS_STABLE_FIELDS, allow_git_expansion=True
+        rows,
+        "logical_process_event_id",
+        PROCESS_STABLE_FIELDS,
+        allow_git_expansion=True,
+        allow_release_category_correction=True,
     )
+    active_ids = {row["event_id"] for row in active}
     for row in rows:
         event = row["event_id"]
         kind = row["process_event_kind"]
@@ -443,6 +485,8 @@ def validate_process(rows: list[dict[str, str]]) -> list[dict[str, str]]:
             raise ValueError(f"{event}: invalid process status")
         if kind == "other-non-review" and not row["notes"].strip():
             raise ValueError(f"{event}: other-non-review requires a description")
+        if event in active_ids and is_release_audit_or_review(row) and kind != "release":
+            raise ValueError(f"{event}: release audit/review requires release category")
         for field in ("process_duration_seconds", "instrumentation_overhead_seconds"):
             parse_nonnegative_decimal(row[field], field, event)
     return active

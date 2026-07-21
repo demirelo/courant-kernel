@@ -35,7 +35,20 @@ The correction is permitted only when `git rev-parse` verifies that both strings
 retained object; it must supersede the active row, preserve every other stable field, and record the
 canonicalization in `notes`. No other repository-revision change is allowed through a correction.
 
-For both logs, reject missing predecessors, non-root rows with more than one predecessor, forks, cycles, stale-tip corrections, multiple active tips, a reused `event_id`, or a correction whose stable identity differs from its predecessor after the verified Git-object canonicalization rule above.
+The CN-07 aggregate audit found one historical process-classification defect: eight read-only
+release-audit/review observations had been placed in `other-non-review` even though the dedicated
+`release` category covers decisions that authorize or block publication as well as the later
+publication action itself. Those eight already-retained chains may make exactly one append-only
+classification correction from `other-non-review`/`other-process-gate` to
+`release`/`release-gate`. Such a correction is permitted only when both row IDs identify a
+`RELEASE-AUDIT` or `RELEASE-REVIEW`, the correction notes explicitly identify the
+release-category repair, and every other process stable-identity field is unchanged. This bounded
+exception neither rewrites the original rows nor permits any other process-kind or gate drift.
+
+For both logs, reject missing predecessors, non-root rows with more than one predecessor, forks,
+cycles, stale-tip corrections, multiple active tips, a reused `event_id`, or a correction whose
+stable identity differs from its predecessor after the two narrowly enumerated Git-object and
+release-category exceptions above.
 
 ## Frozen CSV schemas
 
@@ -87,7 +100,7 @@ A later incompatible primary schema must create `logs/formalization-events.<new-
 |---|---|
 | `event_id`, `logical_process_event_id` | Immutable unique process-row ID and stable non-secret identity shared only by corrections of one process observation. |
 | `event_type`, `protocol_version` | Exactly `process-observation` and `CN-00-process-v3`. |
-| `process_event_kind` | Exactly one of `build`, `release`, `inventory-source-map-update`, `timebox-decision`, `schema-event`, `environment-setup`, `dependency-hydration`, `standalone-instrumentation`, or `other-non-review`. `other-non-review` is a real non-review observation not covered by a named category; it requires a short normalized non-sensitive description in `notes` and must never absorb theorem-statement review or proof-search work. |
+| `process_event_kind` | Exactly one of `build`, `release`, `inventory-source-map-update`, `timebox-decision`, `schema-event`, `environment-setup`, `dependency-hydration`, `standalone-instrumentation`, or `other-non-review`. `release` includes read-only audits/reviews that decide whether publication is authorized or blocked, plus publication/merge observations. `other-non-review` is a real non-review observation not covered by a named category; it requires a short normalized non-sensitive description in `notes` and must never absorb a release audit/review, theorem-statement review, or proof-search work. |
 | `artifact`, `repository_revision` | Required process subject and exact revision or digest, with explicit `unknown` only when unavailable. |
 | `toolchain_version`, `model_id`, `model_session_id` | Exact participating provenance, permitted `not-applicable`, or `unknown` under the primary rules. |
 | `timestamp_utc`, `entry_timestamp_utc`, `recording_mode`, `role` | Completion timestamp, entry timestamp, `contemporaneous` or `retrospective`, and a non-personal workflow role. |

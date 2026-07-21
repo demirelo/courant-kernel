@@ -127,6 +127,50 @@ class ReproductionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stable correction identity drift in artifact"):
             analyze_telemetry.validate_process(rows)
 
+    def test_active_release_review_cannot_use_other_category(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PROCESS, analyze_telemetry.PROCESS_HEADERS
+        )
+        template = next(
+            row for row in analyze_telemetry.validate_process(rows)
+            if row["process_event_kind"] == "release"
+        )
+        invalid = copy.deepcopy(template)
+        invalid["event_id"] = "PE-TEST-RELEASE-REVIEW-001"
+        invalid["logical_process_event_id"] = "LP-TEST-RELEASE-REVIEW-001"
+        invalid["process_event_kind"] = "other-non-review"
+        invalid["audit_gate"] = "other-process-gate"
+        invalid["supersedes_event_id"] = ""
+        invalid["notes"] = "Misclassified synthetic release review"
+        rows.append(invalid)
+        with self.assertRaisesRegex(ValueError, "release audit/review requires release category"):
+            analyze_telemetry.validate_process(rows)
+
+    def test_historical_release_category_corrections_are_active(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PROCESS, analyze_telemetry.PROCESS_HEADERS
+        )
+        active = analyze_telemetry.validate_process(rows)
+        repaired = [
+            row for row in rows
+            if row["event_id"] in analyze_telemetry.RELEASE_CATEGORY_CORRECTIONS.values()
+        ]
+        self.assertEqual(len(repaired), 8)
+        self.assertTrue(all(row["process_event_kind"] == "release" for row in repaired))
+        self.assertTrue(all(row["event_id"] in {tip["event_id"] for tip in active} for row in repaired))
+
+    def test_release_category_exception_does_not_allow_other_identity_drift(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PROCESS, analyze_telemetry.PROCESS_HEADERS
+        )
+        target = next(
+            row for row in rows
+            if row["supersedes_event_id"] and "release-category" in row["notes"].lower()
+        )
+        target["model_id"] = "mutated-model"
+        with self.assertRaisesRegex(ValueError, "stable correction identity drift in model_id"):
+            analyze_telemetry.validate_process(rows)
+
     def test_superseded_primary_rows_are_still_validated(self) -> None:
         rows = analyze_telemetry.load_csv(
             analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS
