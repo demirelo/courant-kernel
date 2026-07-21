@@ -18,13 +18,18 @@ commit facts remain provenance only. CN-01 is merged at
 `131da0fd8e90841cfea930a57ac3915adfef90fa` with all six R1 statement-review gates closed. CN-03
 is merged at `5fc7b972cb049e6bc16ce4c1756ef20f843a770c` with all six R2 controlled gates and release-order
 Lean checks complete. CN-04 is merged at `c8d356ba719e2f018082daf4134fd13952f4b671` with all six R3
-controlled gates and post-merge CI complete. CN-05 is active from that exact base; its R4 v1 bundle
-is Operator-approved and adversarially audited, all thirty-one proofs are complete, and the
-protected behavioral/signature and axiom oracle is green. All six controlled R4 statement-review
-gates and the warning-fatal release-order Lean checks are complete after the independent
-metadata-repair retry. The fresh release-only retry approved the exact staged snapshot, so the
-CN-05 release candidate is complete and awaits publication. Every later item starts from its
-dependency and audit conditions.
+controlled gates and post-merge CI complete. CN-05 is merged at
+`6b762744c809dbf7f8599a3270c98989982a8954` with all six R4 controlled gates, release-order Lean
+checks, PR CI, and post-merge CI complete. CN-06 is active from that exact base. Its approved R5 v1
+bundle has thirty-seven theorem targets; every target and the proof-bearing certificate is complete,
+the protected/public axiom audits are green, and fresh semantic and boundary audits approved the
+unchanged proof snapshot. The first independent review found only a README/CI acceptance-list
+parity defect, and the next found only the missing primary owner for the failed Luna proof batch.
+Both metadata repairs are complete and the fresh retry approved all thirty-seven statements, closing
+all six controlled gates. The release-order build and all thirty acceptance modules pass; the
+fresh release-only retry approved the exact repaired snapshot. The CN-06 release candidate is
+complete and authorized for PR publication with CI required before merge. Every later item starts
+from its dependency and audit conditions.
 
 ## Campaign policy
 
@@ -96,9 +101,9 @@ immutable statement version under `independent-review`.
 | SQ-R1-04 | R1 | Specify and validate the broader state-dependent conservation contract: direct mass preservation or a sufficient column-stochastic/bistochastic condition; row-stochasticity alone is insufficient. | `specs/R1-foundation.md` §Conservation and §Separate operator-level contracts | CN-01 complete; SQ-R1-01 interface available | All six controlled gates; mass-balance and negative-control evidence | R1 interface available and exact statement signed off | complete; all six gates closed in CN-02 |
 | SQ-R2-01 | R2 | Instantiate the fixed/global-weight specialization for signed upwind and obtain the planned stability and conservation properties for both velocity signs, including the zero-velocity identity case. | `specs/R2-upwind.md` §Signed first-order upwind and §Certified property boundary | CN-02/R1 complete | All six controlled gates; both-sign, CFL-endpoint, zero-velocity, and small-grid counterexample evidence | CN-02 complete and exact statement signed off | complete; merged in CN-03 with all six gates closed |
 | SQ-R2-02 | R2 | Establish the all-velocity Rusanov/signed-upwind algebraic bridge while keeping the published wave-decomposition nonzero-velocity precondition out of the stability result. | `specs/R2-upwind.md` §All-\(a\) Rusanov identity and §Certified property boundary; `specs/SOURCE-MAP.md` corresponding component rows | CN-02/R1 complete | All six controlled gates; source-conformance matrix and direct zero-velocity evidence | CN-02 complete and exact statement signed off | complete; merged in CN-03 with all six gates closed |
-| SQ-R5-01 | R5 | Audit and realize the already-frozen canonical project scheme, preserving the boundary that minmod and reconstruction are published components while interface composition, signed-upwind flux, spatial operator, and forward-Euler update are reconstructed project choices. | `specs/R5-minmod.md` §Grid and minmod slope, §Interface states, numerical flux, and update, and §Sign-off and stability boundary; `specs/SOURCE-MAP.md` “Complete project-selected reconstructed minmod scheme” | CN-05/R4 complete | All six controlled gates; source-conformance, both-sign, zero-slope, extremum, and zero-velocity evidence | R4 complete and exact statement signed off | dependency-blocked until R4 |
-| SQ-R5-02 | R5 | Establish the reusable minmod lemmas needed by the realization: sign agreement, zero at extrema, slope bounded by each same-sign neighboring difference, and safe treatment of zero differences. | `RESEARCH-PLAN-v1.1.md` §4, R5 reusable-lemma list; `specs/R5-minmod.md` §Grid and minmod slope and §Sign-off and stability boundary | CN-05/R4 complete; SQ-R5-01 approved | All six controlled gates; same-sign, extremum, zero-difference, and neighboring-slope-bound evidence | R4 complete, SQ-R5-01 approved, and exact statement signed off | dependency-blocked until R4 |
-| SQ-R5-03 | R5 | Construct state-dependent incremental coefficients for that canonical update, derive a sufficient CFL condition, discharge the Harten obligations, and retain the explicit open-obligation descope if the timebox is missed. | `RESEARCH-PLAN-v1.1.md` §4, R4 and R5; `specs/R5-minmod.md` §Sign-off and stability boundary | CN-05/R4 complete; SQ-R5-01 and SQ-R5-02 approved | All six controlled gates; realization, coefficient-bound, CFL-boundary, and axiom-audit evidence | R4 complete, prerequisite R5 statements approved, and exact statement signed off | dependency-blocked until R4 |
+| SQ-R5-01 | R5 | Audit and realize the already-frozen canonical project scheme, preserving the boundary that minmod and reconstruction are published components while interface composition, signed-upwind flux, spatial operator, and forward-Euler update are reconstructed project choices. | `specs/R5-minmod.md` §Grid and minmod slope, §Interface states, numerical flux, and update, and §Sign-off and stability boundary; `specs/SOURCE-MAP.md` “Complete project-selected reconstructed minmod scheme” | CN-05/R4 complete | All six controlled gates; source-conformance, both-sign, zero-slope, extremum, and zero-velocity evidence | R4 complete and exact statement signed off | complete; all six controlled gates closed after the independent metadata-repair retry |
+| SQ-R5-02 | R5 | Establish the reusable minmod lemmas needed by the realization: sign agreement, zero at extrema, slope bounded by each same-sign neighboring difference, and safe treatment of zero differences. | `RESEARCH-PLAN-v1.1.md` §4, R5 reusable-lemma list; `specs/R5-minmod.md` §Grid and minmod slope and §Sign-off and stability boundary | CN-05/R4 complete; SQ-R5-01 approved | All six controlled gates; same-sign, extremum, zero-difference, and neighboring-slope-bound evidence | R4 complete, SQ-R5-01 approved, and exact statement signed off | complete; all six controlled gates closed after the independent metadata-repair retry |
+| SQ-R5-03 | R5 | Construct state-dependent incremental coefficients for that canonical update, derive a sufficient CFL condition, discharge the Harten obligations, and retain the explicit open-obligation descope if the timebox is missed. | `RESEARCH-PLAN-v1.1.md` §4, R4 and R5; `specs/R5-minmod.md` §Sign-off and stability boundary | CN-05/R4 complete; SQ-R5-01 and SQ-R5-02 approved | All six controlled gates; realization, coefficient-bound, CFL-boundary, and axiom-audit evidence | R4 complete, prerequisite R5 statements approved, and exact statement signed off | complete; `3 * lambda <= 2` certificate and exact four-cell boundary family proved, with all six controlled gates closed |
 
 ## PR items
 
@@ -222,14 +227,13 @@ immutable statement version under `independent-review`.
 
 - Dependencies: CN-04.
 - Start condition: CN-04 complete.
-- Status: active from merged CN-04 base `c8d356ba719e2f018082daf4134fd13952f4b671`; exact R4 v1
+- Release status: complete and merged at `6b762744c809dbf7f8599a3270c98989982a8954`; exact R4 v1
   bundle SHA-256 `bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`
   is Operator-approved and adversarially audited; the protected oracle passed fresh cross-review
   after one constructor-lock repair; all thirty-one signed targets are proved without placeholders,
   and the protected/public axiom audit is green. All six controlled statement-review gates are
-  complete after the independent metadata-repair retry; the warning-fatal build and all twenty-four
-  acceptance modules pass. The fresh release-only retry approved the exact staged snapshot; this
-  release candidate is complete and awaits PR publication.
+  complete after the independent metadata-repair retry; the warning-fatal build, PR CI, post-merge
+  `main` CI, and all twenty-four acceptance modules pass.
 - Predicted areas: `CertifiedNumerics/Grid.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R4*.lean`, `specs/R4-harten.md`, inventory/logs.
 - Tests required: yes; nonconstant coefficient witnesses, tiny periodic grids, constant states,
@@ -246,6 +250,16 @@ immutable statement version under `independent-review`.
 
 - Dependencies: CN-05.
 - Start condition: CN-05/R4 complete.
+- Status: active from merged CN-05 base `6b762744c809dbf7f8599a3270c98989982a8954`.
+  The approved v1 bundle has seventeen definition commitments and thirty-seven theorem targets;
+  every target and the proof-bearing certificate is proved without placeholders. The frozen
+  signature/behavior oracle and protected/public axiom audits are green. Fresh semantic and
+  counterexample/boundary audits approved the proof snapshot. The first independent review found
+  only the now-repaired README/CI module-list mismatch, and the next found only the now-repaired
+  Luna proof-batch ownership routing. The fresh retry approved all thirty-seven statements, closing
+  all six controlled gates. The release-order build and all thirty acceptance modules pass; the
+  The fresh release-only retry approved the exact repaired snapshot. The release candidate is
+  complete and authorized for PR publication with CI required before merge.
 - Predicted areas: `CertifiedNumerics/Minmod.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R5*.lean`, `specs/R5-minmod.md`, inventory/logs.
 - Tests required: yes; linear data, extrema, zero slopes/differences, both signs of velocity,

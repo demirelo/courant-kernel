@@ -158,3 +158,33 @@ proof status from completion of the six controlled statement-review gates.
   reconstructed operator instantiations, a state-dependent witness, and exact boundary controls;
   no mass-preservation consequence from the generic interface, coefficient-condition necessity or
   sharpness, minmod certification, convergence, generated-solver, C, IEEE-754, or novelty claim
+
+## R5-MINMOD v1
+
+- **Declarations:** the thirty-seven public theorems in `CertifiedNumerics.Minmod`, from
+  `leftReconstruction_eq_slope` through `Counterexample.aboveCFL_not_tvd`
+- **Informal spec:** `specs/R5-minmod.md`
+- **Statement identity:** SQ-R5-01 through SQ-R5-03, version 1
+- **Signed bundle:** `specs/R5-STATEMENTS-v1.txt`, SHA-256
+  `2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`
+- **Provenance:** frozen Lanyon minmod and reconstruction components combined with the explicit
+  project-selected interface states, signed-upwind flux, conservative spatial difference, and
+  forward-Euler update
+- **Hypothesis boundary:** positive periodic grid; exact-real arithmetic; physical step domain plus
+  `3 * |a| * dt / dx <= 2` for the sufficient Harten certificate; exact four-cell sharpness only
+  for the uniform CFL boundary of this frozen reconstructed update
+- **Lean status:** all thirty-seven signed targets and the proof-bearing certificate definition
+  proved locally without placeholders; protected/public axiom audits green
+- **Controlled-gate status:** Operator sign-off, adversarial statement audit, axiom audit, semantic
+  audit, counterexample/boundary audit, and independent review complete after the README/CI parity
+  and Luna proof-batch ownership metadata repairs; the release-order build and all thirty
+  acceptance modules pass; the fresh release-only retry approved the exact repaired snapshot
+- **Acceptance:** `Tests/R5Signatures.lean`, `Tests/R5Scheme.lean`, `Tests/R5Limiter.lean`,
+  `Tests/R5Certificate.lean`, `Tests/R5Boundary.lean`
+- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by
+  `Tests/R5AxiomAudit.lean`
+- **Audit record:** `audits/R5-MINMOD.md`
+- **Claim boundary:** exact-real TVD certification and a sharp uniform `2/3` CFL boundary for this
+  specific reconstructed forward-Euler scheme; no necessity theorem for Harten coefficients,
+  generated-driver or C/IEEE-754 correspondence, convergence, accuracy order, SSP-RK2, diffusion,
+  or mathematical novelty claim
