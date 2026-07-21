@@ -115,6 +115,8 @@ The independent runner records these selected summaries; exact values and full t
 | upwind, Courant 5/4 | exact rational | 4 → 6 | [-1/4, 5/4] | 0 | n/a |
 | minmod, Courant 2/3 | exact rational | 4 → 4 | [-1, 1] | 0 | n/a |
 | minmod, Courant 3/4 | exact rational | 4 → 9/2 | [-9/8, 9/8] | 0 | n/a |
+| diffusion-only flat top | exact rational | 2 → 1.99089723 | [0, 0.995448616] | 0 | n/a |
+| combined flat top | exact rational | 2 → 1.97134365 | [0, 0.985671823] | 0 | n/a |
 | periodic sine, upwind | binary64 | 3.99518182 → 3.42401744 | [-0.85600436, 0.85600436] | -5.00e-15 | 0.142791096 |
 | periodic sine, minmod | binary64 | 3.99518182 → 3.98557112 | [-0.996392779, 0.996392779] | -6.21e-15 | 0.255710201 |
 | diffusion-only sine | binary64 | 3.99518182 → 3.42401744 | [-0.85600436, 0.85600436] | 2.39e-15 | 5.30e-05 |

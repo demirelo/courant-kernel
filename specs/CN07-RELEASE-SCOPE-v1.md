@@ -31,12 +31,14 @@ statement, proof, or protected acceptance oracle unless a release audit finds a 
 | nonnegative pulse, minmod | exact rational | positivity and conservation check | exact integer-cell translation |
 | upwind CFL violation | exact rational | instability control outside the R2 sufficient bound | exact translated grid state when applicable |
 | minmod CFL endpoint and violation | exact rational | reproduce the R5 four-cell boundary family | closed-form one-step values |
+| diffusion-only flat top | exact rational | exact R3 conservation/TV/range reproduction | no continuous reference declared |
+| combined flat top | exact rational | exact R3 combined conservation/TV/range reproduction | no continuous reference declared |
 | diffusion-only sine | binary64 | R3 diffusion reproduction | analytic heat-equation sine mode |
 | combined sine | binary64 | R3 advection--diffusion reproduction | analytic translated and decayed sine mode |
 
 Every scenario reports initial/final periodic total variation, extrema, and mass error. A max-norm
 error is reported exactly when the scenario declares a reference state. The exact-rational runner
-serializes reduced fractions; the sine runner serializes finite binary64 values with 17 significant
+serializes reduced fractions; the sine runner serializes finite binary64 values with 12 significant
 digits. These executions are evidence about definitions and expected behavior, not Lean proofs and
 not C/IEEE-754 correspondence certificates.
 

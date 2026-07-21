@@ -105,7 +105,7 @@ def scalar_text(value: Fraction | float | None) -> str:
         return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
     if not math.isfinite(value):
         raise ValueError("non-finite binary64 result")
-    return format(value, ".17g")
+    return format(value, ".12g")
 
 
 @dataclass(frozen=True)
@@ -162,6 +162,8 @@ def exact_runs() -> list[Run]:
     four_cell = [q(0), q(1), q(0), q(-1)]
     endpoint = minmod_step(four_cell, q(2, 3))
     above = minmod_step(four_cell, q(3, 4))
+    diffusion_final = evolve(flat, 16, lambda u: diffusion_step(u, q(1, 4)))
+    combined_final = evolve(flat, 16, lambda u: combined_step(u, q(1, 4), q(1, 4)))
 
     return [
         Run("flat-top", "minmod-advection", "exact-rational", n, steps, nu, q(0), flat,
@@ -175,6 +177,12 @@ def exact_runs() -> list[Run]:
             four_cell, endpoint, None, "not-applicable: boundary witness"),
         Run("minmod-cfl-violation", "minmod-advection", "exact-rational", 4, 1, q(3, 4), q(0),
             four_cell, above, None, "not-applicable: above-bound witness"),
+        Run("diffusion-only-flat-top", "centered-diffusion", "exact-rational", n, 16, q(0),
+            q(1, 4), flat, diffusion_final, None,
+            "not-applicable: discontinuous diffusion profile"),
+        Run("combined-flat-top", "upwind-plus-centered-diffusion", "exact-rational", n, 16,
+            q(1, 4), q(1, 4), flat, combined_final, None,
+            "not-applicable: discontinuous advection-diffusion profile"),
     ]
 
 
@@ -242,7 +250,7 @@ def validate_runs(runs: Sequence[Run]) -> None:
         elif abs(float(mass_error)) > 2e-13:
             raise AssertionError(f"{run.scenario}: binary64 mass drift exceeds tolerance")
 
-    for name in ("flat-top", "nonnegative-pulse"):
+    for name in ("flat-top", "nonnegative-pulse", "diffusion-only-flat-top", "combined-flat-top"):
         run = by_name[name]
         if total_variation(run.final) > total_variation(run.initial):
             raise AssertionError(f"{name}: TV increased inside the R5 bound")

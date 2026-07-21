@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 from collections import Counter
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
@@ -19,6 +20,26 @@ PRIMARY = REPOSITORY / "logs/formalization-events.csv"
 PROCESS = REPOSITORY / "logs/process-events.csv"
 OUTPUT = ROOT / "results/telemetry-summary.json"
 
+PRIMARY_HEADERS = [
+    "event_id", "logical_review_id", "event_type", "protocol_version", "rung", "artifact",
+    "theorem", "statement_id", "statement_version", "informal_spec_version",
+    "repository_revision", "toolchain_version", "model_id", "model_session_id", "timestamp_utc",
+    "entry_timestamp_utc", "recording_mode", "stage", "role", "audit_gate", "outcome",
+    "defect_class", "defect_origin", "defect_class_counts", "defect_origin_counts", "defect_ids",
+    "defect_class_by_id", "defect_origin_by_id", "defect_severity_by_id", "severity",
+    "detection_timing", "amendment", "supersedes_event_id", "defect_count",
+    "proof_search_batch_id", "proof_search_batch_owner", "proof_search_attempts",
+    "proof_search_seconds", "human_audit_seconds", "non_proof_model_runtime_seconds",
+    "instrumentation_overhead_seconds", "interface_change", "completion_status", "notes",
+]
+PROCESS_HEADERS = [
+    "event_id", "logical_process_event_id", "event_type", "protocol_version", "process_event_kind",
+    "artifact", "repository_revision", "toolchain_version", "model_id", "model_session_id",
+    "timestamp_utc", "entry_timestamp_utc", "recording_mode", "role", "audit_gate", "outcome",
+    "supersedes_event_id", "process_duration_seconds", "instrumentation_overhead_seconds",
+    "completion_status", "notes",
+]
+
 ID_PATTERN = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$")
 CLASSES = {
     "omitted-hypothesis", "extra-hypothesis", "unused-hypothesis", "weakened-conclusion",
@@ -31,6 +52,15 @@ ORIGINS = {"informal-spec", "formal-statement-generation", "unknown"}
 SEVERITIES = {"low", "medium", "high", "critical"}
 SEVERITY_ORDER = {name: index for index, name in enumerate(("low", "medium", "high", "critical"))}
 STATUSES = {"not-started", "in-progress", "complete", "narrowed", "deferred", "published-open-obligation"}
+RUNGS = {"R0", "R1", "R2", "R3", "R4", "R5"}
+RECORDING_MODES = {"contemporaneous", "retrospective"}
+ROLES = {"Operator", "Builder", "Reviewer", "Automation"}
+STAGES = {"statement-signoff", "proof-search-checkpoint", "post-proof-audit"}
+PRIMARY_GATES = {
+    "operator-sign-off", "adversarial-statement-audit", "independent-review",
+    "proof-search-checkpoint", "axiom-audit", "semantic-audit",
+    "counterexample-boundary-audit",
+}
 PROCESS_KIND_TO_GATE = {
     "build": "build-gate",
     "release": "release-gate",
@@ -44,17 +74,33 @@ PROCESS_KIND_TO_GATE = {
 }
 
 
-def load_csv(path: Path) -> list[dict[str, str]]:
+def load_csv(path: Path, expected_headers: list[str]) -> list[dict[str, str]]:
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
-        if reader.fieldnames is None or len(reader.fieldnames) != len(set(reader.fieldnames)):
-            raise ValueError(f"{path}: missing or duplicate header")
+        if reader.fieldnames != expected_headers:
+            raise ValueError(f"{path}: header does not match the frozen {len(expected_headers)}-column schema")
         rows = list(reader)
     for line, row in enumerate(rows, start=2):
         if None in row:
             raise ValueError(f"{path}:{line}: extra CSV fields")
         row["_line"] = str(line)
     return rows
+
+
+def validate_timestamp(value: str, field: str, event: str) -> None:
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", value):
+        raise ValueError(f"{event}: invalid {field}")
+    try:
+        datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as error:
+        raise ValueError(f"{event}: invalid {field}") from error
+
+
+def require_nonblank(row: dict[str, str], fields: Iterable[str]) -> None:
+    event = row["event_id"]
+    for field in fields:
+        if not row[field]:
+            raise ValueError(f"{event}: blank required field {field}")
 
 
 def active_tips(rows: list[dict[str, str]], logical_field: str) -> list[dict[str, str]]:
@@ -154,8 +200,21 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
     batches: Counter[str] = Counter()
     for row in active:
         event = row["event_id"]
+        require_nonblank(row, (
+            "rung", "artifact", "theorem", "statement_id", "statement_version",
+            "informal_spec_version", "repository_revision", "toolchain_version", "model_id",
+            "model_session_id", "timestamp_utc", "entry_timestamp_utc", "recording_mode", "stage",
+            "role", "audit_gate", "outcome", "amendment", "defect_count", "interface_change",
+            "completion_status",
+        ))
         if row["event_type"] != "statement-review" or row["protocol_version"] != "CN-00-v9":
             raise ValueError(f"{event}: invalid primary type/protocol")
+        if row["rung"] not in RUNGS or row["recording_mode"] not in RECORDING_MODES:
+            raise ValueError(f"{event}: invalid rung/recording_mode")
+        if row["stage"] not in STAGES or row["role"] not in ROLES or row["audit_gate"] not in PRIMARY_GATES:
+            raise ValueError(f"{event}: invalid stage/role/audit_gate")
+        validate_timestamp(row["timestamp_utc"], "timestamp_utc", event)
+        validate_timestamp(row["entry_timestamp_utc"], "entry_timestamp_utc", event)
         if row["outcome"] not in {"defect", "no-defect"} or row["completion_status"] not in STATUSES:
             raise ValueError(f"{event}: invalid outcome/status")
         parse_nonnegative_int(row["statement_version"], "statement_version", event)
@@ -168,7 +227,11 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
                 "defect_origin_by_id": "not-applicable", "defect_severity_by_id": "not-applicable",
                 "severity": "none", "detection_timing": "not-applicable",
             }
-            if defect_count != 0 or any(row[key] != value for key, value in expected.items()):
+            if (
+                defect_count != 0
+                or row["amendment"] != "none"
+                or any(row[key] != value for key, value in expected.items())
+            ):
                 raise ValueError(f"{event}: invalid no-defect encoding")
         else:
             ids = row["defect_ids"].split("|")
@@ -222,6 +285,7 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
     available_versions = {
         (row["statement_id"], int(row["statement_version"])) for row in active
     }
+    created_versions = set()
     for row in active:
         event = row["event_id"]
         version = int(row["statement_version"])
@@ -233,6 +297,12 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
             raise ValueError(f"{event}: invalid version-creating amendment")
         if (row["statement_id"], version + 1) not in available_versions:
             raise ValueError(f"{event}: amendment has no active next-version review")
+        created_versions.add((row["statement_id"], version + 1))
+    unexplained_versions = {
+        pair for pair in available_versions if pair[1] > 1 and pair not in created_versions
+    }
+    if unexplained_versions:
+        raise ValueError(f"statement versions lack an active creating amendment: {sorted(unexplained_versions)}")
     return active, defects
 
 
@@ -241,10 +311,19 @@ def validate_process(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     for row in active:
         event = row["event_id"]
         kind = row["process_event_kind"]
+        require_nonblank(row, (
+            "process_event_kind", "artifact", "repository_revision", "toolchain_version", "model_id",
+            "model_session_id", "timestamp_utc", "entry_timestamp_utc", "recording_mode", "role",
+            "audit_gate", "outcome", "completion_status",
+        ))
         if row["event_type"] != "process-observation" or row["protocol_version"] != "CN-00-process-v3":
             raise ValueError(f"{event}: invalid process type/protocol")
         if kind not in PROCESS_KIND_TO_GATE or row["audit_gate"] != PROCESS_KIND_TO_GATE[kind]:
             raise ValueError(f"{event}: process kind/gate mismatch")
+        if row["recording_mode"] not in RECORDING_MODES or row["role"] not in ROLES:
+            raise ValueError(f"{event}: invalid process recording_mode/role")
+        validate_timestamp(row["timestamp_utc"], "timestamp_utc", event)
+        validate_timestamp(row["entry_timestamp_utc"], "entry_timestamp_utc", event)
         if row["outcome"] not in {"pass", "fail", "decision", "complete", "not-applicable"}:
             raise ValueError(f"{event}: invalid process outcome")
         if row["completion_status"] not in STATUSES:
@@ -316,7 +395,6 @@ def build_summary(
 
     owners = [row for row in primary if row["proof_search_batch_id"] != "not-applicable"]
     attempt_measured = [row for row in owners if row["proof_search_attempts"] != ""]
-    second_measured = [row for row in owners if row["proof_search_seconds"] != ""]
     attempts = sum(int(row["proof_search_attempts"]) for row in attempt_measured)
 
     complete_case = [
@@ -434,8 +512,8 @@ def build_summary(
 
 
 def render() -> bytes:
-    primary_rows = load_csv(PRIMARY)
-    process_rows = load_csv(PROCESS)
+    primary_rows = load_csv(PRIMARY, PRIMARY_HEADERS)
+    process_rows = load_csv(PROCESS, PROCESS_HEADERS)
     primary, defects = validate_primary(primary_rows)
     process = validate_process(process_rows)
     summary = build_summary(primary, process, defects)
