@@ -27,13 +27,37 @@ their two frozen CSV logs.
 - Instrumented case study: `docs/INSTRUMENTED-CASE-STUDY.md`
 - Arithmetic/implementation boundary: `docs/REAL-VS-FLOAT.md`
 
+## Builder audit history
+
+- The configured Venice GLM 5.2 lane was unavailable because no credential resolved; no repository
+  context reached that provider and no substitution or Best-of-2 credit is claimed.
+- GPT-5.6 Luna blocked the first candidate on missing exact 44/21-column schema and categorical
+  validation. The repair added exact headers, row-width checks, controlled domains, amendment/version
+  closure, and negative mutation tests.
+- The next Luna pass found a stale 17-vs-12-digit documentation statement. The documentation-only
+  closure at `ffd91869785bdd2b64aa9457be0333515d547353` passed. This is Builder evidence only, not the
+  independent release review.
+
+## Frozen evidence hashes
+
+| Artifact | SHA-256 |
+|---|---|
+| `specs/CN07-RELEASE-SCOPE-v1.md` | `410f7983d6eff58c2913ab3aaaf7e943ad3ccf6502f5156889cd7af4a62e9b90` |
+| `experiments/reproduce.py` | `3880b6c348c0cad81f8f9c86ce4e32500e039b64c86d0f73832d339e4bdea3a9` |
+| `experiments/analyze_telemetry.py` | `ab052d2599ef52f79bbe1c59c0b4718e36319777eaee1d53d4e7047cc75cfe93` |
+| `experiments/test_reproductions.py` | `452f2613a8a0178268a7fa1289adb0fafb805b6cdf6335e694ca80a8990c5f9f` |
+| `experiments/results/summary.csv` | `3a81bd77a5d6f31e0a56b6f3630b7803136677c3f3ba32f48a4a457af83505d5` |
+| `experiments/results/summary.json` | `db95aacfbe4df970fb8c31ed26b082bdb8f4f0b1b38ccdf6ada6a8f062580589` |
+| `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
+| `experiments/results/telemetry-summary.json` | `b91d345218b524903f16ffef97640c01dc221285f5171c6dcfdc5295a4e8671a` |
+
 ## Gate record
 
 The following fields are finalized only on the exact release snapshot:
 
-- numerical scenario and invariant checks: pending
-- telemetry chain/schema/denominator validation: pending
-- committed-output byte comparison: pending
+- numerical scenario and invariant checks: pass; 11 scenarios
+- telemetry chain/schema/denominator validation: pass; 925 active primary and 73 active process chains
+- committed-output byte comparison: pass; eight focused tests
 - placeholder and repository-hygiene scan: pending
 - theorem inventory/source-map cross-check: pending
 - public/protected axiom audit: pending

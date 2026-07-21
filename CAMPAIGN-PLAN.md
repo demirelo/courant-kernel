@@ -281,7 +281,10 @@ immutable statement version under `independent-review`.
 - Dependencies: CN-06, or CN-05 under the documented R5 descope.
 - Status: active from merged CN-06 base `2f73059a17e24e2f35e5c890b1fcb85f86f260bb`.
   The frozen scope is `specs/CN07-RELEASE-SCOPE-v1.md`; no Lean declaration or protected oracle
-  change is planned. R5 completed, so the R4 fallback branch is not used.
+  change is planned. R5 completed, so the R4 fallback branch is not used. Eleven deterministic
+  scenarios and the strict telemetry analyzer are green. The Luna Builder audit closed two schema
+  defects and one reporting-precision mismatch; Venice GLM remained unavailable, so no Builder or
+  Best-of-2 credit is claimed. The exact aggregate release gate and fresh final review remain.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless

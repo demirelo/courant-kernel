@@ -82,9 +82,10 @@ and all four effort shares are **not estimable (zero denominator)**. The campaig
 support claims about proof-search efficiency, human/model effort allocation, or primary logging
 overhead.
 
-The companion log contains 67 active process observations: 10 build, 4 dependency-hydration, 5
-environment-setup, 2 inventory/source-map, 44 other non-review, 1 schema, and 1 timebox observation.
-Only one process duration is measured (31 seconds); 66 are missing. No process instrumentation
+The companion log contains 73 active process observations: 10 build, 4 dependency-hydration, 6
+environment-setup, 2 inventory/source-map, 48 other non-review, 1 schema, 1 standalone
+instrumentation, and 1 timebox observation. Only one process duration is measured (31 seconds); 72
+are missing. No process instrumentation
 overhead duration is measured. Process outcomes include expected failed attempts and blocked release
 reviews; all remain excluded from `R`, `S`, `V`, defect rates, and proof-search totals.
 
