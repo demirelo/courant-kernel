@@ -300,7 +300,10 @@ immutable statement version under `independent-review`.
   binary64 mass-residual serialization. The tolerance-zero canonicalization repair passes locally on
   macOS and Linux Python. A sixth fresh Sol xhigh review approved exact repair commit
   `310c3a99f3aa781d34c398c3943803603ef23c2d` with zero findings; merge is authorized only after
-  the PR CI retry is green, followed by post-merge `main` verification.
+  the PR CI retry is green, followed by post-merge `main` verification. The second PR run proved the
+  reproduction repair but exposed that the telemetry validator's verified Git-abbreviation expansion
+  cannot run in a depth-one checkout. CI now requests full history, which exactly reproduces the local
+  pass; the CI-only repair requires a fresh exact-snapshot review before another push.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless

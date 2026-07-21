@@ -142,8 +142,11 @@ run then passed the Lean build and all 30 modules but exposed host-`libm`-depend
 binary64 mass residuals far inside the declared tolerance. The repair canonicalizes those residuals
 to tolerance-zero and passes on both macOS and Linux Python. A sixth fresh Sol xhigh review approved
 exact repair commit `310c3a99f3aa781d34c398c3943803603ef23c2d` with zero findings; merge is held
-only for a green PR CI retry and post-merge `main` verification. The local aggregate audit,
-8,568-job build, all 30 Lean modules, and all twenty-eight Python gates are green.
+for a green PR CI retry and post-merge `main` verification. The second PR run proved the binary64
+repair but exposed a separate shallow-checkout failure in the telemetry validator's verified Git-SHA
+expansion. CI now requests full history; a fresh exact-snapshot review is required before retry. The
+local aggregate audit, 8,568-job build, all 30 Lean modules, and all twenty-eight Python gates are
+green.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
