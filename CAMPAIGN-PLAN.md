@@ -295,15 +295,17 @@ immutable statement version under `independent-review`.
   tips are now append-only corrections under the dedicated `release` gate, and three focused tests
   prevent recurrence or wider stable-identity drift. The 8,568-job warning-fatal build, all thirty
   Lean modules, and all twenty-eight Python gates pass. A fifth fresh Sol xhigh review approved exact
-  commit `ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. CN-07 is
-  first PR CI run passed Lean but exposed host-`libm`-dependent
+  commit `ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. The first
+  PR CI run passed Lean but exposed host-`libm`-dependent
   binary64 mass-residual serialization. The tolerance-zero canonicalization repair passes locally on
   macOS and Linux Python. A sixth fresh Sol xhigh review approved exact repair commit
   `310c3a99f3aa781d34c398c3943803603ef23c2d` with zero findings; merge is authorized only after
   the PR CI retry is green, followed by post-merge `main` verification. The second PR run proved the
   reproduction repair but exposed that the telemetry validator's verified Git-abbreviation expansion
   cannot run in a depth-one checkout. CI now requests full history, which exactly reproduces the local
-  pass; the CI-only repair requires a fresh exact-snapshot review before another push.
+  pass. A seventh fresh Sol xhigh review approved exact CI repair commit
+  `8a06f1b83e8cc87bef04193d661226e9954246ac` with zero findings; merge remains conditional on a
+  green full-history PR retry and post-merge `main` verification.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless

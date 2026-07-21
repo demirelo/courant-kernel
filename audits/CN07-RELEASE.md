@@ -91,6 +91,11 @@ their two frozen CSV logs.
   default depth-one checkout. A controlled shallow clone reproduces the failure and passes after
   `git fetch --unshallow`; CI now requests `fetch-depth: 0`. Both failed runs remain process evidence
   without release credit, and the CI-only change requires fresh exact-snapshot review.
+- The seventh fresh Sol xhigh review approved exact CI repair commit
+  `8a06f1b83e8cc87bef04193d661226e9954246ac` with zero Standards and Spec findings after reproducing
+  the shallow failure/full-history pass and checking workflow syntax, exact counts and hashes,
+  append-only failures, and unchanged Lean, reproduction, analyzer/schema/test, and claim surfaces.
+  It authorizes only the metadata review closure, push, green-CI-gated merge, and `main` verification.
 
 ## Frozen evidence hashes
 
@@ -104,7 +109,7 @@ their two frozen CSV logs.
 | `experiments/results/summary.csv` | `432dfd96238ac34bb937228f552fd3af43b3d127051582b8608d680851122af9` |
 | `experiments/results/summary.json` | `cbcfd245804ba84b854b2fa21d6fdccabff35c631b6699f1687d5305bdd64d43` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `40d0b2a6cb68cfab5763749dfd651775163d9189d9e92bfb44e65a654db4bd59` |
+| `experiments/results/telemetry-summary.json` | `ea35ad54cd558fcfcafe7c9a39905203d9dda836607cf206c5af360469a217dc` |
 
 ## Gate record
 
@@ -112,8 +117,8 @@ The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
 - telemetry chain/schema/denominator validation: pass after the first independent review repair;
-  925 active primary and 90 active process chains after retaining both PR CI failures and the
-  successful sixth review
+  925 active primary and 91 active process chains after retaining both PR CI failures and the
+  successful sixth and seventh reviews
 - committed-output byte comparison: pass on macOS and Linux Python; twenty-eight focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
@@ -123,17 +128,16 @@ The following fields are finalized only on the exact release snapshot:
 - warning-fatal `lake build`: pass; 8,568 jobs on exact twice-repaired pre-metadata commit
   `a82554704596a5fe4a3ae2d56fe1f8965f107c1e`
 - all 30 Lean acceptance modules: pass with warnings fatal on the same exact twice-repaired snapshot
-- fresh independent release review: pass on exact cross-platform repair commit
-  `310c3a99f3aa781d34c398c3943803603ef23c2d`; the subsequent CI-only checkout change awaits fresh
-  review, while the fifth pre-CI approval and four earlier blocks remain as process evidence
+- fresh independent release review: pass on exact CI repair commit
+  `8a06f1b83e8cc87bef04193d661226e9954246ac`; the sixth review approved its executable predecessor,
+  while the fifth pre-CI approval and four earlier blocks remain as process evidence
 - PR CI: the first run exposed the repaired binary64 serialization; the second proved that repair but
   exposed the shallow-history precondition. A full-history retry, merge, and post-merge `main` CI are
   pending.
 
-CN-07 remains published as PR #10. The cross-platform repair is approved; the CI-only full-history
-change requires fresh review, after which merge remains conditional on green PR CI and post-merge
-`main` verification. A failed review or build is retained as process evidence and receives no
-release credit.
+CN-07 remains published as PR #10 and is release-authorized on the reviewed full-history repair.
+Merge remains conditional on green PR CI and post-merge `main` verification. A failed review or
+build is retained as process evidence and receives no release credit.
 
 ## Claim decision
 
