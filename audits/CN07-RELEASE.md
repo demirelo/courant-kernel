@@ -49,22 +49,23 @@ their two frozen CSV logs.
 | `experiments/results/summary.csv` | `3a81bd77a5d6f31e0a56b6f3630b7803136677c3f3ba32f48a4a457af83505d5` |
 | `experiments/results/summary.json` | `db95aacfbe4df970fb8c31ed26b082bdb8f4f0b1b38ccdf6ada6a8f062580589` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `dacd5872cca0ba414cbdad363f46d168042f30829e4b8d1afd80641f1240fec3` |
+| `experiments/results/telemetry-summary.json` | `b9ffb87f583f76b0802ee37709193cfba220160895a52ccdd7e923ba2ebfc8e8` |
 
 ## Gate record
 
 The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
-- telemetry chain/schema/denominator validation: pass; 925 active primary and 75 active process chains
+- telemetry chain/schema/denominator validation: pass; 925 active primary and 76 active process chains
 - committed-output byte comparison: pass; eight focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
 - theorem inventory/source-map cross-check: pass after the aggregate check found and repaired the
   missing explicit R2 certificate-binding section; all R0--R5 theorem groups are now represented
-- public/protected axiom audit: pending
-- warning-fatal `lake build`: pending
-- all 30 Lean acceptance modules: pending
+- public/protected axiom audit: pass through the ordered R0--R5 acceptance modules
+- warning-fatal `lake build`: pass; 8,568 jobs on pre-metadata commit
+  `98e3650fa2c84f762c53f0e4d36589ac744bf54e`
+- all 30 Lean acceptance modules: pass with warnings fatal on the same pre-metadata snapshot
 - fresh independent release review: pending
 - PR CI, merge, and post-merge `main` CI: pending
 

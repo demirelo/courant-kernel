@@ -127,7 +127,9 @@ campaign telemetry before computing denominators, and documents the real-vs-floa
 scenarios and eight freshness/mutation tests pass. A GPT-5.6 Luna Builder audit closed strict-schema,
 row-width, and reporting-precision findings; Venice GLM was unavailable, so no Builder or Best-of-2
 credit is claimed. The release gate remains open until the exact snapshot passes the aggregate
-audit, fresh independent review, PR CI, merge, and post-merge `main` CI.
+audit, fresh independent review, PR CI, merge, and post-merge `main` CI. The local aggregate audit,
+8,568-job build, all 30 Lean modules, and all eight Python gates are green; fresh independent review
+is the remaining local gate.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

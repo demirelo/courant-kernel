@@ -284,7 +284,8 @@ immutable statement version under `independent-review`.
   change is planned. R5 completed, so the R4 fallback branch is not used. Eleven deterministic
   scenarios and the strict telemetry analyzer are green. The Luna Builder audit closed two schema
   defects and one reporting-precision mismatch; Venice GLM remained unavailable, so no Builder or
-  Best-of-2 credit is claimed. The exact aggregate release gate and fresh final review remain.
+  Best-of-2 credit is claimed. The 8,568-job warning-fatal build, all thirty Lean modules, and all
+  eight Python gates pass. Only the fresh independent release review remains before PR publication.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless
