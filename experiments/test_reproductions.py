@@ -42,6 +42,25 @@ class ReproductionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "frozen 44-column schema"):
                 analyze_telemetry.load_csv(path, analyze_telemetry.PRIMARY_HEADERS)
 
+    def test_process_header_is_exact(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad.csv"
+            path.write_text(",".join(reversed(analyze_telemetry.PROCESS_HEADERS)) + "\n")
+            with self.assertRaisesRegex(ValueError, "frozen 21-column schema"):
+                analyze_telemetry.load_csv(path, analyze_telemetry.PROCESS_HEADERS)
+
+    def test_short_csv_row_is_rejected_before_chain_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad.csv"
+            path.write_text(
+                ",".join(analyze_telemetry.PROCESS_HEADERS)
+                + "\n"
+                + ",".join("x" for _ in analyze_telemetry.PROCESS_HEADERS[:-1])
+                + "\n"
+            )
+            with self.assertRaisesRegex(ValueError, "row width"):
+                analyze_telemetry.load_csv(path, analyze_telemetry.PROCESS_HEADERS)
+
     def test_primary_categorical_mutation_is_rejected(self) -> None:
         rows = analyze_telemetry.load_csv(
             analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS

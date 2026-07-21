@@ -81,8 +81,8 @@ def load_csv(path: Path, expected_headers: list[str]) -> list[dict[str, str]]:
             raise ValueError(f"{path}: header does not match the frozen {len(expected_headers)}-column schema")
         rows = list(reader)
     for line, row in enumerate(rows, start=2):
-        if None in row:
-            raise ValueError(f"{path}:{line}: extra CSV fields")
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError(f"{path}:{line}: CSV row width does not match the frozen schema")
         row["_line"] = str(line)
     return rows
 
@@ -217,7 +217,9 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
         validate_timestamp(row["entry_timestamp_utc"], "entry_timestamp_utc", event)
         if row["outcome"] not in {"defect", "no-defect"} or row["completion_status"] not in STATUSES:
             raise ValueError(f"{event}: invalid outcome/status")
-        parse_nonnegative_int(row["statement_version"], "statement_version", event)
+        statement_version = parse_nonnegative_int(row["statement_version"], "statement_version", event)
+        if statement_version == 0:
+            raise ValueError(f"{event}: statement_version must be positive")
         defect_count = parse_nonnegative_int(row["defect_count"], "defect_count", event)
         if row["outcome"] == "no-defect":
             expected = {
