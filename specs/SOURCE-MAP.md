@@ -5,6 +5,10 @@
 
 This map is the source-conformance boundary for Certified Numerics. Repository evidence is linked to the frozen SHA. A mapped component is a published mathematical component, not evidence of a published end-to-end time-stepping driver. The local project uses real-number mathematics only.
 
+CN-07 introduces no new source binding. Its independent rational/binary64 runner reproduces the
+already mapped project definitions and remains outside the formal source-conformance claim; see
+`docs/REAL-VS-FLOAT.md`.
+
 ## Status vocabulary
 
 - **Reused/transcribed:** the local definition follows a named published component.
