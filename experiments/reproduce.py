@@ -170,6 +170,20 @@ def exact_runs() -> list[Run]:
     diffusion_final = evolve(flat, 16, lambda u: diffusion_step(u, q(1, 4)))
     combined_final = evolve(flat, 16, lambda u: combined_step(u, q(1, 4), q(1, 4)))
 
+    ramp = [q(0), q(1), q(2), q(3)]
+    negative_upwind = upwind_step(ramp, q(-1, 2))
+    negative_minmod = minmod_step(ramp, q(-1, 2))
+    negative_combined = combined_step(ramp, q(-1, 4), q(1, 4))
+    zero_velocity_state = [q(1), q(-1)]
+    zero_velocity_final = evolve(zero_velocity_state, 1, lambda u: upwind_step(u, q(0)))
+    zero_time_state = [q(7)]
+    zero_time_final = evolve(zero_time_state, 0, lambda u: upwind_step(u, q(0)))
+    r2_witness_state = [q(0), q(1)]
+    r2_witness = upwind_step(r2_witness_state, q(2))
+    r3_diffusion_state = [q(1), q(0)]
+    r3_diffusion_witness = diffusion_step(r3_diffusion_state, q(1))
+    r3_combined_witness = combined_step(r3_diffusion_state, q(1), q(1))
+
     return [
         Run("flat-top", "minmod-advection", "exact-rational", n, steps, nu, q(0), flat,
             flat_final, shifted(flat, 16), "exact integer-cell translation"),
@@ -188,6 +202,33 @@ def exact_runs() -> list[Run]:
         Run("combined-flat-top", "upwind-plus-centered-diffusion", "exact-rational", n, 16,
             q(1, 4), q(1, 4), flat, combined_final, None,
             "not-applicable: discontinuous advection-diffusion profile"),
+        Run("negative-upwind-branch", "signed-upwind-advection", "exact-rational", 4, 1,
+            q(-1, 2), q(0), ramp, negative_upwind,
+            [q(1, 2), q(3, 2), q(5, 2), q(3, 2)],
+            "closed-form one-step values"),
+        Run("negative-minmod-branch", "minmod-advection", "exact-rational", 4, 1,
+            q(-1, 2), q(0), ramp, negative_minmod,
+            [q(1, 4), q(3, 2), q(11, 4), q(3, 2)],
+            "closed-form one-step values"),
+        Run("negative-combined-branch", "upwind-plus-centered-diffusion", "exact-rational", 4,
+            1, q(-1, 4), q(1, 4), ramp, negative_combined,
+            [q(5, 4), q(5, 4), q(9, 4), q(5, 4)],
+            "closed-form one-step values"),
+        Run("zero-velocity-identity", "signed-upwind-advection", "exact-rational", 2, 1,
+            q(0), q(0), zero_velocity_state, zero_velocity_final, zero_velocity_state,
+            "closed-form identity (a = 0)"),
+        Run("zero-time-identity", "signed-upwind-advection", "exact-rational", 1, 0,
+            q(0), q(0), zero_time_state, zero_time_final, zero_time_state,
+            "closed-form identity (dt = 0)"),
+        Run("r2-upwind-witness", "signed-upwind-advection", "exact-rational", 2, 1,
+            q(2), q(0), r2_witness_state, r2_witness, [q(2), q(-1)],
+            "closed-form one-step values (CFL witness)"),
+        Run("r3-diffusion-witness", "centered-diffusion", "exact-rational", 2, 1,
+            q(0), q(1), r3_diffusion_state, r3_diffusion_witness, [q(-1), q(2)],
+            "closed-form one-step values (diffusion-number witness)"),
+        Run("r3-combined-witness", "upwind-plus-centered-diffusion", "exact-rational", 2, 1,
+            q(1), q(1), r3_diffusion_state, r3_combined_witness, [q(-2), q(3)],
+            "closed-form one-step values (combined-number witness)"),
     ]
 
 
@@ -227,6 +268,9 @@ def float_runs() -> list[Run]:
         for j in range(n)
     ]
 
+    negative_upwind_final = evolve(initial, adv_steps, lambda u: upwind_step(u, -nu))
+    negative_minmod_final = evolve(initial, adv_steps, lambda u: minmod_step(u, -nu))
+
     return [
         Run("periodic-sine-upwind", "signed-upwind-advection", "binary64", n, adv_steps, nu,
             0.0, initial, upwind_final, adv_reference, "analytic periodic translation"),
@@ -237,6 +281,12 @@ def float_runs() -> list[Run]:
         Run("combined-sine", "upwind-plus-centered-diffusion", "binary64", n, combined_steps,
             combined_nu, combined_mu, initial, combined_final, combined_reference,
             "analytic advection-diffusion sine mode"),
+        Run("periodic-sine-upwind-negative", "signed-upwind-advection", "binary64", n,
+            adv_steps, -nu, 0.0, initial, negative_upwind_final, adv_reference,
+            "analytic periodic translation (negative velocity)"),
+        Run("periodic-sine-minmod-negative", "minmod-advection", "binary64", n, adv_steps,
+            -nu, 0.0, initial, negative_minmod_final, adv_reference,
+            "analytic periodic translation (negative velocity)"),
     ]
 
 
@@ -252,12 +302,22 @@ def validate_runs(runs: Sequence[Run]) -> None:
         if run.arithmetic == "exact-rational":
             if mass_error != 0:
                 raise AssertionError(f"{run.scenario}: exact mass was not preserved")
-            if run.reference_kind == "closed-form one-step values" and run.final != run.reference:
+            if run.reference_kind.startswith("closed-form") and run.final != run.reference:
                 raise AssertionError(f"{run.scenario}: exact reference mismatch")
         elif abs(float(mass_error)) > BINARY64_TOLERANCE:
             raise AssertionError(f"{run.scenario}: binary64 mass drift exceeds tolerance")
 
-    for name in ("flat-top", "nonnegative-pulse", "diffusion-only-flat-top", "combined-flat-top"):
+    for name in (
+        "flat-top",
+        "nonnegative-pulse",
+        "diffusion-only-flat-top",
+        "combined-flat-top",
+        "negative-upwind-branch",
+        "negative-minmod-branch",
+        "negative-combined-branch",
+        "zero-velocity-identity",
+        "zero-time-identity",
+    ):
         run = by_name[name]
         if total_variation(run.final) > total_variation(run.initial):
             raise AssertionError(f"{name}: TV increased inside the R5 bound")
@@ -277,11 +337,25 @@ def validate_runs(runs: Sequence[Run]) -> None:
     if total_variation(above.final) != Fraction(9, 2):
         raise AssertionError("minmod above-bound TV must equal 9/2")
 
+    witnesses = {
+        "r2-upwind-witness": [Fraction(2), Fraction(-1)],
+        "r3-diffusion-witness": [Fraction(-1), Fraction(2)],
+        "r3-combined-witness": [Fraction(-2), Fraction(3)],
+    }
+    for name, expected in witnesses.items():
+        run = by_name[name]
+        if run.final != expected or run.reference != expected:
+            raise AssertionError(f"{name}: frozen witness value mismatch")
+        if not (min(run.final) < min(run.initial) and max(run.final) > max(run.initial)):
+            raise AssertionError(f"{name}: witness must violate the input range")
+
     for name in (
         "periodic-sine-upwind",
         "periodic-sine-minmod",
         "diffusion-only-sine",
         "combined-sine",
+        "periodic-sine-upwind-negative",
+        "periodic-sine-minmod-negative",
     ):
         run = by_name[name]
         if total_variation(run.final) > total_variation(run.initial) + BINARY64_TOLERANCE:
@@ -337,7 +411,7 @@ def render_outputs() -> dict[Path, bytes]:
     rows = [run.row() for run in runs]
     outputs[Path("results/summary.csv")] = csv_bytes(SUMMARY_FIELDS, rows)
     document = {
-        "schema": "certified-numerics-reproduction-v1",
+        "schema": "courant-kernel-reproduction-v1",
         "claim_boundary": (
             "Independent definition-level reproductions; not Lean proofs and not generated-C or "
             "IEEE-754 correspondence certificates."

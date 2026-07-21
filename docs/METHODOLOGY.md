@@ -34,13 +34,20 @@ present and its relevant command has passed on the frozen tree.
    elaborate with the pinned Lean toolchain and manifest.
 4. **Axiom and placeholder audit** — the public declarations are checked against the allowed axiom
    set; `sorryAx` and unexpected axioms fail the audit. The audit manifest has an explicit count
-   guard so an omitted declaration cannot silently pass.
+   guard, and `tools/check_axiom_manifest.py` compares it with anchored source-level theorem
+   declarations so a newly added public theorem cannot silently escape the manifest.
 5. **Numerical reproduction** — independent rational/binary64 experiments reproduce the mapped
    definitions and check the stated invariants. These experiments are evidence for the numerical
    examples only, not for Lean theorem soundness or source conformance.
 6. **Release hygiene** — frozen digests, public paths, documentation links, and repository checks
    pass; the release tree contains no credentials, private paths, provider transcripts, or internal
    planning logs.
+
+The six signed bundles are all CI-attested: R0's component-level calibration is frozen in
+`specs/R0-STATEMENTS-v1.txt`, while R1--R5 use their versioned declaration bundles. The Lean
+signature modules under `Tests/` bind those public definitions and theorem types to the accepted
+implementation, and the source-level manifest checker binds the public theorem surface to the
+axiom audit.
 
 ## Evidence and status vocabulary
 
@@ -80,5 +87,16 @@ Each JSONL event has the following fields:
 | `claim_boundary` | string | Short statement of what the evidence does not establish |
 | `recorded_at` | string | Date-only UTC value; no machine identity or private timestamp |
 
-The schema is intentionally append-only and de-identified. A failing event is retained as process
-evidence and is followed by a new event after repair; it is never rewritten into a false pass.
+The schema is intentionally append-only and de-identified. `tools/check_methodology_events.py`
+validates the JSONL shape, date format, allowed vocabulary, and one-event-per-gate coverage in CI.
+This checker validates the process record; it is not an independent oracle for the Lean proofs or
+the numerical experiments. A failing event is retained as process evidence and is followed by a
+new event after repair; it is never rewritten into a false pass.
+
+## Hypothesis policy across rungs
+
+The frozen statement bundles preserve the domain chosen at each rung. R2 and R5 keep their
+physical-step hypotheses around the reconstructed numerical scheme, while the R3 zero-parameter
+identities are totalized algebraic reductions that explicitly cover zero velocity, zero time, and
+zero diffusivity. The independent reproduction matrix mirrors this policy with zero-Courant
+identity cases (`a = 0` and `dt = 0`) rather than silently changing an already signed theorem.

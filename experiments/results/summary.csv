@@ -6,7 +6,17 @@ minmod-cfl-endpoint,minmod-advection,exact-rational,4,1,2/3,0,4,4,-1,-1,1,1,0,0,
 minmod-cfl-violation,minmod-advection,exact-rational,4,1,3/4,0,4,9/2,-1,-9/8,1,9/8,0,0,closed-form one-step values
 diffusion-only-flat-top,centered-diffusion,exact-rational,64,16,0,1/4,2,2137709625/1073741824,0,0,1,2137709625/2147483648,0,not-applicable,not-applicable: discontinuous diffusion profile
 combined-flat-top,upwind-plus-centered-diffusion,exact-rational,64,16,1/4,1/4,2,4233428245/2147483648,0,0,1,4233428245/4294967296,0,not-applicable,not-applicable: discontinuous advection-diffusion profile
+negative-upwind-branch,signed-upwind-advection,exact-rational,4,1,-1/2,0,6,4,0,1/2,3,5/2,0,0,closed-form one-step values
+negative-minmod-branch,minmod-advection,exact-rational,4,1,-1/2,0,6,5,0,1/4,3,11/4,0,0,closed-form one-step values
+negative-combined-branch,upwind-plus-centered-diffusion,exact-rational,4,1,-1/4,1/4,6,2,0,5/4,3,9/4,0,0,closed-form one-step values
+zero-velocity-identity,signed-upwind-advection,exact-rational,2,1,0,0,4,4,-1,-1,1,1,0,0,closed-form identity (a = 0)
+zero-time-identity,signed-upwind-advection,exact-rational,1,0,0,0,0,0,7,7,7,7,0,0,closed-form identity (dt = 0)
+r2-upwind-witness,signed-upwind-advection,exact-rational,2,1,2,0,2,6,0,-1,1,2,0,0,closed-form one-step values (CFL witness)
+r3-diffusion-witness,centered-diffusion,exact-rational,2,1,0,1,2,6,0,-1,1,2,0,0,closed-form one-step values (diffusion-number witness)
+r3-combined-witness,upwind-plus-centered-diffusion,exact-rational,2,1,1,1,2,10,0,-2,1,3,0,0,closed-form one-step values (combined-number witness)
 periodic-sine-upwind,signed-upwind-advection,binary64,64,128,0.5,0,3.99518182482,3.42401743977,-0.998795456205,-0.856004359942,0.998795456205,0.856004359942,0,0.142791096263,analytic periodic translation
 periodic-sine-minmod,minmod-advection,binary64,64,128,0.5,0,3.99518182482,3.98557111737,-0.998795456205,-0.996392779342,0.998795456205,0.996392779342,0,0.255710200684,analytic periodic translation
 diffusion-only-sine,centered-diffusion,binary64,64,64,0,0.25,3.99518182482,3.42401743977,-0.998795456205,-0.856004359942,0.998795456205,0.856004359942,0,5.30489660242e-05,analytic heat-equation sine mode
 combined-sine,upwind-plus-centered-diffusion,binary64,64,64,0.25,0.25,3.99518182482,3.23174332382,-0.998795456205,-0.807935830955,0.998795456205,0.807935830955,0,0.0483473901899,analytic advection-diffusion sine mode
+periodic-sine-upwind-negative,signed-upwind-advection,binary64,64,128,-0.5,0,3.99518182482,3.42401743977,-0.998795456205,-0.856004359942,0.998795456205,0.856004359942,0,0.142791096263,analytic periodic translation (negative velocity)
+periodic-sine-minmod-negative,minmod-advection,binary64,64,128,-0.5,0,3.99518182482,3.98557111737,-0.998795456205,-0.996392779342,0.998795456205,0.996392779342,0,0.255710200684,analytic periodic translation (negative velocity)

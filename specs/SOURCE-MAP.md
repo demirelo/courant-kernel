@@ -24,11 +24,15 @@ reproduction, or release-hygiene evidence.
 
 Both R0 bindings use `proofs/linear_advection_1d.lean` at the frozen commit above and blob
 `df748b9f7f19c5e66d8ea5f7371ca00609af2ad5`.
+The exact signed declarations are in `specs/R0-STATEMENTS-v1.txt`, SHA-256
+`72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e`.
 
 | Statement identity | Local declaration | Exact source ranges | Version | Controlled-gate status |
 |---|---|---|---:|---|
 | `R0-FLUX-FLUCTUATION` | `CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum` | physical flux 24–30; waves 156–172; speeds 240–250; fluctuations 264–278; flux jump/sum 310–332; `xFluxConservative` 340–364 | 1 | all six gate categories complete; release axiom audit rerun after independent review |
 | `R0-MINMOD-LINEARITY` | `CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity` | reconstructions 377–403; linearity theorems 429–458 | 1 | all six gate categories complete; release axiom audit rerun after independent review |
+
+`Tests/R0Signatures.lean` pins the component definition bodies and both signed theorem types.
 
 ## R1 certificate bindings
 
@@ -44,6 +48,8 @@ The exact public declarations are frozen in `specs/R1-STATEMENTS-v1.txt` at SHA-
 | `SQ-R1-03` | `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` and the switching negative control | Classical monotone-plus-translation operator argument with a project-defined two-cell boundary witness | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
 | `SQ-R1-04` | `StateDependentStencil.update_eq_coefficientMatrix`, `coefficientMatrix_rowStochastic`, `update_massPreserving_of_inducedColumnStochastic` and the switching negative control | Project-defined induced-matrix interface for the classical bistochastic conservation argument | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
 
+`Tests/R1Signatures.lean` pins the public R1 definition bodies and all twelve signed theorem types.
+
 ## R2 certificate bindings
 
 R2 combines the frozen linear physical-flux and fluctuation components with an explicitly
@@ -56,6 +62,9 @@ declaration bundle is frozen in `specs/R2-STATEMENTS-v2.txt` at SHA-256
 |---|---|---|---:|---|
 | `SQ-R2-01` | signed-upwind flux/spatial/update identities, fixed-stencil realizations, zero-parameter cases, stability and conservation certificates, and two narrow counterexamples in `CertifiedNumerics.SignedUpwind` | Project reconstruction from the frozen linear physical-flux component plus the project-selected interface flux and forward-Euler update | bundle v2; one theorem advanced to statement v2 | proved; v2 adds the required `Nonempty StencilPoint` instance |
 | `SQ-R2-02` | the all-velocity Rusanov/signed-upwind identities and the bridge to `CertifiedNumerics.Lanyon.LinearAdvection1D` | Exact algebra for the project flux, with source-conformance to the frozen divided-by-`\|a\|` wave/fluctuation component only on its published `a ≠ 0` domain | bundle v2 | all six controlled gates and release-order checks complete; `a = 0` remains in the direct Rusanov/upwind identity and out of the divided bridge |
+
+`Tests/R2Signatures.lean` pins the signed-upwind definition bodies and all eighteen signed theorem
+types, including the zero-velocity and negative-control boundaries.
 
 ## R3 certificate bindings
 

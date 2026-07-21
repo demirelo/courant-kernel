@@ -38,26 +38,11 @@ The local module is `CertifiedNumerics/Lanyon/LinearAdvection1D.lean`, in namesp
 
 ## Immutable v1 statement bundle
 
-The shared sign-off digest
-`72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e` is SHA-256 over the
-UTF-8 bytes of the following block exactly as displayed, including its final newline. It binds both
-v1 statements as one review bundle; it is not a per-theorem digest.
-
-```lean
-namespace CertifiedNumerics.Lanyon.LinearAdvection1D
-
-theorem fluxJump_eq_fluctuationSum (a uL uR : ℝ) (ha : a ≠ 0) :
-    fluxJump a uL uR =
-      leftFluctuation a uL uR + rightFluctuation a uL uR
-
-theorem minmod_reconstruction_linearity (u d : ℝ) :
-    leftReconstruction (u - d) u (u + d) =
-        u - ((1 : ℝ) / 2) * d ∧
-      rightReconstruction (u - d) u (u + d) =
-        u + ((1 : ℝ) / 2) * d
-
-end CertifiedNumerics.Lanyon.LinearAdvection1D
-```
+The exact signed bundle is [`specs/R0-STATEMENTS-v1.txt`](R0-STATEMENTS-v1.txt). Its SHA-256
+digest is `72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e`; CI recomputes it
+from the file bytes. The bundle binds both v1 statements as one review unit, not as per-theorem
+digests. This document retains the rationale, source map, and proof-route record around that
+immutable text.
 
 The flux theorem keeps `ha : a ≠ 0` because the published wave decomposition divides by `|a|` and
 the upstream theorem assumes both wave speeds are nonzero. Lean's totalized division does not widen

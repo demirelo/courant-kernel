@@ -1,29 +1,9 @@
 import CertifiedNumerics.AxiomAudit
 import CertifiedNumerics.Harten
-import Lean.Elab.Command
-import Lean.Util.CollectAxioms
 
 namespace CertifiedNumerics.R4ProtectedAudit
 
-open Lean Elab Command
-
-private def allowedAxioms : Array Name :=
-  #[``propext, ``Classical.choice, ``Quot.sound]
-
-private def unexpectedAxioms (axioms : Array Name) : Array Name :=
-  axioms.filter fun ax => !allowedAxioms.contains ax
-
-elab "audit_r4_axioms " names:ident* : command => do
-  for name in names do
-    let declaration ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo name
-    let axioms ← liftCoreM <| Lean.collectAxioms declaration
-    if axioms.contains ``sorryAx then
-      throwError "{name} contains sorryAx"
-    let unexpected := unexpectedAxioms axioms
-    if !unexpected.isEmpty then
-      throwError "{name} has unexpected axioms: {unexpected.toList}"
-
-audit_r4_axioms
+audit_protected_axioms
   CertifiedNumerics.PeriodicGrid.sum_cyclicShift
   CertifiedNumerics.PeriodicGrid.forwardDifference_cyclicShift
   CertifiedNumerics.PeriodicGrid.totalVariation_cyclicShift

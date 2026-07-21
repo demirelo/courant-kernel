@@ -1,20 +1,23 @@
 # Theorem inventory
 
 This inventory lists the 129 public theorem identities, their hypotheses, source boundaries, and
-acceptance modules.
+acceptance modules. The six signed statement bundles are digest-attested by
+`tools/check_repo_contracts.py`; the Lean signature modules pin their public types and bodies.
 
 ## R0-FLUX-FLUCTUATION v1
 
 - **Declaration:**
   `CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum`
 - **Informal spec:** `specs/R0-calibration.md`, `R0-calibration-v1`
+- **Signed bundle:** `specs/R0-STATEMENTS-v1.txt`, SHA-256
+  `72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e`
 - **Frozen source:** `lanyonai/AdvectionDiffusion`
   `3d19be11e101121d8187230977f5a5aeba0daefe`, blob
   `df748b9f7f19c5e66d8ea5f7371ca00609af2ad5`; component lines 24–30, 156–172,
   240–250, 264–278, 310–332, and theorem lines 340–364
 - **Hypothesis boundary:** `a ≠ 0`, preserving the published nonzero wave-speed domain
 - **Lean status:** proved locally over `ℝ`
-- **Acceptance:** `Tests/R0Flux.lean`
+- **Acceptance:** `Tests/R0Flux.lean`, `Tests/R0Signatures.lean`
 - **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
   `Tests/R0AxiomAudit.lean`
 - **Claim boundary:** component-level flux-jump/fluctuation identity only; no fully discrete,
@@ -25,13 +28,15 @@ acceptance modules.
 - **Declaration:**
   `CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity`
 - **Informal spec:** `specs/R0-calibration.md`, `R0-calibration-v1`
+- **Signed bundle:** `specs/R0-STATEMENTS-v1.txt`, SHA-256
+  `72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e`
 - **Frozen source:** `lanyonai/AdvectionDiffusion`
   `3d19be11e101121d8187230977f5a5aeba0daefe`, blob
   `df748b9f7f19c5e66d8ea5f7371ca00609af2ad5`; reconstruction lines 377–403 and
   linearity lines 429–458
 - **Hypothesis boundary:** all real `u` and `d`; both source equalities are retained as conjuncts
 - **Lean status:** proved locally over `ℝ`
-- **Acceptance:** `Tests/R0Minmod.lean`
+- **Acceptance:** `Tests/R0Minmod.lean`, `Tests/R0Signatures.lean`
 - **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
   `Tests/R0AxiomAudit.lean`
 - **Claim boundary:** component-level reconstruction identity only; no fully discrete,
@@ -60,7 +65,7 @@ acceptance modules.
   preservation
 - **Lean status:** all twelve signed theorem targets proved locally without placeholders
 - **Acceptance:** `Tests/R1Grid.lean`, `Tests/R1Convex.lean`,
-  `Tests/R1OperatorContracts.lean`
+  `Tests/R1OperatorContracts.lean`, `Tests/R1Signatures.lean`
 - **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
   `Tests/R1AxiomAudit.lean`
 - **Claim boundary:** classical real finite-grid interface results and a formal boundary
@@ -84,7 +89,7 @@ acceptance modules.
   for the published divided-by-`|a|` fluctuation bridge
 - **Lean status:** all eighteen signed targets proved locally without placeholders
 - **Acceptance:** `Tests/R2Upwind.lean`, `Tests/R2Stability.lean`,
-  `Tests/R2FluxBridge.lean`, `Tests/R2Counterexamples.lean`
+  `Tests/R2FluxBridge.lean`, `Tests/R2Counterexamples.lean`, `Tests/R2Signatures.lean`
 - **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
   `Tests/R2AxiomAudit.lean`
 - **Claim boundary:** exact-real finite-periodic-grid certificates for a reconstructed project

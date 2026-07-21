@@ -24,9 +24,9 @@ class ReproductionTests(unittest.TestCase):
     def test_scenario_matrix_and_invariants(self) -> None:
         runs = reproduce.exact_runs() + reproduce.float_runs()
         reproduce.validate_runs(runs)
-        self.assertEqual(len(runs), 11)
-        self.assertEqual(sum(run.arithmetic == "exact-rational" for run in runs), 7)
-        self.assertEqual(sum(run.arithmetic == "binary64" for run in runs), 4)
+        self.assertEqual(len(runs), 21)
+        self.assertEqual(sum(run.arithmetic == "exact-rational" for run in runs), 15)
+        self.assertEqual(sum(run.arithmetic == "binary64" for run in runs), 6)
 
     def test_committed_outputs_are_current(self) -> None:
         expected = reproduce.render_outputs()
@@ -71,6 +71,33 @@ class ReproductionTests(unittest.TestCase):
         runs[index] = replace(runs[index], final=invalid, reference=invalid)
         with self.assertRaisesRegex(AssertionError, "certified input range"):
             reproduce.validate_runs(runs)
+
+    def test_signed_branches_and_small_grid_identities_are_reproduced(self) -> None:
+        runs = {run.scenario: run for run in reproduce.exact_runs()}
+        self.assertEqual(runs["negative-upwind-branch"].n, 4)
+        self.assertEqual(runs["negative-minmod-branch"].n, 4)
+        self.assertEqual(runs["negative-combined-branch"].n, 4)
+        self.assertEqual(runs["zero-velocity-identity"].n, 2)
+        self.assertEqual(runs["zero-time-identity"].n, 1)
+        self.assertEqual(runs["zero-velocity-identity"].final, [reproduce.Fraction(1), reproduce.Fraction(-1)])
+        self.assertEqual(runs["zero-time-identity"].steps, 0)
+
+    def test_r2_and_r3_witnesses_have_frozen_values(self) -> None:
+        runs = {run.scenario: run for run in reproduce.exact_runs()}
+        expected = {
+            "r2-upwind-witness": [reproduce.Fraction(2), reproduce.Fraction(-1)],
+            "r3-diffusion-witness": [reproduce.Fraction(-1), reproduce.Fraction(2)],
+            "r3-combined-witness": [reproduce.Fraction(-2), reproduce.Fraction(3)],
+        }
+        for name, values in expected.items():
+            with self.subTest(scenario=name):
+                self.assertEqual(runs[name].final, values)
+                self.assertEqual(runs[name].reference, values)
+
+    def test_binary64_negative_branches_are_present(self) -> None:
+        runs = {run.scenario: run for run in reproduce.float_runs()}
+        self.assertLess(runs["periodic-sine-upwind-negative"].nu, 0)
+        self.assertLess(runs["periodic-sine-minmod-negative"].nu, 0)
 
 
 if __name__ == "__main__":

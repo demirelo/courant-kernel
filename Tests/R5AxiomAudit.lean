@@ -1,28 +1,9 @@
+import CertifiedNumerics.AxiomAudit
 import CertifiedNumerics.Minmod
-import Lean.Elab.Command
-import Lean.Util.CollectAxioms
 
 namespace CertifiedNumerics.R5ProtectedAudit
 
-open Lean Elab Command
-
-private def allowedAxioms : Array Name :=
-  #[``propext, ``Classical.choice, ``Quot.sound]
-
-private def unexpectedAxioms (axioms : Array Name) : Array Name :=
-  axioms.filter fun ax => !allowedAxioms.contains ax
-
-elab "audit_r5_axioms " names:ident* : command => do
-  for name in names do
-    let declaration ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo name
-    let axioms ← liftCoreM <| Lean.collectAxioms declaration
-    if axioms.contains ``sorryAx then
-      throwError "{name} contains sorryAx"
-    let unexpected := unexpectedAxioms axioms
-    if !unexpected.isEmpty then
-      throwError "{name} has unexpected axioms: {unexpected.toList}"
-
-audit_r5_axioms
+audit_protected_axioms
   CertifiedNumerics.Minmod.leftReconstruction_eq_slope
   CertifiedNumerics.Minmod.rightReconstruction_eq_slope
   CertifiedNumerics.Minmod.interfaceStates_eq_slope
