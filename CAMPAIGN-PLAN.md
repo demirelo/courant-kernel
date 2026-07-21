@@ -17,9 +17,10 @@ commit facts remain provenance only. CN-01 is merged at
 `e23ba813f9117be4d7fbb669c29666506b21fd8d`; CN-02 is merged at
 `131da0fd8e90841cfea930a57ac3915adfef90fa` with all six R1 statement-review gates closed. CN-03
 is merged at `5fc7b972cb049e6bc16ce4c1756ef20f843a770c` with all six R2 controlled gates and release-order
-Lean checks complete. CN-04 implements the exact Operator-approved R3 v1 bundle; all six controlled
-gates and the release-order Lean checks are complete in the release candidate, unblocking CN-05.
-Every later item starts from its dependency and audit conditions.
+Lean checks complete. CN-04 is merged at `c8d356ba719e2f018082daf4134fd13952f4b671` with all six R3
+controlled gates and post-merge CI complete. CN-05 is active from that exact base; its R4 v1 bundle
+is Operator-approved and adversarially audited, so protected-oracle construction and proof
+production are authorized. Every later item starts from its dependency and audit conditions.
 
 ## Campaign policy
 
@@ -191,8 +192,8 @@ immutable statement version under `independent-review`.
 
 - Dependencies: CN-03.
 - Start condition: CN-03 complete.
-- Release status: exact v1 bundle implemented; all six controlled gates and the release-order Lean
-  checks are complete in the CN-04 release candidate.
+- Release status: merged at `c8d356ba719e2f018082daf4134fd13952f4b671`; all six controlled
+  gates, PR CI, and post-merge `main` CI are complete.
 - Predicted areas: `CertifiedNumerics/AdvectionDiffusion.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R3*.lean`, `specs/R3-advection-diffusion.md`,
   inventory/logs.
@@ -214,7 +215,10 @@ immutable statement version under `independent-review`.
 
 - Dependencies: CN-04.
 - Start condition: CN-04 complete.
-- Status: unblocked by the gate-complete CN-04 release candidate; begin after CN-04 merges.
+- Status: active from merged CN-04 base `c8d356ba719e2f018082daf4134fd13952f4b671`; exact R4 v1
+  bundle SHA-256 `bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`
+  is Operator-approved and adversarially audited; the protected oracle passed fresh cross-review
+  after one constructor-lock repair, and proof production is authorized.
 - Predicted areas: `CertifiedNumerics/Grid.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R4*.lean`, `specs/R4-harten.md`, inventory/logs.
 - Tests required: yes; nonconstant coefficient witnesses, tiny periodic grids, constant states,

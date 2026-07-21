@@ -2,6 +2,7 @@ import CertifiedNumerics.Lanyon.LinearAdvection1D
 import CertifiedNumerics.ConvexUpdate
 import CertifiedNumerics.Upwind
 import CertifiedNumerics.AdvectionDiffusion
+import CertifiedNumerics.Harten
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
@@ -86,5 +87,36 @@ audit_axioms
   CertifiedNumerics.AdvectionDiffusion.combinedUpdate_massPreserving
   CertifiedNumerics.AdvectionDiffusion.Counterexample.diffusionNumberOne_breaks_range_and_positivity
   CertifiedNumerics.AdvectionDiffusion.Counterexample.combinedNumberThree_breaks_range_and_positivity
+  CertifiedNumerics.PeriodicGrid.sum_cyclicShift
+  CertifiedNumerics.PeriodicGrid.forwardDifference_cyclicShift
+  CertifiedNumerics.PeriodicGrid.totalVariation_cyclicShift
+  CertifiedNumerics.PeriodicGrid.totalVariation_nonnegative
+  CertifiedNumerics.PeriodicGrid.totalVariation_constant
+  CertifiedNumerics.Harten.forwardDifference_incrementalUpdate
+  CertifiedNumerics.Harten.abs_forwardDifference_incrementalUpdate_le
+  CertifiedNumerics.Harten.totalVariation_incrementalUpdate_le
+  CertifiedNumerics.Harten.Certificate.tvd
+  CertifiedNumerics.Harten.upwindCoefficients_of_nonnegativeVelocity
+  CertifiedNumerics.Harten.upwindCoefficients_of_negativeVelocity
+  CertifiedNumerics.Harten.upwindCoefficients_zeroVelocity
+  CertifiedNumerics.Harten.upwindCoefficients_realize
+  CertifiedNumerics.Harten.upwindCoefficients_admissible
+  CertifiedNumerics.Harten.upwindCertificate_coefficients
+  CertifiedNumerics.Harten.upwind_tvd
+  CertifiedNumerics.Harten.combinedCoefficients_of_nonnegativeVelocity
+  CertifiedNumerics.Harten.combinedCoefficients_of_negativeVelocity
+  CertifiedNumerics.Harten.combinedCoefficients_zeroVelocity
+  CertifiedNumerics.Harten.combinedCoefficients_realize
+  CertifiedNumerics.Harten.combinedCoefficients_admissible
+  CertifiedNumerics.Harten.combinedCertificate_coefficients
+  CertifiedNumerics.Harten.combined_tvd
+  CertifiedNumerics.Harten.switchingCoefficients_branches
+  CertifiedNumerics.Harten.switchingCoefficients_is_stateDependent
+  CertifiedNumerics.Harten.switchingCoefficients_admissible
+  CertifiedNumerics.Harten.switchingCertificate_coefficients
+  CertifiedNumerics.Harten.switchingUpdate_tvd
+  CertifiedNumerics.Harten.antiDiffusiveCoefficients_not_admissible
+  CertifiedNumerics.Harten.antiDiffusiveUpdate_increases_totalVariation
+  CertifiedNumerics.Harten.antiDiffusiveUpdate_has_no_certificate
 
 end CertifiedNumerics
