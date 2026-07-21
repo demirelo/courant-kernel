@@ -14,45 +14,29 @@ jobs:
   lean:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Verify frozen contract bundles
+        run: python3 tools/check_repo_contracts.py
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
         with:
           build: true
           build-args: "--wfail"
           test: false
+      - name: Build Lean library
+        run: lake build --wfail
       - name: Elaborate acceptance modules
         run: |
-          lake env lean -E warning Tests/Bootstrap.lean
-          lake env lean -E warning Tests/R0Flux.lean
-          lake env lean -E warning Tests/R0Minmod.lean
-          lake env lean -E warning Tests/R0AxiomAudit.lean
-          lake env lean -E warning Tests/R1Grid.lean
-          lake env lean -E warning Tests/R1Convex.lean
-          lake env lean -E warning Tests/R1OperatorContracts.lean
-          lake env lean -E warning Tests/R1AxiomAudit.lean
-          lake env lean -E warning Tests/R2Upwind.lean
-          lake env lean -E warning Tests/R2Stability.lean
-          lake env lean -E warning Tests/R2FluxBridge.lean
-          lake env lean -E warning Tests/R2Counterexamples.lean
-          lake env lean -E warning Tests/R2AxiomAudit.lean
-          lake env lean -E warning Tests/R3Signatures.lean
-          lake env lean -E warning Tests/R3Diffusion.lean
-          lake env lean -E warning Tests/R3Combined.lean
-          lake env lean -E warning Tests/R3Stability.lean
-          lake env lean -E warning Tests/R3Counterexamples.lean
-          lake env lean -E warning Tests/R3AxiomAudit.lean
-          lake env lean -E warning Tests/R4Signatures.lean
-          lake env lean -E warning Tests/R4Core.lean
-          lake env lean -E warning Tests/R4Instantiations.lean
-          lake env lean -E warning Tests/R4StateDependent.lean
-          lake env lean -E warning Tests/R4AxiomAudit.lean
-          lake env lean -E warning Tests/R5Signatures.lean
-          lake env lean -E warning Tests/R5Scheme.lean
-          lake env lean -E warning Tests/R5Limiter.lean
-          lake env lean -E warning Tests/R5Certificate.lean
-          lake env lean -E warning Tests/R5Boundary.lean
-          lake env lean -E warning Tests/R5AxiomAudit.lean
+          test_count=0
+          while IFS= read -r -d '' test_file; do
+            test_count=$((test_count + 1))
+            lake env lean -E warning "$test_file"
+          done < <(find Tests -type f -name '*.lean' -print0 | sort -z)
+          if [[ "$test_count" -eq 0 ]]; then
+            echo 'No Lean acceptance modules found under Tests/' >&2
+            exit 1
+          fi
       - name: Check numerical reproductions
         run: |
+          python3 -m unittest -v tools/test_check_repo_contracts.py
           python3 experiments/reproduce.py --check
           python3 -m unittest -v experiments/test_reproductions.py
