@@ -23,28 +23,33 @@ def totalVariation {G : PeriodicGrid} (u : State G) : ℝ :=
 theorem sum_cyclicShift
     {G : PeriodicGrid} (f : Cell G → ℝ) (offset : Cell G) :
     (∑ j, f (j + offset)) = ∑ j, f j := by
-  sorry
+  let shift : Cell G ≃ Cell G := Equiv.addRight offset
+  change (∑ j, f (shift j)) = ∑ j, f j
+  exact shift.sum_comp f
 
 theorem forwardDifference_cyclicShift
     {G : PeriodicGrid} (offset : Cell G) (u : State G) (j : Cell G) :
     forwardDifference (cyclicShift offset u) j =
       forwardDifference u (j + offset) := by
-  sorry
+  simp only [forwardDifference, cyclicShift]
+  congr 2
+  simp [add_assoc, add_comm]
 
 theorem totalVariation_cyclicShift
     {G : PeriodicGrid} (offset : Cell G) (u : State G) :
     totalVariation (cyclicShift offset u) = totalVariation u := by
-  sorry
+  simp only [totalVariation, forwardDifference_cyclicShift]
+  exact sum_cyclicShift (fun j => |forwardDifference u j|) offset
 
 theorem totalVariation_nonnegative
     {G : PeriodicGrid} (u : State G) :
     0 ≤ totalVariation u := by
-  sorry
+  exact Finset.sum_nonneg fun _ _ => abs_nonneg _
 
 theorem totalVariation_constant
     {G : PeriodicGrid} (c : ℝ) :
     totalVariation (fun _ : Cell G => c) = 0 := by
-  sorry
+  simp [totalVariation, forwardDifference]
 
 end PeriodicGrid
 
@@ -94,7 +99,8 @@ theorem forwardDifference_incrementalUpdate
       q.C u (j + 1) * PeriodicGrid.forwardDifference u (j + 1) +
         (1 - q.C u j - q.D u j) * PeriodicGrid.forwardDifference u j +
         q.D u (j - 1) * PeriodicGrid.forwardDifference u (j - 1) := by
-  sorry
+  simp only [PeriodicGrid.forwardDifference, Coefficients.incrementalUpdate]
+  ring_nf
 
 theorem abs_forwardDifference_incrementalUpdate_le
     {G : PeriodicGrid} (q : Coefficients G) (hq : Admissible q)
@@ -103,19 +109,69 @@ theorem abs_forwardDifference_incrementalUpdate_le
       q.C u (j + 1) * |PeriodicGrid.forwardDifference u (j + 1)| +
         (1 - q.C u j - q.D u j) * |PeriodicGrid.forwardDifference u j| +
         q.D u (j - 1) * |PeriodicGrid.forwardDifference u (j - 1)| := by
-  sorry
+  rw [forwardDifference_incrementalUpdate]
+  have hC : 0 ≤ q.C u (j + 1) := hq.C_nonnegative u (j + 1)
+  have hD : 0 ≤ q.D u (j - 1) := hq.D_nonnegative u (j - 1)
+  have hcenter : 0 ≤ 1 - q.C u j - q.D u j := by
+    linarith [hq.sum_le_one u j]
+  calc
+    |q.C u (j + 1) * PeriodicGrid.forwardDifference u (j + 1) +
+          (1 - q.C u j - q.D u j) * PeriodicGrid.forwardDifference u j +
+          q.D u (j - 1) * PeriodicGrid.forwardDifference u (j - 1)| ≤
+        |q.C u (j + 1) * PeriodicGrid.forwardDifference u (j + 1)| +
+          |(1 - q.C u j - q.D u j) * PeriodicGrid.forwardDifference u j| +
+          |q.D u (j - 1) * PeriodicGrid.forwardDifference u (j - 1)| :=
+      abs_add_three _ _ _
+    _ = q.C u (j + 1) * |PeriodicGrid.forwardDifference u (j + 1)| +
+          (1 - q.C u j - q.D u j) * |PeriodicGrid.forwardDifference u j| +
+          q.D u (j - 1) * |PeriodicGrid.forwardDifference u (j - 1)| := by
+      simp only [abs_mul, abs_of_nonneg hC, abs_of_nonneg hcenter, abs_of_nonneg hD]
 
 theorem totalVariation_incrementalUpdate_le
     {G : PeriodicGrid} (q : Coefficients G) (hq : Admissible q)
     (u : PeriodicGrid.State G) :
     PeriodicGrid.totalVariation (q.incrementalUpdate u) ≤
       PeriodicGrid.totalVariation u := by
-  sorry
+  simp only [PeriodicGrid.totalVariation]
+  calc
+    ∑ j, |PeriodicGrid.forwardDifference (q.incrementalUpdate u) j| ≤
+        ∑ j,
+          (q.C u (j + 1) * |PeriodicGrid.forwardDifference u (j + 1)| +
+            (1 - q.C u j - q.D u j) * |PeriodicGrid.forwardDifference u j| +
+            q.D u (j - 1) * |PeriodicGrid.forwardDifference u (j - 1)|) := by
+      exact Finset.sum_le_sum fun j _ =>
+        abs_forwardDifference_incrementalUpdate_le q hq u j
+    _ = (∑ j, q.C u j * |PeriodicGrid.forwardDifference u j|) +
+          (∑ j, (1 - q.C u j - q.D u j) * |PeriodicGrid.forwardDifference u j|) +
+          (∑ j, q.D u j * |PeriodicGrid.forwardDifference u j|) := by
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+      have hC := PeriodicGrid.sum_cyclicShift
+        (fun j => q.C u j * |PeriodicGrid.forwardDifference u j|) (1 : PeriodicGrid.Cell G)
+      have hD :
+          (∑ j, q.D u (j - 1) * |PeriodicGrid.forwardDifference u (j - 1)|) =
+            ∑ j, q.D u j * |PeriodicGrid.forwardDifference u j| := by
+        simpa [sub_eq_add_neg] using PeriodicGrid.sum_cyclicShift
+          (fun j => q.D u j * |PeriodicGrid.forwardDifference u j|)
+          (-1 : PeriodicGrid.Cell G)
+      rw [hC, hD]
+    _ = ∑ j, |PeriodicGrid.forwardDifference u j| := by
+      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
 
 theorem Certificate.tvd
     {G : PeriodicGrid} {U : GridOperator G} (cert : Certificate U) :
     TVD U := by
-  sorry
+  intro u
+  calc
+    PeriodicGrid.totalVariation (U u) =
+        PeriodicGrid.totalVariation (cert.coefficients.incrementalUpdate u) := by
+      congr 1
+      funext j
+      exact cert.realizes u j
+    _ ≤ PeriodicGrid.totalVariation u :=
+      totalVariation_incrementalUpdate_le cert.coefficients cert.admissible u
 
 /-- Signed-upwind coefficients in the common state-dependent interface. -/
 def upwindCoefficients {G : PeriodicGrid}
@@ -129,7 +185,8 @@ theorem upwindCoefficients_of_nonnegativeVelocity
       (upwindCoefficients (G := G) a dt dx).C u j = 0 ∧
         (upwindCoefficients (G := G) a dt dx).D u j =
           SignedUpwind.courant a dt dx := by
-  sorry
+  intro u j
+  simp [upwindCoefficients, ha]
 
 theorem upwindCoefficients_of_negativeVelocity
     {G : PeriodicGrid} (a dt dx : ℝ) (ha : a < 0) :
@@ -137,45 +194,67 @@ theorem upwindCoefficients_of_negativeVelocity
       (upwindCoefficients (G := G) a dt dx).C u j =
           SignedUpwind.courant a dt dx ∧
         (upwindCoefficients (G := G) a dt dx).D u j = 0 := by
-  sorry
+  intro u j
+  simp [upwindCoefficients, not_le.mpr ha]
 
 theorem upwindCoefficients_zeroVelocity
     {G : PeriodicGrid} (dt dx : ℝ) :
     ∀ u j,
       (upwindCoefficients (G := G) 0 dt dx).C u j = 0 ∧
         (upwindCoefficients (G := G) 0 dt dx).D u j = 0 := by
-  sorry
+  intro u j
+  simp [upwindCoefficients, SignedUpwind.courant]
 
 theorem upwindCoefficients_realize
     {G : PeriodicGrid} (a dt dx : ℝ)
     (hstep : SignedUpwind.StepAdmissible dt dx) :
     Realizes (SignedUpwind.update (G := G) a dt dx)
       (upwindCoefficients a dt dx) := by
-  sorry
+  intro u j
+  by_cases ha : 0 ≤ a
+  · rw [SignedUpwind.update_of_nonnegativeVelocity a dt dx ha hstep u j]
+    simp [upwindCoefficients, Coefficients.incrementalUpdate,
+      PeriodicGrid.forwardDifference, ha]
+    ring
+  · have ha' : a < 0 := lt_of_not_ge ha
+    rw [SignedUpwind.update_of_negativeVelocity a dt dx ha' hstep u j]
+    simp [upwindCoefficients, Coefficients.incrementalUpdate,
+      PeriodicGrid.forwardDifference, ha]
+    ring
 
 theorem upwindCoefficients_admissible
     {G : PeriodicGrid} (a dt dx : ℝ)
     (hCFL : SignedUpwind.CFL a dt dx) :
     Admissible (upwindCoefficients (G := G) a dt dx) := by
-  sorry
+  have hcourant : 0 ≤ SignedUpwind.courant a dt dx :=
+    SignedUpwind.courant_nonnegative a dt dx hCFL.1
+  constructor
+  · intro u j
+    by_cases ha : 0 ≤ a <;> simp [upwindCoefficients, ha, hcourant]
+  · intro u j
+    by_cases ha : 0 ≤ a <;> simp [upwindCoefficients, ha, hcourant]
+  · intro u j
+    by_cases ha : 0 ≤ a <;> simp [upwindCoefficients, ha, hCFL.2]
 
 def upwindCertificate {G : PeriodicGrid}
     (a dt dx : ℝ) (hCFL : SignedUpwind.CFL a dt dx) :
-    Certificate (SignedUpwind.update (G := G) a dt dx) := by
-  sorry
+    Certificate (SignedUpwind.update (G := G) a dt dx) where
+  coefficients := upwindCoefficients a dt dx
+  realizes := upwindCoefficients_realize a dt dx hCFL.1
+  admissible := upwindCoefficients_admissible a dt dx hCFL
 
 theorem upwindCertificate_coefficients
     {G : PeriodicGrid} (a dt dx : ℝ)
     (hCFL : SignedUpwind.CFL a dt dx) :
     (upwindCertificate (G := G) a dt dx hCFL).coefficients =
       upwindCoefficients a dt dx := by
-  sorry
+  rfl
 
 theorem upwind_tvd
     {G : PeriodicGrid} (a dt dx : ℝ)
     (hCFL : SignedUpwind.CFL a dt dx) :
     TVD (SignedUpwind.update (G := G) a dt dx) := by
-  sorry
+  exact (upwindCertificate (G := G) a dt dx hCFL).tvd
 
 /-- Combined advection-diffusion coefficients in the same state-dependent interface. -/
 def combinedCoefficients {G : PeriodicGrid}
@@ -195,7 +274,8 @@ theorem combinedCoefficients_of_nonnegativeVelocity
           AdvectionDiffusion.diffusionNumber D dt dx ∧
         (combinedCoefficients (G := G) a D dt dx).D u j =
           SignedUpwind.courant a dt dx + AdvectionDiffusion.diffusionNumber D dt dx := by
-  sorry
+  intro u j
+  simp [combinedCoefficients, ha]
 
 theorem combinedCoefficients_of_negativeVelocity
     {G : PeriodicGrid} (a D dt dx : ℝ) (ha : a < 0) :
@@ -204,7 +284,8 @@ theorem combinedCoefficients_of_negativeVelocity
           SignedUpwind.courant a dt dx + AdvectionDiffusion.diffusionNumber D dt dx ∧
         (combinedCoefficients (G := G) a D dt dx).D u j =
           AdvectionDiffusion.diffusionNumber D dt dx := by
-  sorry
+  intro u j
+  simp [combinedCoefficients, not_le.mpr ha]
 
 theorem combinedCoefficients_zeroVelocity
     {G : PeriodicGrid} (D dt dx : ℝ) :
@@ -213,39 +294,71 @@ theorem combinedCoefficients_zeroVelocity
           AdvectionDiffusion.diffusionNumber D dt dx ∧
         (combinedCoefficients (G := G) 0 D dt dx).D u j =
           AdvectionDiffusion.diffusionNumber D dt dx := by
-  sorry
+  intro u j
+  simp [combinedCoefficients, SignedUpwind.courant]
 
 theorem combinedCoefficients_realize
     {G : PeriodicGrid} (a D dt dx : ℝ)
     (hstep : SignedUpwind.StepAdmissible dt dx) :
     Realizes (AdvectionDiffusion.combinedUpdate (G := G) a D dt dx)
       (combinedCoefficients a D dt dx) := by
-  sorry
+  intro u j
+  by_cases ha : 0 ≤ a
+  · rw [AdvectionDiffusion.combinedUpdate_of_nonnegativeVelocity
+      a D dt dx ha hstep u j]
+    simp [combinedCoefficients, Coefficients.incrementalUpdate,
+      PeriodicGrid.forwardDifference, ha]
+    ring
+  · have ha' : a < 0 := lt_of_not_ge ha
+    rw [AdvectionDiffusion.combinedUpdate_of_negativeVelocity
+      a D dt dx ha' hstep u j]
+    simp [combinedCoefficients, Coefficients.incrementalUpdate,
+      PeriodicGrid.forwardDifference, ha]
+    ring
 
 theorem combinedCoefficients_admissible
     {G : PeriodicGrid} (a D dt dx : ℝ)
     (hCFL : AdvectionDiffusion.CombinedCFL a D dt dx) :
     Admissible (combinedCoefficients (G := G) a D dt dx) := by
-  sorry
+  have hcourant : 0 ≤ SignedUpwind.courant a dt dx :=
+    SignedUpwind.courant_nonnegative a dt dx hCFL.1
+  have hdiffusion : 0 ≤ AdvectionDiffusion.diffusionNumber D dt dx := hCFL.2.1
+  constructor
+  · intro u j
+    by_cases ha : 0 ≤ a
+    · simpa [combinedCoefficients, ha] using hdiffusion
+    · simp only [combinedCoefficients, ha, if_false]
+      exact add_nonneg hcourant hdiffusion
+  · intro u j
+    by_cases ha : 0 ≤ a
+    · simp only [combinedCoefficients, ha, if_true]
+      exact add_nonneg hcourant hdiffusion
+    · simpa [combinedCoefficients, ha] using hdiffusion
+  · intro u j
+    by_cases ha : 0 ≤ a <;>
+      simp only [combinedCoefficients, ha, if_true, if_false]
+    all_goals linarith [hCFL.2.2]
 
 def combinedCertificate {G : PeriodicGrid}
     (a D dt dx : ℝ)
     (hCFL : AdvectionDiffusion.CombinedCFL a D dt dx) :
-    Certificate (AdvectionDiffusion.combinedUpdate (G := G) a D dt dx) := by
-  sorry
+    Certificate (AdvectionDiffusion.combinedUpdate (G := G) a D dt dx) where
+  coefficients := combinedCoefficients a D dt dx
+  realizes := combinedCoefficients_realize a D dt dx hCFL.1
+  admissible := combinedCoefficients_admissible a D dt dx hCFL
 
 theorem combinedCertificate_coefficients
     {G : PeriodicGrid} (a D dt dx : ℝ)
     (hCFL : AdvectionDiffusion.CombinedCFL a D dt dx) :
     (combinedCertificate (G := G) a D dt dx hCFL).coefficients =
       combinedCoefficients a D dt dx := by
-  sorry
+  rfl
 
 theorem combined_tvd
     {G : PeriodicGrid} (a D dt dx : ℝ)
     (hCFL : AdvectionDiffusion.CombinedCFL a D dt dx) :
     TVD (AdvectionDiffusion.combinedUpdate (G := G) a D dt dx) := by
-  sorry
+  exact (combinedCertificate (G := G) a D dt dx hCFL).tvd
 
 /-- A genuinely state-dependent admissible endpoint witness. -/
 def switchingCoefficients (G : PeriodicGrid) : Coefficients G where
@@ -260,32 +373,46 @@ theorem switchingCoefficients_branches
     (u j < 0 →
       (switchingCoefficients G).C u j = 0 ∧
         (switchingCoefficients G).D u j = 1) := by
-  sorry
+  constructor
+  · intro h
+    simp [switchingCoefficients, h]
+  · intro h
+    simp [switchingCoefficients, not_le.mpr h]
 
 theorem switchingCoefficients_is_stateDependent :
     let G := AdvectionDiffusion.Counterexample.grid
     (switchingCoefficients G).C (fun _ => (1 : ℝ)) 0 = 1 ∧
       (switchingCoefficients G).C (fun _ => (-1 : ℝ)) 0 = 0 := by
-  sorry
+  norm_num [switchingCoefficients]
 
 theorem switchingCoefficients_admissible
     (G : PeriodicGrid) :
     Admissible (switchingCoefficients G) := by
-  sorry
+  constructor
+  · intro u j
+    by_cases h : 0 ≤ u j <;> simp [switchingCoefficients, h]
+  · intro u j
+    by_cases h : 0 ≤ u j <;> simp [switchingCoefficients, h]
+  · intro u j
+    by_cases h : 0 ≤ u j <;> simp [switchingCoefficients, h]
 
 def switchingCertificate (G : PeriodicGrid) :
-    Certificate (switchingCoefficients G).incrementalUpdate := by
-  sorry
+    Certificate (switchingCoefficients G).incrementalUpdate where
+  coefficients := switchingCoefficients G
+  realizes := by
+    intro u j
+    rfl
+  admissible := switchingCoefficients_admissible G
 
 theorem switchingCertificate_coefficients
     (G : PeriodicGrid) :
     (switchingCertificate G).coefficients = switchingCoefficients G := by
-  sorry
+  rfl
 
 theorem switchingUpdate_tvd
     (G : PeriodicGrid) :
     TVD (switchingCoefficients G).incrementalUpdate := by
-  sorry
+  exact (switchingCertificate G).tvd
 
 /-- An anti-diffusive coefficient witness used only as a negative control. -/
 def antiDiffusiveCoefficients (G : PeriodicGrid) : Coefficients G where
@@ -295,7 +422,9 @@ def antiDiffusiveCoefficients (G : PeriodicGrid) : Coefficients G where
 theorem antiDiffusiveCoefficients_not_admissible
     (G : PeriodicGrid) :
     ¬ Admissible (antiDiffusiveCoefficients G) := by
-  sorry
+  intro h
+  have hC := h.C_nonnegative (fun _ => (0 : ℝ)) (0 : PeriodicGrid.Cell G)
+  norm_num [antiDiffusiveCoefficients] at hC
 
 theorem antiDiffusiveUpdate_increases_totalVariation :
     let G := AdvectionDiffusion.Counterexample.grid
@@ -303,12 +432,56 @@ theorem antiDiffusiveUpdate_increases_totalVariation :
     PeriodicGrid.totalVariation
         ((antiDiffusiveCoefficients G).incrementalUpdate u) = 6 ∧
       PeriodicGrid.totalVariation u = 2 := by
-  sorry
+  let G := AdvectionDiffusion.Counterexample.grid
+  let u := AdvectionDiffusion.Counterexample.state10
+  let v : PeriodicGrid.State G := (antiDiffusiveCoefficients G).incrementalUpdate u
+  have hu0 : u (0 : PeriodicGrid.Cell G) = 1 := by
+    rfl
+  have hu1 : u (1 : PeriodicGrid.Cell G) = 0 := by
+    simp [u, G, AdvectionDiffusion.Counterexample.state10,
+      show (1 : PeriodicGrid.Cell G) ≠ 0 by decide]
+  have hu2 : u (2 : PeriodicGrid.Cell G) = 1 := by
+    simpa [show (2 : PeriodicGrid.Cell G) = 0 by decide] using hu0
+  have hv0 : v (0 : PeriodicGrid.Cell G) = 2 := by
+    norm_num [v, Coefficients.incrementalUpdate, antiDiffusiveCoefficients,
+      PeriodicGrid.forwardDifference, hu0, hu1]
+  have hv1 : v (1 : PeriodicGrid.Cell G) = -1 := by
+    norm_num [v, Coefficients.incrementalUpdate, antiDiffusiveCoefficients,
+      PeriodicGrid.forwardDifference, hu0, hu1, hu2]
+  have hu01 : u ((0 : PeriodicGrid.Cell G) + 1) = 0 := by
+    simpa using hu1
+  have hu11 : u ((1 : PeriodicGrid.Cell G) + 1) = 1 := by
+    simpa [show (1 : PeriodicGrid.Cell G) + 1 = 0 by decide] using hu0
+  have hv01 : v ((0 : PeriodicGrid.Cell G) + 1) = -1 := by
+    simpa using hv1
+  have hv11 : v ((1 : PeriodicGrid.Cell G) + 1) = 2 := by
+    simpa [show (1 : PeriodicGrid.Cell G) + 1 = 0 by decide] using hv0
+  have huniv : (Finset.univ : Finset (PeriodicGrid.Cell G)) = {0, 1} := by
+    decide
+  constructor
+  · change PeriodicGrid.totalVariation v = 6
+    unfold PeriodicGrid.totalVariation
+    rw [huniv, Finset.sum_pair (show (0 : PeriodicGrid.Cell G) ≠ 1 by decide)]
+    simp only [PeriodicGrid.forwardDifference]
+    rw [hv0, hv1, hv01, hv11]
+    norm_num
+  · unfold PeriodicGrid.totalVariation
+    change (∑ i, |PeriodicGrid.forwardDifference u i|) = 2
+    rw [huniv, Finset.sum_pair (show (0 : PeriodicGrid.Cell G) ≠ 1 by decide)]
+    simp only [PeriodicGrid.forwardDifference]
+    rw [hu0, hu1, hu01, hu11]
+    norm_num
 
 theorem antiDiffusiveUpdate_has_no_certificate :
     let G := AdvectionDiffusion.Counterexample.grid
     ¬ Nonempty (Certificate (antiDiffusiveCoefficients G).incrementalUpdate) := by
-  sorry
+  dsimp only
+  intro h
+  rcases h with ⟨cert⟩
+  have hTVD := cert.tvd AdvectionDiffusion.Counterexample.state10
+  have hvalues := antiDiffusiveUpdate_increases_totalVariation
+  rw [hvalues.1, hvalues.2] at hTVD
+  norm_num at hTVD
 
 end Harten
 
