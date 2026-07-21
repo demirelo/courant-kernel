@@ -17,7 +17,9 @@ private def allowedAxioms : Array Name :=
 private def unexpectedAxioms (axioms : Array Name) : Array Name :=
   axioms.filter fun ax => !allowedAxioms.contains ax
 
-elab "audit_axioms " names:ident* : command => do
+elab "audit_axioms " expected:num " : " names:ident* : command => do
+  if names.size != expected.getNat then
+    throwError "axiom-audit manifest count mismatch: expected {expected.getNat}, found {names.size}"
   for name in names do
     let declaration ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo name
     let axioms ← liftCoreM <| Lean.collectAxioms declaration
@@ -27,7 +29,7 @@ elab "audit_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms
+audit_axioms 128 :
   CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
   CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
   CertifiedNumerics.GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant
