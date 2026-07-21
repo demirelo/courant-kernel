@@ -11,6 +11,7 @@ from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
 import re
+import subprocess
 from typing import Iterable
 
 
@@ -52,7 +53,7 @@ ORIGINS = {"informal-spec", "formal-statement-generation", "unknown"}
 SEVERITIES = {"low", "medium", "high", "critical"}
 SEVERITY_ORDER = {name: index for index, name in enumerate(("low", "medium", "high", "critical"))}
 STATUSES = {"not-started", "in-progress", "complete", "narrowed", "deferred", "published-open-obligation"}
-RUNGS = {"R0", "R1", "R2", "R3", "R4", "R5"}
+RUNGS = {"CN-00", "R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7"}
 RECORDING_MODES = {"contemporaneous", "retrospective"}
 ROLES = {"Operator", "Builder", "Reviewer", "Automation"}
 STAGES = {"statement-signoff", "proof-search-checkpoint", "post-proof-audit"}
@@ -72,6 +73,15 @@ PROCESS_KIND_TO_GATE = {
     "standalone-instrumentation": "instrumentation-gate",
     "other-non-review": "other-process-gate",
 }
+PRIMARY_STABLE_FIELDS = (
+    "event_type", "rung", "artifact", "theorem", "statement_id", "statement_version",
+    "informal_spec_version", "audit_gate", "timestamp_utc", "proof_search_batch_id",
+    "proof_search_batch_owner",
+)
+PROCESS_STABLE_FIELDS = (
+    "event_type", "process_event_kind", "artifact", "repository_revision", "toolchain_version",
+    "model_id", "model_session_id", "audit_gate", "timestamp_utc",
+)
 
 
 def load_csv(path: Path, expected_headers: list[str]) -> list[dict[str, str]]:
@@ -103,28 +113,73 @@ def require_nonblank(row: dict[str, str], fields: Iterable[str]) -> None:
             raise ValueError(f"{event}: blank required field {field}")
 
 
-def active_tips(rows: list[dict[str, str]], logical_field: str) -> list[dict[str, str]]:
+def resolve_git_object(revision: str) -> str | None:
+    if not re.fullmatch(r"[0-9a-f]{7,40}", revision):
+        return None
+    result = subprocess.run(
+        ["git", "rev-parse", "--verify", f"{revision}^{{object}}"],
+        cwd=REPOSITORY,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    resolved = result.stdout.strip()
+    if result.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", resolved):
+        return None
+    return resolved
+
+
+def is_canonical_git_expansion(predecessor: dict[str, str], correction: dict[str, str]) -> bool:
+    old = predecessor["repository_revision"]
+    new = correction["repository_revision"]
+    return (
+        7 <= len(old) < 40
+        and len(new) == 40
+        and "canonical" in correction["notes"].lower()
+        and resolve_git_object(old) == resolve_git_object(new) == new
+    )
+
+
+def active_tips(
+    rows: list[dict[str, str]],
+    logical_field: str,
+    stable_fields: Iterable[str] = (),
+    allow_git_expansion: bool = False,
+) -> list[dict[str, str]]:
     by_event: dict[str, dict[str, str]] = {}
     successor: dict[str, str] = {}
     groups: dict[str, list[dict[str, str]]] = {}
-    for row in rows:
+    for order, row in enumerate(rows):
         event = row["event_id"]
         logical = row[logical_field]
         if not event or not logical or event in by_event:
             raise ValueError(f"duplicate/blank event identity at line {row['_line']}")
+        predecessor_id = row["supersedes_event_id"]
+        if predecessor_id:
+            if predecessor_id not in by_event:
+                raise ValueError(f"{event}: missing or non-earlier predecessor {predecessor_id}")
+            predecessor = by_event[predecessor_id]
+            if predecessor[logical_field] != logical:
+                raise ValueError(f"{event}: correction crosses logical identities")
+            if predecessor_id in successor:
+                raise ValueError(f"{predecessor_id}: correction chain forks or supersedes a stale tip")
+            for field in stable_fields:
+                if predecessor[field] == row[field]:
+                    continue
+                if (
+                    allow_git_expansion
+                    and field == "repository_revision"
+                    and is_canonical_git_expansion(predecessor, row)
+                ):
+                    continue
+                raise ValueError(f"{event}: stable correction identity drift in {field}")
+            if predecessor.get("amendment") not in (None, "none"):
+                if row.get("amendment") != predecessor["amendment"]:
+                    raise ValueError(f"{event}: version-creating amendment is not retained")
+            successor[predecessor_id] = event
         by_event[event] = row
+        row["_order"] = str(order)
         groups.setdefault(logical, []).append(row)
-    for row in rows:
-        predecessor = row["supersedes_event_id"]
-        if not predecessor:
-            continue
-        if predecessor not in by_event:
-            raise ValueError(f"{row['event_id']}: missing predecessor {predecessor}")
-        if by_event[predecessor][logical_field] != row[logical_field]:
-            raise ValueError(f"{row['event_id']}: correction crosses logical identities")
-        if predecessor in successor:
-            raise ValueError(f"{predecessor}: correction chain forks")
-        successor[predecessor] = row["event_id"]
 
     tips = []
     for logical, members in groups.items():
@@ -141,6 +196,7 @@ def active_tips(rows: list[dict[str, str]], logical_field: str) -> list[dict[str
             cursor = by_event[cursor["supersedes_event_id"]]
         if cursor["event_id"] != roots[0]["event_id"] or len(seen) + 1 != len(members):
             raise ValueError(f"{logical}: disconnected correction chain")
+        local_tips[0]["_root_order"] = roots[0]["_order"]
         tips.append(local_tips[0])
     return sorted(tips, key=lambda row: row["event_id"].encode("ascii"))
 
@@ -195,10 +251,11 @@ def joined_labels(labels: Iterable[str]) -> str:
 
 
 def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], dict[str, dict[str, str]]]:
-    active = active_tips(rows, "logical_review_id")
+    active = active_tips(rows, "logical_review_id", PRIMARY_STABLE_FIELDS)
+    active_ids = {row["event_id"] for row in active}
     defects: dict[str, dict[str, str]] = {}
     batches: Counter[str] = Counter()
-    for row in active:
+    for row in rows:
         event = row["event_id"]
         require_nonblank(row, (
             "rung", "artifact", "theorem", "statement_id", "statement_version",
@@ -257,16 +314,17 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
             maximum = max(severity_map.values(), key=lambda item: SEVERITY_ORDER[item])
             if row["severity"] != maximum or row["detection_timing"] not in {"pre-proof", "post-proof", "unknown"}:
                 raise ValueError(f"{event}: invalid severity/timing")
-            for defect_id in ids:
-                if defect_id in defects:
-                    raise ValueError(f"{event}: active defect ID reused: {defect_id}")
-                defects[defect_id] = {
-                    "class": class_map[defect_id],
-                    "origin": origin_map[defect_id],
-                    "severity": severity_map[defect_id],
-                    "gate": row["audit_gate"],
-                    "timing": row["detection_timing"],
-                }
+            if event in active_ids:
+                for defect_id in ids:
+                    if defect_id in defects:
+                        raise ValueError(f"{event}: active defect ID reused: {defect_id}")
+                    defects[defect_id] = {
+                        "class": class_map[defect_id],
+                        "origin": origin_map[defect_id],
+                        "severity": severity_map[defect_id],
+                        "gate": row["audit_gate"],
+                        "timing": row["detection_timing"],
+                    }
 
         batch = row["proof_search_batch_id"]
         owner = row["proof_search_batch_owner"]
@@ -274,9 +332,10 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
             if owner != "not-applicable" or row["proof_search_attempts"] != "0" or row["proof_search_seconds"] != "0":
                 raise ValueError(f"{event}: invalid no-batch encoding")
         else:
-            if owner != "true":
-                raise ValueError(f"{event}: batch row is not designated owner")
-            batches[batch] += 1
+            if not batch or not ID_PATTERN.fullmatch(batch) or owner != "true":
+                raise ValueError(f"{event}: invalid or blank proof-search batch owner encoding")
+            if event in active_ids:
+                batches[batch] += 1
             parse_nonnegative_int(row["proof_search_attempts"], "proof_search_attempts", event, blank_ok=True)
             parse_nonnegative_decimal(row["proof_search_seconds"], "proof_search_seconds", event)
         for field in ("human_audit_seconds", "non_proof_model_runtime_seconds", "instrumentation_overhead_seconds"):
@@ -284,10 +343,8 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
     duplicate_batches = [batch for batch, count in batches.items() if count != 1]
     if duplicate_batches:
         raise ValueError("proof-search batches do not have exactly one active owner: " + ", ".join(duplicate_batches))
-    available_versions = {
-        (row["statement_id"], int(row["statement_version"])) for row in active
-    }
-    created_versions = set()
+    available_versions = {(row["statement_id"], int(row["statement_version"])) for row in active}
+    creators: dict[tuple[str, int], list[dict[str, str]]] = {}
     for row in active:
         event = row["event_id"]
         version = int(row["statement_version"])
@@ -299,18 +356,48 @@ def validate_primary(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], 
             raise ValueError(f"{event}: invalid version-creating amendment")
         if (row["statement_id"], version + 1) not in available_versions:
             raise ValueError(f"{event}: amendment has no active next-version review")
-        created_versions.add((row["statement_id"], version + 1))
-    unexplained_versions = {
-        pair for pair in available_versions if pair[1] > 1 and pair not in created_versions
-    }
-    if unexplained_versions:
-        raise ValueError(f"statement versions lack an active creating amendment: {sorted(unexplained_versions)}")
+        creators.setdefault((row["statement_id"], version + 1), []).append(row)
+
+    for statement_id in sorted({row["statement_id"] for row in active}):
+        history = [row for row in active if row["statement_id"] == statement_id]
+        first = min(history, key=lambda row: int(row["_root_order"]))
+        if first["statement_version"] != "1":
+            raise ValueError(f"{statement_id}: first logical review is not statement_version 1")
+        versions = {int(row["statement_version"]) for row in history}
+        if versions != set(range(1, max(versions) + 1)):
+            raise ValueError(f"{statement_id}: statement versions are not contiguous from 1")
+        for row in history:
+            version = int(row["statement_version"])
+            if version == 1:
+                continue
+            valid_creators = [
+                creator for creator in creators.get((statement_id, version), [])
+                if int(creator["_root_order"]) < int(row["_root_order"])
+                and creator["timestamp_utc"] < row["timestamp_utc"]
+            ]
+            if not valid_creators:
+                raise ValueError(f"{row['event_id']}: review precedes its creating amendment")
+        for (created_statement, created_version), version_creators in creators.items():
+            if created_statement != statement_id:
+                continue
+            cutoff = min(int(row["_root_order"]) for row in version_creators)
+            stale = [
+                row for row in history
+                if int(row["statement_version"]) == created_version - 1
+                and int(row["_root_order"]) > cutoff
+            ]
+            if stale:
+                raise ValueError(
+                    f"{stale[0]['event_id']}: new review of superseded statement version"
+                )
     return active, defects
 
 
 def validate_process(rows: list[dict[str, str]]) -> list[dict[str, str]]:
-    active = active_tips(rows, "logical_process_event_id")
-    for row in active:
+    active = active_tips(
+        rows, "logical_process_event_id", PROCESS_STABLE_FIELDS, allow_git_expansion=True
+    )
+    for row in rows:
         event = row["event_id"]
         kind = row["process_event_kind"]
         require_nonblank(row, (

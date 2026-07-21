@@ -38,26 +38,39 @@ their two frozen CSV logs.
   closure at `ffd91869785bdd2b64aa9457be0333515d547353` passed. This is Builder evidence only, not the
   independent release review.
 
+## Independent review history
+
+- The first fresh Sol xhigh release review at `2c657579ceb7a95c2e8a66bc8e44a63330ca566a`
+  found that the telemetry analyzer did not yet enforce stable correction tuples, all-row
+  validation, amendment ordering/closure, or blank batch rejection; it also found the incomplete
+  rung domain and stale CN-06 campaign status. The failed review is retained only as process
+  evidence and grants no release credit.
+- The repair validates all rows before selecting active tips, enforces both frozen stable tuples
+  with only the verified Git-object canonicalization exception, closes the amendment and batch
+  rules, admits exactly `CN-00` and `R0`--`R7`, and adds focused negative tests. Fresh independent
+  retry approval remains required.
+
 ## Frozen evidence hashes
 
 | Artifact | SHA-256 |
 |---|---|
 | `specs/CN07-RELEASE-SCOPE-v1.md` | `410f7983d6eff58c2913ab3aaaf7e943ad3ccf6502f5156889cd7af4a62e9b90` |
 | `experiments/reproduce.py` | `3880b6c348c0cad81f8f9c86ce4e32500e039b64c86d0f73832d339e4bdea3a9` |
-| `experiments/analyze_telemetry.py` | `ab052d2599ef52f79bbe1c59c0b4718e36319777eaee1d53d4e7047cc75cfe93` |
-| `experiments/test_reproductions.py` | `452f2613a8a0178268a7fa1289adb0fafb805b6cdf6335e694ca80a8990c5f9f` |
+| `experiments/analyze_telemetry.py` | `63438f86ea8e2a96ed325cbe43dfec067396cda0ef006d1c312068139c133125` |
+| `experiments/test_reproductions.py` | `fc23b4493e81653fafd1291c008a81408a596640a328c8a8b74d1aae3ffd7342` |
 | `experiments/results/summary.csv` | `3a81bd77a5d6f31e0a56b6f3630b7803136677c3f3ba32f48a4a457af83505d5` |
 | `experiments/results/summary.json` | `db95aacfbe4df970fb8c31ed26b082bdb8f4f0b1b38ccdf6ada6a8f062580589` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `b9ffb87f583f76b0802ee37709193cfba220160895a52ccdd7e923ba2ebfc8e8` |
+| `experiments/results/telemetry-summary.json` | `4ce9a3f48be2cb897214fa40f9d880f125508a8cfd64fe39748a731e7a14360a` |
 
 ## Gate record
 
 The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
-- telemetry chain/schema/denominator validation: pass; 925 active primary and 76 active process chains
-- committed-output byte comparison: pass; eight focused tests
+- telemetry chain/schema/denominator validation: pass after the first independent review repair;
+  925 active primary and 77 active process chains
+- committed-output byte comparison: pass; eighteen focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
 - theorem inventory/source-map cross-check: pass after the aggregate check found and repaired the
@@ -66,7 +79,8 @@ The following fields are finalized only on the exact release snapshot:
 - warning-fatal `lake build`: pass; 8,568 jobs on pre-metadata commit
   `98e3650fa2c84f762c53f0e4d36589ac744bf54e`
 - all 30 Lean acceptance modules: pass with warnings fatal on the same pre-metadata snapshot
-- fresh independent release review: pending
+- fresh independent release review: first review blocked and is retained as process evidence; the
+  repaired exact snapshot requires a fresh retry
 - PR CI, merge, and post-merge `main` CI: pending
 
 Until those entries are replaced by exact evidence, CN-07 is not release-authorized. A failed review

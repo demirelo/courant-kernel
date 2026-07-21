@@ -83,6 +83,120 @@ class ReproductionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid process recording_mode/role"):
             analyze_telemetry.validate_process(mutated)
 
+    def test_primary_correction_stable_identity_drift_is_rejected(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS
+        )
+        target = next(row for row in rows if row["supersedes_event_id"])
+        target["artifact"] = "mutated-artifact"
+        with self.assertRaisesRegex(ValueError, "stable correction identity drift in artifact"):
+            analyze_telemetry.validate_primary(rows)
+
+    def test_process_correction_stable_identity_drift_is_rejected(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PROCESS, analyze_telemetry.PROCESS_HEADERS
+        )
+        target = next(row for row in rows if row["supersedes_event_id"])
+        target["artifact"] = "mutated-artifact"
+        with self.assertRaisesRegex(ValueError, "stable correction identity drift in artifact"):
+            analyze_telemetry.validate_process(rows)
+
+    def test_superseded_primary_rows_are_still_validated(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS
+        )
+        superseded = {row["supersedes_event_id"] for row in rows if row["supersedes_event_id"]}
+        next(row for row in rows if row["event_id"] in superseded)["recording_mode"] = "invalid"
+        with self.assertRaisesRegex(ValueError, "invalid rung/recording_mode"):
+            analyze_telemetry.validate_primary(rows)
+
+    def test_superseded_process_rows_are_still_validated(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PROCESS, analyze_telemetry.PROCESS_HEADERS
+        )
+        superseded = {row["supersedes_event_id"] for row in rows if row["supersedes_event_id"]}
+        next(row for row in rows if row["event_id"] in superseded)["recording_mode"] = "invalid"
+        with self.assertRaisesRegex(ValueError, "invalid process recording_mode/role"):
+            analyze_telemetry.validate_process(rows)
+
+    def test_review_cannot_precede_its_creating_amendment(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS
+        )
+        target = next(
+            row for row in rows
+            if row["statement_id"] == "R2-NONNEG-STENCIL-WEIGHT"
+            and row["statement_version"] == "2"
+        )
+        target["timestamp_utc"] = "2026-07-20T13:00:00Z"
+        with self.assertRaisesRegex(ValueError, "precedes its creating amendment"):
+            analyze_telemetry.validate_primary(rows)
+
+    def test_new_review_of_superseded_statement_version_is_rejected(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS
+        )
+        creator = next(row for row in rows if row["amendment"] == "creates-v2")
+        stale = copy.deepcopy(creator)
+        stale["event_id"] = "FE-TEST-STALE-V1-001"
+        stale["logical_review_id"] = "LR-TEST-STALE-V1-001"
+        stale["defect_ids"] = "TEST-STALE-V1-001"
+        stale["defect_class_by_id"] = "TEST-STALE-V1-001=interface-mismatch"
+        stale["defect_origin_by_id"] = "TEST-STALE-V1-001=formal-statement-generation"
+        stale["defect_severity_by_id"] = "TEST-STALE-V1-001=high"
+        stale["supersedes_event_id"] = ""
+        rows.append(stale)
+        with self.assertRaisesRegex(ValueError, "new review of superseded statement version"):
+            analyze_telemetry.validate_primary(rows)
+
+    def test_blank_proof_search_batch_owner_is_rejected(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS
+        )
+        superseded = {row["supersedes_event_id"] for row in rows if row["supersedes_event_id"]}
+        target = next(
+            row for row in rows
+            if row["proof_search_batch_owner"] == "true"
+            and row["event_id"] not in superseded
+            and not row["supersedes_event_id"]
+        )
+        target["proof_search_batch_id"] = ""
+        with self.assertRaisesRegex(ValueError, "invalid or blank proof-search batch"):
+            analyze_telemetry.validate_primary(rows)
+
+    def test_frozen_rung_domain_includes_future_and_bootstrap_values(self) -> None:
+        self.assertEqual(
+            analyze_telemetry.RUNGS,
+            {"CN-00", "R0", "R1", "R2", "R3", "R4", "R5", "R6", "R7"},
+        )
+
+    def test_version_creating_amendment_is_retained_through_correction(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PRIMARY, analyze_telemetry.PRIMARY_HEADERS
+        )
+        creator = next(row for row in rows if row["amendment"] == "creates-v2")
+        correction = copy.deepcopy(creator)
+        correction["event_id"] = "FE-TEST-AMENDMENT-CORRECTION-001"
+        correction["supersedes_event_id"] = creator["event_id"]
+        correction["amendment"] = "none"
+        rows.append(correction)
+        with self.assertRaisesRegex(ValueError, "version-creating amendment is not retained"):
+            analyze_telemetry.validate_primary(rows)
+
+    def test_verified_git_abbreviation_canonicalization_is_accepted(self) -> None:
+        rows = analyze_telemetry.load_csv(
+            analyze_telemetry.PROCESS, analyze_telemetry.PROCESS_HEADERS
+        )
+        active = analyze_telemetry.validate_process(rows)
+        target = next(
+            row for row in active
+            if row["logical_process_event_id"] == "LP-CN05-GLM-CREDENTIAL-001"
+        )
+        self.assertEqual(
+            target["repository_revision"],
+            "cf18b8adf0f7d14cadf5ddb7bc0401894468b55d",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
