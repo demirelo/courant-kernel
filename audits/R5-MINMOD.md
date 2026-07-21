@@ -116,4 +116,8 @@ for `a = dx = 1`, its exact variation `6*dt` for `dt >= 1/2`, endpoint equality 
 and strict growth above the endpoint. The first independent implementation review at
 `2026-07-21T08:41:57Z` found no mathematical or Lean defect but blocked README/CI acceptance-module
 parity. The six missing README entries are repaired; no controlled independent-review credit is
-recorded until a fresh retry approves the repaired snapshot.
+recorded from that pass. The next independent review at `2026-07-21T09:01:55Z` passed the complete
+technical and 30-module matrix but found that the failed Luna proof attempt was represented only in
+companion telemetry. A designated primary proof-search owner now holds the sole 2,667-second
+interval, and a superseding companion correction leaves its duration blank. A fresh independent
+retry remains required.

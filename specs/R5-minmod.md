@@ -183,8 +183,9 @@ All thirty-seven theorem targets and the proof-bearing certificate definition el
 placeholders or project-defined axioms. The six frozen R5 acceptance modules retain their approved
 hashes and pass, as does the public axiom audit. Fresh semantic and counterexample/boundary audits
 approved the exact proof snapshot. A first independent review found no mathematical or Lean defect
-and blocked only a README/CI acceptance-module mismatch; the README repair is complete and a fresh
-controlled independent-review retry remains pending.
+and blocked only a README/CI acceptance-module mismatch. The next review passed the full build and
+module matrix and blocked only the failed Luna run lacking a designated primary proof-batch owner.
+Both metadata repairs are complete and a fresh controlled independent-review retry remains pending.
 
 The strict configured Builder pair did not complete: Venice GLM 5.2 was unavailable because no
 credential was configured, and GPT-5.6 Luna returned an incomplete four-obligation counterexample

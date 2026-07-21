@@ -106,8 +106,9 @@ targets and the proof-bearing certificate are complete without placeholders. The
 Harten witness proves TVD under `3 * |a| * dt / dx <= 2`, and the exact four-cell family proves
 equality at `|a| * dt / dx = 2/3` and growth above it for this frozen forward-Euler scheme. The
 protected oracle and public axiom audit are green, and fresh semantic and boundary audits approved
-the unchanged proof snapshot. A first independent review found only the now-repaired README/CI
-module-list mismatch; the controlled independent-review retry remains pending. No Builder or
+the unchanged proof snapshot. Independent reviews found only the now-repaired README/CI
+module-list mismatch and Luna proof-batch telemetry routing; a fresh controlled retry remains
+pending. No Builder or
 Best-of-2 credit is claimed because Venice GLM was unavailable and Luna returned an incomplete
 candidate.
 
