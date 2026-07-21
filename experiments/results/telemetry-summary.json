@@ -2,7 +2,7 @@
   "schema": "certified-numerics-telemetry-summary-v1",
   "validation": {
     "primary_active_chains": 925,
-    "process_active_chains": 73,
+    "process_active_chains": 75,
     "per_id_mappings_validated_before_aggregation": true,
     "primary_process_denominators_separate": true
   },
@@ -165,7 +165,7 @@
     }
   },
   "process": {
-    "Q_observations": 73,
+    "Q_observations": 75,
     "by_kind": {
       "build": {
         "count": 10,
@@ -213,17 +213,17 @@
         }
       },
       "inventory-source-map-update": {
-        "count": 2,
+        "count": 4,
         "duration": {
           "measured": 0,
-          "eligible": 2,
-          "missing": 2,
+          "eligible": 4,
+          "missing": 4,
           "total_seconds": "0"
         },
         "instrumentation": {
           "measured": 0,
-          "eligible": 2,
-          "missing": 2,
+          "eligible": 4,
+          "missing": 4,
           "total_seconds": "0"
         }
       },
@@ -293,7 +293,7 @@
       "dependency-hydration-gate": 4,
       "environment-setup-gate": 6,
       "instrumentation-gate": 1,
-      "inventory-source-map-gate": 2,
+      "inventory-source-map-gate": 4,
       "other-process-gate": 48,
       "schema-freeze-gate": 1,
       "timebox-decision-gate": 1
@@ -301,26 +301,26 @@
     "by_outcome": {
       "complete": 13,
       "decision": 2,
-      "fail": 38,
-      "pass": 20
+      "fail": 39,
+      "pass": 21
     },
     "by_status": {
-      "complete": 73
+      "complete": 75
     },
     "by_recording_mode": {
-      "contemporaneous": 13,
-      "retrospective": 60
+      "contemporaneous": 14,
+      "retrospective": 61
     },
     "duration": {
       "measured": 1,
-      "eligible": 73,
-      "missing": 72,
+      "eligible": 75,
+      "missing": 74,
       "total_seconds": "31"
     },
     "instrumentation": {
       "measured": 0,
-      "eligible": 73,
-      "missing": 73,
+      "eligible": 75,
+      "missing": 75,
       "total_seconds": "0"
     },
     "excluded_from_primary_denominators": true

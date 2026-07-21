@@ -49,14 +49,14 @@ their two frozen CSV logs.
 | `experiments/results/summary.csv` | `3a81bd77a5d6f31e0a56b6f3630b7803136677c3f3ba32f48a4a457af83505d5` |
 | `experiments/results/summary.json` | `db95aacfbe4df970fb8c31ed26b082bdb8f4f0b1b38ccdf6ada6a8f062580589` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `b91d345218b524903f16ffef97640c01dc221285f5171c6dcfdc5295a4e8671a` |
+| `experiments/results/telemetry-summary.json` | `dacd5872cca0ba414cbdad363f46d168042f30829e4b8d1afd80641f1240fec3` |
 
 ## Gate record
 
 The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
-- telemetry chain/schema/denominator validation: pass; 925 active primary and 73 active process chains
+- telemetry chain/schema/denominator validation: pass; 925 active primary and 75 active process chains
 - committed-output byte comparison: pass; eight focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
