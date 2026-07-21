@@ -27,7 +27,8 @@ unchanged proof snapshot. The first independent review found only a README/CI ac
 parity defect, and the next found only the missing primary owner for the failed Luna proof batch.
 Both metadata repairs are complete and the fresh retry approved all thirty-seven statements, closing
 all six controlled gates. The release-order build and all thirty acceptance modules pass; the
-fresh release-only retry remains after the audit-identity heading repair. Every later item starts
+fresh release-only retry approved the exact repaired snapshot. The CN-06 release candidate is
+complete and authorized for PR publication with CI required before merge. Every later item starts
 from its dependency and audit conditions.
 
 ## Campaign policy
@@ -257,7 +258,8 @@ immutable statement version under `independent-review`.
   only the now-repaired README/CI module-list mismatch, and the next found only the now-repaired
   Luna proof-batch ownership routing. The fresh retry approved all thirty-seven statements, closing
   all six controlled gates. The release-order build and all thirty acceptance modules pass; the
-  fresh release-only retry remains after the audit-identity heading repair.
+  The fresh release-only retry approved the exact repaired snapshot. The release candidate is
+  complete and authorized for PR publication with CI required before merge.
 - Predicted areas: `CertifiedNumerics/Minmod.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R5*.lean`, `specs/R5-minmod.md`, inventory/logs.
 - Tests required: yes; linear data, extrema, zero slopes/differences, both signs of velocity,

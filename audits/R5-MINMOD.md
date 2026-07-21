@@ -125,4 +125,6 @@ evidence for all thirty-seven statements. All six controlled gates are complete.
 release-order warning-fatal build completed 8,568 jobs and all thirty acceptance modules passed.
 The first release-only audit at `2026-07-21T09:36:06Z` found no technical defect but blocked the
 now-repaired `SQ-R5-04` heading, which contradicted the authoritative three-identity campaign and
-source map. That pass receives no release credit; a fresh release-only retry remains.
+source map. That pass receives no release credit. The fresh release-only retry at
+`2026-07-21T09:49:43Z` approved the exact repaired snapshot for PR publication with CI required
+before merge; no Builder, Best-of-2, or additional controlled-gate credit is granted.

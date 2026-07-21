@@ -1,6 +1,6 @@
 # R5 minmod fully discrete scheme specification
 
-**Status:** exact R5 v1 declaration bundle proved; all six controlled gates and release-order Lean checks complete; fresh release-only retry pending after audit-identity repair.
+**Status:** exact R5 v1 declaration bundle proved; all six controlled gates and release-order Lean checks complete; fresh release-only retry approved the repaired release candidate.
 The byte-frozen bundle is
 [`R5-STATEMENTS-v1.txt`](R5-STATEMENTS-v1.txt), SHA-256
 `2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`. A fresh adversarial
@@ -188,7 +188,8 @@ module matrix and blocked only the failed Luna run lacking a designated primary 
 Both metadata repairs are complete, and the fresh independent retry approved all thirty-seven
 statements. All six controlled gates are complete. The separate release-order warning-fatal build
 completed 8,568 jobs and all thirty acceptance modules passed. The first release-only audit found
-only the now-repaired audit-identity heading; a fresh release-only retry remains.
+only the now-repaired audit-identity heading; the fresh retry approved the exact repaired snapshot
+for PR publication with CI required before merge.
 
 The strict configured Builder pair did not complete: Venice GLM 5.2 was unavailable because no
 credential was configured, and GPT-5.6 Luna returned an incomplete four-obligation counterexample
