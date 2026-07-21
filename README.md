@@ -1,6 +1,6 @@
 # Certified Numerics
 
-Certified Numerics is a Lean 4 formalization scaffold and engineering artifact for machine-checked certificates about reconstructed one-dimensional finite-volume schemes, with an instrumented production protocol for theorem-statement review. The mathematics is classical; the project records explicit interfaces, source boundaries, statement audits, and later Lean certificates rather than presenting the numerical analysis as new.
+Certified Numerics is a Lean 4 engineering artifact for machine-checked certificates about reconstructed one-dimensional finite-volume schemes, with an instrumented production protocol for theorem-statement review. The mathematics is classical; the project records explicit interfaces, source boundaries, statement audits, and Lean certificates rather than presenting the numerical analysis as new.
 
 ## Package
 
@@ -9,7 +9,7 @@ Certified Numerics is a Lean 4 formalization scaffold and engineering artifact f
 - **Mathlib:** v4.31.0 (see `lakefile.toml`)
 - **Library root:** `CertifiedNumerics.lean` → prelude, R0 Lanyon calibration, R1 grid/convex-update
   certificates, R2 signed-upwind certificates, R3 diffusion and combined advection--diffusion
-  certificates, and public axiom audit
+  certificates, R4 state-dependent Harten TVD certificates, and public axiom audit
 
 ## CN-00 scope
 
@@ -44,6 +44,11 @@ No scheme proofs or executable numerics are required at CN-00 beyond the bootstr
 - `lake env lean Tests/R3Stability.lean`
 - `lake env lean Tests/R3Counterexamples.lean`
 - `lake env lean Tests/R3AxiomAudit.lean`
+- `lake env lean Tests/R4Signatures.lean`
+- `lake env lean Tests/R4Core.lean`
+- `lake env lean Tests/R4Instantiations.lean`
+- `lake env lean Tests/R4StateDependent.lean`
+- `lake env lean Tests/R4AxiomAudit.lean`
 
 ## Status and execution order
 
@@ -76,6 +81,18 @@ with no generated-solver, C, floating-point, TVD, convergence, or novelty claim.
 statement-review gates, the protected/public all-28 axiom audits, and the release-order Lean checks
 are complete in the CN-04 release candidate.
 
+CN-05 implements the Operator-approved R4 v1 bundle. Its coefficient witnesses depend on the full
+input state and interface index. Universal realization plus pointwise `C ≥ 0`, `D ≥ 0`, and
+`C + D ≤ 1` yields the classical exact-real Harten TVD certificate. The same interface certifies
+the existing signed-upwind and combined advection--diffusion updates, including both velocity
+signs and `a = 0`, and a genuinely state-dependent switching operator. An exact two-cell
+anti-diffusive control grows total variation from `2` to `6` and rules out every certificate for
+that operator. All thirty-one signed targets are proved without placeholders; the protected
+behavioral/signature oracle and public axiom audit are green. Fresh semantic and boundary reviews
+and the independent metadata-repair retry are complete, closing all six controlled statement-review
+gates. The release-order warning-fatal build and all 24 acceptance modules pass; the final
+release-only audit remains before publication.
+
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
 controlled gates determine when work advances. R1 through R5 remain the core mathematical target.
@@ -100,6 +117,9 @@ controlled gates determine when work advances. R1 through R5 remain the core mat
 - [R3 diffusion and combined advection--diffusion](specs/R3-advection-diffusion.md)
 - [R3 signed declaration bundle](specs/R3-STATEMENTS-v1.txt)
 - [R3 audit record](audits/R3-ADVECTION-DIFFUSION.md)
+- [R4 Harten TVD certificate interface](specs/R4-harten.md)
+- [R4 signed declaration bundle](specs/R4-STATEMENTS-v1.txt)
+- [R4 audit record](audits/R4-HARTEN.md)
 - [R5 minmod scheme](specs/R5-minmod.md)
 
 The primary log has one row per review of one immutable theorem-statement version, including no-defect reviews, and only `defect` or `no-defect` outcomes. Proof-search attempt batches attach to exactly one designated review/checkpoint row. Non-review build, release, inventory, timebox, schema, and instrumentation telemetry belongs in the companion process log and is excluded from all statement-review denominators. Amendments create new versions; corrections append superseding rows.

@@ -29,7 +29,13 @@ A correction preserves the rung, artifact, theorem, statement identity/version, 
 
 For the process log, `logical_process_event_id` and this equivalent stable identity tuple must remain unchanged: `(event_type, process_event_kind, artifact, repository_revision, toolchain_version, model_id, model_session_id, audit_gate, timestamp_utc)`.
 
-For both logs, reject missing predecessors, non-root rows with more than one predecessor, forks, cycles, stale-tip corrections, multiple active tips, a reused `event_id`, or a correction whose stable identity differs from its predecessor.
+For Git-object provenance only, replacing a uniquely resolving abbreviated hexadecimal object name
+with its canonical forty-hex object ID is a representation-only correction, not an identity change.
+The correction is permitted only when `git rev-parse` verifies that both strings name the same
+retained object; it must supersede the active row, preserve every other stable field, and record the
+canonicalization in `notes`. No other repository-revision change is allowed through a correction.
+
+For both logs, reject missing predecessors, non-root rows with more than one predecessor, forks, cycles, stale-tip corrections, multiple active tips, a reused `event_id`, or a correction whose stable identity differs from its predecessor after the verified Git-object canonicalization rule above.
 
 ## Frozen CSV schemas
 

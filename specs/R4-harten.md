@@ -1,6 +1,9 @@
 # R4 state-dependent Harten TVD certificate specification
 
-**Status:** exact R4 v1 declaration bundle approved for proof production. The byte-frozen bundle is
+**Status:** exact R4 v1 declaration bundle approved and locally proof-complete; semantic and
+boundary reviews plus the independent metadata-repair retry are complete, closing all six
+controlled statement-review gates. The release-order build and acceptance modules pass; the final
+release-only audit remains. The byte-frozen bundle is
 [`R4-STATEMENTS-v1.txt`](R4-STATEMENTS-v1.txt), SHA-256
 `bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`. The Operator approved that
 digest at `2026-07-21T05:32:04Z`; a fresh GPT-5.6 Sol xhigh adversarial statement audit approved the

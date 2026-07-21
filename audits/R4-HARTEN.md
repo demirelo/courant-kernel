@@ -65,6 +65,27 @@ definitions. The same reviewer approved the repaired oracle at `2026-07-21T05:40
 
 Those five paths are immutable Builder grading inputs. No Builder patch touching them is accepted.
 
+## Proof-production status
+
+All thirty-one theorem targets now have Lean proofs and the sixteen approved definition bodies are
+unchanged. The configured strict Builder pair produced no candidate: the Venice GLM 5.2 lane had
+no available credential, while the Luna dispatch returned no thread identifier or patch before the
+bounded controller stop. The controller therefore completed the proofs without provider
+substitution and without claiming Best-of-2 credit; the failures and local proof checkpoints are
+retained in the two telemetry logs.
+
+The four behavioral/signature modules pass against the completed implementation. The protected
+axiom audit initially rejected a `native_decide` computation axiom in the exact two-cell negative
+control. Replacing that finite computation with kernel `decide` made the protected and public
+all-thirty-one audits axiom-clean without changing a theorem statement or protected test. Fresh
+semantic and boundary reviews approved the exact implementation commit without findings. The first
+independent review found no mathematical or Lean defect but blocked stale status prose and three
+abbreviated process-log revisions; it receives no controlled-gate credit. Independent re-review
+approved the append-only metadata repair and supplied no-defect evidence for all thirty-one
+immutable statements. All six controlled statement-review gates are complete; the release-order
+warning-fatal build completed 8,567 jobs and all twenty-four acceptance modules passed. The final
+release-only audit remains.
+
 ## Claim boundary
 
 R4 proves a classical exact-real sufficient TVD condition and two existing reconstructed project
