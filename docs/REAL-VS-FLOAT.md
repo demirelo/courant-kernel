@@ -45,13 +45,15 @@ away.
 
 Sampling a sine wave and evaluating analytic heat/advection--diffusion references require
 transcendental functions. The runner therefore uses the host Python implementation of binary64
-`sin` and `exp`. It serializes 12 significant digits, rejects non-finite values, checks conservation
-drift against a fixed `2e-13` tolerance, and compares committed output byte for byte on the tested
-environment.
+`sin` and `exp`. It rejects non-finite values, checks conservation drift against a fixed `2e-13`
+tolerance, canonicalizes finite values within that tolerance to textual zero, serializes all other
+values with 12 significant digits, and compares committed output byte for byte on the tested
+environments. The zero canonicalization prevents platform `libm` differences far below the declared
+tolerance from changing the evidence files.
 
 Those controls make the runs reproducible enough for a repository case study. They do not provide
-directed-rounding enclosures or certified error bounds. Small mass residuals around `1e-15` are
-floating-point observations, not failures of the exact Lean conservation theorems.
+directed-rounding enclosures or certified error bounds. The binary64 mass residuals are reported as
+tolerance-zero, not exact arithmetic facts and not failures of the exact Lean conservation theorems.
 
 ## Upstream C boundary
 

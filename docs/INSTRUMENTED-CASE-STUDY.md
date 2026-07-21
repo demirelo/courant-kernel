@@ -82,11 +82,11 @@ and all four effort shares are **not estimable (zero denominator)**. The campaig
 support claims about proof-search efficiency, human/model effort allocation, or primary logging
 overhead.
 
-The companion log contains 87 active process observations: 13 build, 4 dependency-hydration, 6
+The companion log contains 88 active process observations: 14 build, 4 dependency-hydration, 6
 environment-setup, 4 inventory/source-map, 43 other non-review, 10 release, 2 schema, 4 standalone
 instrumentation, and 1 timebox observation. Eight retained release-audit/review chains were
 append-only corrected out of the generic bucket after an independent review found the category
-defect. Only one process duration is measured (31 seconds); 86 are missing. No process instrumentation
+defect. Only one process duration is measured (31 seconds); 87 are missing. No process instrumentation
 overhead duration is measured. Process outcomes include expected failed attempts and blocked release
 reviews; all remain excluded from `R`, `S`, `V`, defect rates, and proof-search totals.
 
@@ -119,14 +119,15 @@ The independent runner records these selected summaries; exact values and full t
 | minmod, Courant 3/4 | exact rational | 4 → 9/2 | [-9/8, 9/8] | 0 | 0 |
 | diffusion-only flat top | exact rational | 2 → 1.99089723 | [0, 0.995448616] | 0 | n/a |
 | combined flat top | exact rational | 2 → 1.97134365 | [0, 0.985671823] | 0 | n/a |
-| periodic sine, upwind | binary64 | 3.99518182 → 3.42401744 | [-0.85600436, 0.85600436] | -5.00e-15 | 0.142791096 |
-| periodic sine, minmod | binary64 | 3.99518182 → 3.98557112 | [-0.996392779, 0.996392779] | -6.21e-15 | 0.255710201 |
-| diffusion-only sine | binary64 | 3.99518182 → 3.42401744 | [-0.85600436, 0.85600436] | 2.39e-15 | 5.30e-05 |
-| combined sine | binary64 | 3.99518182 → 3.23174332 | [-0.807935831, 0.807935831] | -2.39e-15 | 0.0483473902 |
+| periodic sine, upwind | binary64 | 3.99518182 → 3.42401744 | [-0.85600436, 0.85600436] | 0 (tol.) | 0.142791096 |
+| periodic sine, minmod | binary64 | 3.99518182 → 3.98557112 | [-0.996392779, 0.996392779] | 0 (tol.) | 0.255710201 |
+| diffusion-only sine | binary64 | 3.99518182 → 3.42401744 | [-0.85600436, 0.85600436] | 0 (tol.) | 5.30e-05 |
+| combined sine | binary64 | 3.99518182 → 3.23174332 | [-0.807935831, 0.807935831] | 0 (tol.) | 0.0483473902 |
 
 These are definition-level reproductions. The rational controls provide exact arithmetic evidence;
-the binary64 sine runs are illustrative and tolerance checked. Neither category upgrades the Lean
-theorems into an implementation-correctness result.
+the binary64 sine runs are illustrative and tolerance checked, and their mass errors are serialized
+as zero only when their magnitude is at most `2e-13`. Neither category upgrades the Lean theorems
+into an implementation-correctness result.
 
 ## Limitations
 

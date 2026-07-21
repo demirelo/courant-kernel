@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 FIGURES = ROOT / "figures"
 Scalar = TypeVar("Scalar", Fraction, float)
+BINARY64_TOLERANCE = 2e-13
 
 
 def source_minmod(x: Scalar, y: Scalar) -> Scalar:
@@ -105,6 +106,8 @@ def scalar_text(value: Fraction | float | None) -> str:
         return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
     if not math.isfinite(value):
         raise ValueError("non-finite binary64 result")
+    if abs(value) <= BINARY64_TOLERANCE:
+        return "0"
     return format(value, ".12g")
 
 
@@ -251,7 +254,7 @@ def validate_runs(runs: Sequence[Run]) -> None:
                 raise AssertionError(f"{run.scenario}: exact mass was not preserved")
             if run.reference_kind == "closed-form one-step values" and run.final != run.reference:
                 raise AssertionError(f"{run.scenario}: exact reference mismatch")
-        elif abs(float(mass_error)) > 2e-13:
+        elif abs(float(mass_error)) > BINARY64_TOLERANCE:
             raise AssertionError(f"{run.scenario}: binary64 mass drift exceeds tolerance")
 
     for name in ("flat-top", "nonnegative-pulse", "diffusion-only-flat-top", "combined-flat-top"):
@@ -281,7 +284,7 @@ def validate_runs(runs: Sequence[Run]) -> None:
         "combined-sine",
     ):
         run = by_name[name]
-        if total_variation(run.final) > total_variation(run.initial) + 2e-13:
+        if total_variation(run.final) > total_variation(run.initial) + BINARY64_TOLERANCE:
             raise AssertionError(f"{name}: binary64 TV increased beyond tolerance")
 
 

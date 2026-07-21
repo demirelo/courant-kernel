@@ -124,7 +124,7 @@ candidate. PR CI and post-merge `main` CI passed, and CN-06 is merged at
 CN-07 packages the release evidence without changing the proved Lean layer. Its frozen scenario
 matrix separates exact-rational controls from illustrative binary64 sine runs, validates the
 campaign telemetry before computing denominators, and documents the real-vs-float boundary. Eleven
-scenarios and twenty-seven freshness/mutation tests pass. A GPT-5.6 Luna Builder audit closed strict-schema,
+scenarios and twenty-eight freshness/mutation tests pass. A GPT-5.6 Luna Builder audit closed strict-schema,
 row-width, and reporting-precision findings; Venice GLM was unavailable, so no Builder or Best-of-2
 credit is claimed. The first independent release review found incomplete frozen correction,
 amendment, and batch-rule enforcement, an underspecified rung domain, and stale CN-06 campaign text;
@@ -137,9 +137,12 @@ found eight historical release audits/reviews in the generic process bucket. The
 reclassifies those active tips under the dedicated `release` gate, records the bounded protocol
 exception, and prevents future release audits from using `other-non-review`.
 A fifth fresh Sol xhigh review approved exact commit
-`ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. CN-07 is
-release-authorized; PR CI, merge, and post-merge `main` CI remain. The local aggregate audit,
-8,568-job build, all 30 Lean modules, and all twenty-seven Python gates are green.
+`ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. The first PR CI
+run then passed the Lean build and all 30 modules but exposed host-`libm`-dependent serialization of
+binary64 mass residuals far inside the declared tolerance. The repair canonicalizes those residuals
+to tolerance-zero and passes on both macOS and Linux Python; merge is held for a fresh exact-snapshot
+review and green retry. The local aggregate audit, 8,568-job build, all 30 Lean modules, and all
+twenty-eight Python gates are green.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

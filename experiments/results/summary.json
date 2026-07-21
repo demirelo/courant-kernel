@@ -142,7 +142,7 @@
       "final_min": "-0.856004359942",
       "initial_max": "0.998795456205",
       "final_max": "0.856004359942",
-      "mass_error": "-5.00294250472e-15",
+      "mass_error": "0",
       "max_norm_error": "0.142791096263",
       "reference_kind": "analytic periodic translation"
     },
@@ -160,7 +160,7 @@
       "final_min": "-0.996392779342",
       "initial_max": "0.998795456205",
       "final_max": "0.996392779342",
-      "mass_error": "-6.210310044e-15",
+      "mass_error": "0",
       "max_norm_error": "0.255710200684",
       "reference_kind": "analytic periodic translation"
     },
@@ -178,7 +178,7 @@
       "final_min": "-0.856004359942",
       "initial_max": "0.998795456205",
       "final_max": "0.856004359942",
-      "mass_error": "2.38697950294e-15",
+      "mass_error": "0",
       "max_norm_error": "5.30489660242e-05",
       "reference_kind": "analytic heat-equation sine mode"
     },
@@ -196,7 +196,7 @@
       "final_min": "-0.807935830955",
       "initial_max": "0.998795456205",
       "final_max": "0.807935830955",
-      "mass_error": "-2.39391839685e-15",
+      "mass_error": "0",
       "max_norm_error": "0.0483473901899",
       "reference_kind": "analytic advection-diffusion sine mode"
     }

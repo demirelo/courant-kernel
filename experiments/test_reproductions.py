@@ -17,6 +17,13 @@ import analyze_telemetry  # noqa: E402
 
 
 class ReproductionTests(unittest.TestCase):
+    def test_binary64_serialization_canonicalizes_tolerance_zero(self) -> None:
+        tolerance = reproduce.BINARY64_TOLERANCE
+        self.assertEqual(reproduce.scalar_text(-tolerance), "0")
+        self.assertEqual(reproduce.scalar_text(0.0), "0")
+        self.assertEqual(reproduce.scalar_text(tolerance), "0")
+        self.assertEqual(reproduce.scalar_text(2.1e-13), "2.1e-13")
+
     def test_scenario_matrix_and_invariants(self) -> None:
         runs = reproduce.exact_runs() + reproduce.float_runs()
         reproduce.validate_runs(runs)
