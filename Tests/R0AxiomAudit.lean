@@ -13,7 +13,7 @@ theorem projectAxiomLeak : True := False.elim projectAxiom
 error: projectAxiomLeak has unexpected axioms: [R0AxiomAuditFixtures.projectAxiom]
 -/
 #guard_msgs (error) in
-audit_axioms projectAxiomLeak
+audit_axioms 1 : projectAxiomLeak
 
 /-- warning: declaration uses `sorry` -/
 #guard_msgs (warning) in
@@ -23,6 +23,6 @@ theorem sorryLeak : True := sorryAx True true
 error: sorryLeak contains sorryAx
 -/
 #guard_msgs (error) in
-audit_axioms sorryLeak
+audit_axioms 1 : sorryLeak
 
 end R0AxiomAuditFixtures
