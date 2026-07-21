@@ -1,0 +1,14 @@
+import CertifiedNumerics.AxiomAudit
+
+#check @CertifiedNumerics.GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant
+#check @CertifiedNumerics.StateDependentStencil.update_local_range
+#check @CertifiedNumerics.StateDependentStencil.update_global_range
+#check @CertifiedNumerics.StateDependentStencil.update_nonnegative
+#check @CertifiedNumerics.StateDependentStencil.update_eq_coefficientMatrix
+#check @CertifiedNumerics.StateDependentStencil.coefficientMatrix_rowStochastic
+#check @CertifiedNumerics.StateDependentStencil.update_massPreserving_of_inducedColumnStochastic
+#check @CertifiedNumerics.FixedStencil.update_orderPreserving
+#check @CertifiedNumerics.FixedStencil.update_translationEquivariant
+#check @CertifiedNumerics.FixedStencil.update_supNormNonexpansive
+#check @CertifiedNumerics.FixedStencil.update_massPreserving
+#check @CertifiedNumerics.StateDependentNegativeControl.exists_switchingStencil_with_contract_failures

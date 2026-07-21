@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: "--wfail"
+          test: false
+      - name: Elaborate acceptance modules
+        run: |
+          lake env lean -E warning Tests/Bootstrap.lean
+          lake env lean -E warning Tests/R0Flux.lean
+          lake env lean -E warning Tests/R0Minmod.lean
+          lake env lean -E warning Tests/R0AxiomAudit.lean
+          lake env lean -E warning Tests/R1Grid.lean
+          lake env lean -E warning Tests/R1Convex.lean
+          lake env lean -E warning Tests/R1OperatorContracts.lean
+          lake env lean -E warning Tests/R1AxiomAudit.lean
+          lake env lean -E warning Tests/R2Upwind.lean
+          lake env lean -E warning Tests/R2Stability.lean
+          lake env lean -E warning Tests/R2FluxBridge.lean
+          lake env lean -E warning Tests/R2Counterexamples.lean
+          lake env lean -E warning Tests/R2AxiomAudit.lean
+          lake env lean -E warning Tests/R3Signatures.lean
+          lake env lean -E warning Tests/R3Diffusion.lean
+          lake env lean -E warning Tests/R3Combined.lean
+          lake env lean -E warning Tests/R3Stability.lean
+          lake env lean -E warning Tests/R3Counterexamples.lean
+          lake env lean -E warning Tests/R3AxiomAudit.lean
+          lake env lean -E warning Tests/R4Signatures.lean
+          lake env lean -E warning Tests/R4Core.lean
+          lake env lean -E warning Tests/R4Instantiations.lean
+          lake env lean -E warning Tests/R4StateDependent.lean
+          lake env lean -E warning Tests/R4AxiomAudit.lean
+          lake env lean -E warning Tests/R5Signatures.lean
+          lake env lean -E warning Tests/R5Scheme.lean
+          lake env lean -E warning Tests/R5Limiter.lean
+          lake env lean -E warning Tests/R5Certificate.lean
+          lake env lean -E warning Tests/R5Boundary.lean
+          lake env lean -E warning Tests/R5AxiomAudit.lean
+      - name: Check numerical reproductions
+        run: |
+          python3 experiments/reproduce.py --check
+          python3 -m unittest -v experiments/test_reproductions.py

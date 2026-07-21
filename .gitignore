@@ -1,0 +1,7 @@
+/.lake/
+/.worktrees/
+/default.profraw
+*.olean
+*.ilean
+__pycache__/
+*.pyc

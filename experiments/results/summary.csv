@@ -1,0 +1,12 @@
+scenario,scheme,arithmetic,n,steps,nu,mu,initial_tv,final_tv,initial_min,final_min,initial_max,final_max,mass_error,max_norm_error,reference_kind
+flat-top,minmod-advection,exact-rational,64,32,1/2,0,2,9223370477728810599/4611686018427387904,0,0,1,9223370477728810599/9223372036854775808,0,470605018964186167/2305843009213693952,exact integer-cell translation
+nonnegative-pulse,minmod-advection,exact-rational,64,32,1/2,0,2,295586508241785789/576460752303423488,0,0,1,295586508241785789/1152921504606846976,0,857334996365061187/1152921504606846976,exact integer-cell translation
+upwind-cfl-violation,signed-upwind-advection,exact-rational,4,1,5/4,0,4,6,0,-1/4,1,5/4,0,not-applicable,not-applicable: noninteger unstable extension
+minmod-cfl-endpoint,minmod-advection,exact-rational,4,1,2/3,0,4,4,-1,-1,1,1,0,0,closed-form one-step values
+minmod-cfl-violation,minmod-advection,exact-rational,4,1,3/4,0,4,9/2,-1,-9/8,1,9/8,0,0,closed-form one-step values
+diffusion-only-flat-top,centered-diffusion,exact-rational,64,16,0,1/4,2,2137709625/1073741824,0,0,1,2137709625/2147483648,0,not-applicable,not-applicable: discontinuous diffusion profile
+combined-flat-top,upwind-plus-centered-diffusion,exact-rational,64,16,1/4,1/4,2,4233428245/2147483648,0,0,1,4233428245/4294967296,0,not-applicable,not-applicable: discontinuous advection-diffusion profile
+periodic-sine-upwind,signed-upwind-advection,binary64,64,128,0.5,0,3.99518182482,3.42401743977,-0.998795456205,-0.856004359942,0.998795456205,0.856004359942,0,0.142791096263,analytic periodic translation
+periodic-sine-minmod,minmod-advection,binary64,64,128,0.5,0,3.99518182482,3.98557111737,-0.998795456205,-0.996392779342,0.998795456205,0.996392779342,0,0.255710200684,analytic periodic translation
+diffusion-only-sine,centered-diffusion,binary64,64,64,0,0.25,3.99518182482,3.42401743977,-0.998795456205,-0.856004359942,0.998795456205,0.856004359942,0,5.30489660242e-05,analytic heat-equation sine mode
+combined-sine,upwind-plus-centered-diffusion,binary64,64,64,0.25,0.25,3.99518182482,3.23174332382,-0.998795456205,-0.807935830955,0.998795456205,0.807935830955,0,0.0483473901899,analytic advection-diffusion sine mode

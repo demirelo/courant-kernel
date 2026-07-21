@@ -1,0 +1,154 @@
+# Source map: frozen components and project choices
+
+**Freeze date:** 2026-07-19
+**Frozen upstream:** [`lanyonai/AdvectionDiffusion` commit `3d19be11e101121d8187230977f5a5aeba0daefe`](https://github.com/lanyonai/AdvectionDiffusion/tree/3d19be11e101121d8187230977f5a5aeba0daefe)
+
+This map is the source-conformance boundary for Courant Kernel. Repository evidence is linked to the frozen SHA. A mapped component is a published mathematical component, not evidence of a published end-to-end time-stepping driver. The local project uses real-number mathematics only.
+
+The independent rational/binary64 runner reproduces the mapped project definitions but remains
+outside the formal source-conformance claim; see `docs/REAL-VS-FLOAT.md`.
+
+## Status vocabulary
+
+- **Reused/transcribed:** the local definition follows a named published component.
+- **Reconstructed:** the local scheme combines published components with an explicitly documented project choice that is not supplied as a complete upstream driver.
+- **Project extension:** a local choice intentionally beyond the frozen repository.
+- **Unavailable:** the public source does not supply the requested artifact; no equivalence claim is made.
+
+## R0 certificate bindings
+
+Both R0 bindings use `proofs/linear_advection_1d.lean` at the frozen commit above and blob
+`df748b9f7f19c5e66d8ea5f7371ca00609af2ad5`.
+
+| Statement identity | Local declaration | Exact source ranges | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `R0-FLUX-FLUCTUATION` | `CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum` | physical flux 24–30; waves 156–172; speeds 240–250; fluctuations 264–278; flux jump/sum 310–332; `xFluxConservative` 340–364 | 1 | all six gate categories complete; release axiom audit rerun after independent review |
+| `R0-MINMOD-LINEARITY` | `CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity` | reconstructions 377–403; linearity theorems 429–458 | 1 | all six gate categories complete; release axiom audit rerun after independent review |
+
+## R1 certificate bindings
+
+R1 is a project-defined formalization interface for classical finite-grid analysis. It is not
+transcribed from a complete Lanyon update and therefore has no upstream source-line correspondence.
+The exact public declarations are frozen in `specs/R1-STATEMENTS-v1.txt` at SHA-256
+`cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R1-01` | `StateDependentStencil.update_local_range`, `update_global_range`, `update_nonnegative` | Project-defined realization of the classical same-state convex-combination argument in `specs/R1-foundation.md` | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+| `SQ-R1-02` | `FixedStencil.update_orderPreserving`, `update_translationEquivariant`, `update_supNormNonexpansive`, `update_massPreserving` | Project-defined fixed/global-weight specialization using cyclic shifts as permutations | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+| `SQ-R1-03` | `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` and the switching negative control | Classical monotone-plus-translation operator argument with a project-defined two-cell boundary witness | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+| `SQ-R1-04` | `StateDependentStencil.update_eq_coefficientMatrix`, `coefficientMatrix_rowStochastic`, `update_massPreserving_of_inducedColumnStochastic` and the switching negative control | Project-defined induced-matrix interface for the classical bistochastic conservation argument | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
+
+## R2 certificate bindings
+
+R2 combines the frozen linear physical-flux and fluctuation components with an explicitly
+project-selected signed-upwind numerical flux and forward-Euler periodic update. The latter are
+reconstructed because the frozen generated repository has no complete simulation driver. The exact
+declaration bundle is frozen in `specs/R2-STATEMENTS-v2.txt` at SHA-256
+`d89ea98e6ab39cbddfbd59b2f19f1b0b6b7fcb1e6014812f3845c52b5fced606`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R2-01` | signed-upwind flux/spatial/update identities, fixed-stencil realizations, zero-parameter cases, stability and conservation certificates, and two narrow counterexamples in `CertifiedNumerics.SignedUpwind` | Project reconstruction from the frozen linear physical-flux component plus the project-selected interface flux and forward-Euler update | bundle v2; one theorem advanced to statement v2 | proved; v2 adds the required `Nonempty StencilPoint` instance |
+| `SQ-R2-02` | the all-velocity Rusanov/signed-upwind identities and the bridge to `CertifiedNumerics.Lanyon.LinearAdvection1D` | Exact algebra for the project flux, with source-conformance to the frozen divided-by-`\|a\|` wave/fluctuation component only on its published `a ≠ 0` domain | bundle v2 | all six controlled gates and release-order checks complete; `a = 0` remains in the direct Rusanov/upwind identity and out of the divided bridge |
+
+## R3 certificate bindings
+
+R3 combines the already certified reconstructed signed-upwind operator with a centered diffusion
+term sourced from the frozen diffusive-flux component. The complete spatial operator and
+forward-Euler update remain explicit project choices because the frozen generated repository has
+no simulation driver. The exact public declarations are frozen in `specs/R3-STATEMENTS-v1.txt` at
+SHA-256 `b1930a6cf03262edd586ac2f60cc8961edd7497dd5d47b568b0ed4333c330d5b`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R3-01` | exact diffusion and signed combined affine forms, stencil weights, and three fixed-stencil realization theorems in `CertifiedNumerics.AdvectionDiffusion` | Project reconstruction using the R2 signed-upwind update and the frozen Lanyon diffusive-flux component | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+| `SQ-R3-02` | five zero-parameter update reductions and two CFL reduction equivalences | Direct exact-real algebra for the project-selected definitions | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+| `SQ-R3-03` | diffusion and combined order, global range, positivity, sup-norm, and mass certificates | Classical fixed-stencil consequences through the R1 interface; conservation uses cyclic-sum algebra without an upper CFL bound | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+| `SQ-R3-04` | the two exact high-number controls | Project-defined two-cell witnesses that make no general necessity or sharpness claim | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
+
+## R4 certificate bindings
+
+R4 is a project-defined exact-real formalization of the classical Harten incremental-form
+sufficient TVD argument. It certifies the already reconstructed R2/R3 mathematical operators and
+does not add an upstream solver-equivalence claim. The exact public declarations are frozen in
+`specs/R4-STATEMENTS-v1.txt` at SHA-256
+`bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R4-01` | periodic forward difference, total variation, and cyclic-shift lemmas in `CertifiedNumerics.PeriodicGrid` | Classical exact-real finite-periodic-grid definitions and cyclic finite-sum algebra | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+| `SQ-R4-02` | state-dependent `Coefficients`, `Realizes`, `Admissible`, `Certificate`, and the four incremental TVD targets in `CertifiedNumerics.Harten` | Project-defined generator-facing interface for the classical Harten sufficient condition | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+| `SQ-R4-03` | signed-upwind and combined coefficient witnesses, realizations, admissibility, certificate identities, and TVD results | Exact-real certification of the existing reconstructed R2/R3 operators; no new upstream binding | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+| `SQ-R4-04` | state-dependent switching witness and the exact anti-diffusive inadmissibility, TV-growth, and no-certificate controls | Project-defined positive and negative controls for interface non-vacuity and claim boundaries | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+
+## R5 certificate bindings
+
+R5 reuses the frozen Lanyon minmod and left/right reconstruction components and applies them inside
+the explicitly project-selected signed-upwind interface composition and forward-Euler update. The
+exact public declarations are frozen in `specs/R5-STATEMENTS-v1.txt` at SHA-256
+`2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R5-01` | reconstruction, interface-state, flux, update-branch, and zero/constant-state theorems in `CertifiedNumerics.Minmod` | Published minmod/reconstruction components embedded in the reconstructed project-selected interface flux and time update | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the repaired snapshot |
+| `SQ-R5-02` | source-minmod, slope, safe-ratio, and factor theorems | Exact-real limiter algebra for the frozen source definition, including the genuine zero-difference branch | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the repaired snapshot |
+| `SQ-R5-03` | state-dependent coefficients, realization, admissibility, certificate/TVD results, and four-cell boundary family | Project-defined Harten witness for the reconstructed update; exact four-cell boundary control supports sharpness only for this scheme's uniform CFL constant | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the repaired snapshot |
+
+## Component matrix
+
+| Component | Commit-pinned evidence | Local mathematical use | Status | Boundary or open issue |
+|---|---|---|---|---|
+| Linear-advection physical flux | [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean), `xFluxExprs`; generated component in [`implementations/linear_advection_1d.c`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c) | Physical flux \(f(u)=a u\) | Reused/transcribed | This is a component definition, not a complete solver. |
+| Lax--Friedrichs wave family | [`specifications/linear_advection_1d.rkt`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/specifications/linear_advection_1d.rkt); [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean), `xWaveFamilyExprs` and `xSpeedFamilyExprs` | Published wave/speed decomposition used for the component-level bridge | Reused/transcribed with precondition | The published family divides by \(\lvert a\rvert\); retain \(a\ne0\) for this decomposition and its flux-conservation result. |
+| Left/right fluctuations | [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean) | Component-level fluctuation expressions and their algebraic relation to flux jumps | Reused/transcribed | No time update or grid-driver semantics are inferred. |
+| Flux-conservative component property | [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean), `xFluxConservative` | `CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum` | Reused/transcribed and re-proved in R0 | It retains the published nonzero-speed domain and does not establish conservation of a fully discrete periodic update. |
+| Minmod DSL | [`specifications/linear_advection_1d.rkt`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/specifications/linear_advection_1d.rkt) | Published minmod operator and reconstruction intent | Reused/transcribed | The interface flux and time integrator are not fixed by this DSL alone. |
+| Minmod left/right reconstructions | [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean) | \(u_j^L=u_j-s_j/2\), \(u_j^R=u_j+s_j/2\), with the published minmod slope | Reused/transcribed | The fully discrete interface update below is a project reconstruction. |
+| Complete project-selected reconstructed minmod scheme | Published minmod DSL in [`specifications/linear_advection_1d.rkt`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/specifications/linear_advection_1d.rkt); published left/right reconstructions in [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean); exact frozen empty-driver evidence is [`implementations/linear_advection_1d.c#L434-L440`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c#L434-L440) | With \(s_j=\operatorname{minmod}(u_j-u_{j-1},u_{j+1}-u_j)\), \(u_j^L=u_j-s_j/2\), and \(u_j^R=u_j+s_j/2\), set \(q^-_{j+1/2}=u_j^R\) and \(q^+_{j+1/2}=u_{j+1}^L\); apply signed-upwind numerical flux on those states, \(F^{\mathrm{mm}}_{j+1/2}=a q^-_{j+1/2}\) for \(a\ge0\), otherwise \(a q^+_{j+1/2}\); use the minmod spatial operator \(\mathcal L_j^{\mathrm{mm}}=-(F^{\mathrm{mm}}_{j+1/2}-F^{\mathrm{mm}}_{j-1/2})/dx\); and advance by the forward-Euler conservative update \(u_j^{n+1}=u_j^n+dt\,\mathcal L_j^{\mathrm{mm}}=u_j^n-\frac{dt}{dx}(F^{\mathrm{mm}}_{j+1/2}-F^{\mathrm{mm}}_{j-1/2})\) | Reconstructed | Interface-state composition, numerical flux, time integrator, CFL theorem, and end-to-end driver match are not supplied upstream. |
+| Minmod linearity preservation | [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean) | `CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity` | Reused/transcribed and re-proved in R0 | Component-level reconstruction identity only; no fully discrete minmod property is inferred. |
+| Advection--diffusion physical flux | [`proofs/advection_diffusion_iso_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/advection_diffusion_iso_1d.lean), `xFluxExprs`; generated component in [`implementations/advection_diffusion_iso_1d.c`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c) | Linear advective physical flux | Reused/transcribed | The generated component does not supply a published update driver. |
+| Diffusive flux | [`proofs/advection_diffusion_iso_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/advection_diffusion_iso_1d.lean), `xDiffusiveFluxExprs`; generated component in [`implementations/advection_diffusion_iso_1d.c`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c) | Source for the centered diffusive contribution used by the project choice | Reused/transcribed into a reconstructed update | No upstream end-to-end equivalence is claimed. |
+| Generated linear-advection C component | [`implementations/linear_advection_1d.c`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c) | Source evidence for generated physical/reconstruction/fluctuation code | Reused only as component evidence | C/IEEE-754 correspondence is unavailable in v1. |
+| Generated advection--diffusion C component | [`implementations/advection_diffusion_iso_1d.c`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c) | Source evidence for generated advective/diffusive code | Reused only as component evidence | C/IEEE-754 correspondence is unavailable in v1. |
+| Linear-advection simulation driver | [`implementations/linear_advection_1d.c#L434-L440`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c#L434-L440) | None | Unavailable | `main` says `Insert simulation drivers here` and returns. |
+| Advection--diffusion simulation driver | [`implementations/advection_diffusion_iso_1d.c#L515-L521`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c#L515-L521) | None | Unavailable | `main` says `Insert simulation drivers here` and returns. |
+| Signed-upwind numerical flux | Published physical-flux source [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean), `xFluxExprs`; the frozen linear-advection implementation has an empty simulation driver at [`implementations/linear_advection_1d.c#L434-L440`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c#L434-L440) | \(F_{j+1/2}=a u_j\) for \(a\ge0\), otherwise \(a u_{j+1}\) | Reconstructed | Explicit project choice; not “Lanyon's exact generated solver.” |
+| All-\(a\) Rusanov identity | Physical-flux source [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean), `xFluxExprs`; the frozen linear-advection implementation has an empty simulation driver at [`implementations/linear_advection_1d.c#L434-L440`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c#L434-L440) | \(F_R(v_L,v_R)=\tfrac12a(v_L+v_R)-\tfrac12\lvert a\rvert(v_R-v_L)\), equal to signed upwind for every real \(a\) | Reconstructed | The algebraic identity includes \(a=0\); it is distinct from the published wave decomposition. |
+| Forward-Euler conservative update | The frozen implementations expose no simulation driver at [`implementations/linear_advection_1d.c#L434-L440`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c#L434-L440) and [`implementations/advection_diffusion_iso_1d.c#L515-L521`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c#L515-L521) | \(u'_j=u_j-(dt/dx)(F_{j+1/2}-F_{j-1/2})\) | Reconstructed | Project-selected time update; no upstream driver match is claimed. |
+| Centered diffusion update | Diffusive-flux source [`proofs/advection_diffusion_iso_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/advection_diffusion_iso_1d.lean), `xDiffusiveFluxExprs`; the frozen advection--diffusion implementation has an empty simulation driver at [`implementations/advection_diffusion_iso_1d.c#L515-L521`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c#L515-L521) | \(D\,dt/dx^2\,(u_{j+1}-2u_j+u_{j-1})\) in the forward-Euler update | Reconstructed | Project choice for the later R3 rung. |
+| Combined advection--diffusion update | Advective source [`proofs/linear_advection_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/linear_advection_1d.lean), `xFluxExprs`; diffusive source [`proofs/advection_diffusion_iso_1d.lean`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/proofs/advection_diffusion_iso_1d.lean), `xDiffusiveFluxExprs`; the frozen implementations have empty simulation drivers at [`implementations/linear_advection_1d.c#L434-L440`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c#L434-L440) and [`implementations/advection_diffusion_iso_1d.c#L515-L521`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c#L515-L521) | Signed-upwind advection plus centered second-difference diffusion | Reconstructed | Project choice; no upstream-driver equivalence. |
+| SSP-RK2 | The frozen implementations have empty simulation drivers at [`implementations/linear_advection_1d.c#L434-L440`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/linear_advection_1d.c#L434-L440) and [`implementations/advection_diffusion_iso_1d.c#L515-L521`](https://github.com/lanyonai/AdvectionDiffusion/blob/3d19be11e101121d8187230977f5a5aeba0daefe/implementations/advection_diffusion_iso_1d.c#L515-L521) | Later two-stage project extension | Project extension | Not published by the frozen repository and not formalized here. |
+
+The hosted [July 2026 research note](https://lanyon.ai/research/advection-diffusion/) is descriptive context only. Its semantic intent is not treated as a guarantee of source semantics, and hosted `/simulate` behavior is not used as evidence that the public empty drivers implement the local scheme.
+
+## Frozen common conventions
+
+The project uses a periodic grid with \(N>0\) cells, real cell averages \(u_j\), indices modulo \(N\), \(dx>0\), and \(dt\ge0\). All displayed formulas are over the real numbers. The local numerical flux, interface states, spatial operator, and forward-Euler update are separate objects.
+
+For signed upwind, define
+
+\[
+F_{j+1/2}(v)=\begin{cases}a v_j,&a\ge0,\\a v_{j+1},&a<0,\end{cases}\qquad v'_j=v_j-\frac{dt}{dx}(F_{j+1/2}-F_{j-1/2}).
+\]
+
+At \(a=0\) every numerical flux is zero and the update is the identity.
+
+For the selected minmod reconstruction, let
+
+\[
+s_j=\operatorname{minmod}(u_j-u_{j-1},u_{j+1}-u_j),\quad u_j^L=u_j-s_j/2,\quad u_j^R=u_j+s_j/2,
+\]
+\[
+q^-_{j+1/2}=u_j^R,\qquad q^+_{j+1/2}=u_{j+1}^L,
+\]
+
+and apply the same signed-upwind numerical flux to \(q^-_{j+1/2},q^+_{j+1/2}\) before the same forward-Euler conservative update. This is a project-selected fully discrete scheme assembled from the published reconstruction.
+
+The centered second difference is
+
+\[
+\delta_{xx}u_j=\frac{u_{j+1}-2u_j+u_{j-1}}{dx^2}.
+\]
+
+The combined project update adds \(D\,dt\,\delta_{xx}u_j\) to the signed-upwind forward-Euler update. No upstream-driver match is asserted for this choice.
