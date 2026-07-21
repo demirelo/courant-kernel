@@ -57,6 +57,12 @@ No scheme proofs or executable numerics are required at CN-00 beyond the bootstr
 - `lake env lean Tests/R5Boundary.lean`
 - `lake env lean Tests/R5AxiomAudit.lean`
 
+The release reproductions and telemetry report require only Python 3's standard library:
+
+- `python3 experiments/reproduce.py --check`
+- `python3 experiments/analyze_telemetry.py --check`
+- `python3 -m unittest -v experiments/test_reproductions.py`
+
 ## Status and execution order
 
 CN-00 completed the source, scheme, toolchain, CI, and production-protocol freeze on 2026-07-19.
@@ -112,7 +118,14 @@ thirty-seven statements, closing all six controlled gates. The release-order war
 and all 30 acceptance modules pass. The fresh release-only retry approved the exact repaired
 snapshot, completing the CN-06 release candidate. No Builder or
 Best-of-2 credit is claimed because Venice GLM was unavailable and Luna returned an incomplete
-candidate.
+candidate. PR CI and post-merge `main` CI passed, and CN-06 is merged at
+`2f73059a17e24e2f35e5c890b1fcb85f86f260bb`.
+
+CN-07 packages the release evidence without changing the proved Lean layer. Its frozen scenario
+matrix separates exact-rational controls from illustrative binary64 sine runs, validates the
+campaign telemetry before computing denominators, and documents the real-vs-float boundary. The
+release gate remains open until the exact snapshot passes the aggregate audit, fresh independent
+review, PR CI, merge, and post-merge `main` CI.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
@@ -144,6 +157,11 @@ controlled gates determine when work advances. R1 through R5 remain the core mat
 - [R5 minmod scheme](specs/R5-minmod.md)
 - [R5 signed declaration bundle](specs/R5-STATEMENTS-v1.txt)
 - [R5 audit record](audits/R5-MINMOD.md)
+- [CN-07 release scope](specs/CN07-RELEASE-SCOPE-v1.md)
+- [Numerical reproductions](experiments/README.md)
+- [Instrumented production case study](docs/INSTRUMENTED-CASE-STUDY.md)
+- [Real arithmetic and floating-point boundary](docs/REAL-VS-FLOAT.md)
+- [Aggregate release audit](audits/CN07-RELEASE.md)
 
 The primary log has one row per review of one immutable theorem-statement version, including no-defect reviews, and only `defect` or `no-defect` outcomes. Proof-search attempt batches attach to exactly one designated review/checkpoint row. Non-review build, release, inventory, timebox, schema, and instrumentation telemetry belongs in the companion process log and is excluded from all statement-review denominators. Amendments create new versions; corrections append superseding rows.
 

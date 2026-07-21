@@ -257,9 +257,9 @@ immutable statement version under `independent-review`.
   counterexample/boundary audits approved the proof snapshot. The first independent review found
   only the now-repaired README/CI module-list mismatch, and the next found only the now-repaired
   Luna proof-batch ownership routing. The fresh retry approved all thirty-seven statements, closing
-  all six controlled gates. The release-order build and all thirty acceptance modules pass; the
-  The fresh release-only retry approved the exact repaired snapshot. The release candidate is
-  complete and authorized for PR publication with CI required before merge.
+  all six controlled gates. The release-order build and all thirty acceptance modules pass. The
+  fresh release-only retry approved the exact repaired snapshot. PR CI and post-merge `main` CI
+  passed, and CN-06 is merged at `2f73059a17e24e2f35e5c890b1fcb85f86f260bb`.
 - Predicted areas: `CertifiedNumerics/Minmod.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R5*.lean`, `specs/R5-minmod.md`, inventory/logs.
 - Tests required: yes; linear data, extrema, zero slopes/differences, both signs of velocity,
@@ -279,6 +279,9 @@ immutable statement version under `independent-review`.
 ### CN-07 — Release audits, reproductions, case study, and real-vs-float boundary
 
 - Dependencies: CN-06, or CN-05 under the documented R5 descope.
+- Status: active from merged CN-06 base `2f73059a17e24e2f35e5c890b1fcb85f86f260bb`.
+  The frozen scope is `specs/CN07-RELEASE-SCOPE-v1.md`; no Lean declaration or protected oracle
+  change is planned. R5 completed, so the R4 fallback branch is not used.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless
