@@ -1,4 +1,4 @@
-# Certified Numerics — Internal Strategic Rationale
+# Courant Kernel — Internal Strategic Rationale
 
 **Internal companion to `RESEARCH-PLAN-v1.1.md` — 2026-07-18**
 
@@ -15,7 +15,7 @@ The correct sequence is artifact first, broader academic conversation second. Be
 The project is complementary to Lanyon when positioned precisely:
 
 - Lanyon supplies generated component definitions and construction-level certificates.
-- Certified Numerics supplies global analysis metatheorems and traceable instantiations.
+- Courant Kernel supplies global analysis metatheorems and traceable instantiations.
 - The source-conformance matrix makes clear what is published, reconstructed, or still missing.
 
 Outreach becomes credible after R5 because it carries a checked artifact rather than a roadmap suggestion. Do not frame the work as catching Lanyon out. The useful question is whether their generator could emit the realization and coefficient obligations consumed by the metatheorem interface.
@@ -33,7 +33,7 @@ The durable asset is the proof-production discipline:
 
 That discipline transfers to a verified DABC/Floors mechanism artifact. The target finance properties—conservation, solvency, floor monotonicity, and related invariants—should live in a simpler algebra-and-inequality fragment and avoid the continuum-to-discrete gap entirely.
 
-Certified Numerics is therefore a legitimate engineering artifact, an instrumented formalization case study, and a rehearsal for the higher-value mechanism-verification sequel. The sequel should be planned separately rather than allowed to expand the scope of this repository.
+Courant Kernel is therefore a legitimate engineering artifact, an instrumented formalization case study, and a rehearsal for the higher-value mechanism-verification sequel. The sequel should be planned separately rather than allowed to expand the scope of this repository.
 
 ## 4. Public narrative
 

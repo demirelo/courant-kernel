@@ -1,5 +1,10 @@
 # CN-07 aggregate release audit
 
+> **Post-release naming note (2026-07-21):** the public project was renamed from Certified
+> Numerics to Courant Kernel after CN-07 merged. The frozen hashes below bind the pre-rename release
+> snapshot merged as `18c27419b2a05401480d4a68bb1288cc24c85a02`; documentation-only naming
+> changes do not retroactively alter that reviewed evidence. See `docs/PROJECT-IDENTITY.md`.
+
 ## Ownership boundary
 
 CN-07 aggregates evidence; it does not regenerate, supersede, or take ownership of theorem-level
@@ -132,12 +137,12 @@ The following fields are finalized only on the exact release snapshot:
   `8a06f1b83e8cc87bef04193d661226e9954246ac`; the sixth review approved its executable predecessor,
   while the fifth pre-CI approval and four earlier blocks remain as process evidence
 - PR CI: the first run exposed the repaired binary64 serialization; the second proved that repair but
-  exposed the shallow-history precondition. A full-history retry, merge, and post-merge `main` CI are
-  pending.
+  exposed the shallow-history precondition. The full-history retry and post-merge `main` CI passed;
+  CN-07 merged as `18c27419b2a05401480d4a68bb1288cc24c85a02`.
 
-CN-07 remains published as PR #10 and is release-authorized on the reviewed full-history repair.
-Merge remains conditional on green PR CI and post-merge `main` verification. A failed review or
-build is retained as process evidence and receives no release credit.
+CN-07 is published as PR #10 and release-authorized on the reviewed full-history repair. PR CI,
+merge, and post-merge `main` verification are complete. A failed review or build is retained as
+process evidence and receives no release credit.
 
 ## Claim decision
 

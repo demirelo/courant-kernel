@@ -2,7 +2,7 @@
 
 ## Frame
 
-Certified Numerics is an **engineering artifact with an instrumented production protocol**. The
+Courant Kernel is an **engineering artifact with an instrumented production protocol**. The
 mathematics formalized in CN-01--CN-06 is classical. This case study asks a narrower process
 question: what did a pre-specified, adversarial theorem-statement review protocol record during one
 AI-assisted Lean campaign?

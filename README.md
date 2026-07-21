@@ -1,10 +1,16 @@
-# Certified Numerics
+# Courant Kernel
 
-Certified Numerics is a Lean 4 engineering artifact for machine-checked certificates about reconstructed one-dimensional finite-volume schemes, with an instrumented production protocol for theorem-statement review. The mathematics is classical; the project records explicit interfaces, source boundaries, statement audits, and Lean certificates rather than presenting the numerical analysis as new.
+Courant Kernel is a Lean 4 engineering artifact for machine-checked certificates about reconstructed one-dimensional finite-volume schemes, with an instrumented production protocol for theorem-statement review. The mathematics is classical; the project records explicit interfaces, source boundaries, statement audits, and Lean certificates rather than presenting the numerical analysis as new.
+
+The name joins the Courant number at the heart of the stability conditions with Lean's small trusted
+kernel. The project was originally published as **Certified Numerics**. Its established Lean package,
+namespace, source tree, and frozen telemetry schema IDs remain `CertifiedNumerics` and
+`certified-numerics-*` for API and evidence compatibility; see
+[`docs/PROJECT-IDENTITY.md`](docs/PROJECT-IDENTITY.md).
 
 ## Package
 
-- **Name:** CertifiedNumerics
+- **Lean package/API name:** `CertifiedNumerics` (retained for v1 compatibility)
 - **Lean:** v4.31.0 (see `lean-toolchain`)
 - **Mathlib:** v4.31.0 (see `lakefile.toml`)
 - **Library root:** `CertifiedNumerics.lean` → prelude, R0 Lanyon calibration, R1 grid/convex-update
@@ -146,8 +152,9 @@ for a green PR CI retry and post-merge `main` verification. The second PR run pr
 repair but exposed a separate shallow-checkout failure in the telemetry validator's verified Git-SHA
 expansion. CI now requests full history. The seventh fresh Sol xhigh review approved exact CI repair commit
 `8a06f1b83e8cc87bef04193d661226e9954246ac` with zero findings. The local aggregate audit,
-8,568-job build, all 30 Lean modules, and all twenty-eight Python gates are green; merge remains
-conditional on a green full-history PR retry and post-merge `main` verification.
+8,568-job build, all 30 Lean modules, and all twenty-eight Python gates are green. The full-history
+PR retry and post-merge `main` CI passed, and CN-07 is merged at
+`18c27419b2a05401480d4a68bb1288cc24c85a02`.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
@@ -184,13 +191,14 @@ controlled gates determine when work advances. R1 through R5 remain the core mat
 - [Instrumented production case study](docs/INSTRUMENTED-CASE-STUDY.md)
 - [Real arithmetic and floating-point boundary](docs/REAL-VS-FLOAT.md)
 - [Aggregate release audit](audits/CN07-RELEASE.md)
+- [Project identity and compatibility boundary](docs/PROJECT-IDENTITY.md)
 
 The primary log has one row per review of one immutable theorem-statement version, including no-defect reviews, and only `defect` or `no-defect` outcomes. Proof-search attempt batches attach to exactly one designated review/checkpoint row. Non-review build, release, inventory, timebox, schema, and instrumentation telemetry belongs in the companion process log and is excluded from all statement-review denominators. Amendments create new versions; corrections append superseding rows.
 
 ## Scheme boundary
 
 The frozen public Lanyon commit is [`3d19be11e101121d8187230977f5a5aeba0daefe`](https://github.com/lanyonai/AdvectionDiffusion/tree/3d19be11e101121d8187230977f5a5aeba0daefe).
-It supplies concrete physical-flux, wave/fluctuation, diffusive-flux, and minmod-reconstruction components. The generated C files leave their `main` driver locations as `Insert simulation drivers here` and return. Certified Numerics therefore uses the phrase **mathematical scheme reconstructed from Lanyon's published components**. It does not claim Lanyon's exact generated solver or end-to-end equivalence.
+It supplies concrete physical-flux, wave/fluctuation, diffusive-flux, and minmod-reconstruction components. The generated C files leave their `main` driver locations as `Insert simulation drivers here` and return. Courant Kernel therefore uses the phrase **mathematical scheme reconstructed from Lanyon's published components**. It does not claim Lanyon's exact generated solver or end-to-end equivalence.
 
 The selected first-order numerical flux is signed upwind, including the direct \(a=0\) identity case. The all-\(a\) Rusanov formula and its identity with signed upwind are recorded separately from Lanyon's wave decomposition, whose published division by \(\lvert a\rvert\) retains an \(a\ne0\) boundary. The minmod fully discrete update is an explicit project choice: published left/right reconstruction, the stated interface states, signed-upwind flux, and forward-Euler conservative update. CN-00 freezes no minmod CFL constant or sharpness claim. Centered diffusion and the combined signed-upwind-plus-diffusion forward-Euler update are also project choices. SSP-RK2 is a later extension and is not published by the frozen repository.
 

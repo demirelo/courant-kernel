@@ -1,4 +1,4 @@
-# Certified Numerics: Machine-Checked Numerical-Analysis Certificates for Generated FV Schemes
+# Courant Kernel: Machine-Checked Numerical-Analysis Certificates for Generated FV Schemes
 
 **R&D plan — v1.1 amended 2026-07-19**
 
@@ -353,7 +353,7 @@ Write a short, precise boundary document covering:
 ### Repository layout
 
 ```text
-certified-numerics/
+courant-kernel/
   specs/
     SOURCE-MAP.md
     PRIOR-ART.md

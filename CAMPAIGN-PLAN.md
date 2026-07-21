@@ -1,4 +1,4 @@
-# Certified Numerics implementation campaign
+# Courant Kernel implementation campaign
 
 ## Status and authority
 
@@ -29,7 +29,8 @@ parity defect, and the next found only the missing primary owner for the failed 
 Both metadata repairs are complete and the fresh retry approved all thirty-seven statements, closing
 all six controlled gates. The release-order build and all thirty acceptance modules pass; the
 fresh release-only retry approved the exact repaired snapshot. PR CI and post-merge `main` CI passed.
-Every later item starts from its dependency and audit conditions.
+CN-07 is merged at `18c27419b2a05401480d4a68bb1288cc24c85a02`; its full-history PR retry and
+post-merge `main` CI passed. Every later item starts from its dependency and audit conditions.
 
 ## Campaign policy
 

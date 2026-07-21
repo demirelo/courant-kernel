@@ -3,7 +3,7 @@
 **Protocol version:** `CN-00-v9`
 **Companion protocol:** `CN-00-process-v3` in `logs/process-events.csv`
 **Freeze date:** 2026-07-19
-**Scope:** homogeneous theorem-statement review, attached proof-search telemetry, and separately logged process telemetry for the Certified Numerics campaign
+**Scope:** homogeneous theorem-statement review, attached proof-search telemetry, and separately logged process telemetry for the Courant Kernel campaign
 
 This protocol is frozen before statement formalization. It records descriptive production telemetry, not a powered model comparison and not a general reliability estimate.
 

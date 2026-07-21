@@ -2,7 +2,7 @@
 
 ## Three different artifacts
 
-Certified Numerics contains three layers that must not be conflated.
+Courant Kernel contains three layers that must not be conflated.
 
 | Layer | Semantics | What is checked | What is not established |
 |---|---|---|---|
