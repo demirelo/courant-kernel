@@ -13,4 +13,10 @@ error: axiom-audit manifest count mismatch: expected 0, found 1
 #guard_msgs (error) in
 audit_axioms 0 : CertifiedNumerics.Minmod.update_massPreserving
 
+/- A manifest with a duplicate cannot preserve the count while omitting another declaration. -/
+#guard_msgs (error) in
+audit_axioms 2 :
+  CertifiedNumerics.Minmod.update_massPreserving
+  CertifiedNumerics.Minmod.update_massPreserving
+
 end CertifiedNumerics

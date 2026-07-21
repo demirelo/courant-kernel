@@ -99,6 +99,7 @@ exact public declarations are frozen in `specs/R5-STATEMENTS-v1.txt` at SHA-256
 | `SQ-R5-01` | reconstruction, interface-state, flux, update-branch, and zero/constant-state theorems in `CertifiedNumerics.Minmod` | Published minmod/reconstruction components embedded in the reconstructed project-selected interface flux and time update | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the repaired snapshot |
 | `SQ-R5-02` | source-minmod, slope, safe-ratio, and factor theorems | Exact-real limiter algebra for the frozen source definition, including the genuine zero-difference branch | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the repaired snapshot |
 | `SQ-R5-03` | state-dependent coefficients, realization, admissibility, certificate/TVD results, and four-cell boundary family | Project-defined Harten witness for the reconstructed update; exact four-cell boundary control supports sharpness only for this scheme's uniform CFL constant | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the repaired snapshot |
+| `R5-MASS-EXTENSION` | `CertifiedNumerics.Minmod.update_massPreserving` | Periodic flux-difference conservation of the reconstructed minmod update | Project extension | all six controlled gates and release-order checks complete; outside the signed R5 bundle; no additional CFL upper bound is used |
 
 ## Component matrix
 

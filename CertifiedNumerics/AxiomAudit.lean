@@ -20,8 +20,12 @@ private def unexpectedAxioms (axioms : Array Name) : Array Name :=
 elab "audit_axioms " expected:num " : " names:ident* : command => do
   if names.size != expected.getNat then
     throwError "axiom-audit manifest count mismatch: expected {expected.getNat}, found {names.size}"
+  let mut seen : Array Name := #[]
   for name in names do
     let declaration ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo name
+    if seen.contains declaration then
+      throwError "axiom-audit manifest contains duplicate declaration: {declaration}"
+    seen := seen.push declaration
     let axioms ← liftCoreM <| Lean.collectAxioms declaration
     if axioms.contains ``sorryAx then
       throwError "{name} contains sorryAx"

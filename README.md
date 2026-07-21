@@ -19,12 +19,16 @@ controls, and a public axiom audit.
 
 ## Build and test
 
-The repository pins Lean `v4.31.0` and the Mathlib revision in `lake-manifest.json`. On a fresh
-checkout, hydrate the declared dependencies first:
+The repository pins Lean `v4.31.0` and the Mathlib revision in the committed
+`lake-manifest.json`. On a fresh checkout, hydrate the declared dependencies first:
 
 ```sh
 lake update
 ```
+
+`lake update` may refresh the manifest; inspect `git diff -- lake-manifest.json` and commit a
+manifest change only when intentionally refreshing the dependency lock. CI uses the committed
+manifest.
 
 Then run the full local gate:
 
