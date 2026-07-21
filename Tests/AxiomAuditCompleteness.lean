@@ -4,8 +4,13 @@ namespace CertifiedNumerics
 
 /- The count is part of the command syntax in AxiomAudit.lean. Removing a public declaration
    from the manifest therefore makes the imported audit fail during elaboration. This acceptance
-   module keeps the guard reachable from the public test surface. -/
-example : (129 : Nat) = 129 := by
-  rfl
+   module also exercises the negative count path, so a weakened parser cannot pass silently. -/
+#check CertifiedNumerics.Minmod.update_massPreserving
+
+/--
+error: axiom-audit manifest count mismatch: expected 0, found 1
+-/
+#guard_msgs (error) in
+audit_axioms 0 : CertifiedNumerics.Minmod.update_massPreserving
 
 end CertifiedNumerics
