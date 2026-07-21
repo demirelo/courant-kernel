@@ -1,6 +1,7 @@
 # R5 minmod fully discrete scheme specification
 
-**Status:** exact R5 v1 declaration bundle approved for proof search. The byte-frozen bundle is
+**Status:** exact R5 v1 declaration bundle proved; controlled independent-review retry pending.
+The byte-frozen bundle is
 [`R5-STATEMENTS-v1.txt`](R5-STATEMENTS-v1.txt), SHA-256
 `2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`. A fresh adversarial
 statement audit approved those bytes at `2026-07-21T07:43:01Z`, and the Operator approved the same
@@ -175,6 +176,20 @@ Before proof search, the reviewer must confirm:
 11. the four-cell family proves both endpoint equality and strict growth above the boundary; and
 12. no source-driver, generated-C, IEEE-754, convergence, accuracy-order, SSP-RK2, diffusion,
     novelty, or broader necessity claim is introduced.
+
+## CN-06 implementation status
+
+All thirty-seven theorem targets and the proof-bearing certificate definition elaborate without
+placeholders or project-defined axioms. The six frozen R5 acceptance modules retain their approved
+hashes and pass, as does the public axiom audit. Fresh semantic and counterexample/boundary audits
+approved the exact proof snapshot. A first independent review found no mathematical or Lean defect
+and blocked only a README/CI acceptance-module mismatch; the README repair is complete and a fresh
+controlled independent-review retry remains pending.
+
+The strict configured Builder pair did not complete: Venice GLM 5.2 was unavailable because no
+credential was configured, and GPT-5.6 Luna returned an incomplete four-obligation counterexample
+tail after its bounded run. The controller fallback completed the unchanged statement bundle. No
+Builder substitution, Builder credit, or Best-of-2 credit is claimed.
 
 ## Related diffusion choice
 

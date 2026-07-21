@@ -66,6 +66,19 @@ does not add an upstream solver-equivalence claim. The exact public declarations
 | `SQ-R4-03` | signed-upwind and combined coefficient witnesses, realizations, admissibility, certificate identities, and TVD results | Exact-real certification of the existing reconstructed R2/R3 operators; no new upstream binding | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
 | `SQ-R4-04` | state-dependent switching witness and the exact anti-diffusive inadmissibility, TV-growth, and no-certificate controls | Project-defined positive and negative controls for interface non-vacuity and claim boundaries | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
 
+## R5 certificate bindings
+
+R5 reuses the frozen Lanyon minmod and left/right reconstruction components and applies them inside
+the explicitly project-selected signed-upwind interface composition and forward-Euler update. The
+exact public declarations are frozen in `specs/R5-STATEMENTS-v1.txt` at SHA-256
+`2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R5-01` | reconstruction, interface-state, flux, update-branch, and zero/constant-state theorems in `CertifiedNumerics.Minmod` | Published minmod/reconstruction components embedded in the reconstructed project-selected interface flux and time update | 1 | proof, axiom, semantic, and boundary evidence complete; independent retry pending after README/CI parity repair |
+| `SQ-R5-02` | source-minmod, slope, safe-ratio, and factor theorems | Exact-real limiter algebra for the frozen source definition, including the genuine zero-difference branch | 1 | proof, axiom, semantic, and boundary evidence complete; independent retry pending after README/CI parity repair |
+| `SQ-R5-03` | state-dependent coefficients, realization, admissibility, certificate/TVD results, and four-cell boundary family | Project-defined Harten witness for the reconstructed update; exact four-cell boundary control supports sharpness only for this scheme's uniform CFL constant | 1 | proof, axiom, semantic, and boundary evidence complete; independent retry pending after README/CI parity repair |
+
 ## Component matrix
 
 | Component | Commit-pinned evidence | Local mathematical use | Status | Boundary or open issue |

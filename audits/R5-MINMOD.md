@@ -89,3 +89,31 @@ The fresh reviewer recomputed the interface algebra independently and confirmed:
 
 This audit and the exact Operator approval authorize proof search against the immutable bundle and
 protected oracle. They grant no proof, Builder, independent-review, or release credit.
+
+## Proof-stage evidence
+
+All thirty-seven theorem targets and the proof-bearing `certificate` definition are proved in the
+selected controller fallback. The exact approved bundle and all six protected files retain the
+hashes above. A warning-fatal `lake build` completes 8,568 jobs, the six R5 acceptance modules pass,
+and both the protected and public thirty-seven-target axiom audits are green. No `sorry`, `admit`,
+unsafe declaration, native-computation axiom, or project-defined axiom remains in R5.
+
+The configured Builder pair did not yield a comparable pair. Venice GLM 5.2 failed credential
+preflight before repository context left the machine. GPT-5.6 Luna xhigh returned an incomplete
+candidate after 2,667 seconds with four counterexample-tail obligations still containing `sorry`;
+it was not committed or selected. The controller fallback was selected without model substitution,
+Builder credit, or Best-of-2 credit.
+
+Fresh GPT-5.6 Sol xhigh reviews approved the proof semantics at `2026-07-21T08:36:12Z` and the
+counterexample/boundary behavior at `2026-07-21T08:39:20Z`. Both independently recovered the
+four-cell update
+
+```text
+(-3*dt/2, 1-dt/2, 3*dt/2, -1+dt/2)
+```
+
+for `a = dx = 1`, its exact variation `6*dt` for `dt >= 1/2`, endpoint equality at `dt = 2/3`,
+and strict growth above the endpoint. The first independent implementation review at
+`2026-07-21T08:41:57Z` found no mathematical or Lean defect but blocked README/CI acceptance-module
+parity. The six missing README entries are repaired; no controlled independent-review credit is
+recorded until a fresh retry approves the repaired snapshot.
