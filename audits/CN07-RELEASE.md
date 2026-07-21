@@ -58,8 +58,10 @@ The following fields are finalized only on the exact release snapshot:
 - numerical scenario and invariant checks: pass; 11 scenarios
 - telemetry chain/schema/denominator validation: pass; 925 active primary and 73 active process chains
 - committed-output byte comparison: pass; eight focused tests
-- placeholder and repository-hygiene scan: pending
-- theorem inventory/source-map cross-check: pending
+- placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
+  protected Lean/test/toolchain tree is unchanged from merged CN-06
+- theorem inventory/source-map cross-check: pass after the aggregate check found and repaired the
+  missing explicit R2 certificate-binding section; all R0--R5 theorem groups are now represented
 - public/protected axiom audit: pending
 - warning-fatal `lake build`: pending
 - all 30 Lean acceptance modules: pending

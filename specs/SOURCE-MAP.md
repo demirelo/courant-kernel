@@ -40,6 +40,19 @@ The exact public declarations are frozen in `specs/R1-STATEMENTS-v1.txt` at SHA-
 | `SQ-R1-03` | `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` and the switching negative control | Classical monotone-plus-translation operator argument with a project-defined two-cell boundary witness | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
 | `SQ-R1-04` | `StateDependentStencil.update_eq_coefficientMatrix`, `coefficientMatrix_rowStochastic`, `update_massPreserving_of_inducedColumnStochastic` and the switching negative control | Project-defined induced-matrix interface for the classical bistochastic conservation argument | 1 | all six gate categories complete; release-order axiom audit rerun after independent review |
 
+## R2 certificate bindings
+
+R2 combines the frozen linear physical-flux and fluctuation components with an explicitly
+project-selected signed-upwind numerical flux and forward-Euler periodic update. The latter are
+reconstructed because the frozen generated repository has no complete simulation driver. The exact
+declaration bundle is frozen in `specs/R2-STATEMENTS-v2.txt` at SHA-256
+`d89ea98e6ab39cbddfbd59b2f19f1b0b6b7fcb1e6014812f3845c52b5fced606`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R2-01` | signed-upwind flux/spatial/update identities, fixed-stencil realizations, zero-parameter cases, stability and conservation certificates, and two narrow counterexamples in `CertifiedNumerics.SignedUpwind` | Project reconstruction from the frozen linear physical-flux component plus the project-selected interface flux and forward-Euler update | bundle v2; one theorem advanced to statement v2 | all six controlled gates and release-order checks complete; the pre-proof `Nonempty StencilPoint` interface amendment is retained in telemetry |
+| `SQ-R2-02` | the all-velocity Rusanov/signed-upwind identities and the bridge to `CertifiedNumerics.Lanyon.LinearAdvection1D` | Exact algebra for the project flux, with source-conformance to the frozen divided-by-`\|a\|` wave/fluctuation component only on its published `a ≠ 0` domain | bundle v2 | all six controlled gates and release-order checks complete; `a = 0` remains in the direct Rusanov/upwind identity and out of the divided bridge |
+
 ## R3 certificate bindings
 
 R3 combines the already certified reconstructed signed-upwind operator with a centered diffusion
