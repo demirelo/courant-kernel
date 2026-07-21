@@ -33,6 +33,7 @@ audit_r5_axioms
   CertifiedNumerics.Minmod.update_zeroVelocity
   CertifiedNumerics.Minmod.update_zeroTime
   CertifiedNumerics.Minmod.update_constant
+  CertifiedNumerics.Minmod.update_massPreserving
   CertifiedNumerics.Minmod.sourceMinmod_eq_zero_of_product_nonpositive
   CertifiedNumerics.Minmod.sourceMinmod_between_zero_left
   CertifiedNumerics.Minmod.sourceMinmod_between_zero_right

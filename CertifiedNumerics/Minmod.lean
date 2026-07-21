@@ -167,6 +167,31 @@ theorem update_constant
     Lanyon.LinearAdvection1D.rightReconstruction,
     Lanyon.LinearAdvection1D.minmod]
 
+/-- Conservation follows from the periodic flux-difference form; no CFL upper bound is needed. -/
+theorem update_massPreserving
+    {G : PeriodicGrid} (a dt dx : ℝ)
+    (_hstep : SignedUpwind.StepAdmissible dt dx) :
+    GridOperator.MassPreserving (update (G := G) a dt dx) := by
+  intro u
+  simp only [GridOperator.mass]
+  calc
+    ∑ j, update a dt dx u j =
+        ∑ j, (u j - dt / dx * (numericalFlux a u j - numericalFlux a u (j - 1))) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [update, spatialOperator]
+      ring
+    _ = ∑ j, u j - dt / dx * (∑ j, numericalFlux a u j -
+        ∑ j, numericalFlux a u (j - 1)) := by
+      rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib]
+    _ = ∑ j, u j := by
+      have hshift : (∑ j, numericalFlux a u (j - 1)) = ∑ j, numericalFlux a u j := by
+        simpa [sub_eq_add_neg] using
+          PeriodicGrid.sum_cyclicShift (fun j => numericalFlux a u j)
+            (-1 : PeriodicGrid.Cell G)
+      rw [hshift]
+      ring
+
 theorem sourceMinmod_eq_zero_of_product_nonpositive
     (x y : ℝ) (hxy : x * y ≤ 0) :
     sourceMinmod x y = 0 := by
