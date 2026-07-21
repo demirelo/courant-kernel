@@ -176,9 +176,8 @@ proof status from completion of the six controlled statement-review gates.
 - **Lean status:** all thirty-seven signed targets and the proof-bearing certificate definition
   proved locally without placeholders; protected/public axiom audits green
 - **Controlled-gate status:** Operator sign-off, adversarial statement audit, axiom audit, semantic
-  audit, and counterexample/boundary audit complete; first independent review found only the
-  repaired README/CI module-list mismatch and the next found only repaired Luna proof-batch
-  ownership routing, so a fresh controlled independent-review retry is pending
+  audit, counterexample/boundary audit, and independent review complete after the README/CI parity
+  and Luna proof-batch ownership metadata repairs; the separate release-order Lean gate remains
 - **Acceptance:** `Tests/R5Signatures.lean`, `Tests/R5Scheme.lean`, `Tests/R5Limiter.lean`,
   `Tests/R5Certificate.lean`, `Tests/R5Boundary.lean`
 - **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by

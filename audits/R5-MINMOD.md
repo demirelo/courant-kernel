@@ -120,4 +120,6 @@ recorded from that pass. The next independent review at `2026-07-21T09:01:55Z` p
 technical and 30-module matrix but found that the failed Luna proof attempt was represented only in
 companion telemetry. A designated primary proof-search owner now holds the sole 2,667-second
 interval, and a superseding companion correction leaves its duration blank. A fresh independent
-retry remains required.
+retry at `2026-07-21T09:15:48Z` approved the repaired immutable snapshot and supplied no-defect
+evidence for all thirty-seven statements. All six controlled gates are complete; the separate
+release-order Lean gate remains.

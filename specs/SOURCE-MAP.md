@@ -75,9 +75,9 @@ exact public declarations are frozen in `specs/R5-STATEMENTS-v1.txt` at SHA-256
 
 | Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
 |---|---|---|---:|---|
-| `SQ-R5-01` | reconstruction, interface-state, flux, update-branch, and zero/constant-state theorems in `CertifiedNumerics.Minmod` | Published minmod/reconstruction components embedded in the reconstructed project-selected interface flux and time update | 1 | proof, axiom, semantic, and boundary evidence complete; fresh independent retry pending after metadata repairs |
-| `SQ-R5-02` | source-minmod, slope, safe-ratio, and factor theorems | Exact-real limiter algebra for the frozen source definition, including the genuine zero-difference branch | 1 | proof, axiom, semantic, and boundary evidence complete; fresh independent retry pending after metadata repairs |
-| `SQ-R5-03` | state-dependent coefficients, realization, admissibility, certificate/TVD results, and four-cell boundary family | Project-defined Harten witness for the reconstructed update; exact four-cell boundary control supports sharpness only for this scheme's uniform CFL constant | 1 | proof, axiom, semantic, and boundary evidence complete; fresh independent retry pending after metadata repairs |
+| `SQ-R5-01` | reconstruction, interface-state, flux, update-branch, and zero/constant-state theorems in `CertifiedNumerics.Minmod` | Published minmod/reconstruction components embedded in the reconstructed project-selected interface flux and time update | 1 | complete; all six controlled gates closed after the independent metadata-repair retry |
+| `SQ-R5-02` | source-minmod, slope, safe-ratio, and factor theorems | Exact-real limiter algebra for the frozen source definition, including the genuine zero-difference branch | 1 | complete; all six controlled gates closed after the independent metadata-repair retry |
+| `SQ-R5-03` | state-dependent coefficients, realization, admissibility, certificate/TVD results, and four-cell boundary family | Project-defined Harten witness for the reconstructed update; exact four-cell boundary control supports sharpness only for this scheme's uniform CFL constant | 1 | complete; all six controlled gates closed after the independent metadata-repair retry |
 
 ## Component matrix
 
