@@ -2,7 +2,7 @@
   "schema": "certified-numerics-telemetry-summary-v1",
   "validation": {
     "primary_active_chains": 925,
-    "process_active_chains": 80,
+    "process_active_chains": 82,
     "per_id_mappings_validated_before_aggregation": true,
     "primary_process_denominators_separate": true
   },
@@ -165,20 +165,20 @@
     }
   },
   "process": {
-    "Q_observations": 80,
+    "Q_observations": 82,
     "by_kind": {
       "build": {
-        "count": 12,
+        "count": 13,
         "duration": {
           "measured": 1,
-          "eligible": 12,
-          "missing": 11,
+          "eligible": 13,
+          "missing": 12,
           "total_seconds": "31"
         },
         "instrumentation": {
           "measured": 0,
-          "eligible": 12,
-          "missing": 12,
+          "eligible": 13,
+          "missing": 13,
           "total_seconds": "0"
         }
       },
@@ -258,17 +258,17 @@
         }
       },
       "standalone-instrumentation": {
-        "count": 2,
+        "count": 3,
         "duration": {
           "measured": 0,
-          "eligible": 2,
-          "missing": 2,
+          "eligible": 3,
+          "missing": 3,
           "total_seconds": "0"
         },
         "instrumentation": {
           "measured": 0,
-          "eligible": 2,
-          "missing": 2,
+          "eligible": 3,
+          "missing": 3,
           "total_seconds": "0"
         }
       },
@@ -289,10 +289,10 @@
       }
     },
     "by_gate": {
-      "build-gate": 12,
+      "build-gate": 13,
       "dependency-hydration-gate": 4,
       "environment-setup-gate": 6,
-      "instrumentation-gate": 2,
+      "instrumentation-gate": 3,
       "inventory-source-map-gate": 4,
       "other-process-gate": 50,
       "schema-freeze-gate": 1,
@@ -302,25 +302,25 @@
       "complete": 13,
       "decision": 2,
       "fail": 41,
-      "pass": 24
+      "pass": 26
     },
     "by_status": {
-      "complete": 80
+      "complete": 82
     },
     "by_recording_mode": {
-      "contemporaneous": 17,
+      "contemporaneous": 19,
       "retrospective": 63
     },
     "duration": {
       "measured": 1,
-      "eligible": 80,
-      "missing": 79,
+      "eligible": 82,
+      "missing": 81,
       "total_seconds": "31"
     },
     "instrumentation": {
       "measured": 0,
-      "eligible": 80,
-      "missing": 80,
+      "eligible": 82,
+      "missing": 82,
       "total_seconds": "0"
     },
     "excluded_from_primary_denominators": true

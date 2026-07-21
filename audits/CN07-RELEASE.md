@@ -68,7 +68,7 @@ their two frozen CSV logs.
 | `experiments/results/summary.csv` | `24b235081d468f8e4796cf0c336be2e90b13d461acc5942c6fe7a73142ecbc8d` |
 | `experiments/results/summary.json` | `18c5f6ce1752b4da1247309ffd28f8b7de97fa53f17f77088710a8eaceb86265` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `06931a1f09b744ebcb2ce2d33c8b5d87bbe206c61ca8e20c89f368c8b4291b81` |
+| `experiments/results/telemetry-summary.json` | `3e20c56eff573be5dec8dc2db2232fb347a16b8a69b8d4bc73dd43498011105c` |
 
 ## Gate record
 
@@ -76,16 +76,16 @@ The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
 - telemetry chain/schema/denominator validation: pass after the first independent review repair;
-  925 active primary and 80 active process chains
+  925 active primary and 82 active process chains
 - committed-output byte comparison: pass; twenty-four focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
 - theorem inventory/source-map cross-check: pass after the aggregate check found and repaired the
   missing explicit R2 certificate-binding section; all R0--R5 theorem groups are now represented
 - public/protected axiom audit: pass through the ordered R0--R5 acceptance modules
-- warning-fatal `lake build`: pass; 8,568 jobs on exact repaired pre-metadata commit
-  `91aa67abb476b983e06aae802a3883d71b625490`
-- all 30 Lean acceptance modules: pass with warnings fatal on the same exact repaired snapshot
+- warning-fatal `lake build`: pass; 8,568 jobs on exact twice-repaired pre-metadata commit
+  `a82554704596a5fe4a3ae2d56fe1f8965f107c1e`
+- all 30 Lean acceptance modules: pass with warnings fatal on the same exact twice-repaired snapshot
 - fresh independent release review: two reviews blocked and are retained as process evidence; the
   twice-repaired exact snapshot requires another fresh retry
 - PR CI, merge, and post-merge `main` CI: pending
