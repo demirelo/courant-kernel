@@ -57,6 +57,12 @@ No scheme proofs or executable numerics are required at CN-00 beyond the bootstr
 - `lake env lean Tests/R5Boundary.lean`
 - `lake env lean Tests/R5AxiomAudit.lean`
 
+The release reproductions and telemetry report require only Python 3's standard library:
+
+- `python3 experiments/reproduce.py --check`
+- `python3 experiments/analyze_telemetry.py --check`
+- `python3 -m unittest -v experiments/test_reproductions.py`
+
 ## Status and execution order
 
 CN-00 completed the source, scheme, toolchain, CI, and production-protocol freeze on 2026-07-19.
@@ -112,7 +118,36 @@ thirty-seven statements, closing all six controlled gates. The release-order war
 and all 30 acceptance modules pass. The fresh release-only retry approved the exact repaired
 snapshot, completing the CN-06 release candidate. No Builder or
 Best-of-2 credit is claimed because Venice GLM was unavailable and Luna returned an incomplete
-candidate.
+candidate. PR CI and post-merge `main` CI passed, and CN-06 is merged at
+`2f73059a17e24e2f35e5c890b1fcb85f86f260bb`.
+
+CN-07 packages the release evidence without changing the proved Lean layer. Its frozen scenario
+matrix separates exact-rational controls from illustrative binary64 sine runs, validates the
+campaign telemetry before computing denominators, and documents the real-vs-float boundary. Eleven
+scenarios and twenty-eight freshness/mutation tests pass. A GPT-5.6 Luna Builder audit closed strict-schema,
+row-width, and reporting-precision findings; Venice GLM was unavailable, so no Builder or Best-of-2
+credit is claimed. The first independent release review found incomplete frozen correction,
+amendment, and batch-rule enforcement, an underspecified rung domain, and stale CN-06 campaign text;
+those findings are repaired. A second fresh review found four further contract gaps in byte-exact
+CSV validation, the process-role domain, unamended-defect history, and minmod closed-form references;
+those are repaired with focused negative checks. A third fresh review found only stale `n/a` cells
+for the two newly referenced minmod max errors in the case-study table; both now report exact zero.
+The fourth fresh review approved every numerical, Lean, provenance, freshness, and hygiene gate but
+found eight historical release audits/reviews in the generic process bucket. The append-only repair
+reclassifies those active tips under the dedicated `release` gate, records the bounded protocol
+exception, and prevents future release audits from using `other-non-review`.
+A fifth fresh Sol xhigh review approved exact commit
+`ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. The first PR CI
+run then passed the Lean build and all 30 modules but exposed host-`libm`-dependent serialization of
+binary64 mass residuals far inside the declared tolerance. The repair canonicalizes those residuals
+to tolerance-zero and passes on both macOS and Linux Python. A sixth fresh Sol xhigh review approved
+exact repair commit `310c3a99f3aa781d34c398c3943803603ef23c2d` with zero findings; merge is held
+for a green PR CI retry and post-merge `main` verification. The second PR run proved the binary64
+repair but exposed a separate shallow-checkout failure in the telemetry validator's verified Git-SHA
+expansion. CI now requests full history. The seventh fresh Sol xhigh review approved exact CI repair commit
+`8a06f1b83e8cc87bef04193d661226e9954246ac` with zero findings. The local aggregate audit,
+8,568-job build, all 30 Lean modules, and all twenty-eight Python gates are green; merge remains
+conditional on a green full-history PR retry and post-merge `main` verification.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining
@@ -144,6 +179,11 @@ controlled gates determine when work advances. R1 through R5 remain the core mat
 - [R5 minmod scheme](specs/R5-minmod.md)
 - [R5 signed declaration bundle](specs/R5-STATEMENTS-v1.txt)
 - [R5 audit record](audits/R5-MINMOD.md)
+- [CN-07 release scope](specs/CN07-RELEASE-SCOPE-v1.md)
+- [Numerical reproductions](experiments/README.md)
+- [Instrumented production case study](docs/INSTRUMENTED-CASE-STUDY.md)
+- [Real arithmetic and floating-point boundary](docs/REAL-VS-FLOAT.md)
+- [Aggregate release audit](audits/CN07-RELEASE.md)
 
 The primary log has one row per review of one immutable theorem-statement version, including no-defect reviews, and only `defect` or `no-defect` outcomes. Proof-search attempt batches attach to exactly one designated review/checkpoint row. Non-review build, release, inventory, timebox, schema, and instrumentation telemetry belongs in the companion process log and is excluded from all statement-review denominators. Amendments create new versions; corrections append superseding rows.
 

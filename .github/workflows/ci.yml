@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -52,3 +54,8 @@ jobs:
           lake env lean -E warning Tests/R5Certificate.lean
           lake env lean -E warning Tests/R5Boundary.lean
           lake env lean -E warning Tests/R5AxiomAudit.lean
+      - name: Check release reproductions and telemetry report
+        run: |
+          python3 experiments/reproduce.py --check
+          python3 experiments/analyze_telemetry.py --check
+          python3 -m unittest -v experiments/test_reproductions.py

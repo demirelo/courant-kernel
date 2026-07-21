@@ -1,0 +1,349 @@
+{
+  "schema": "certified-numerics-telemetry-summary-v1",
+  "validation": {
+    "primary_active_chains": 925,
+    "process_active_chains": 91,
+    "per_id_mappings_validated_before_aggregation": true,
+    "primary_process_denominators_separate": true
+  },
+  "primary": {
+    "R_reviews": 925,
+    "S_distinct_statements": 128,
+    "V_distinct_statement_versions": 129,
+    "S1_first_version_statements": 128,
+    "version_excess_V_minus_S": 1,
+    "defect_bearing_first_submissions": {
+      "numerator": 1,
+      "denominator": 128,
+      "estimate": "0.007812"
+    },
+    "N0_no_defect_reviews": 924,
+    "no_defect_review_rate": {
+      "numerator": 924,
+      "denominator": 925,
+      "estimate": "0.998919"
+    },
+    "S0_statements_with_no_defect_outcome": 128,
+    "no_defect_statement_rate": {
+      "numerator": 128,
+      "denominator": 128,
+      "estimate": "1.000000"
+    },
+    "amended_statement_count": 1,
+    "amendment_rate": {
+      "numerator": 1,
+      "denominator": 128,
+      "estimate": "0.007812"
+    },
+    "reviews_by_rung": {
+      "R0": 30,
+      "R1": 88,
+      "R2": 133,
+      "R3": 197,
+      "R4": 217,
+      "R5": 260
+    },
+    "statements_by_rung": {
+      "R0": 2,
+      "R1": 12,
+      "R2": 18,
+      "R3": 28,
+      "R4": 31,
+      "R5": 37
+    },
+    "reviews_by_gate": {
+      "adversarial-statement-audit": 129,
+      "axiom-audit": 134,
+      "counterexample-boundary-audit": 132,
+      "independent-review": 132,
+      "operator-sign-off": 128,
+      "proof-search-checkpoint": 138,
+      "semantic-audit": 132
+    },
+    "reviews_by_statement_version": {
+      "1": 917,
+      "2": 8
+    },
+    "completion_status": {
+      "complete": 925
+    },
+    "recording_mode": {
+      "contemporaneous": 138,
+      "retrospective": 787
+    }
+  },
+  "defects": {
+    "distinct_ids": 1,
+    "pre_proof": 1,
+    "post_proof": 0,
+    "unknown_timing": 0,
+    "pre_proof_known_timing_share": {
+      "numerator": 1,
+      "denominator": 1,
+      "estimate": "not estimable (small-n)"
+    },
+    "post_proof_known_timing_share": {
+      "numerator": 0,
+      "denominator": 1,
+      "estimate": "not estimable (small-n)"
+    },
+    "unknown_timing_share": {
+      "numerator": 0,
+      "denominator": 1,
+      "estimate": "not estimable (small-n)"
+    },
+    "by_class": {
+      "interface-mismatch": 1
+    },
+    "by_origin": {
+      "formal-statement-generation": 1
+    },
+    "by_severity": {
+      "high": 1
+    },
+    "by_gate": {
+      "adversarial-statement-audit": 1
+    },
+    "by_timing": {
+      "pre-proof": 1
+    }
+  },
+  "effort": {
+    "proof_search_batches": 138,
+    "proof_search_attempts": {
+      "measured": 12,
+      "eligible": 138,
+      "missing": 126,
+      "total": 13
+    },
+    "proof_search_seconds": {
+      "measured": 4,
+      "eligible": 138,
+      "missing": 134,
+      "total_seconds": "6267"
+    },
+    "human_audit_seconds": {
+      "measured": 0,
+      "eligible": 925,
+      "missing": 925,
+      "total_seconds": "0"
+    },
+    "non_proof_model_runtime_seconds": {
+      "measured": 0,
+      "eligible": 925,
+      "missing": 925,
+      "total_seconds": "0"
+    },
+    "primary_instrumentation_overhead_seconds": {
+      "measured": 0,
+      "eligible": 925,
+      "missing": 925,
+      "total_seconds": "0"
+    },
+    "complete_case": {
+      "measured": 0,
+      "eligible": 925,
+      "missing": 925,
+      "coverage": {
+        "numerator": 0,
+        "denominator": 925,
+        "estimate": "0.000000"
+      },
+      "totals_seconds": {
+        "proof_search_seconds": "0",
+        "human_audit_seconds": "0",
+        "non_proof_model_runtime_seconds": "0",
+        "instrumentation_overhead_seconds": "0"
+      },
+      "total_seconds": "0",
+      "shares": {
+        "proof_search_seconds": "not estimable (zero denominator)",
+        "human_audit_seconds": "not estimable (zero denominator)",
+        "non_proof_model_runtime_seconds": "not estimable (zero denominator)",
+        "instrumentation_overhead_seconds": "not estimable (zero denominator)"
+      }
+    }
+  },
+  "process": {
+    "Q_observations": 91,
+    "by_kind": {
+      "build": {
+        "count": 15,
+        "duration": {
+          "measured": 1,
+          "eligible": 15,
+          "missing": 14,
+          "total_seconds": "31"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 15,
+          "missing": 15,
+          "total_seconds": "0"
+        }
+      },
+      "dependency-hydration": {
+        "count": 4,
+        "duration": {
+          "measured": 0,
+          "eligible": 4,
+          "missing": 4,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 4,
+          "missing": 4,
+          "total_seconds": "0"
+        }
+      },
+      "environment-setup": {
+        "count": 6,
+        "duration": {
+          "measured": 0,
+          "eligible": 6,
+          "missing": 6,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 6,
+          "missing": 6,
+          "total_seconds": "0"
+        }
+      },
+      "inventory-source-map-update": {
+        "count": 4,
+        "duration": {
+          "measured": 0,
+          "eligible": 4,
+          "missing": 4,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 4,
+          "missing": 4,
+          "total_seconds": "0"
+        }
+      },
+      "other-non-review": {
+        "count": 43,
+        "duration": {
+          "measured": 0,
+          "eligible": 43,
+          "missing": 43,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 43,
+          "missing": 43,
+          "total_seconds": "0"
+        }
+      },
+      "release": {
+        "count": 12,
+        "duration": {
+          "measured": 0,
+          "eligible": 12,
+          "missing": 12,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 12,
+          "missing": 12,
+          "total_seconds": "0"
+        }
+      },
+      "schema-event": {
+        "count": 2,
+        "duration": {
+          "measured": 0,
+          "eligible": 2,
+          "missing": 2,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 2,
+          "missing": 2,
+          "total_seconds": "0"
+        }
+      },
+      "standalone-instrumentation": {
+        "count": 4,
+        "duration": {
+          "measured": 0,
+          "eligible": 4,
+          "missing": 4,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 4,
+          "missing": 4,
+          "total_seconds": "0"
+        }
+      },
+      "timebox-decision": {
+        "count": 1,
+        "duration": {
+          "measured": 0,
+          "eligible": 1,
+          "missing": 1,
+          "total_seconds": "0"
+        },
+        "instrumentation": {
+          "measured": 0,
+          "eligible": 1,
+          "missing": 1,
+          "total_seconds": "0"
+        }
+      }
+    },
+    "by_gate": {
+      "build-gate": 15,
+      "dependency-hydration-gate": 4,
+      "environment-setup-gate": 6,
+      "instrumentation-gate": 4,
+      "inventory-source-map-gate": 4,
+      "other-process-gate": 43,
+      "release-gate": 12,
+      "schema-freeze-gate": 2,
+      "timebox-decision-gate": 1
+    },
+    "by_outcome": {
+      "complete": 13,
+      "decision": 3,
+      "fail": 45,
+      "pass": 30
+    },
+    "by_status": {
+      "complete": 91
+    },
+    "by_recording_mode": {
+      "contemporaneous": 24,
+      "retrospective": 67
+    },
+    "duration": {
+      "measured": 1,
+      "eligible": 91,
+      "missing": 90,
+      "total_seconds": "31"
+    },
+    "instrumentation": {
+      "measured": 0,
+      "eligible": 91,
+      "missing": 91,
+      "total_seconds": "0"
+    },
+    "excluded_from_primary_denominators": true
+  },
+  "limitations": [
+    "One bounded formalization campaign; descriptive counts are not population estimates.",
+    "Missing durations are counted and never imputed.",
+    "Ratios with denominators below five are withheld as not estimable (small-n)."
+  ]
+}

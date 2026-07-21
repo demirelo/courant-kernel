@@ -3,6 +3,10 @@
 This inventory lists public certificates by stable statement identity. It distinguishes local Lean
 proof status from completion of the six controlled statement-review gates.
 
+CN-07 adds no public declaration. Its aggregate release audit checks that all 128 distinct theorem
+identities below occur in the validated telemetry and links their existing CN-01--CN-06 evidence;
+ownership remains with the corresponding rung audit.
+
 ## R0-FLUX-FLUCTUATION v1
 
 - **Declaration:**
