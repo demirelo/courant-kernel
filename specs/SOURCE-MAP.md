@@ -51,6 +51,21 @@ SHA-256 `b1930a6cf03262edd586ac2f60cc8961edd7497dd5d47b568b0ed4333c330d5b`.
 | `SQ-R3-03` | diffusion and combined order, global range, positivity, sup-norm, and mass certificates | Classical fixed-stencil consequences through the R1 interface; conservation uses cyclic-sum algebra without an upper CFL bound | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
 | `SQ-R3-04` | the two exact high-number controls | Project-defined two-cell witnesses that make no general necessity or sharpness claim | 1 | all six controlled gate categories complete; release-order axiom audit rerun after final oracle repair |
 
+## R4 certificate bindings
+
+R4 is a project-defined exact-real formalization of the classical Harten incremental-form
+sufficient TVD argument. It certifies the already reconstructed R2/R3 mathematical operators and
+does not add an upstream solver-equivalence claim. The exact public declarations are frozen in
+`specs/R4-STATEMENTS-v1.txt` at SHA-256
+`bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`.
+
+| Statement identity | Local declarations | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R4-01` | periodic forward difference, total variation, and cyclic-shift lemmas in `CertifiedNumerics.PeriodicGrid` | Classical exact-real finite-periodic-grid definitions and cyclic finite-sum algebra | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+| `SQ-R4-02` | state-dependent `Coefficients`, `Realizes`, `Admissible`, `Certificate`, and the four incremental TVD targets in `CertifiedNumerics.Harten` | Project-defined generator-facing interface for the classical Harten sufficient condition | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+| `SQ-R4-03` | signed-upwind and combined coefficient witnesses, realizations, admissibility, certificate identities, and TVD results | Exact-real certification of the existing reconstructed R2/R3 operators; no new upstream binding | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+| `SQ-R4-04` | state-dependent switching witness and the exact anti-diffusive inadmissibility, TV-growth, and no-certificate controls | Project-defined positive and negative controls for interface non-vacuity and claim boundaries | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the exact staged snapshot |
+
 ## Component matrix
 
 | Component | Commit-pinned evidence | Local mathematical use | Status | Boundary or open issue |

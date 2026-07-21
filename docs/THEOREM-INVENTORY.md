@@ -128,3 +128,33 @@ proof status from completion of the six controlled statement-review gates.
 - **Claim boundary:** exact-real finite-periodic-grid certificates for reconstructed project
   updates; exact point controls at `μ = 1` and `|ν| + 2μ = 3`; no general CFL sharpness, TVD,
   convergence, generated-solver, C, IEEE-754, or novelty claim
+
+## R4-HARTEN v1
+
+- **Declarations:** the thirty-one public theorems in `CertifiedNumerics.PeriodicGrid` and
+  `CertifiedNumerics.Harten`, from `PeriodicGrid.sum_cyclicShift` through
+  `Harten.antiDiffusiveUpdate_has_no_certificate`
+- **Informal spec:** `specs/R4-harten.md`
+- **Statement identity:** SQ-R4-01 through SQ-R4-04, version 1
+- **Signed bundle:** `specs/R4-STATEMENTS-v1.txt`, SHA-256
+  `bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`
+- **Provenance:** project-defined exact-real certificate interface for the classical Harten
+  incremental-form sufficient TVD argument; the R2/R3 operator instantiations retain their
+  reconstructed-project provenance
+- **Hypothesis boundary:** positive periodic grid; state- and interface-dependent coefficients;
+  universal realization; same-interface pointwise `C ≥ 0`, `D ≥ 0`, and `C + D ≤ 1`; existing
+  signed-upwind or combined CFL assumptions only on the corresponding concrete instantiations
+- **Lean status:** all thirty-one signed targets proved locally without placeholders
+- **Controlled-gate status:** operator sign-off, adversarial statement audit, protected/public
+  axiom checks, semantic audit, counterexample/boundary audit, and independent review complete;
+  release-order build and all twenty-four acceptance modules pass; fresh release-only retry
+  approved the exact staged snapshot
+- **Acceptance:** `Tests/R4Signatures.lean`, `Tests/R4Core.lean`,
+  `Tests/R4Instantiations.lean`, `Tests/R4StateDependent.lean`
+- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by
+  `Tests/R4AxiomAudit.lean`
+- **Audit record:** `audits/R4-HARTEN.md`
+- **Claim boundary:** a classical sufficient exact-real TVD certificate interface, two existing
+  reconstructed operator instantiations, a state-dependent witness, and exact boundary controls;
+  no mass-preservation consequence from the generic interface, coefficient-condition necessity or
+  sharpness, minmod certification, convergence, generated-solver, C, IEEE-754, or novelty claim
