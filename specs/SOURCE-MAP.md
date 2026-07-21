@@ -10,6 +10,11 @@ outside the formal source-conformance claim; see `docs/REAL-VS-FLOAT.md`.
 
 ## Status vocabulary
 
+The six controlled gates and their evidence requirements are defined in
+[`docs/METHODOLOGY.md`](../docs/METHODOLOGY.md). The status labels below describe provenance;
+they do not substitute for statement sign-off, Lean elaboration, axiom audit, numerical
+reproduction, or release-hygiene evidence.
+
 - **Reused/transcribed:** the local definition follows a named published component.
 - **Reconstructed:** the local scheme combines published components with an explicitly documented project choice that is not supplied as a complete upstream driver.
 - **Project extension:** a local choice intentionally beyond the frozen repository.
