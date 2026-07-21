@@ -2,7 +2,7 @@
   "schema": "certified-numerics-telemetry-summary-v1",
   "validation": {
     "primary_active_chains": 925,
-    "process_active_chains": 88,
+    "process_active_chains": 89,
     "per_id_mappings_validated_before_aggregation": true,
     "primary_process_denominators_separate": true
   },
@@ -165,7 +165,7 @@
     }
   },
   "process": {
-    "Q_observations": 88,
+    "Q_observations": 89,
     "by_kind": {
       "build": {
         "count": 14,
@@ -243,17 +243,17 @@
         }
       },
       "release": {
-        "count": 10,
+        "count": 11,
         "duration": {
           "measured": 0,
-          "eligible": 10,
-          "missing": 10,
+          "eligible": 11,
+          "missing": 11,
           "total_seconds": "0"
         },
         "instrumentation": {
           "measured": 0,
-          "eligible": 10,
-          "missing": 10,
+          "eligible": 11,
+          "missing": 11,
           "total_seconds": "0"
         }
       },
@@ -310,7 +310,7 @@
       "instrumentation-gate": 4,
       "inventory-source-map-gate": 4,
       "other-process-gate": 43,
-      "release-gate": 10,
+      "release-gate": 11,
       "schema-freeze-gate": 2,
       "timebox-decision-gate": 1
     },
@@ -318,25 +318,25 @@
       "complete": 13,
       "decision": 3,
       "fail": 44,
-      "pass": 28
+      "pass": 29
     },
     "by_status": {
-      "complete": 88
+      "complete": 89
     },
     "by_recording_mode": {
-      "contemporaneous": 21,
+      "contemporaneous": 22,
       "retrospective": 67
     },
     "duration": {
       "measured": 1,
-      "eligible": 88,
-      "missing": 87,
+      "eligible": 89,
+      "missing": 88,
       "total_seconds": "31"
     },
     "instrumentation": {
       "measured": 0,
-      "eligible": 88,
-      "missing": 88,
+      "eligible": 89,
+      "missing": 89,
       "total_seconds": "0"
     },
     "excluded_from_primary_denominators": true

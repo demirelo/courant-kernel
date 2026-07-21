@@ -140,9 +140,10 @@ A fifth fresh Sol xhigh review approved exact commit
 `ed3e3d2e31598d446ab300ca7efb847dc842384c` with zero Standards and Spec findings. The first PR CI
 run then passed the Lean build and all 30 modules but exposed host-`libm`-dependent serialization of
 binary64 mass residuals far inside the declared tolerance. The repair canonicalizes those residuals
-to tolerance-zero and passes on both macOS and Linux Python; merge is held for a fresh exact-snapshot
-review and green retry. The local aggregate audit, 8,568-job build, all 30 Lean modules, and all
-twenty-eight Python gates are green.
+to tolerance-zero and passes on both macOS and Linux Python. A sixth fresh Sol xhigh review approved
+exact repair commit `310c3a99f3aa781d34c398c3943803603ef23c2d` with zero findings; merge is held
+only for a green PR CI retry and post-merge `main` verification. The local aggregate audit,
+8,568-job build, all 30 Lean modules, and all twenty-eight Python gates are green.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

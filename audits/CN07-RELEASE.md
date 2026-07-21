@@ -79,8 +79,12 @@ their two frozen CSV logs.
   and all 30 acceptance modules, then failed the byte-exact reproduction gate because macOS and
   Linux `libm` produced different order-`1e-15` binary64 mass residuals. The repair uses the already
   declared `2e-13` tolerance as a textual-zero canonicalization boundary and adds a focused boundary
-  test. Merge remains blocked until a fresh reviewer approves the repaired exact snapshot and PR CI
-  retries green.
+  test. Merge was held for a fresh review of the repaired exact snapshot.
+- The sixth fresh Sol xhigh review approved exact repair commit
+  `310c3a99f3aa781d34c398c3943803603ef23c2d` with zero Standards and Spec findings after checking
+  Linux/macOS freshness, the tolerance boundary, regression coverage, append-only failed-CI evidence,
+  exact hashes, claim boundaries, and the unchanged Lean/test/toolchain/CI tree. It authorizes the
+  metadata-only review closure, push, green-CI-gated merge, and post-merge `main` verification.
 
 ## Frozen evidence hashes
 
@@ -94,7 +98,7 @@ their two frozen CSV logs.
 | `experiments/results/summary.csv` | `432dfd96238ac34bb937228f552fd3af43b3d127051582b8608d680851122af9` |
 | `experiments/results/summary.json` | `cbcfd245804ba84b854b2fa21d6fdccabff35c631b6699f1687d5305bdd64d43` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `d38330208dd4be2e68a79f4fbc01a3fee08ebd6ea59733dd18f891b553e2b432` |
+| `experiments/results/telemetry-summary.json` | `79fc7ed6f0a20053d4f08d75d8b12e58e5b1edc5183a52e27b14785431049822` |
 
 ## Gate record
 
@@ -102,7 +106,8 @@ The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
 - telemetry chain/schema/denominator validation: pass after the first independent review repair;
-  925 active primary and 88 active process chains after retaining the first PR CI failure
+  925 active primary and 89 active process chains after retaining the first PR CI failure and the
+  successful sixth review
 - committed-output byte comparison: pass on macOS and Linux Python; twenty-eight focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
@@ -112,15 +117,15 @@ The following fields are finalized only on the exact release snapshot:
 - warning-fatal `lake build`: pass; 8,568 jobs on exact twice-repaired pre-metadata commit
   `a82554704596a5fe4a3ae2d56fe1f8965f107c1e`
 - all 30 Lean acceptance modules: pass with warnings fatal on the same exact twice-repaired snapshot
-- fresh independent release review: the fifth review passed exact commit
-  `ed3e3d2e31598d446ab300ca7efb847dc842384c`, but executable evidence logic changed after CI exposed
-  the platform-dependent serialization defect; fresh review of the repaired snapshot is pending
+- fresh independent release review: pass on exact cross-platform repair commit
+  `310c3a99f3aa781d34c398c3943803603ef23c2d`; the fifth pre-CI approval and four earlier blocks remain
+  as process evidence
 - PR CI: first run failed only the reproduction freshness step after all Lean gates passed; retry,
   merge, and post-merge `main` CI are pending
 
-CN-07 remains published as PR #10 but is not merge-authorized until the repaired snapshot receives
-fresh review and green PR CI, followed by post-merge `main` CI verification. A failed review or
-build is retained as process evidence and receives no release credit.
+CN-07 remains published as PR #10 and is release-authorized on the repaired snapshot. Merge remains
+conditional on green PR CI, followed by post-merge `main` CI verification. A failed review or build
+is retained as process evidence and receives no release credit.
 
 ## Claim decision
 
