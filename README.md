@@ -91,7 +91,8 @@ that operator. All thirty-one signed targets are proved without placeholders; th
 behavioral/signature oracle and public axiom audit are green. Fresh semantic and boundary reviews
 and the independent metadata-repair retry are complete, closing all six controlled statement-review
 gates. The release-order warning-fatal build and all 24 acceptance modules pass; the final
-release-only audit remains before publication.
+release-only retry approved the exact staged snapshot. The CN-05 release candidate is complete and
+awaits publication.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

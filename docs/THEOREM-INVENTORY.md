@@ -147,7 +147,8 @@ proof status from completion of the six controlled statement-review gates.
 - **Lean status:** all thirty-one signed targets proved locally without placeholders
 - **Controlled-gate status:** operator sign-off, adversarial statement audit, protected/public
   axiom checks, semantic audit, counterexample/boundary audit, and independent review complete;
-  release-order build and all twenty-four acceptance modules pass; final release-only audit remains
+  release-order build and all twenty-four acceptance modules pass; fresh release-only retry
+  approved the exact staged snapshot
 - **Acceptance:** `Tests/R4Signatures.lean`, `Tests/R4Core.lean`,
   `Tests/R4Instantiations.lean`, `Tests/R4StateDependent.lean`
 - **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by

@@ -84,7 +84,10 @@ abbreviated process-log revisions; it receives no controlled-gate credit. Indepe
 approved the append-only metadata repair and supplied no-defect evidence for all thirty-one
 immutable statements. All six controlled statement-review gates are complete; the release-order
 warning-fatal build completed 8,567 jobs and all twenty-four acceptance modules passed. The final
-release-only audit remains.
+release audit blocked one contradictory stale phrase in the campaign summary and granted no
+authorization. After that phrase was removed and the failed round retained, a fresh release-only
+retry approved the exact staged snapshot at `2026-07-21T06:54:57Z`. The CN-05 release candidate is
+complete and awaits publication.
 
 ## Claim boundary
 

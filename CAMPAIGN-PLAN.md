@@ -22,7 +22,8 @@ controlled gates and post-merge CI complete. CN-05 is active from that exact bas
 is Operator-approved and adversarially audited, all thirty-one proofs are complete, and the
 protected behavioral/signature and axiom oracle is green. All six controlled R4 statement-review
 gates and the warning-fatal release-order Lean checks are complete after the independent
-metadata-repair retry. The final release-only audit remains. Every later item starts from its
+metadata-repair retry. The fresh release-only retry approved the exact staged snapshot, so the
+CN-05 release candidate is complete and awaits publication. Every later item starts from its
 dependency and audit conditions.
 
 ## Campaign policy
@@ -227,7 +228,8 @@ immutable statement version under `independent-review`.
   after one constructor-lock repair; all thirty-one signed targets are proved without placeholders,
   and the protected/public axiom audit is green. All six controlled statement-review gates are
   complete after the independent metadata-repair retry; the warning-fatal build and all twenty-four
-  acceptance modules pass. The final release-only audit remains.
+  acceptance modules pass. The fresh release-only retry approved the exact staged snapshot; this
+  release candidate is complete and awaits PR publication.
 - Predicted areas: `CertifiedNumerics/Grid.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R4*.lean`, `specs/R4-harten.md`, inventory/logs.
 - Tests required: yes; nonconstant coefficient witnesses, tiny periodic grids, constant states,
