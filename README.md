@@ -109,7 +109,8 @@ protected oracle and public axiom audit are green, and fresh semantic and bounda
 the unchanged proof snapshot. Independent reviews found only the now-repaired README/CI
 module-list mismatch and Luna proof-batch telemetry routing; the fresh retry approved all
 thirty-seven statements, closing all six controlled gates. The release-order warning-fatal build
-and all 30 acceptance modules pass; the final release-only audit remains. No Builder or
+and all 30 acceptance modules pass; a fresh release-only retry remains after the audit-identity
+heading repair. No Builder or
 Best-of-2 credit is claimed because Venice GLM was unavailable and Luna returned an incomplete
 candidate.
 

@@ -39,7 +39,7 @@ zero-velocity coefficient witness, universal realization, admissibility under
 activates only `D = lambda * (1 + r)`; negative velocity activates only
 `C = lambda * (1 - r)`.
 
-### SQ-R5-04 — exact uniform-CFL boundary
+### SQ-R5-03 (continued) — exact uniform-CFL boundary
 
 Five targets freeze the four-cell periodic state `(0, 1, 0, -1)`, its initial variation `4`, the
 exact formula `TV(update) = 6 * dt` for `dt >= 1/2` at `a = dx = 1`, equality at `dt = 2/3`, strict
@@ -122,5 +122,7 @@ companion telemetry. A designated primary proof-search owner now holds the sole 
 interval, and a superseding companion correction leaves its duration blank. A fresh independent
 retry at `2026-07-21T09:15:48Z` approved the repaired immutable snapshot and supplied no-defect
 evidence for all thirty-seven statements. All six controlled gates are complete. The separate
-release-order warning-fatal build completed 8,568 jobs and all thirty acceptance modules passed;
-the final release-only audit remains.
+release-order warning-fatal build completed 8,568 jobs and all thirty acceptance modules passed.
+The first release-only audit at `2026-07-21T09:36:06Z` found no technical defect but blocked the
+now-repaired `SQ-R5-04` heading, which contradicted the authoritative three-identity campaign and
+source map. That pass receives no release credit; a fresh release-only retry remains.
