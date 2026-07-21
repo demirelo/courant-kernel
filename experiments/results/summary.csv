@@ -1,0 +1,10 @@
+scenario,scheme,arithmetic,n,steps,nu,mu,initial_tv,final_tv,initial_min,final_min,initial_max,final_max,mass_error,max_norm_error,reference_kind
+flat-top,minmod-advection,exact-rational,64,32,1/2,0,2,9223370477728810599/4611686018427387904,0,0,1,9223370477728810599/9223372036854775808,0,470605018964186167/2305843009213693952,exact integer-cell translation
+nonnegative-pulse,minmod-advection,exact-rational,64,32,1/2,0,2,295586508241785789/576460752303423488,0,0,1,295586508241785789/1152921504606846976,0,857334996365061187/1152921504606846976,exact integer-cell translation
+upwind-cfl-violation,signed-upwind-advection,exact-rational,4,1,5/4,0,4,6,0,-1/4,1,5/4,0,not-applicable,not-applicable: noninteger unstable extension
+minmod-cfl-endpoint,minmod-advection,exact-rational,4,1,2/3,0,4,4,-1,-1,1,1,0,not-applicable,not-applicable: boundary witness
+minmod-cfl-violation,minmod-advection,exact-rational,4,1,3/4,0,4,9/2,-1,-9/8,1,9/8,0,not-applicable,not-applicable: above-bound witness
+periodic-sine-upwind,signed-upwind-advection,binary64,64,128,0.5,0,3.9951818248206914,3.4240174397683218,-0.99879545620517241,-0.85600435994208035,0.99879545620517241,0.85600435994208035,-5.0029425047171117e-15,0.14279109626309205,analytic periodic translation
+periodic-sine-minmod,minmod-advection,binary64,64,128,0.5,0,3.9951818248206914,3.985571117369878,-0.99879545620517241,-0.99639277934246939,0.99879545620517241,0.99639277934246939,-6.2103100439969694e-15,0.25571020068400296,analytic periodic translation
+diffusion-only-sine,centered-diffusion,binary64,64,64,0,0.25,3.9951818248206914,3.4240174397683196,-0.99879545620517241,-0.85600435994208035,0.99879545620517241,0.85600435994208035,2.3869795029440866e-15,5.3048966024205058e-05,analytic heat-equation sine mode
+combined-sine,upwind-plus-centered-diffusion,binary64,64,64,0.25,0.25,3.9951818248206914,3.2317433238182374,-0.99879545620517241,-0.80793583095455945,0.99879545620517241,0.80793583095455945,-2.3939183968479938e-15,0.048347390189920514,analytic advection-diffusion sine mode

@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Deterministic reproductions for the reconstructed periodic schemes.
+
+Exact piecewise-data runs use Fraction. Sine-mode runs use Python binary64 and are
+explicitly illustrative; neither executor is linked to generated C code.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import math
+from dataclasses import dataclass
+from fractions import Fraction
+from pathlib import Path
+from typing import Callable, Iterable, Sequence, TypeVar
+
+
+ROOT = Path(__file__).resolve().parent
+RESULTS = ROOT / "results"
+FIGURES = ROOT / "figures"
+Scalar = TypeVar("Scalar", Fraction, float)
+
+
+def source_minmod(x: Scalar, y: Scalar) -> Scalar:
+    return max(0, min(x, y)) + min(0, max(x, y))
+
+
+def minmod_slopes(u: Sequence[Scalar]) -> list[Scalar]:
+    n = len(u)
+    return [source_minmod(u[j] - u[(j - 1) % n], u[(j + 1) % n] - u[j]) for j in range(n)]
+
+
+def upwind_step(u: Sequence[Scalar], nu: Scalar) -> list[Scalar]:
+    n = len(u)
+    magnitude = abs(nu)
+    if nu >= 0:
+        return [(1 - magnitude) * u[j] + magnitude * u[(j - 1) % n] for j in range(n)]
+    return [(1 - magnitude) * u[j] + magnitude * u[(j + 1) % n] for j in range(n)]
+
+
+def minmod_step(u: Sequence[Scalar], nu: Scalar) -> list[Scalar]:
+    n = len(u)
+    magnitude = abs(nu)
+    slopes = minmod_slopes(u)
+    half = Fraction(1, 2) if isinstance(u[0], Fraction) else 0.5
+    if nu >= 0:
+        right = [u[j] + half * slopes[j] for j in range(n)]
+        return [u[j] - magnitude * (right[j] - right[(j - 1) % n]) for j in range(n)]
+    left = [u[j] - half * slopes[j] for j in range(n)]
+    return [u[j] + magnitude * (left[(j + 1) % n] - left[j]) for j in range(n)]
+
+
+def diffusion_step(u: Sequence[Scalar], mu: Scalar) -> list[Scalar]:
+    n = len(u)
+    return [mu * u[(j - 1) % n] + (1 - 2 * mu) * u[j] + mu * u[(j + 1) % n] for j in range(n)]
+
+
+def combined_step(u: Sequence[Scalar], nu: Scalar, mu: Scalar) -> list[Scalar]:
+    n = len(u)
+    magnitude = abs(nu)
+    if nu >= 0:
+        return [
+            (magnitude + mu) * u[(j - 1) % n]
+            + (1 - magnitude - 2 * mu) * u[j]
+            + mu * u[(j + 1) % n]
+            for j in range(n)
+        ]
+    return [
+        mu * u[(j - 1) % n]
+        + (1 - magnitude - 2 * mu) * u[j]
+        + (magnitude + mu) * u[(j + 1) % n]
+        for j in range(n)
+    ]
+
+
+def evolve(
+    initial: Sequence[Scalar], steps: int, step: Callable[[Sequence[Scalar]], list[Scalar]]
+) -> list[Scalar]:
+    state = list(initial)
+    for _ in range(steps):
+        state = step(state)
+    return state
+
+
+def total_variation(u: Sequence[Scalar]) -> Scalar:
+    return sum((abs(u[(j + 1) % len(u)] - u[j]) for j in range(len(u))), start=type(u[0])(0))
+
+
+def shifted(u: Sequence[Scalar], cells: int) -> list[Scalar]:
+    n = len(u)
+    return [u[(j - cells) % n] for j in range(n)]
+
+
+def max_error(u: Sequence[Scalar], reference: Sequence[Scalar]) -> Scalar:
+    return max(abs(x - y) for x, y in zip(u, reference, strict=True))
+
+
+def scalar_text(value: Fraction | float | None) -> str:
+    if value is None:
+        return "not-applicable"
+    if isinstance(value, Fraction):
+        return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+    if not math.isfinite(value):
+        raise ValueError("non-finite binary64 result")
+    return format(value, ".17g")
+
+
+@dataclass(frozen=True)
+class Run:
+    scenario: str
+    scheme: str
+    arithmetic: str
+    n: int
+    steps: int
+    nu: Fraction | float
+    mu: Fraction | float
+    initial: Sequence[Fraction | float]
+    final: Sequence[Fraction | float]
+    reference: Sequence[Fraction | float] | None
+    reference_kind: str
+
+    def row(self) -> dict[str, str]:
+        initial_mass = sum(self.initial)
+        final_mass = sum(self.final)
+        return {
+            "scenario": self.scenario,
+            "scheme": self.scheme,
+            "arithmetic": self.arithmetic,
+            "n": str(self.n),
+            "steps": str(self.steps),
+            "nu": scalar_text(self.nu),
+            "mu": scalar_text(self.mu),
+            "initial_tv": scalar_text(total_variation(self.initial)),
+            "final_tv": scalar_text(total_variation(self.final)),
+            "initial_min": scalar_text(min(self.initial)),
+            "final_min": scalar_text(min(self.final)),
+            "initial_max": scalar_text(max(self.initial)),
+            "final_max": scalar_text(max(self.final)),
+            "mass_error": scalar_text(final_mass - initial_mass),
+            "max_norm_error": scalar_text(
+                max_error(self.final, self.reference) if self.reference is not None else None
+            ),
+            "reference_kind": self.reference_kind,
+        }
+
+
+def exact_runs() -> list[Run]:
+    q = Fraction
+    n = 64
+    flat = [q(1) if 8 <= j < 24 else q(0) for j in range(n)]
+    pulse = [q(1) if j == 8 else q(0) for j in range(n)]
+    nu = q(1, 2)
+    steps = 32
+    flat_final = evolve(flat, steps, lambda u: minmod_step(u, nu))
+    pulse_final = evolve(pulse, steps, lambda u: minmod_step(u, nu))
+
+    alternating = [q(0), q(1), q(0), q(1)]
+    upwind_bad = upwind_step(alternating, q(5, 4))
+    four_cell = [q(0), q(1), q(0), q(-1)]
+    endpoint = minmod_step(four_cell, q(2, 3))
+    above = minmod_step(four_cell, q(3, 4))
+
+    return [
+        Run("flat-top", "minmod-advection", "exact-rational", n, steps, nu, q(0), flat,
+            flat_final, shifted(flat, 16), "exact integer-cell translation"),
+        Run("nonnegative-pulse", "minmod-advection", "exact-rational", n, steps, nu, q(0),
+            pulse, pulse_final, shifted(pulse, 16), "exact integer-cell translation"),
+        Run("upwind-cfl-violation", "signed-upwind-advection", "exact-rational", 4, 1,
+            q(5, 4), q(0), alternating, upwind_bad, None,
+            "not-applicable: noninteger unstable extension"),
+        Run("minmod-cfl-endpoint", "minmod-advection", "exact-rational", 4, 1, q(2, 3), q(0),
+            four_cell, endpoint, None, "not-applicable: boundary witness"),
+        Run("minmod-cfl-violation", "minmod-advection", "exact-rational", 4, 1, q(3, 4), q(0),
+            four_cell, above, None, "not-applicable: above-bound witness"),
+    ]
+
+
+def sine_state(n: int) -> list[float]:
+    return [math.sin(2.0 * math.pi * (j + 0.5) / n) for j in range(n)]
+
+
+def float_runs() -> list[Run]:
+    n = 64
+    dx = 1.0 / n
+    initial = sine_state(n)
+
+    nu = 0.5
+    adv_steps = 2 * n
+    upwind_final = evolve(initial, adv_steps, lambda u: upwind_step(u, nu))
+    minmod_final = evolve(initial, adv_steps, lambda u: minmod_step(u, nu))
+    adv_reference = sine_state(n)  # one complete period
+
+    mu = 0.25
+    diffusion_steps = n
+    diffusion_final = evolve(initial, diffusion_steps, lambda u: diffusion_step(u, mu))
+    diffusion_time = diffusion_steps * mu * dx * dx  # D = 1
+    diffusion_factor = math.exp(-4.0 * math.pi * math.pi * diffusion_time)
+    diffusion_reference = [diffusion_factor * value for value in initial]
+
+    combined_nu = 0.25
+    combined_mu = 0.25
+    combined_steps = n
+    combined_final = evolve(
+        initial, combined_steps, lambda u: combined_step(u, combined_nu, combined_mu)
+    )
+    combined_time = combined_steps * combined_nu * dx  # a = 1
+    diffusivity = combined_mu * dx * dx / (combined_nu * dx)
+    combined_factor = math.exp(-4.0 * math.pi * math.pi * diffusivity * combined_time)
+    combined_reference = [
+        combined_factor * math.sin(2.0 * math.pi * (((j + 0.5) * dx - combined_time) % 1.0))
+        for j in range(n)
+    ]
+
+    return [
+        Run("periodic-sine-upwind", "signed-upwind-advection", "binary64", n, adv_steps, nu,
+            0.0, initial, upwind_final, adv_reference, "analytic periodic translation"),
+        Run("periodic-sine-minmod", "minmod-advection", "binary64", n, adv_steps, nu, 0.0,
+            initial, minmod_final, adv_reference, "analytic periodic translation"),
+        Run("diffusion-only-sine", "centered-diffusion", "binary64", n, diffusion_steps, 0.0,
+            mu, initial, diffusion_final, diffusion_reference, "analytic heat-equation sine mode"),
+        Run("combined-sine", "upwind-plus-centered-diffusion", "binary64", n, combined_steps,
+            combined_nu, combined_mu, initial, combined_final, combined_reference,
+            "analytic advection-diffusion sine mode"),
+    ]
+
+
+def validate_runs(runs: Sequence[Run]) -> None:
+    by_name = {run.scenario: run for run in runs}
+    if len(by_name) != len(runs):
+        raise AssertionError("scenario names must be unique")
+
+    for run in runs:
+        if len(run.initial) != run.n or len(run.final) != run.n:
+            raise AssertionError(f"{run.scenario}: state length mismatch")
+        mass_error = sum(run.final) - sum(run.initial)
+        if run.arithmetic == "exact-rational":
+            if mass_error != 0:
+                raise AssertionError(f"{run.scenario}: exact mass was not preserved")
+        elif abs(float(mass_error)) > 2e-13:
+            raise AssertionError(f"{run.scenario}: binary64 mass drift exceeds tolerance")
+
+    for name in ("flat-top", "nonnegative-pulse"):
+        run = by_name[name]
+        if total_variation(run.final) > total_variation(run.initial):
+            raise AssertionError(f"{name}: TV increased inside the R5 bound")
+        if min(run.final) < min(run.initial) or max(run.final) > max(run.initial):
+            raise AssertionError(f"{name}: exact range violation")
+
+    if total_variation(by_name["upwind-cfl-violation"].final) <= total_variation(
+        by_name["upwind-cfl-violation"].initial
+    ):
+        raise AssertionError("upwind CFL control did not increase TV")
+    endpoint = by_name["minmod-cfl-endpoint"]
+    above = by_name["minmod-cfl-violation"]
+    if total_variation(endpoint.final) != Fraction(4):
+        raise AssertionError("minmod endpoint TV must equal 4")
+    if total_variation(above.final) != Fraction(9, 2):
+        raise AssertionError("minmod above-bound TV must equal 9/2")
+
+    for name in (
+        "periodic-sine-upwind",
+        "periodic-sine-minmod",
+        "diffusion-only-sine",
+        "combined-sine",
+    ):
+        run = by_name[name]
+        if total_variation(run.final) > total_variation(run.initial) + 2e-13:
+            raise AssertionError(f"{name}: binary64 TV increased beyond tolerance")
+
+
+SUMMARY_FIELDS = [
+    "scenario", "scheme", "arithmetic", "n", "steps", "nu", "mu", "initial_tv", "final_tv",
+    "initial_min", "final_min", "initial_max", "final_max", "mass_error", "max_norm_error",
+    "reference_kind",
+]
+
+
+def csv_bytes(fields: Sequence[str], rows: Iterable[dict[str, str]]) -> bytes:
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue().encode("utf-8")
+
+
+def svg_bytes(run: Run) -> bytes:
+    width, height, pad = 720, 300, 32
+    all_values = [float(x) for x in run.initial] + [float(x) for x in run.final]
+    low, high = min(all_values), max(all_values)
+    if high == low:
+        high = low + 1.0
+
+    def points(values: Sequence[Fraction | float]) -> str:
+        coords = []
+        for j, value in enumerate(values):
+            x = pad + (width - 2 * pad) * j / max(1, len(values) - 1)
+            y = height - pad - (height - 2 * pad) * (float(value) - low) / (high - low)
+            coords.append(f"{x:.3f},{y:.3f}")
+        return " ".join(coords)
+
+    title = run.scenario.replace("&", "&amp;")
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+<rect width="100%" height="100%" fill="white"/>
+<text x="{pad}" y="20" font-family="sans-serif" font-size="14">{title}: initial (gray), final (blue)</text>
+<line x1="{pad}" y1="{height-pad}" x2="{width-pad}" y2="{height-pad}" stroke="#999"/>
+<polyline fill="none" stroke="#888" stroke-width="1.5" points="{points(run.initial)}"/>
+<polyline fill="none" stroke="#1261a0" stroke-width="2" points="{points(run.final)}"/>
+</svg>
+'''
+    return svg.encode("utf-8")
+
+
+def render_outputs() -> dict[Path, bytes]:
+    runs = exact_runs() + float_runs()
+    validate_runs(runs)
+    outputs: dict[Path, bytes] = {}
+    rows = [run.row() for run in runs]
+    outputs[Path("results/summary.csv")] = csv_bytes(SUMMARY_FIELDS, rows)
+    document = {
+        "schema": "certified-numerics-reproduction-v1",
+        "claim_boundary": (
+            "Independent definition-level reproductions; not Lean proofs and not generated-C or "
+            "IEEE-754 correspondence certificates."
+        ),
+        "scenarios": rows,
+    }
+    outputs[Path("results/summary.json")] = (
+        json.dumps(document, indent=2, ensure_ascii=True) + "\n"
+    ).encode("utf-8")
+
+    trace_fields = ["scenario", "phase", "index", "value"]
+    trace_rows = []
+    for run in runs:
+        for phase, values in (("initial", run.initial), ("final", run.final)):
+            trace_rows.extend(
+                {
+                    "scenario": run.scenario,
+                    "phase": phase,
+                    "index": str(index),
+                    "value": scalar_text(value),
+                }
+                for index, value in enumerate(values)
+            )
+    outputs[Path("results/traces.csv")] = csv_bytes(trace_fields, trace_rows)
+    for name in ("periodic-sine-minmod", "flat-top", "minmod-cfl-violation"):
+        run = next(candidate for candidate in runs if candidate.scenario == name)
+        outputs[Path(f"figures/{name}.svg")] = svg_bytes(run)
+    return outputs
+
+
+def write_or_check(check: bool) -> None:
+    outputs = render_outputs()
+    mismatches = []
+    for relative, content in outputs.items():
+        target = ROOT / relative
+        if check:
+            if not target.exists() or target.read_bytes() != content:
+                mismatches.append(str(relative))
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+    if mismatches:
+        raise SystemExit("reproduction outputs differ: " + ", ".join(mismatches))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="compare with committed outputs")
+    args = parser.parse_args()
+    write_or_check(args.check)
+
+
+if __name__ == "__main__":
+    main()
