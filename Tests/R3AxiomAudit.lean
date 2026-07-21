@@ -1,27 +1,7 @@
 import CertifiedNumerics.AxiomAudit
 import CertifiedNumerics.AdvectionDiffusion
-import Lean.Elab.Command
-import Lean.Util.CollectAxioms
 
 namespace CertifiedNumerics.R3ProtectedAudit
-
-open Lean Elab Command
-
-private def allowedAxioms : Array Name :=
-  #[``propext, ``Classical.choice, ``Quot.sound]
-
-private def unexpectedAxioms (axioms : Array Name) : Array Name :=
-  axioms.filter fun ax => !allowedAxioms.contains ax
-
-elab "audit_r3_axioms " names:ident* : command => do
-  for name in names do
-    let declaration ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo name
-    let axioms ← liftCoreM <| Lean.collectAxioms declaration
-    if axioms.contains ``sorryAx then
-      throwError "{name} contains sorryAx"
-    let unexpected := unexpectedAxioms axioms
-    if !unexpected.isEmpty then
-      throwError "{name} has unexpected axioms: {unexpected.toList}"
 
 #check @CertifiedNumerics.AdvectionDiffusion.diffusionStencil_weight
 #check @CertifiedNumerics.AdvectionDiffusion.nonnegativeVelocityStencil_weight
@@ -52,7 +32,7 @@ elab "audit_r3_axioms " names:ident* : command => do
 #check @CertifiedNumerics.AdvectionDiffusion.Counterexample.diffusionNumberOne_breaks_range_and_positivity
 #check @CertifiedNumerics.AdvectionDiffusion.Counterexample.combinedNumberThree_breaks_range_and_positivity
 
-audit_r3_axioms
+audit_protected_axioms
   CertifiedNumerics.AdvectionDiffusion.diffusionStencil_weight
   CertifiedNumerics.AdvectionDiffusion.nonnegativeVelocityStencil_weight
   CertifiedNumerics.AdvectionDiffusion.negativeVelocityStencil_weight

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Attest the SHA-256 identities of the frozen R1-R5 statement bundles."""
+"""Attest the SHA-256 identities of the frozen R0-R5 statement bundles."""
 
 from __future__ import annotations
 
@@ -10,6 +10,8 @@ from typing import Mapping
 
 
 FROZEN_BUNDLES: Mapping[str, str] = {
+    "specs/R0-STATEMENTS-v1.txt":
+        "72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e",
     "specs/R1-STATEMENTS-v1.txt":
         "cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f",
     "specs/R2-STATEMENTS-v2.txt":
@@ -45,7 +47,7 @@ def verify_contracts(root: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Verify the frozen R1-R5 statement-bundle SHA-256 digests."
+        description="Verify the frozen R0-R5 statement-bundle SHA-256 digests."
     )
     parser.add_argument(
         "--root",

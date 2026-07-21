@@ -20,15 +20,15 @@ controls, and a public axiom audit.
 ## Build and test
 
 The repository pins Lean `v4.31.0` and the Mathlib revision in the committed
-`lake-manifest.json`. On a fresh checkout, hydrate the declared dependencies first:
+`lake-manifest.json`. On a fresh checkout, hydrate precompiled dependencies from that manifest:
 
 ```sh
-lake update
+lake exe cache get
 ```
 
-`lake update` may refresh the manifest; inspect `git diff -- lake-manifest.json` and commit a
-manifest change only when intentionally refreshing the dependency lock. CI uses the committed
-manifest.
+The committed manifest is authoritative. Use `lake update` only when intentionally refreshing the
+dependency lock; inspect and review any resulting `lake-manifest.json` diff before committing it.
+If no compatible cache is available, build from the pinned sources with `lake build --wfail`.
 
 Then run the full local gate:
 
@@ -37,6 +37,9 @@ lake build --wfail
 while IFS= read -r -d '' test_file; do
   lake env lean -E warning "$test_file"
 done < <(find Tests -type f -name '*.lean' -print0 | sort -z)
+python3 tools/check_repo_contracts.py
+python3 tools/check_axiom_manifest.py
+python3 tools/check_methodology_events.py
 python3 experiments/reproduce.py --check
 python3 -m unittest -v experiments/test_reproductions.py
 ```
@@ -55,6 +58,10 @@ the frozen contract checks, and the numerical reproduction checks.
 - `experiments/` — independent numerical reproductions
 
 The Lake package and Lean namespace remain `CertifiedNumerics` for API compatibility.
+
+`Tests/R0Signatures.lean` through `Tests/R5Signatures.lean` mechanically pin the public bundle
+types and definition bodies; the signed text bundles and their SHA-256 identities remain the
+statement-level source of truth.
 
 ## Claim boundary
 

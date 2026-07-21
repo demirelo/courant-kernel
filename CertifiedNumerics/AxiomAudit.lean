@@ -33,6 +33,18 @@ elab "audit_axioms " expected:num " : " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
+/- A shared no-count variant is used by the rung-specific protected audits. Keeping the
+   elaborator and allowlist here prevents three acceptance modules from drifting apart. -/
+elab "audit_protected_axioms " names:ident* : command => do
+  for name in names do
+    let declaration ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo name
+    let axioms ← liftCoreM <| Lean.collectAxioms declaration
+    if axioms.contains ``sorryAx then
+      throwError "{name} contains sorryAx"
+    let unexpected := unexpectedAxioms axioms
+    if !unexpected.isEmpty then
+      throwError "{name} has unexpected axioms: {unexpected.toList}"
+
 audit_axioms 129 :
   CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
   CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity

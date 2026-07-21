@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Check that every public Lean theorem is covered by the axiom-audit manifest.
+
+The Lean audit checks the dependencies of the declarations named by its manifest.  This
+source-level check closes the complementary omission gap: adding a public theorem without
+adding it to that manifest is a release failure.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+
+
+IDENTIFIER = r"[A-Za-z_][A-Za-z0-9_']*"
+THEOREM_RE = re.compile(rf"^\s*theorem\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\b")
+NAMESPACE_RE = re.compile(rf"^\s*namespace\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\s*$")
+END_RE = re.compile(rf"^\s*end(?:\s+({IDENTIFIER}(?:\.{IDENTIFIER})*))?\s*$")
+MANIFEST_NAME_RE = re.compile(rf"^\s+({IDENTIFIER}(?:\.{IDENTIFIER})+)\s*$")
+
+
+@dataclass(frozen=True)
+class TheoremLocation:
+    path: str
+    line: int
+
+
+def _strip_comments(text: str) -> str:
+    """Remove Lean line and nested block comments while preserving line numbers."""
+
+    output: list[str] = []
+    index = 0
+    depth = 0
+    while index < len(text):
+        if depth:
+            if text.startswith("/-", index):
+                depth += 1
+                output.extend("  ")
+                index += 2
+            elif text.startswith("-/", index):
+                depth -= 1
+                output.extend("  ")
+                index += 2
+            else:
+                output.append("\n" if text[index] == "\n" else " ")
+                index += 1
+        elif text.startswith("--", index):
+            while index < len(text) and text[index] != "\n":
+                output.append(" ")
+                index += 1
+        elif text.startswith("/-", index):
+            depth = 1
+            output.extend("  ")
+            index += 2
+        else:
+            output.append(text[index])
+            index += 1
+    return "".join(output)
+
+
+def _qualified_namespace(stack: list[str]) -> str:
+    return stack[-1] if stack else ""
+
+
+def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
+    """Discover anchored top-level theorem declarations in the library sources."""
+
+    root = Path(root)
+    declarations: dict[str, TheoremLocation] = {}
+    source_root = root / "CertifiedNumerics"
+    for path in sorted(source_root.rglob("*.lean")):
+        if path.name == "AxiomAudit.lean":
+            continue
+        cleaned = _strip_comments(path.read_text(encoding="utf-8"))
+        namespace_stack: list[str] = []
+        for line_number, line in enumerate(cleaned.splitlines(), start=1):
+            namespace_match = NAMESPACE_RE.match(line)
+            if namespace_match:
+                name = namespace_match.group(1)
+                if name == "CertifiedNumerics" or name.startswith("CertifiedNumerics."):
+                    namespace_stack.append(name)
+                elif namespace_stack:
+                    namespace_stack.append(f"{_qualified_namespace(namespace_stack)}.{name}")
+                else:
+                    namespace_stack.append(name)
+                continue
+
+            end_match = END_RE.match(line)
+            if end_match and end_match.group(1) and namespace_stack:
+                name = end_match.group(1)
+                current = _qualified_namespace(namespace_stack)
+                if current == name or current.endswith(f".{name}"):
+                    namespace_stack.pop()
+                continue
+
+            theorem_match = THEOREM_RE.match(line)
+            if not theorem_match:
+                continue
+            declaration = theorem_match.group(1)
+            if declaration.startswith("CertifiedNumerics."):
+                qualified = declaration
+            elif namespace_stack:
+                qualified = f"{_qualified_namespace(namespace_stack)}.{declaration}"
+            else:
+                qualified = declaration
+            declarations[qualified] = TheoremLocation(
+                path=str(path.relative_to(root)), line=line_number
+            )
+    return declarations
+
+
+def manifest_declarations(root: Path) -> list[str]:
+    """Read the declaration names listed by ``audit_axioms`` in the Lean manifest."""
+
+    path = Path(root) / "CertifiedNumerics" / "AxiomAudit.lean"
+    if not path.is_file():
+        return []
+    names: list[str] = []
+    in_manifest = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("audit_axioms "):
+            in_manifest = True
+            continue
+        if in_manifest and line.startswith("end CertifiedNumerics"):
+            break
+        if in_manifest:
+            match = MANIFEST_NAME_RE.match(line)
+            if match:
+                names.append(match.group(1))
+    return names
+
+
+def verify_manifest(root: Path) -> list[str]:
+    """Return deterministic errors for manifest/source divergence."""
+
+    source = discover_public_theorems(root)
+    manifest = manifest_declarations(root)
+    errors: list[str] = []
+
+    for name, count in sorted(Counter(manifest).items()):
+        if count > 1:
+            errors.append(f"duplicate manifest declaration: {name} ({count} entries)")
+
+    manifest_set = set(manifest)
+    source_set = set(source)
+    for name in sorted(source_set - manifest_set):
+        location = source[name]
+        errors.append(
+            f"unmanifested public theorem: {name} ({location.path}:{location.line})"
+        )
+    for name in sorted(manifest_set - source_set):
+        errors.append(f"manifest declaration not found in source: {name}")
+    if len(manifest) != len(source):
+        errors.append(
+            f"manifest/source theorem count mismatch: manifest {len(manifest)}, source {len(source)}"
+        )
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Verify that every public theorem is named by the axiom-audit manifest."
+    )
+    parser.add_argument(
+        "--root", type=Path, default=Path.cwd(), help="repository root (default: current directory)"
+    )
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+    errors = verify_manifest(root)
+    if errors:
+        print("Axiom manifest completeness failed:")
+        for error in errors:
+            print(f"- {error}")
+        return 1
+    print(f"Axiom manifest completeness passed: {len(manifest_declarations(root))} theorems")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
