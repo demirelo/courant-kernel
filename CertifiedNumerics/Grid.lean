@@ -45,7 +45,7 @@ def mass {G : PeriodicGrid} (u : PeriodicGrid.State G) : ℝ :=
 def OrderPreserving {G : PeriodicGrid} (U : GridOperator G) : Prop :=
   ∀ ⦃u v⦄, (∀ i, u i ≤ v i) → ∀ i, U u i ≤ U v i
 
-/-- Equivariance under addition of a constant state. -/
+/-- Constant-addition equivariance of a grid operator. -/
 def TranslationEquivariant {G : PeriodicGrid} (U : GridOperator G) : Prop :=
   ∀ u c, U (translate u c) = translate (U u) c
 
@@ -57,7 +57,7 @@ def SupNormNonexpansive {G : PeriodicGrid} (U : GridOperator G) : Prop :=
 def MassPreserving {G : PeriodicGrid} (U : GridOperator G) : Prop :=
   ∀ u, mass (U u) = mass u
 
-/-- A monotone, constant-preserving grid operator is nonexpansive in the sup norm. -/
+/-- A monotone, constant-addition-equivariant grid operator is nonexpansive in the sup norm. -/
 theorem supNormNonexpansive_of_orderPreserving_of_translationEquivariant
     {G : PeriodicGrid} (U : GridOperator G)
     (horder : OrderPreserving U)
