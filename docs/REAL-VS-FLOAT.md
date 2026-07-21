@@ -45,7 +45,7 @@ away.
 
 Sampling a sine wave and evaluating analytic heat/advection--diffusion references require
 transcendental functions. The runner therefore uses the host Python implementation of binary64
-`sin` and `exp`. It serializes 17 significant digits, rejects non-finite values, checks conservation
+`sin` and `exp`. It serializes 12 significant digits, rejects non-finite values, checks conservation
 drift against a fixed `2e-13` tolerance, and compares committed output byte for byte on the tested
 environment.
 
