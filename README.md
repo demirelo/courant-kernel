@@ -130,9 +130,11 @@ credit is claimed. The first independent release review found incomplete frozen 
 amendment, and batch-rule enforcement, an underspecified rung domain, and stale CN-06 campaign text;
 those findings are repaired. A second fresh review found four further contract gaps in byte-exact
 CSV validation, the process-role domain, unamended-defect history, and minmod closed-form references;
-those are repaired with focused negative checks. The release gate remains open until another fresh
-retry approves the exact snapshot and PR CI, merge, and post-merge `main` CI pass. The local aggregate
-audit, 8,568-job build, all 30 Lean modules, and all twenty-four Python gates are green.
+those are repaired with focused negative checks. A third fresh review found only stale `n/a` cells
+for the two newly referenced minmod max errors in the case-study table; both now report exact zero.
+The release gate remains open until another fresh retry approves the exact snapshot and PR CI, merge,
+and post-merge `main` CI pass. The local aggregate audit, 8,568-job build, all 30 Lean modules, and all
+twenty-four Python gates are green.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

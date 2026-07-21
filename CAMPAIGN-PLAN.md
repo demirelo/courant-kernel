@@ -289,8 +289,9 @@ immutable statement version under `independent-review`.
   amendment, and batch-rule enforcement, an underspecified rung domain, and stale CN-06 status text.
   The next fresh review found missing byte-exact CSV/final-newline enforcement, an over-restricted
   process-role domain, an unamended-defect history gap, and missing minmod closed-form references.
-  Those findings are repaired; the 8,568-job warning-fatal build, all thirty Lean modules, and all
-  twenty-four Python gates pass. Another fresh independent retry remains before PR publication.
+  The third fresh review found only the two stale `n/a` case-study cells after those references were
+  added; they now report exact zero. The 8,568-job warning-fatal build, all thirty Lean modules, and
+  all twenty-four Python gates pass. Another fresh independent retry remains before PR publication.
 - Predicted areas: `experiments/`, `docs/INSTRUMENTED-CASE-STUDY.md`, `docs/REAL-VS-FLOAT.md`,
   theorem inventory, source map, event log, figures, `README.md`, release metadata.
 - Tests required: yes for experiment invariants and audit scripts; no new theorem behavior unless

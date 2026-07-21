@@ -82,9 +82,9 @@ and all four effort shares are **not estimable (zero denominator)**. The campaig
 support claims about proof-search efficiency, human/model effort allocation, or primary logging
 overhead.
 
-The companion log contains 82 active process observations: 13 build, 4 dependency-hydration, 6
-environment-setup, 4 inventory/source-map, 50 other non-review, 1 schema, 3 standalone
-instrumentation, and 1 timebox observation. Only one process duration is measured (31 seconds); 81
+The companion log contains 83 active process observations: 13 build, 4 dependency-hydration, 6
+environment-setup, 4 inventory/source-map, 51 other non-review, 1 schema, 3 standalone
+instrumentation, and 1 timebox observation. Only one process duration is measured (31 seconds); 82
 are missing. No process instrumentation
 overhead duration is measured. Process outcomes include expected failed attempts and blocked release
 reviews; all remain excluded from `R`, `S`, `V`, defect rates, and proof-search totals.
@@ -114,8 +114,8 @@ The independent runner records these selected summaries; exact values and full t
 | flat top, minmod | exact rational | 2 → 1.99999966 | [0, 0.999999831] | 0 | 0.204092394 |
 | nonnegative pulse, minmod | exact rational | 2 → 0.512760855 | [0, 0.256380428] | 0 | 0.743619572 |
 | upwind, Courant 5/4 | exact rational | 4 → 6 | [-1/4, 5/4] | 0 | n/a |
-| minmod, Courant 2/3 | exact rational | 4 → 4 | [-1, 1] | 0 | n/a |
-| minmod, Courant 3/4 | exact rational | 4 → 9/2 | [-9/8, 9/8] | 0 | n/a |
+| minmod, Courant 2/3 | exact rational | 4 → 4 | [-1, 1] | 0 | 0 |
+| minmod, Courant 3/4 | exact rational | 4 → 9/2 | [-9/8, 9/8] | 0 | 0 |
 | diffusion-only flat top | exact rational | 2 → 1.99089723 | [0, 0.995448616] | 0 | n/a |
 | combined flat top | exact rational | 2 → 1.97134365 | [0, 0.985671823] | 0 | n/a |
 | periodic sine, upwind | binary64 | 3.99518182 → 3.42401744 | [-0.85600436, 0.85600436] | -5.00e-15 | 0.142791096 |
