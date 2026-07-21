@@ -46,3 +46,9 @@ jobs:
           lake env lean -E warning Tests/R4Instantiations.lean
           lake env lean -E warning Tests/R4StateDependent.lean
           lake env lean -E warning Tests/R4AxiomAudit.lean
+          lake env lean -E warning Tests/R5Signatures.lean
+          lake env lean -E warning Tests/R5Scheme.lean
+          lake env lean -E warning Tests/R5Limiter.lean
+          lake env lean -E warning Tests/R5Certificate.lean
+          lake env lean -E warning Tests/R5Boundary.lean
+          lake env lean -E warning Tests/R5AxiomAudit.lean

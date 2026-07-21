@@ -91,8 +91,15 @@ that operator. All thirty-one signed targets are proved without placeholders; th
 behavioral/signature oracle and public axiom audit are green. Fresh semantic and boundary reviews
 and the independent metadata-repair retry are complete, closing all six controlled statement-review
 gates. The release-order warning-fatal build and all 24 acceptance modules pass; the final
-release-only retry approved the exact staged snapshot. The CN-05 release candidate is complete and
-awaits publication.
+release-only retry approved the exact staged snapshot. PR CI and the post-merge `main` CI passed,
+and CN-05 is merged at `6b762744c809dbf7f8599a3270c98989982a8954`.
+
+CN-06 is in pre-proof statement review. Its proposed R5 v1 declaration bundle and protected oracle
+freeze the published minmod reconstruction, the project-selected signed-upwind forward-Euler
+composition, safe state-dependent coefficient witnesses, the derived condition
+`3 * |a| * dt / dx <= 2`, and an exact four-cell boundary family. The fresh adversarial audit and
+exact Operator digest approval are complete; proof search is authorized against the immutable
+bundle and protected oracle.
 
 The Operator has removed calendar dates as execution gates. Historical dates remain provenance;
 dependency completion, exact statement sign-off, adversarial statement audit, and the remaining

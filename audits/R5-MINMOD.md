@@ -1,0 +1,91 @@
+# Audit record: R5-MINMOD v1
+
+**Informal spec:** `specs/R5-minmod.md`
+
+**Signed statement bundle:** `specs/R5-STATEMENTS-v1.txt`
+
+**SHA-256:** `2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`
+
+The digest binds seventeen public definition commitments and thirty-seven theorem targets for the
+frozen minmod-reconstructed forward-Euler update, its reusable limiter lemmas, its state-dependent
+Harten realization, and its exact four-cell CFL boundary family. A fresh GPT-5.6 Sol xhigh
+adversarial pre-proof audit (`/root/cn06_statement_audit_draft`) approved the exact bytes without
+findings at `2026-07-21T07:43:01Z`. The Operator approved the same digest at
+`2026-07-21T07:47:44Z`. No R5 proof search preceded either gate.
+
+## Claim groups
+
+### SQ-R5-01 — published reconstruction and project-selected update
+
+Ten targets connect the pinned Lanyon minmod reconstruction to periodic cell slopes, freeze the
+left and right interface states, split the signed-upwind flux and conservative update by velocity
+sign, and retain direct zero-velocity, zero-time, and constant-state behavior. Published
+reconstruction components remain distinct from the project-selected interface composition, flux,
+spatial operator, and forward-Euler time update.
+
+### SQ-R5-02 — reusable limiter and safe-ratio lemmas
+
+Fourteen targets cover minmod interval and sign properties, both neighboring-difference slope
+bounds, sign agreement, zero at extrema, the two zero slopes adjacent to a zero interface
+difference, the safe normalized slope jump, its exact multiplication identity, and the resulting
+factor bounds and realization identities. The ratio definition has an explicit zero branch; no
+theorem assumes a cell difference is nonzero.
+
+### SQ-R5-03 — state-dependent Harten realization
+
+Eight targets expose the derived `lambda <= 2/3` consequence, both velocity branches and the exact
+zero-velocity coefficient witness, universal realization, admissibility under
+`3 * lambda <= 2`, the intended certificate witness, and the final TVD theorem. Positive velocity
+activates only `D = lambda * (1 + r)`; negative velocity activates only
+`C = lambda * (1 - r)`.
+
+### SQ-R5-04 — exact uniform-CFL boundary
+
+Five targets freeze the four-cell periodic state `(0, 1, 0, -1)`, its initial variation `4`, the
+exact formula `TV(update) = 6 * dt` for `dt >= 1/2` at `a = dx = 1`, equality at `dt = 2/3`, strict
+growth above that endpoint, and failure of TVD there. Together with the universal sufficient
+theorem, this supports sharpness of the uniform `2/3` constant for this exact reconstructed
+forward-Euler scheme only; it is not a necessity theorem for Harten coefficients in general.
+
+## Protected-oracle status
+
+The following files are protected from proof-producing agents after Operator sign-off:
+
+| File | SHA-256 | Pre-proof state |
+|---|---|---|
+| `Tests/R5Signatures.lean` | `63995e11594e91c81405c75715ed3124bc7dba1a850633b3d879e4211230778b` | green; exact definition and theorem surface |
+| `Tests/R5Scheme.lean` | `00d3a1d835cf920c6d2355dffbc4a58e6613b4c262e8ae88311ade3e1908d31f` | green; source composition, signs, constants, and one-cell behavior |
+| `Tests/R5Limiter.lean` | `5e1dd1edcc64c0f1a3c00926aa27aaa4472b47b7a8fab941e88d4fbd8c6db610` | green; extrema, zero differences, and limiter bounds |
+| `Tests/R5Certificate.lean` | `1401eea184072272328732c55152bd9eb4a3cdacdef52cac1bef9101122afe88` | green; both signs, endpoint admissibility, realization, and TVD surface |
+| `Tests/R5Boundary.lean` | `f5374dfcb1eb1cdee600d71c36b9e5e18fa26f320b58e2790ead7bf6e2248fec` | green; factor saturation, endpoint equality, and above-bound growth |
+| `Tests/R5AxiomAudit.lean` | `d80fc3ceea820a23ba0a8aafc5cedb90de93db005b1a8fbc3fa165a0aa2c4b18` | expected RED; first target contains `sorryAx` |
+
+The signature oracle contains exact type and body commitments for all seventeen definitions and
+exact types for all thirty-seven theorem targets. The protected and public axiom lists contain the
+same thirty-seven targets in the same order. The expected pre-proof failure is:
+
+```text
+CertifiedNumerics.Minmod.leftReconstruction_eq_slope contains sorryAx
+```
+
+Turning that failure green without changing the signed statement bundle or protected oracle is the
+proof-stage acceptance condition.
+
+## Adversarial statement audit
+
+The fresh reviewer recomputed the interface algebra independently and confirmed:
+
+1. positive periodic indexing and exact source slope arguments;
+2. correct cell and interface reconstruction orientation;
+3. correct signed-upwind flux and conservative-update signs for both velocity branches;
+4. explicit and valid `a = 0` behavior;
+5. a genuine zero-difference branch with both adjacent slopes forced to zero;
+6. shared-interface slope bounds giving `-1/2 <= r <= 1/2`;
+7. factors in `[1/2, 3/2]` and the derived condition `3 * lambda <= 2`;
+8. universal coefficient realization before the R4 certificate is invoked;
+9. exact variation `4` initially and `6 * dt` after the four-cell update for `dt >= 1/2`; and
+10. claim boundaries excluding generated-driver equivalence, C or floating-point behavior,
+    diffusion, SSP-RK2, convergence, accuracy order, broader necessity, and mathematical novelty.
+
+This audit and the exact Operator approval authorize proof search against the immutable bundle and
+protected oracle. They grant no proof, Builder, independent-review, or release credit.

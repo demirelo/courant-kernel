@@ -5,4 +5,5 @@ import CertifiedNumerics.ConvexUpdate
 import CertifiedNumerics.Upwind
 import CertifiedNumerics.AdvectionDiffusion
 import CertifiedNumerics.Harten
+import CertifiedNumerics.Minmod
 import CertifiedNumerics.AxiomAudit
