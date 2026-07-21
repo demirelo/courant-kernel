@@ -45,7 +45,7 @@ their two frozen CSV logs.
   validation, amendment ordering/closure, or blank batch rejection; it also found the incomplete
   rung domain and stale CN-06 campaign status. The failed review is retained only as process
   evidence and grants no release credit.
-- The repair validates all rows before selecting active tips, enforces both frozen stable tuples
+- The repair at `82b071994276fc04795bdca6499b3804e01f1961` validates all rows before selecting active tips, enforces both frozen stable tuples
   with only the verified Git-object canonicalization exception, closes the amendment and batch
   rules, admits exactly `CN-00` and `R0`--`R7`, and adds focused negative tests. Fresh independent
   retry approval remains required.
@@ -61,7 +61,7 @@ their two frozen CSV logs.
 | `experiments/results/summary.csv` | `3a81bd77a5d6f31e0a56b6f3630b7803136677c3f3ba32f48a4a457af83505d5` |
 | `experiments/results/summary.json` | `db95aacfbe4df970fb8c31ed26b082bdb8f4f0b1b38ccdf6ada6a8f062580589` |
 | `experiments/results/traces.csv` | `2fb3c2ab709192f664d0fa702688e3253e3aca71e677f910b9a00fbc85ea072c` |
-| `experiments/results/telemetry-summary.json` | `4ce9a3f48be2cb897214fa40f9d880f125508a8cfd64fe39748a731e7a14360a` |
+| `experiments/results/telemetry-summary.json` | `99fbfc80a1beff32b898cb6c869e614de5daceac4202ce4fe6e2e3e285b3296d` |
 
 ## Gate record
 
@@ -69,7 +69,7 @@ The following fields are finalized only on the exact release snapshot:
 
 - numerical scenario and invariant checks: pass; 11 scenarios
 - telemetry chain/schema/denominator validation: pass after the first independent review repair;
-  925 active primary and 77 active process chains
+  925 active primary and 78 active process chains
 - committed-output byte comparison: pass; eighteen focused tests
 - placeholder and repository-hygiene scan: pass; production Lean has no placeholders and the
   protected Lean/test/toolchain tree is unchanged from merged CN-06
