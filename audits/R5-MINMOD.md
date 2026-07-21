@@ -121,5 +121,6 @@ technical and 30-module matrix but found that the failed Luna proof attempt was 
 companion telemetry. A designated primary proof-search owner now holds the sole 2,667-second
 interval, and a superseding companion correction leaves its duration blank. A fresh independent
 retry at `2026-07-21T09:15:48Z` approved the repaired immutable snapshot and supplied no-defect
-evidence for all thirty-seven statements. All six controlled gates are complete; the separate
-release-order Lean gate remains.
+evidence for all thirty-seven statements. All six controlled gates are complete. The separate
+release-order warning-fatal build completed 8,568 jobs and all thirty acceptance modules passed;
+the final release-only audit remains.

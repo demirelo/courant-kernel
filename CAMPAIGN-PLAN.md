@@ -26,8 +26,8 @@ the protected/public axiom audits are green, and fresh semantic and boundary aud
 unchanged proof snapshot. The first independent review found only a README/CI acceptance-list
 parity defect, and the next found only the missing primary owner for the failed Luna proof batch.
 Both metadata repairs are complete and the fresh retry approved all thirty-seven statements, closing
-all six controlled gates. The release-order Lean gate remains. Every later item starts from its
-dependency and audit conditions.
+all six controlled gates. The release-order build and all thirty acceptance modules pass; the
+final release-only audit remains. Every later item starts from its dependency and audit conditions.
 
 ## Campaign policy
 
@@ -255,7 +255,8 @@ immutable statement version under `independent-review`.
   counterexample/boundary audits approved the proof snapshot. The first independent review found
   only the now-repaired README/CI module-list mismatch, and the next found only the now-repaired
   Luna proof-batch ownership routing. The fresh retry approved all thirty-seven statements, closing
-  all six controlled gates; the release-order Lean gate remains.
+  all six controlled gates. The release-order build and all thirty acceptance modules pass; the
+  final release-only audit remains.
 - Predicted areas: `CertifiedNumerics/Minmod.lean`, `CertifiedNumerics/Harten.lean`,
   `CertifiedNumerics/AxiomAudit.lean`, `Tests/R5*.lean`, `specs/R5-minmod.md`, inventory/logs.
 - Tests required: yes; linear data, extrema, zero slopes/differences, both signs of velocity,

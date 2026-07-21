@@ -1,6 +1,6 @@
 # R5 minmod fully discrete scheme specification
 
-**Status:** exact R5 v1 declaration bundle proved; all six controlled gates complete; release-order Lean gate pending.
+**Status:** exact R5 v1 declaration bundle proved; all six controlled gates and release-order Lean checks complete; final release-only audit pending.
 The byte-frozen bundle is
 [`R5-STATEMENTS-v1.txt`](R5-STATEMENTS-v1.txt), SHA-256
 `2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`. A fresh adversarial
@@ -186,7 +186,8 @@ approved the exact proof snapshot. A first independent review found no mathemati
 and blocked only a README/CI acceptance-module mismatch. The next review passed the full build and
 module matrix and blocked only the failed Luna run lacking a designated primary proof-batch owner.
 Both metadata repairs are complete, and the fresh independent retry approved all thirty-seven
-statements. All six controlled gates are complete; the separate release-order Lean gate remains.
+statements. All six controlled gates are complete. The separate release-order warning-fatal build
+completed 8,568 jobs and all thirty acceptance modules passed; the final release-only audit remains.
 
 The strict configured Builder pair did not complete: Venice GLM 5.2 was unavailable because no
 credential was configured, and GPT-5.6 Luna returned an incomplete four-obligation counterexample
