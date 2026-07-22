@@ -5,7 +5,7 @@ open CourantKernel.Minmod
 
 noncomputable section
 
--- Exact public definition types from the proposed R5 v1 bundle.
+-- Exact public definition types from the proposed R5 v2 bundle.
 example : ℝ → ℝ → ℝ := sourceMinmod
 
 example : ∀ {G : PeriodicGrid},
@@ -118,7 +118,7 @@ example (j : PeriodicGrid.Cell Counterexample.grid) :
     Counterexample.alternatingState j =
       if j = 0 then 0 else if j = 1 then 1 else if j = 2 then 0 else -1 := rfl
 
--- Exact theorem types from the proposed R5 v1 bundle.
+-- Exact theorem types from the proposed R5 v2 bundle.
 example : ∀ {G : PeriodicGrid} (u : PeriodicGrid.State G)
     (j : PeriodicGrid.Cell G),
     leftReconstruction u j = u j - ((1 : ℝ) / 2) * slope u j :=

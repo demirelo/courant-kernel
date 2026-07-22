@@ -5,7 +5,7 @@ open scoped BigOperators
 
 noncomputable section
 
--- Exact public definition types from the signed R1 v1 bundle.
+-- Exact public definition types from the signed R1 v2 bundle.
 example : ∀ {G : PeriodicGrid}, PeriodicGrid.State G → ℝ → PeriodicGrid.State G :=
   @GridOperator.translate
 example : ∀ {G : PeriodicGrid}, PeriodicGrid.State G → ℝ := @GridOperator.supNorm

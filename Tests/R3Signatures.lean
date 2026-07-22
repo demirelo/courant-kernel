@@ -5,7 +5,7 @@ open CourantKernel.AdvectionDiffusion
 
 noncomputable section
 
--- Exact public definition types from the Operator-approved R3 v1 bundle.
+-- Exact public definition types from the Operator-approved R3 v2 bundle.
 example : ℝ → ℝ → ℝ → ℝ := diffusionNumber
 example : ℝ → ℝ → ℝ → Prop := DiffusionCFL
 example : ℝ → ℝ → ℝ → ℝ → Prop := CombinedCFL
@@ -72,7 +72,7 @@ example : CombinedCFL 1 1 1 2 := by
 example : CombinedCFL (-1) 1 1 2 := by
   norm_num [CombinedCFL, SignedUpwind.StepAdmissible, SignedUpwind.courant, diffusionNumber]
 
--- Exact theorem types from the Operator-approved R3 v1 bundle.
+-- Exact theorem types from the Operator-approved R3 v2 bundle.
 example : ∀ {G : PeriodicGrid} (D dt dx : ℝ) (hCFL : DiffusionCFL D dt dx),
     ∀ k, (diffusionStencil (G := G) D dt dx hCFL).weight k =
       match k with

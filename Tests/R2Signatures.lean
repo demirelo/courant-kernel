@@ -5,7 +5,7 @@ open CourantKernel.SignedUpwind
 
 noncomputable section
 
--- Exact public definition types from the signed R2 v2 bundle.
+-- Exact public definition types from the signed R2 v3 bundle.
 example : ℝ → ℝ → ℝ → ℝ := courant
 example : ℝ → ℝ → Prop := StepAdmissible
 example : ℝ → ℝ → ℝ → Prop := CFL

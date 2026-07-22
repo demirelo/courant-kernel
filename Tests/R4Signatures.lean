@@ -5,7 +5,7 @@ open CourantKernel.Harten
 
 noncomputable section
 
--- Exact public definition types from the Operator-approved R4 v1 bundle.
+-- Exact public definition types from the Operator-approved R4 v2 bundle.
 example : ∀ {G : PeriodicGrid}, PeriodicGrid.State G → PeriodicGrid.Cell G → ℝ :=
   @PeriodicGrid.forwardDifference
 
@@ -140,7 +140,7 @@ example {G : PeriodicGrid} {U : GridOperator G} (cert : Certificate U) :
 example {G : PeriodicGrid} {U : GridOperator G} (cert : Certificate U) :
     Admissible cert.coefficients := cert.admissible
 
--- Exact theorem types from the Operator-approved R4 v1 bundle.
+-- Exact theorem types from the Operator-approved R4 v2 bundle.
 example : ∀ {G : PeriodicGrid} (f : PeriodicGrid.Cell G → ℝ)
     (offset : PeriodicGrid.Cell G),
     (∑ j, f (j + offset)) = ∑ j, f j := @PeriodicGrid.sum_cyclicShift
