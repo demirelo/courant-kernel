@@ -283,6 +283,11 @@ def float_runs() -> list[Run]:
     ceiling_dt = ceiling_nu * ceiling_dx / ceiling_a
     ceiling_steps = 64  # n * dt = pi/2, a quarter period
     ceiling_m = 1.0
+    # Cell-centered sampling x_j = (j + 1/2) * dx; the Lean model (samplePoint) is
+    # node-centered x_j = j * dx. The half-cell phase offset does not affect the R6
+    # ceiling: M = |sin''| = 1 regardless of phase, and both initial state and the
+    # analytic reference share the same offset, so the measured error and the proven
+    # ceiling are compared on a consistent grid.
     ceiling_initial = [math.sin((j + 0.5) * ceiling_dx) for j in range(ceiling_n)]
     ceiling_final = evolve(
         ceiling_initial, ceiling_steps, lambda u: upwind_step(u, ceiling_nu)

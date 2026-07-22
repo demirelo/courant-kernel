@@ -68,3 +68,47 @@ example :
     Filter.Tendsto (fun dx : ℝ => (1 + (1 : ℝ)) * 2 * 5 * 3 * dx)
       (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=
   upwind_convergence 2 3 5 1
+
+/-! ## Non-vacuity witness: a genuine `M > 0` instance
+
+The examples above use the constant/affine profiles (`M = 0`), which certify type
+correctness but collapse the bound to `≤ 0`. The witness below instantiates the headline
+theorem on `u₀ = sin` — a `C²` periodic function with `|u₀''| = |sin| ≤ 1`, so `M = 1 > 0`
+and the error bound is a genuine positive quantity. This guards non-vacuity in CI. -/
+
+private def gridFour : PeriodicGrid := ⟨4, by norm_num⟩
+private def sineDx : ℝ := (2 * Real.pi) / 4
+
+private theorem sineDx_pos : (0 : ℝ) < sineDx := by unfold sineDx; positivity
+
+private theorem sine_courant_half : courant 1 (sineDx / 2) sineDx = 1 / 2 := by
+  have hx : sineDx ≠ 0 := ne_of_gt sineDx_pos
+  unfold courant
+  rw [abs_one, one_mul]
+  field_simp
+
+private theorem sine_periodic :
+    Function.Periodic Real.sin ((gridFour.cells : ℝ) * sineDx) := by
+  have h : (gridFour.cells : ℝ) * sineDx = 2 * Real.pi := by
+    unfold gridFour sineDx; push_cast; ring
+  rw [h]; exact Real.sin_periodic
+
+private theorem sine_secondDeriv_le_one :
+    ∀ x, |iteratedDeriv 2 Real.sin x| ≤ 1 := by
+  intro x
+  have h2 : iteratedDeriv 2 Real.sin x = -Real.sin x := by
+    rw [iteratedDeriv_succ, iteratedDeriv_one, Real.deriv_sin, Real.deriv_cos]
+  rw [h2, abs_neg]; exact Real.abs_sin_le_one x
+
+-- Genuine `M = 1 > 0` instance of the headline first-order error bound.
+example :
+    GridOperator.supNorm
+        (numericalState (G := gridFour) Real.sin 1 (sineDx / 2) sineDx 3
+          - exactState (G := gridFour) Real.sin 1 (sineDx / 2) sineDx 3)
+      ≤ (1 + courant 1 (sineDx / 2) sineDx) * 1 * ((3 : ℝ) * (sineDx / 2)) * 1 * sineDx :=
+  upwind_global_error_bound Real.sin 1 (sineDx / 2) sineDx 1 (by norm_num)
+    ⟨by unfold sineDx; positivity, sineDx_pos⟩
+    ⟨⟨by unfold sineDx; positivity, sineDx_pos⟩, by rw [sine_courant_half]; norm_num⟩
+    sine_periodic (Real.contDiff_sin.of_le le_top) sine_secondDeriv_le_one 3
+
+end
