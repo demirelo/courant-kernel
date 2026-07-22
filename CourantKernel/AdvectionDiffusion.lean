@@ -1,5 +1,16 @@
 import CourantKernel.Upwind
 
+/-!
+# Advection–diffusion — combined stability
+
+This module certifies stability for the forward-Euler advection–diffusion update under the
+CFL condition `|ν| + 2μ ≤ 1`, where `ν = a * Δt / Δx` and `μ = D * Δt / Δx²`
+(`AdvectionDiffusion.diffusionNumber`).
+
+The update is realized as a `ConvexUpdate.FixedStencil` built on `CourantKernel/Upwind.lean`
+and, transitively, `CourantKernel/Grid.lean`.
+-/
+
 namespace CourantKernel
 
 noncomputable section

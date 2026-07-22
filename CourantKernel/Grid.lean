@@ -1,5 +1,24 @@
 import Mathlib
 
+/-!
+# Periodic-grid operators — the reusable spine
+
+This module is Courant Kernel's public foundation. Downstream users work with
+these types and predicates directly.
+
+## Public surface
+* `PeriodicGrid`, `PeriodicGrid.Cell`, `PeriodicGrid.State`
+* `GridOperator` and the property predicates `GridOperator.OrderPreserving`,
+  `TranslationEquivariant`, `SupNormNonexpansive`, `MassPreserving`
+* `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant`
+
+## How it composes
+A concrete one-step scheme is a `GridOperator`. Prove it `OrderPreserving` and
+`TranslationEquivariant` and its sup-norm stability follows for free from the
+theorem above. Conservation is `MassPreserving`. The scheme modules in this
+library are instances of exactly this pattern.
+-/
+
 namespace CourantKernel
 
 noncomputable section

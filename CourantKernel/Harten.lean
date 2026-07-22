@@ -1,5 +1,16 @@
 import CourantKernel.AdvectionDiffusion
 
+/-!
+# Harten interface — TVD from incremental coefficients
+
+This module certifies total-variation diminution (TVD) from state-dependent incremental
+(Harten) coefficients: any grid operator realized by a coefficient witness whose values are
+nonnegative and sum to at most one is TVD, with no separate CFL bound required at this layer.
+Signed-upwind and combined advection–diffusion updates are shown to realize such witnesses.
+
+It builds on `CourantKernel/Grid.lean` via `CourantKernel/AdvectionDiffusion.lean`.
+-/
+
 namespace CourantKernel
 
 noncomputable section

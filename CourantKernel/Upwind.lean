@@ -1,6 +1,17 @@
 import CourantKernel.ConvexUpdate
 import CourantKernel.Lanyon.LinearAdvection1D
 
+/-!
+# Signed upwind scheme — stability and mass preservation
+
+This module certifies stability and mass preservation for the signed upwind scheme under the
+CFL condition `|ν| ≤ 1` (the usual CFL condition), where `ν = a * Δt / Δx` is
+`SignedUpwind.courant`.
+
+The update is realized as a `ConvexUpdate.FixedStencil`, so it inherits its contracts, which
+build on `CourantKernel/Grid.lean`.
+-/
+
 namespace CourantKernel
 
 noncomputable section

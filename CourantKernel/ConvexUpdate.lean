@@ -1,5 +1,16 @@
 import CourantKernel.Grid
 
+/-!
+# Convex updates — range, positivity, monotonicity, sup-norm, and conservation
+
+This module certifies range, positivity, monotonicity, sup-norm, and conservation contracts
+for convex updates: row-stochastic shifted stencils on a `PeriodicGrid`. The governing
+hypothesis is convexity itself — nonnegative weights summing to one — rather than a numeric
+CFL bound.
+
+It builds on `CourantKernel/Grid.lean`.
+-/
+
 namespace CourantKernel
 
 noncomputable section

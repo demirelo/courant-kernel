@@ -1,5 +1,16 @@
 import CourantKernel.Harten
 
+/-!
+# Minmod scheme — TVD, mass preservation, and an exact boundary family
+
+This module certifies TVD for the frozen conservative minmod scheme under the CFL condition
+`3 * |a| * Δt / Δx ≤ 2` (`Minmod.CFL`), periodic mass preservation with no CFL upper bound,
+and an exact boundary family showing the bound is tight.
+
+The TVD certificate is realized through `CourantKernel/Harten.lean`'s incremental-coefficient
+interface, which builds on `CourantKernel/Grid.lean`.
+-/
+
 namespace CourantKernel
 
 noncomputable section
