@@ -1,0 +1,17 @@
+import CourantKernel.AxiomAudit
+import CourantKernel.Convergence
+
+namespace CourantKernel.R6ProtectedAudit
+
+audit_protected_axioms
+  CourantKernel.Upwind1DConvergence.sample_shift
+  CourantKernel.Upwind1DConvergence.update_exactState_apply
+  CourantKernel.Upwind1DConvergence.courant_mul_dx
+  CourantKernel.Upwind1DConvergence.truncation_apply
+  CourantKernel.Upwind1DConvergence.remainder_bound
+  CourantKernel.Upwind1DConvergence.truncation_supNorm_le
+  CourantKernel.Upwind1DConvergence.error_supNorm_le
+  CourantKernel.Upwind1DConvergence.upwind_global_error_bound
+  CourantKernel.Upwind1DConvergence.upwind_convergence
+
+end CourantKernel.R6ProtectedAudit

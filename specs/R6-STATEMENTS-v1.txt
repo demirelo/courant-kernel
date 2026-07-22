@@ -1,0 +1,118 @@
+namespace CourantKernel
+
+noncomputable section
+
+namespace Upwind1DConvergence
+
+open SignedUpwind
+
+variable {G : PeriodicGrid}
+
+/-- Grid sample point `xⱼ = j·Δx`, with `j` via its canonical `ZMod` representative. -/
+def samplePoint (dx : ℝ) (j : PeriodicGrid.Cell G) : ℝ := (j.val : ℝ) * dx
+
+/-- Exact advection solution `u₀(x − a t)` sampled on the grid at time level `n`. -/
+def exactState (u₀ : ℝ → ℝ) (a dt dx : ℝ) (n : ℕ) : PeriodicGrid.State G :=
+  fun j => u₀ (samplePoint dx j - a * n * dt)
+
+/-- `n` upwind steps applied to the exactly-sampled initial data. -/
+def numericalState (u₀ : ℝ → ℝ) (a dt dx : ℝ) (n : ℕ) : PeriodicGrid.State G :=
+  (update a dt dx)^[n] (exactState u₀ a dt dx 0)
+
+/-- Local truncation error: the exact solution's failure to satisfy one scheme step. -/
+def truncation (u₀ : ℝ → ℝ) (a dt dx : ℝ) (n : ℕ) : PeriodicGrid.State G :=
+  fun j => exactState u₀ a dt dx (n + 1) j
+    - update a dt dx (exactState u₀ a dt dx n) j
+
+/-- The periodic sampling identity: shifting the cell index by one (with wraparound)
+is exactly a `Δx` shift of the continuous argument, because `u₀` has period `N·Δx`. -/
+theorem sample_shift
+    (u₀ : ℝ → ℝ) (dx c : ℝ)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (j : PeriodicGrid.Cell G) :
+    u₀ (samplePoint dx (j - 1) - c) = u₀ (samplePoint dx j - dx - c)
+
+/-- One upwind step on the sampled exact solution, in shifted-sample form:
+the `j`-th updated value uses `u₀` at the physically shifted point `xⱼ − Δx`. -/
+theorem update_exactState_apply
+    (u₀ : ℝ → ℝ) (a dt dx : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (n : ℕ) (j : PeriodicGrid.Cell G) :
+    update a dt dx (exactState u₀ a dt dx n) j
+      = (1 - courant a dt dx) * exactState u₀ a dt dx n j
+        + courant a dt dx * u₀ (samplePoint dx j - dx - a * n * dt)
+
+/-- `courant · Δx = a · Δt` in the `a > 0`, `Δx > 0` regime. -/
+theorem courant_mul_dx (a dt dx : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx) :
+    courant a dt dx * dx = a * dt
+
+/-- The truncation in shifted-difference form at `y = xⱼ − a·n·Δt`. -/
+theorem truncation_apply
+    (u₀ : ℝ → ℝ) (a dt dx : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (n : ℕ) (j : PeriodicGrid.Cell G) :
+    truncation u₀ a dt dx n j
+      = (u₀ (samplePoint dx j - a * (n : ℝ) * dt - courant a dt dx * dx)
+           - u₀ (samplePoint dx j - a * (n : ℝ) * dt))
+        - courant a dt dx
+            * (u₀ (samplePoint dx j - a * (n : ℝ) * dt - dx)
+               - u₀ (samplePoint dx j - a * (n : ℝ) * dt))
+
+/-- First-order Taylor remainder bound: if `deriv u₀` has derivative bounded by `M`,
+`|u₀(y − s) − u₀ y + s·u₀'(y)| ≤ M·s²`. (Constant `M`; within a factor 2 of the sharp `M/2`.) -/
+theorem remainder_bound
+    (u₀ : ℝ → ℝ) (M : ℝ)
+    (hu1 : Differentiable ℝ u₀)
+    (hu2 : Differentiable ℝ (deriv u₀))
+    (hM : ∀ x, |deriv (deriv u₀) x| ≤ M)
+    (y s : ℝ) :
+    |u₀ (y - s) - u₀ y + s * deriv u₀ y| ≤ M * s ^ 2
+
+/-- The second-order local truncation bound: `‖τⁿ‖∞ ≤ M·ν(1+ν)·Δx²`. -/
+theorem truncation_supNorm_le
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm (truncation (G := G) u₀ a dt dx n)
+      ≤ M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2
+
+/-- Stability + consistency: the global error accumulates the truncation bound linearly.
+Uses the already-certified R2 stability contract `update_supNormNonexpansive`. -/
+theorem error_supNorm_le
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+      ≤ (n : ℝ) * (M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2)
+
+/-- First-order global error bound with an explicit constant, at time `tₙ = n·Δt`. -/
+theorem upwind_global_error_bound
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+      ≤ (1 + courant a dt dx) * a * ((n : ℝ) * dt) * M * dx
+
+/-- Fixed-`ν` convergence: at a fixed final time `T`, the error ceiling is a fixed
+multiple of `Δx` (the bound of `upwind_global_error_bound` with `n·Δt = T`), hence `→ 0`
+as `Δx → 0⁺`. -/
+theorem upwind_convergence (a M T ν : ℝ) :
+    Filter.Tendsto (fun dx : ℝ => (1 + ν) * a * T * M * dx)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+
+end Upwind1DConvergence
+
+end
+
+end CourantKernel
