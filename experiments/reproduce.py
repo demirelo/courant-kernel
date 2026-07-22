@@ -124,6 +124,7 @@ class Run:
     final: Sequence[Fraction | float]
     reference: Sequence[Fraction | float] | None
     reference_kind: str
+    error_ceiling: float | None = None
 
     def row(self) -> dict[str, str]:
         initial_mass = sum(self.initial)
@@ -146,6 +147,7 @@ class Run:
             "max_norm_error": scalar_text(
                 max_error(self.final, self.reference) if self.reference is not None else None
             ),
+            "error_ceiling": scalar_text(self.error_ceiling),
             "reference_kind": self.reference_kind,
         }
 
@@ -271,6 +273,29 @@ def float_runs() -> list[Run]:
     negative_upwind_final = evolve(initial, adv_steps, lambda u: upwind_step(u, -nu))
     negative_minmod_final = evolve(initial, adv_steps, lambda u: minmod_step(u, -nu))
 
+    # R6 upwind global-error-ceiling reproduction: u0 = sin on a period-2*pi
+    # domain, so dx = 2*pi/n and M = 1 exactly (since |sin''| = |sin| <= 1).
+    # a and nu are chosen so the run lands on a clean fraction of the period.
+    ceiling_n = 128
+    ceiling_dx = 2.0 * math.pi / ceiling_n
+    ceiling_a = 1.0
+    ceiling_nu = 0.5
+    ceiling_dt = ceiling_nu * ceiling_dx / ceiling_a
+    ceiling_steps = 64  # n * dt = pi/2, a quarter period
+    ceiling_m = 1.0
+    ceiling_initial = [math.sin((j + 0.5) * ceiling_dx) for j in range(ceiling_n)]
+    ceiling_final = evolve(
+        ceiling_initial, ceiling_steps, lambda u: upwind_step(u, ceiling_nu)
+    )
+    ceiling_time = ceiling_steps * ceiling_dt
+    ceiling_reference = [
+        math.sin((j + 0.5) * ceiling_dx - ceiling_a * ceiling_time)
+        for j in range(ceiling_n)
+    ]
+    # Proven ceiling (R6 upwind_global_error_bound, no 1/2 factor):
+    # ||numerical_n - exact_n||_inf <= (1 + nu) * a * (n*dt) * M * dx
+    ceiling_bound = (1.0 + ceiling_nu) * ceiling_a * ceiling_time * ceiling_m * ceiling_dx
+
     return [
         Run("periodic-sine-upwind", "signed-upwind-advection", "binary64", n, adv_steps, nu,
             0.0, initial, upwind_final, adv_reference, "analytic periodic translation"),
@@ -287,6 +312,10 @@ def float_runs() -> list[Run]:
         Run("periodic-sine-minmod-negative", "minmod-advection", "binary64", n, adv_steps,
             -nu, 0.0, initial, negative_minmod_final, adv_reference,
             "analytic periodic translation (negative velocity)"),
+        Run("upwind-convergence-sine", "signed-upwind-advection", "binary64", ceiling_n,
+            ceiling_steps, ceiling_nu, 0.0, ceiling_initial, ceiling_final, ceiling_reference,
+            "analytic periodic translation (R6 upwind_global_error_bound witness)",
+            error_ceiling=ceiling_bound),
     ]
 
 
@@ -375,11 +404,31 @@ def validate_runs(runs: Sequence[Run]) -> None:
                 f"exceeds ceiling {ceiling}"
             )
 
+    # R6 live guard: the measured upwind error must not exceed the PROVEN
+    # ceiling from upwind_global_error_bound, ||e_n||_inf <= (1+nu)*a*(n*dt)*M*dx
+    # (no 1/2 factor). This is a genuine nonzero-M check (M = 1 for sin), so
+    # both the measured error and the ceiling are real positive numbers.
+    convergence_run = by_name["upwind-convergence-sine"]
+    if convergence_run.error_ceiling is None:
+        raise AssertionError("upwind-convergence-sine: missing proven ceiling")
+    if convergence_run.reference is None:
+        raise AssertionError("upwind-convergence-sine: missing analytic reference")
+    if convergence_run.error_ceiling <= 0:
+        raise AssertionError("upwind-convergence-sine: ceiling must be a nonzero-M positive bound")
+    convergence_error = float(max_error(convergence_run.final, convergence_run.reference))
+    if convergence_error <= 0:
+        raise AssertionError("upwind-convergence-sine: measured error must be strictly positive")
+    if convergence_error > convergence_run.error_ceiling + BINARY64_TOLERANCE:
+        raise AssertionError(
+            f"upwind-convergence-sine: measured error {convergence_error} exceeds the "
+            f"proven ceiling {convergence_run.error_ceiling}"
+        )
+
 
 SUMMARY_FIELDS = [
     "scenario", "scheme", "arithmetic", "n", "steps", "nu", "mu", "initial_tv", "final_tv",
     "initial_min", "final_min", "initial_max", "final_max", "mass_error", "max_norm_error",
-    "reference_kind",
+    "error_ceiling", "reference_kind",
 ]
 
 

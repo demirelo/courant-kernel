@@ -24,9 +24,9 @@ class ReproductionTests(unittest.TestCase):
     def test_scenario_matrix_and_invariants(self) -> None:
         runs = reproduce.exact_runs() + reproduce.float_runs()
         reproduce.validate_runs(runs)
-        self.assertEqual(len(runs), 21)
+        self.assertEqual(len(runs), 22)
         self.assertEqual(sum(run.arithmetic == "exact-rational" for run in runs), 15)
-        self.assertEqual(sum(run.arithmetic == "binary64" for run in runs), 6)
+        self.assertEqual(sum(run.arithmetic == "binary64" for run in runs), 7)
 
     def test_committed_outputs_are_current(self) -> None:
         expected = reproduce.render_outputs()
@@ -98,6 +98,24 @@ class ReproductionTests(unittest.TestCase):
         runs = {run.scenario: run for run in reproduce.float_runs()}
         self.assertLess(runs["periodic-sine-upwind-negative"].nu, 0)
         self.assertLess(runs["periodic-sine-minmod-negative"].nu, 0)
+
+    def test_upwind_convergence_sine_is_under_the_proven_ceiling(self) -> None:
+        runs = {run.scenario: run for run in reproduce.float_runs()}
+        run = runs["upwind-convergence-sine"]
+        self.assertIsNotNone(run.error_ceiling)
+        self.assertIsNotNone(run.reference)
+        measured = reproduce.max_error(run.final, run.reference)
+        # R6 upwind_global_error_bound (no 1/2 factor), M = 1 for u0 = sin:
+        # ||e_n||_inf <= (1 + nu) * a * (n*dt) * M * dx
+        nu = run.nu
+        a = 1.0
+        dx = 2.0 * reproduce.math.pi / run.n
+        dt = nu * dx / a
+        tn = run.steps * dt
+        expected_ceiling = (1.0 + nu) * a * tn * 1.0 * dx
+        self.assertAlmostEqual(run.error_ceiling, expected_ceiling, places=12)
+        self.assertGreater(measured, 0.0)
+        self.assertLess(measured, run.error_ceiling)
 
 
 if __name__ == "__main__":
