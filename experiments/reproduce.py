@@ -529,9 +529,51 @@ def svg_bytes(run: Run) -> bytes:
     return svg.encode("utf-8")
 
 
+def float_bridge_cases() -> list[tuple[float, float, float]]:
+    """(ν, x, y) triples with ν ∈ [0,1] exercising a 3-flop upwind step in binary64."""
+    return [
+        (0.5, 1.0, -1.0),
+        (0.25, 0.3, 0.7),
+        (0.9, 123.456, -78.9),
+        (0.1, 1e8, -1e8),
+        (2.0 / 3.0, 1.0, 2.0),
+    ]
+
+
+def validate_float_bridge() -> None:
+    """Illustrative binary64 check of the R8 one-step forward rounding-error bound.
+
+    Evidence that actual round-to-nearest binary64 respects the abstract `(1+δ)` bound proved in
+    `CourantKernel/FloatBridge.lean` (`flUpdate_error_le_update`): the exactly-weighted 3-flop update
+    `fl(fl(w0*x) + fl(w1*y))` differs from the exact-real `(1-ν)x + νy` by at most `γ₂·U`,
+    `γ₂ = 2u/(1-2u)`, `u = 2⁻⁵³`, `U = max(|x|,|y|)`. This is NOT a proof of the Lean theorem, which
+    is stated over an assumed model; it only witnesses that binary64 is a realistic instance.
+    """
+    u = Fraction(1, 2 ** 53)
+    gamma2 = (2 * u) / (1 - 2 * u)
+    for nu_f, x_f, y_f in float_bridge_cases():
+        nu = Fraction(nu_f)
+        x = Fraction(x_f)
+        y = Fraction(y_f)
+        w0 = 1 - nu
+        w1 = nu
+        p0 = float(w0 * x)          # fl(w0 * x)
+        p1 = float(w1 * y)          # fl(w1 * y)
+        q_hat = p0 + p1             # fl(p0 + p1): binary64 addition rounds the exact sum
+        q_exact = w0 * x + w1 * y   # exact-real reference (1-ν)x + νy
+        error = abs(Fraction(q_hat) - q_exact)
+        ceiling = gamma2 * max(abs(x), abs(y))
+        if error > ceiling:
+            raise AssertionError(
+                f"float-bridge case (nu={nu_f}, x={x_f}, y={y_f}): measured rounding error "
+                f"{float(error):.3e} exceeds gamma_2 * U ceiling {float(ceiling):.3e}"
+            )
+
+
 def render_outputs() -> dict[Path, bytes]:
     runs = exact_runs() + float_runs()
     validate_runs(runs)
+    validate_float_bridge()
     outputs: dict[Path, bytes] = {}
     rows = [run.row() for run in runs]
     outputs[Path("results/summary.csv")] = csv_bytes(SUMMARY_FIELDS, rows)

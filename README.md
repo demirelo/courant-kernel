@@ -14,6 +14,7 @@ grids.
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
 | Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) \|a\| (n Δt) M Δx` (this per-grid bound is itself the first-order convergence statement, being `≤ C·Δx` at fixed final time), plus a corollary recording that the error *ceiling* `(1+ν)\|a\| T M Δx → 0` as `Δx → 0⁺` |
+| Floating point | **Conditional** one-step forward rounding-error bound: under the standard `(1+δ)` binary64 model (an *assumed* contract, not a theorem about any concrete float type), one computed upwind step differs from the exact-real update by `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (`u = 2⁻⁵³`); a `γ₃` variant covers a runtime-rounded `1−ν` |
 
 Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, `μ = D Δt / Δx²` is the
 dimensionless diffusion number, and `M` bounds `|u₀''|` for the convergence result (`u₀ ∈ C²`,
@@ -116,10 +117,21 @@ the same explicit constant stated using `|a|`, subsuming R6's `a > 0` result. Se
 [`specs/R7-convergence-signed.md`](specs/R7-convergence-signed.md) for the exact statements and
 hypotheses.
 
+R8 is the first result that touches floating-point execution, and it does so only *conditionally*:
+under the standard Higham `(1+δ)` rounding model — stated as a hypothesis over `ℝ` and **assumed,
+not proved about Lean's `Float`, Mathlib's `FP.Float`, generated C, or hardware** — one signed-upwind
+step (`a>0`, `ν = courant a dt dx`) deviates from the certified exact-real update by at most
+`γ₂(u)‖v‖∞`. It is one step, one cell, axiom-clean, and non-vacuous (the identity oracle inhabits the
+model). See [`docs/REAL-VS-FLOAT.md`](docs/REAL-VS-FLOAT.md) and
+[`specs/R8-float-bridge.md`](specs/R8-float-bridge.md).
+
 The project does not claim:
 
 - equivalence to a complete generated solver;
-- correspondence with generated C or IEEE-754 execution;
+- correspondence with generated C or IEEE-754 execution, or that any concrete float type satisfies
+  the `(1+δ)` model R8 assumes;
+- multi-step floating-point accumulation, stability under rounding, or absence of overflow /
+  underflow / subnormal / NaN behavior — R8 is a single-step conditional bound;
 - accuracy order beyond first order, a sharp constant, convergence for `a = 0` (the zero-velocity
   case is a trivial identity and is deliberately excluded), or convergence for any scheme besides
   signed upwind; or

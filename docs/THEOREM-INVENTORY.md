@@ -1,9 +1,9 @@
 # Theorem inventory
 
-This inventory lists the 150 public theorem identities, their hypotheses, source boundaries, and
-acceptance modules: 147 covered by the eight signed statement bundles and their disclosed
+This inventory lists the 164 public theorem identities, their hypotheses, source boundaries, and
+acceptance modules: 161 covered by the nine signed statement bundles and their disclosed
 extensions, plus the three worked-example theorems of the `EXAMPLES-EXTENSION` group below. The
-eight signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
+nine signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
 signature modules pin their public types and bodies.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -241,6 +241,34 @@ at two cells, and the minmod sharpness family uses a four-cell grid.
   result. No `a = 0` convergence, no higher-order accuracy, no sharp constant, and no
   convergence claim for any scheme besides signed upwind or for generated-driver/C/IEEE-754
   correspondence
+
+## R8-FLOAT-BRIDGE v1
+
+- **Declarations:** the fourteen public theorems in `CourantKernel.FloatBridge`
+  (`CourantKernel/FloatBridge.lean`): `binary64UnitRoundoff_pos`, `binary64_two_mul_lt_one`,
+  `binary64_three_mul_lt_one`, `two_factor_error_le`, `three_factor_error_le`,
+  `two_factor_le_gamma`, `three_factor_le_gamma`, `convex_two_abs_le`, `flCombine_error_le`,
+  `flUpdate_error_weighted`, `flUpdate_error_le`, `flUpdate_error_le_update`,
+  `flUpdateRoundedW0_error_le`, and `flUpdateRoundedW0_error_le_update`
+- **Informal spec:** `specs/R8-float-bridge.md`
+- **Signed bundle:** `specs/R8-STATEMENTS-v1.txt`
+- **Provenance:** project extension — the first result touching floating-point execution. A
+  conditional one-step forward rounding-error bound under an abstract `(1+δ)` rounding model
+  (`RoundingModel`), whose `round_spec` field is an ASSUMPTION, not a theorem about Lean `Float`,
+  Mathlib `FP.Float`, generated C, or hardware
+- **Hypothesis boundary:** an abstract `RoundingModel` (relative rounding `|δ| ≤ u`); `a > 0`,
+  `CFL a dt dx`, `ν = courant a dt dx`; the prepared-weight kernel `fl(fl(w₀x)+fl(w₁y))` (γ₂) or the
+  runtime-rounded `1−ν` kernel (γ₃, needs `3u < 1`); a sup bound `∀i,|v i| ≤ U`; no
+  overflow/underflow/NaN/Inf; single step, single cell
+- **Lean status:** all fourteen theorems proved locally without placeholders; non-vacuous (the
+  identity oracle at `u = binary64UnitRoundoff` inhabits `RoundingModel`)
+- **Acceptance:** `Tests/R8Signatures.lean`, `Tests/R8FloatBridge.lean`, `Tests/R8AxiomAudit.lean`
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean` (manifest count includes all fourteen)
+- **Claim boundary:** a CONDITIONAL forward rounding-error bound for one signed-upwind step under
+  the standard binary64 `(1+δ)` model — `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (γ₃ for runtime `1−ν`). It
+  establishes NO IEEE-754/generated-C/Lean-`Float` correspondence, no multi-step accumulation, no
+  stability-under-rounding, no overflow/underflow claim, and no coefficient-pipeline analysis. The
+  `(1+δ)` model is assumed, not proved of any concrete float type. See `docs/REAL-VS-FLOAT.md`
 
 ## EXAMPLES-EXTENSION (project extension, outside the signed bundles)
 

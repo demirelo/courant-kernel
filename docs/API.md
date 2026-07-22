@@ -38,6 +38,9 @@ whole stack.
                      CourantKernel/ConvergenceSigned.lean    <-- CourantKernel/Convergence.lean
                      Upwind1DConvergence.upwind_global_error_bound_general   (reuses R6 + R2)
                                    |
+                     CourantKernel/FloatBridge.lean          <-- CourantKernel/Upwind.lean
+                     FloatBridge.flUpdate_error_le_update   (conditional one-step rounding bound)
+                                   |
                      CourantKernel/AxiomAudit.lean  (audit infrastructure — spans every module above)
 ```
 
@@ -165,6 +168,20 @@ consistency, and error-accumulation halves itself, then unifies both signed bran
 
 Inventory: **R7-CONVERGENCE-SIGNED v1** (the nine public theorems added by
 `CourantKernel/ConvergenceSigned.lean`).
+
+### `FloatBridge.lean` — conditional one-step floating-point bound (`CourantKernel.FloatBridge`)
+
+| Declaration | Role |
+|---|---|
+| `RoundingModel` | The abstract `(1+δ)` rounding oracle (`round_spec` is an ASSUMPTION, not a `Float` theorem) |
+| `flUpdate` | Computed one-step update `fl(fl(w₀·vⱼ)+fl(w₁·vⱼ₋₁))`, prepared weights `w₀=1−ν`, `w₁=ν` |
+| `flUpdateRoundedW0` | Variant with `1−ν` rounded at runtime |
+| `flUpdate_error_le_update` | **Headline**: `|flUpdate − SignedUpwind.update| ≤ γ₂(u)·‖v‖∞` (`a>0`, `ν=courant`) |
+| `flUpdateRoundedW0_error_le_update` | Runtime-`1−ν` variant: `≤ γ₃(u)·‖v‖∞` |
+
+Inventory: **R8-FLOAT-BRIDGE v1**. Consumes R2 (`SignedUpwind.update`) only. This is a *conditional*
+bound under an assumed rounding model — see `docs/REAL-VS-FLOAT.md`; it is not an IEEE-754,
+generated-C, or Lean-`Float` correspondence theorem.
 
 ### `Examples.lean` — worked downstream-reuse example
 

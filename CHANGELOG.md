@@ -6,6 +6,29 @@ bytes is recorded below as an amendment with old→new digests.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-07-22
+
+### Added
+- R8 floating-point bridge (`CourantKernel/FloatBridge.lean`, namespace `CourantKernel.FloatBridge`):
+  the first result touching floating-point execution. Under an abstract `(1+δ)` binary64 rounding
+  model (a `RoundingModel` structure whose `round_spec` is an ASSUMPTION, not a theorem about Lean
+  `Float`, Mathlib `FP.Float`, generated C, or hardware), one signed-upwind step (`a>0`) computed as
+  two rounded multiplications then one rounded addition differs from the certified exact-real
+  `SignedUpwind.update` by at most `γ₂(u)·‖v‖∞ = ‖v‖∞/(2⁵²−1)` for `u = 2⁻⁵³`; a variant rounding
+  `1−ν` at runtime gives `γ₃(u)·‖v‖∞`. Fourteen machine-checked theorems, axiom-clean, non-vacuous
+  (identity-oracle witness). This is a CONDITIONAL, single-step bound — no IEEE-754/C/Float
+  correspondence, no multi-step accumulation.
+- Ninth signed statement bundle `specs/R8-STATEMENTS-v1.txt` + informal spec `specs/R8-float-bridge.md`
+  + acceptance modules `Tests/R8Signatures.lean`, `Tests/R8FloatBridge.lean`, `Tests/R8AxiomAudit.lean`.
+- Illustrative binary64 reproduction of the one-step rounding bound in `experiments/reproduce.py`.
+
+### Changed
+- `docs/THEOREM-INVENTORY.md` count `150` → `164` with a new `R8-FLOAT-BRIDGE v1` group;
+  `docs/API.md` gains a `FloatBridge.lean` entry; `docs/REAL-VS-FLOAT.md` records the conditional
+  floating-point boundary R8 crosses; `specs/SOURCE-MAP.md` records R8 as a project extension.
+- README claim boundary updated: R8 certifies a conditional one-step rounding bound under an assumed
+  model, and the repo continues to disclaim IEEE-754 / generated-C / concrete-`Float` correspondence.
+
 ## [0.4.0] - 2026-07-22
 
 ### Added

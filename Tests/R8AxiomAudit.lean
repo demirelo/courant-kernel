@@ -1,0 +1,22 @@
+import CourantKernel.AxiomAudit
+import CourantKernel.FloatBridge
+
+namespace CourantKernel.R8ProtectedAudit
+
+audit_protected_axioms
+  CourantKernel.FloatBridge.binary64UnitRoundoff_pos
+  CourantKernel.FloatBridge.binary64_two_mul_lt_one
+  CourantKernel.FloatBridge.binary64_three_mul_lt_one
+  CourantKernel.FloatBridge.two_factor_error_le
+  CourantKernel.FloatBridge.three_factor_error_le
+  CourantKernel.FloatBridge.two_factor_le_gamma
+  CourantKernel.FloatBridge.three_factor_le_gamma
+  CourantKernel.FloatBridge.convex_two_abs_le
+  CourantKernel.FloatBridge.flCombine_error_le
+  CourantKernel.FloatBridge.flUpdate_error_weighted
+  CourantKernel.FloatBridge.flUpdate_error_le
+  CourantKernel.FloatBridge.flUpdate_error_le_update
+  CourantKernel.FloatBridge.flUpdateRoundedW0_error_le
+  CourantKernel.FloatBridge.flUpdateRoundedW0_error_le_update
+
+end CourantKernel.R8ProtectedAudit

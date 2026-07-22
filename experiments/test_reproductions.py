@@ -137,6 +137,22 @@ class ReproductionTests(unittest.TestCase):
         self.assertGreater(measured, 0.0)
         self.assertLess(measured, run.error_ceiling)
 
+    def test_float_bridge_respects_gamma2_ceiling(self) -> None:
+        # The R8 illustrative check passes (all cases within the proven gamma_2*U ceiling).
+        reproduce.validate_float_bridge()
+        # And it is a genuine, nonzero-margin check on at least one rounding case.
+        from fractions import Fraction
+
+        u = Fraction(1, 2 ** 53)
+        gamma2 = (2 * u) / (1 - 2 * u)
+        nu, x, y = Fraction(0.25), Fraction(0.3), Fraction(0.7)
+        w0, w1 = 1 - nu, nu
+        q_hat = float(w0 * x) + float(w1 * y)
+        error = abs(Fraction(q_hat) - (w0 * x + w1 * y))
+        ceiling = gamma2 * max(abs(x), abs(y))
+        self.assertGreater(error, 0)
+        self.assertLessEqual(error, ceiling)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,8 +9,11 @@ Courant Kernel contains three layers that must not be conflated.
 | Lean certificates | exact `Real` arithmetic on finite periodic grids | theorem statements elaborate; proofs use the audited Lean/mathlib axioms; protected examples match the frozen definitions | executable code generation, roundoff, overflow, compiler behavior, or upstream driver equivalence |
 | exact reproductions | Python `fractions.Fraction` | the independently transcribed rational recurrence preserves/checks stated invariants exactly on named finite scenarios | correspondence to Lean definitions by extraction or proof; performance; C behavior |
 | smooth reproductions | Python binary64 plus `sin`/`exp` | finite deterministic smoke tests, analytic-reference errors, and tolerance-bounded mass/TV observations | IEEE-754 error bounds, bitwise portability across all platforms, or a refinement proof from Lean to Python/C |
+| R8 float bridge | exact `Real` arithmetic under an **assumed** `(1+δ)` rounding model | a *conditional* one-step forward rounding-error bound elaborates and is axiom-audited | that Lean `Float`/IEEE-754/generated C satisfies the model; multi-step behavior; overflow/underflow/NaN |
 
-The machine-checked mathematical claim stops at the first row.
+The machine-checked mathematical claims are the first row and the *conditional* R8 bound
+(described below); the two reproduction rows are evidence, not proof. R8 is the only row that
+mentions floating point, and it does so only under an explicitly assumed model.
 
 ## What Lean proves
 
@@ -28,6 +31,36 @@ above it for this particular reconstructed forward-Euler update.
 Lean's kernel checks the proof terms relative to the declarations and reported axiom dependencies.
 It does not check that those declarations capture an unstated physical intention, nor that an
 external program implements them.
+
+## What R8 adds: a conditional floating-point bound
+
+R8 is the first machine-checked result that mentions floating-point execution, and its honesty
+turns on one word: *conditional*. R8 does **not** reason about Lean's native `Float`, Mathlib's
+`FP.Float`, or IEEE-754 bit patterns — none of which has a usable rounding-error theory in this
+toolchain. Instead R8 assumes the standard Higham relative-error model as a hypothesis over `ℝ`:
+
+> each elementary operation returns `fl(x ∘ y) = (x ∘ y)(1 + δ)` with `|δ| ≤ u`,
+
+carried by a `RoundingModel` structure whose `round_spec` field is an **assumption, not a theorem**.
+Under that assumption, R8 proves that one signed-upwind step (`a > 0`, `ν = courant a dt dx`)
+evaluated as two rounded multiplications then one rounded addition differs from the certified
+exact-real `SignedUpwind.update` by at most `γ₂(u)·‖v‖∞ = ‖v‖∞ / (2⁵² − 1)` for `u = 2⁻⁵³`; a `γ₃`
+variant covers a runtime-rounded `1 − ν`.
+
+What this does and does not establish:
+
+- It **is** a genuine, axiom-clean Lean theorem (only `propext`, `Classical.choice`, `Quot.sound`).
+  The identity oracle witnesses that the hypothesis set is inhabited, so it is not vacuous.
+- It is **conditional** on the abstract model. It does not prove that any concrete float type —
+  Lean `Float`, Mathlib `FP.Float`, generated C, or hardware — satisfies the `(1+δ)` contract.
+  Bridging that would require a formal binary64 semantics this toolchain does not have.
+- It covers **one step, one cell, `a > 0`**. It says nothing about accumulation over many steps,
+  stability under rounding, overflow, underflow, subnormals, NaN/Inf, how the coefficient `ν` is
+  itself computed, or the algebraically equivalent flux-form evaluation.
+
+So R8 moves the repository from "exact reals only" to "exact reals, plus a conditional one-step
+roundoff bound under the standard rounding model" — a real but deliberately narrow first step
+across the gap, not a verified solver.
 
 ## What the rational executor adds
 
@@ -71,16 +104,24 @@ does not claim:
 
 Closing that gap would require a separately scoped refinement chain: a fixed executable program,
 formal floating-point semantics, input/range preconditions, local roundoff bounds, accumulated
-error analysis, and a proof connecting executable states to the real-valued scheme. None is part of
-v1, and numerical agreement on the committed scenarios is not a substitute.
+error analysis, and a proof connecting executable states to the real-valued scheme. R8 supplies
+exactly one link — a *local roundoff bound for a single step* — and even that only under an
+**assumed** `(1+δ)` model rather than a formal binary64 semantics. The remaining links (formal
+float semantics, a concrete program satisfying the model, multi-step accumulation, and the
+executable-state connection) are still out of scope, and numerical agreement on the committed
+scenarios is not a substitute.
 
 ## Safe public wording
 
 Use:
 
 > Lean proves exact-real properties of a finite periodic mathematical update reconstructed from
-> published components. Independent rational and binary64 experiments reproduce selected
-> behaviors; no generated-C or IEEE-754 correspondence theorem is claimed.
+> published components, plus (R8) a conditional forward rounding-error bound for one upwind step
+> under the standard `(1+δ)` binary64 rounding model — an assumption, not a theorem about any
+> concrete float type. Independent rational and binary64 experiments reproduce selected behaviors;
+> no generated-C or IEEE-754 correspondence theorem is claimed.
 
 Do not shorten this to “the generated solver is verified,” “the C implementation is TVD,” or “the
-floating-point simulation inherits the Lean proof.”
+floating-point simulation inherits the Lean proof.” For R8 specifically, do not drop the
+qualifiers: it is “under an assumed model, for one step,” never “the floating-point step is
+verified” or “IEEE-754 error is bounded.”

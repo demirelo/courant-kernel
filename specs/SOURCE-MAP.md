@@ -220,3 +220,13 @@ The centered second difference is
 \]
 
 The combined project update adds \(D\,dt\,\delta_{xx}u_j\) to the signed-upwind forward-Euler update. No upstream-driver match is asserted for this choice.
+
+## R8 — floating-point bridge (project extension)
+
+R8 (`CourantKernel/FloatBridge.lean`) is a project extension with **no upstream-driver match**.
+It introduces an abstract `RoundingModel` (Higham's `(1+δ)` relative-error model over `ℝ`) and
+proves a conditional one-step forward rounding-error bound for the signed-upwind update:
+`|flUpdate − SignedUpwind.update| ≤ γ₂(u)·‖v‖∞` (prepared weights) or `γ₃(u)·‖v‖∞` (runtime
+`1−ν`). The rounding model is **assumed**, not reconstructed from any published component and not
+a theorem about a concrete float type; no correspondence with the frozen Lanyon C components,
+IEEE-754, or Lean's native `Float` is asserted. See `docs/REAL-VS-FLOAT.md`.
