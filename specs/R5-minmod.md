@@ -1,8 +1,8 @@
 # R5 minmod fully discrete scheme specification
 
 **Bundle:** the exact R5 v1 declaration bundle is
-[`R5-STATEMENTS-v1.txt`](R5-STATEMENTS-v1.txt), SHA-256
-`2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`. All declarations are
+[`R5-STATEMENTS-v2.txt`](R5-STATEMENTS-v2.txt), SHA-256
+`bdfb10c8774c122c292f451ae21d8b1c13884e6202babaddb938f10cbdde0e55`. All declarations are
 implemented locally.
 **Source boundary:** the minmod DSL and left/right reconstruction are reused from the commit-pinned Lanyon components in [`SOURCE-MAP.md`](SOURCE-MAP.md). The interface flux and forward-Euler update are explicit project choices.
 

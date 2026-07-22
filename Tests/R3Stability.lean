@@ -1,7 +1,7 @@
-import CertifiedNumerics.AdvectionDiffusion
+import CourantKernel.AdvectionDiffusion
 
-open CertifiedNumerics
-open CertifiedNumerics.AdvectionDiffusion
+open CourantKernel
+open CourantKernel.AdvectionDiffusion
 
 #check @diffusionUpdate_orderPreserving
 #check @diffusionUpdate_global_range

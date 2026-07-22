@@ -1,7 +1,7 @@
-import CertifiedNumerics.ConvexUpdate
-import CertifiedNumerics.Lanyon.LinearAdvection1D
+import CourantKernel.ConvexUpdate
+import CourantKernel.Lanyon.LinearAdvection1D
 
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -369,4 +369,4 @@ end SignedUpwind
 
 end
 
-end CertifiedNumerics
+end CourantKernel

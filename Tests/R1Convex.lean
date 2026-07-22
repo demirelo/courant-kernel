@@ -1,6 +1,6 @@
-import CertifiedNumerics.ConvexUpdate
+import CourantKernel.ConvexUpdate
 
-open CertifiedNumerics
+open CourantKernel
 open scoped BigOperators
 
 #check @StateDependentStencil.update_local_range

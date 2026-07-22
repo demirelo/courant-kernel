@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -95,4 +95,4 @@ end GridOperator
 end
 
 
-end CertifiedNumerics
+end CourantKernel

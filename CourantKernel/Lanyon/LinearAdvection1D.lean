@@ -13,7 +13,7 @@ These declarations prove component identities over `ℝ`. They do not claim a fu
 conservation result, generated-driver equivalence, C conformance, or IEEE-754 correspondence.
 -/
 
-namespace CertifiedNumerics.Lanyon.LinearAdvection1D
+namespace CourantKernel.Lanyon.LinearAdvection1D
 
 noncomputable section
 
@@ -68,4 +68,4 @@ theorem minmod_reconstruction_linearity (u d : ℝ) :
 
 end
 
-end CertifiedNumerics.Lanyon.LinearAdvection1D
+end CourantKernel.Lanyon.LinearAdvection1D

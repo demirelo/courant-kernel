@@ -1,4 +1,4 @@
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -278,4 +278,4 @@ end Harten
 
 end
 
-end CertifiedNumerics
+end CourantKernel

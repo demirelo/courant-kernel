@@ -1,13 +1,13 @@
-import CertifiedNumerics
+import CourantKernel
 
-open CertifiedNumerics.Lanyon.LinearAdvection1D
+open CourantKernel.Lanyon.LinearAdvection1D
 
-#check @CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
+#check @CourantKernel.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
 
 example :
     (∀ (a uL uR : ℝ), a ≠ 0 →
       fluxJump a uL uR = leftFluctuation a uL uR + rightFluctuation a uL uR) :=
-  @CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
+  @CourantKernel.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
 
 example : fluxJump (2 : ℝ) 3 7 =
     leftFluctuation 2 3 7 + rightFluctuation 2 3 7 := by

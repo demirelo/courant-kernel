@@ -32,11 +32,11 @@ class AxiomManifestTests(unittest.TestCase):
     def test_new_public_theorem_requires_manifest_entry(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            shutil.copytree(REPOSITORY_ROOT / "CertifiedNumerics", root / "CertifiedNumerics")
-            source = root / "CertifiedNumerics" / "Grid.lean"
+            shutil.copytree(REPOSITORY_ROOT / "CourantKernel", root / "CourantKernel")
+            source = root / "CourantKernel" / "Grid.lean"
             source.write_text(
                 source.read_text(encoding="utf-8")
-                + "\nnamespace CertifiedNumerics.GridOperator\ntheorem newly_added_public_theorem : True := by trivial\nend CertifiedNumerics.GridOperator\n",
+                + "\nnamespace CourantKernel.GridOperator\ntheorem newly_added_public_theorem : True := by trivial\nend CourantKernel.GridOperator\n",
                 encoding="utf-8",
             )
             errors = verify_manifest(root)
@@ -46,11 +46,11 @@ class AxiomManifestTests(unittest.TestCase):
     def test_removed_manifest_entry_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            shutil.copytree(REPOSITORY_ROOT / "CertifiedNumerics", root / "CertifiedNumerics")
-            manifest = root / "CertifiedNumerics" / "AxiomAudit.lean"
+            shutil.copytree(REPOSITORY_ROOT / "CourantKernel", root / "CourantKernel")
+            manifest = root / "CourantKernel" / "AxiomAudit.lean"
             text = manifest.read_text(encoding="utf-8")
             text = text.replace(
-                "  CertifiedNumerics.Minmod.update_tvd\n", "", 1
+                "  CourantKernel.Minmod.update_tvd\n", "", 1
             )
             manifest.write_text(text, encoding="utf-8")
             errors = verify_manifest(root)
@@ -59,9 +59,9 @@ class AxiomManifestTests(unittest.TestCase):
 
     def test_doc_comment_theorem_line_is_ignored(self) -> None:
         declarations = discover_public_theorems(REPOSITORY_ROOT)
-        self.assertNotIn("CertifiedNumerics.Lanyon.LinearAdvection1D.340", declarations)
+        self.assertNotIn("CourantKernel.Lanyon.LinearAdvection1D.340", declarations)
         self.assertIn(
-            "CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum",
+            "CourantKernel.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum",
             declarations,
         )
 

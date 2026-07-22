@@ -10,18 +10,18 @@ from typing import Mapping
 
 
 FROZEN_BUNDLES: Mapping[str, str] = {
-    "specs/R0-STATEMENTS-v1.txt":
-        "72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e",
-    "specs/R1-STATEMENTS-v1.txt":
-        "cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f",
-    "specs/R2-STATEMENTS-v2.txt":
-        "d89ea98e6ab39cbddfbd59b2f19f1b0b6b7fcb1e6014812f3845c52b5fced606",
-    "specs/R3-STATEMENTS-v1.txt":
-        "b1930a6cf03262edd586ac2f60cc8961edd7497dd5d47b568b0ed4333c330d5b",
-    "specs/R4-STATEMENTS-v1.txt":
-        "bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58",
-    "specs/R5-STATEMENTS-v1.txt":
-        "2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45",
+    "specs/R0-STATEMENTS-v2.txt":
+        "bc6e28c790ae1a3b65eca114b4b0326550c8f0d4bad577fb696fdabbf1b9e523",
+    "specs/R1-STATEMENTS-v2.txt":
+        "1f37f996142570ba3559fb67950a4ac2c04de2d630be7798574cd01185685dae",
+    "specs/R2-STATEMENTS-v3.txt":
+        "2bb83aa1608831fd244a3a28152dce811bb9c41af1c13ad94282f5c8e09f496e",
+    "specs/R3-STATEMENTS-v2.txt":
+        "e0ed8143d0f416c05d3d9103297f65ddafd105b242fb1b0010c53b944caaa054",
+    "specs/R4-STATEMENTS-v2.txt":
+        "dcbb020ca0dda15b7f551b58bff1e675adcbd623c9326e01b131a96bff960483",
+    "specs/R5-STATEMENTS-v2.txt":
+        "bdfb10c8774c122c292f451ae21d8b1c13884e6202babaddb938f10cbdde0e55",
 }
 
 

@@ -1,6 +1,6 @@
-import CertifiedNumerics.Grid
+import CourantKernel.Grid
 
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -314,4 +314,4 @@ end StateDependentNegativeControl
 end
 
 
-end CertifiedNumerics
+end CourantKernel

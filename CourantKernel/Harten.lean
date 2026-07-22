@@ -1,6 +1,6 @@
-import CertifiedNumerics.AdvectionDiffusion
+import CourantKernel.AdvectionDiffusion
 
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -487,4 +487,4 @@ end Harten
 
 end
 
-end CertifiedNumerics
+end CourantKernel

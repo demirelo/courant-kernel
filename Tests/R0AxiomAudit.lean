@@ -1,7 +1,7 @@
-import CertifiedNumerics.AxiomAudit
+import CourantKernel.AxiomAudit
 
-#check @CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
-#check @CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
+#check @CourantKernel.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
+#check @CourantKernel.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
 
 namespace R0AxiomAuditFixtures
 

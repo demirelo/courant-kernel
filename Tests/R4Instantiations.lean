@@ -1,7 +1,7 @@
-import CertifiedNumerics.Harten
+import CourantKernel.Harten
 
-open CertifiedNumerics
-open CertifiedNumerics.Harten
+open CourantKernel
+open CourantKernel.Harten
 
 noncomputable section
 

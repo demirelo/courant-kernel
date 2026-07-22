@@ -1,14 +1,14 @@
-import CertifiedNumerics
+import CourantKernel
 
-open CertifiedNumerics.Lanyon.LinearAdvection1D
+open CourantKernel.Lanyon.LinearAdvection1D
 
-#check @CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
+#check @CourantKernel.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
 
 example :
     (∀ (u d : ℝ),
       leftReconstruction (u - d) u (u + d) = u - ((1 : ℝ) / 2) * d ∧
       rightReconstruction (u - d) u (u + d) = u + ((1 : ℝ) / 2) * d) :=
-  @CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
+  @CourantKernel.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
 
 example : leftReconstruction ((3 : ℝ) - 2) 3 (3 + 2) =
     3 - ((1 : ℝ) / 2) * 2 := by

@@ -1,7 +1,7 @@
-import CertifiedNumerics.Upwind
+import CourantKernel.Upwind
 
-open CertifiedNumerics
-open CertifiedNumerics.SignedUpwind
+open CourantKernel
+open CourantKernel.SignedUpwind
 
 #check @update_orderPreserving
 #check @update_global_range

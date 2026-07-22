@@ -1,4 +1,4 @@
-namespace CertifiedNumerics.Lanyon.LinearAdvection1D
+namespace CourantKernel.Lanyon.LinearAdvection1D
 
 theorem fluxJump_eq_fluctuationSum (a uL uR : ℝ) (ha : a ≠ 0) :
     fluxJump a uL uR =
@@ -10,4 +10,4 @@ theorem minmod_reconstruction_linearity (u d : ℝ) :
       rightReconstruction (u - d) u (u + d) =
         u + ((1 : ℝ) / 2) * d
 
-end CertifiedNumerics.Lanyon.LinearAdvection1D
+end CourantKernel.Lanyon.LinearAdvection1D

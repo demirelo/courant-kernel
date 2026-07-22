@@ -70,7 +70,7 @@ def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
 
     root = Path(root)
     declarations: dict[str, TheoremLocation] = {}
-    source_root = root / "CertifiedNumerics"
+    source_root = root / "CourantKernel"
     for path in sorted(source_root.rglob("*.lean")):
         if path.name == "AxiomAudit.lean":
             continue
@@ -80,7 +80,7 @@ def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
             namespace_match = NAMESPACE_RE.match(line)
             if namespace_match:
                 name = namespace_match.group(1)
-                if name == "CertifiedNumerics" or name.startswith("CertifiedNumerics."):
+                if name == "CourantKernel" or name.startswith("CourantKernel."):
                     namespace_stack.append(name)
                 elif namespace_stack:
                     namespace_stack.append(f"{_qualified_namespace(namespace_stack)}.{name}")
@@ -100,7 +100,7 @@ def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
             if not theorem_match:
                 continue
             declaration = theorem_match.group(1)
-            if declaration.startswith("CertifiedNumerics."):
+            if declaration.startswith("CourantKernel."):
                 qualified = declaration
             elif namespace_stack:
                 qualified = f"{_qualified_namespace(namespace_stack)}.{declaration}"
@@ -115,7 +115,7 @@ def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
 def manifest_declarations(root: Path) -> list[str]:
     """Read the declaration names listed by ``audit_axioms`` in the Lean manifest."""
 
-    path = Path(root) / "CertifiedNumerics" / "AxiomAudit.lean"
+    path = Path(root) / "CourantKernel" / "AxiomAudit.lean"
     if not path.is_file():
         return []
     names: list[str] = []
@@ -124,7 +124,7 @@ def manifest_declarations(root: Path) -> list[str]:
         if line.startswith("audit_axioms "):
             in_manifest = True
             continue
-        if in_manifest and line.startswith("end CertifiedNumerics"):
+        if in_manifest and line.startswith("end CourantKernel"):
             break
         if in_manifest:
             match = MANIFEST_NAME_RE.match(line)

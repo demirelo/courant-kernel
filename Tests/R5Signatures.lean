@@ -1,7 +1,7 @@
-import CertifiedNumerics.Minmod
+import CourantKernel.Minmod
 
-open CertifiedNumerics
-open CertifiedNumerics.Minmod
+open CourantKernel
+open CourantKernel.Minmod
 
 noncomputable section
 

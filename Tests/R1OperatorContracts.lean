@@ -1,6 +1,6 @@
-import CertifiedNumerics.ConvexUpdate
+import CourantKernel.ConvexUpdate
 
-open CertifiedNumerics
+open CourantKernel
 open scoped BigOperators
 
 noncomputable section

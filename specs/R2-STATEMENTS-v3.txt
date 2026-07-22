@@ -1,4 +1,4 @@
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -193,4 +193,4 @@ end SignedUpwind
 
 end
 
-end CertifiedNumerics
+end CourantKernel

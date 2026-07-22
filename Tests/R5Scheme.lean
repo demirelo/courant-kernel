@@ -1,7 +1,7 @@
-import CertifiedNumerics.Minmod
+import CourantKernel.Minmod
 
-open CertifiedNumerics
-open CertifiedNumerics.Minmod
+open CourantKernel
+open CourantKernel.Minmod
 
 noncomputable section
 
@@ -29,7 +29,7 @@ example :
 
 example (j : PeriodicGrid.Cell gridOne) :
     slope (fun _ : PeriodicGrid.Cell gridOne => (7 : ℝ)) j = 0 := by
-  norm_num [CertifiedNumerics.Minmod.slope, Lanyon.LinearAdvection1D.minmod]
+  norm_num [CourantKernel.Minmod.slope, Lanyon.LinearAdvection1D.minmod]
 
 example (a dt dx : ℝ) (hstep : SignedUpwind.StepAdmissible dt dx)
     (c : ℝ) :

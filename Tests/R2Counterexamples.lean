@@ -1,7 +1,7 @@
-import CertifiedNumerics.Upwind
+import CourantKernel.Upwind
 
-open CertifiedNumerics
-open CertifiedNumerics.SignedUpwind
+open CourantKernel
+open CourantKernel.SignedUpwind
 
 #check Counterexample.negativeCourant_breaks_positivity
 #check Counterexample.courantAboveOne_breaks_range_and_positivity

@@ -1,6 +1,6 @@
-import CertifiedNumerics.Harten
+import CourantKernel.Harten
 
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -680,4 +680,4 @@ end Minmod
 
 end
 
-end CertifiedNumerics
+end CourantKernel

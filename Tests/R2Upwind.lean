@@ -1,7 +1,7 @@
-import CertifiedNumerics.Upwind
+import CourantKernel.Upwind
 
-open CertifiedNumerics
-open CertifiedNumerics.SignedUpwind
+open CourantKernel
+open CourantKernel.SignedUpwind
 
 #check @courant_nonnegative
 #check @nonnegativeVelocityStencil_weight

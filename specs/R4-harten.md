@@ -1,8 +1,8 @@
 # R4 state-dependent Harten TVD certificate specification
 
 **Bundle:** the exact R4 v1 declaration bundle is
-[`R4-STATEMENTS-v1.txt`](R4-STATEMENTS-v1.txt), SHA-256
-`bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`. All declarations are
+[`R4-STATEMENTS-v2.txt`](R4-STATEMENTS-v2.txt), SHA-256
+`dcbb020ca0dda15b7f551b58bff1e675adcbd623c9326e01b131a96bff960483`. All declarations are
 implemented locally.
 
 **Dependencies:** the merged positive finite periodic-grid layer, the merged R2 signed-upwind

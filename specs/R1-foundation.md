@@ -4,8 +4,8 @@
 
 ## Signed R1 v1 declaration bundle
 
-The canonical UTF-8 declaration bundle is [`R1-STATEMENTS-v1.txt`](R1-STATEMENTS-v1.txt), with
-SHA-256 digest `cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f`.
+The canonical UTF-8 declaration bundle is [`R1-STATEMENTS-v2.txt`](R1-STATEMENTS-v2.txt), with
+SHA-256 digest `1f37f996142570ba3559fb67950a4ac2c04de2d630be7798574cd01185685dae`.
 The implementation may add comments and private proof helpers, but public declarations are tracked
 through versioned bundles.
 

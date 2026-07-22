@@ -53,14 +53,14 @@ the frozen contract checks, and the numerical reproduction checks.
 
 ## Repository guide
 
-- `CertifiedNumerics/` — definitions and proofs
+- `CourantKernel/` — definitions and proofs
 - `Tests/` — signatures, behavior, boundaries, and axiom audits
 - `specs/` — scheme definitions, signed declaration bundles, source map, and prior art
 - `docs/THEOREM-INVENTORY.md` — theorem groups and acceptance coverage
 - `docs/REAL-VS-FLOAT.md` — exact-real and floating-point boundary
 - `experiments/` — independent numerical reproductions
 
-The Lake package and Lean namespace remain `CertifiedNumerics` for API compatibility.
+The Lake package and Lean namespace remain `CourantKernel` for API compatibility.
 
 `Tests/R0Signatures.lean` through `Tests/R5Signatures.lean` mechanically pin the public bundle
 types and definition bodies; the signed text bundles and their SHA-256 identities remain the

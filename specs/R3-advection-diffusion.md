@@ -1,8 +1,8 @@
 # R3 diffusion and combined advection-diffusion specification
 
 **Bundle:** the exact R3 v1 declaration
-bundle is [`R3-STATEMENTS-v1.txt`](R3-STATEMENTS-v1.txt), SHA-256
-`b1930a6cf03262edd586ac2f60cc8961edd7497dd5d47b568b0ed4333c330d5b`. All 28 theorem targets are
+bundle is [`R3-STATEMENTS-v2.txt`](R3-STATEMENTS-v2.txt), SHA-256
+`e0ed8143d0f416c05d3d9103297f65ddafd105b242fb1b0010c53b944caaa054`. All 28 theorem targets are
 implemented locally without placeholders.
 
 **Dependencies:** the merged R1 fixed/global-weight stencil interface and the merged R2 signed

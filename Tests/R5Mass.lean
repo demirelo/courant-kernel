@@ -1,6 +1,6 @@
-import CertifiedNumerics.Minmod
+import CourantKernel.Minmod
 
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -30,4 +30,4 @@ end R5Mass
 
 end
 
-end CertifiedNumerics
+end CourantKernel

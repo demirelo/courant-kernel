@@ -44,7 +44,7 @@ present and its relevant command has passed on the frozen tree.
    planning logs.
 
 The six signed bundles are all CI-attested: R0's component-level calibration is frozen in
-`specs/R0-STATEMENTS-v1.txt`, while R1--R5 use their versioned declaration bundles. The Lean
+`specs/R0-STATEMENTS-v2.txt`, while R1--R5 use their versioned declaration bundles. The Lean
 signature modules under `Tests/` bind those public definitions and theorem types to the accepted
 implementation, and the source-level manifest checker binds the public theorem surface to the
 axiom audit.

@@ -7,10 +7,10 @@ acceptance modules. The six signed statement bundles are digest-attested by
 ## R0-FLUX-FLUCTUATION v1
 
 - **Declaration:**
-  `CertifiedNumerics.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum`
+  `CourantKernel.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum`
 - **Informal spec:** `specs/R0-calibration.md`, `R0-calibration-v1`
-- **Signed bundle:** `specs/R0-STATEMENTS-v1.txt`, SHA-256
-  `72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e`
+- **Signed bundle:** `specs/R0-STATEMENTS-v2.txt`, SHA-256
+  `bc6e28c790ae1a3b65eca114b4b0326550c8f0d4bad577fb696fdabbf1b9e523`
 - **Frozen source:** `lanyonai/AdvectionDiffusion`
   `3d19be11e101121d8187230977f5a5aeba0daefe`, blob
   `df748b9f7f19c5e66d8ea5f7371ca00609af2ad5`; component lines 24–30, 156–172,
@@ -18,7 +18,7 @@ acceptance modules. The six signed statement bundles are digest-attested by
 - **Hypothesis boundary:** `a ≠ 0`, preserving the published nonzero wave-speed domain
 - **Lean status:** proved locally over `ℝ`
 - **Acceptance:** `Tests/R0Flux.lean`, `Tests/R0Signatures.lean`
-- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, exercised by
   `Tests/R0AxiomAudit.lean`
 - **Claim boundary:** component-level flux-jump/fluctuation identity only; no fully discrete,
   generated-driver, C, or IEEE-754 claim
@@ -26,10 +26,10 @@ acceptance modules. The six signed statement bundles are digest-attested by
 ## R0-MINMOD-LINEARITY v1
 
 - **Declaration:**
-  `CertifiedNumerics.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity`
+  `CourantKernel.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity`
 - **Informal spec:** `specs/R0-calibration.md`, `R0-calibration-v1`
-- **Signed bundle:** `specs/R0-STATEMENTS-v1.txt`, SHA-256
-  `72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e`
+- **Signed bundle:** `specs/R0-STATEMENTS-v2.txt`, SHA-256
+  `bc6e28c790ae1a3b65eca114b4b0326550c8f0d4bad577fb696fdabbf1b9e523`
 - **Frozen source:** `lanyonai/AdvectionDiffusion`
   `3d19be11e101121d8187230977f5a5aeba0daefe`, blob
   `df748b9f7f19c5e66d8ea5f7371ca00609af2ad5`; reconstruction lines 377–403 and
@@ -37,7 +37,7 @@ acceptance modules. The six signed statement bundles are digest-attested by
 - **Hypothesis boundary:** all real `u` and `d`; both source equalities are retained as conjuncts
 - **Lean status:** proved locally over `ℝ`
 - **Acceptance:** `Tests/R0Minmod.lean`, `Tests/R0Signatures.lean`
-- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, exercised by
   `Tests/R0AxiomAudit.lean`
 - **Claim boundary:** component-level reconstruction identity only; no fully discrete,
   generated-driver, C, or IEEE-754 claim
@@ -54,8 +54,8 @@ acceptance modules. The six signed statement bundles are digest-attested by
   `StateDependentNegativeControl.exists_switchingStencil_with_contract_failures`
 - **Informal spec:** `specs/R1-foundation.md`
 - **Statement identity:** SQ-R1-01 through SQ-R1-04, version 1
-- **Signed bundle:** `specs/R1-STATEMENTS-v1.txt`, SHA-256
-  `cf4812367587841bb520a9a1829eaa7bf6c2aa528ed607ab9aa612fb5a08458f`
+- **Signed bundle:** `specs/R1-STATEMENTS-v2.txt`, SHA-256
+  `1f37f996142570ba3559fb67950a4ac2c04de2d630be7798574cd01185685dae`
 - **Provenance:** project-defined real-arithmetic periodic-grid and convex-update interfaces; no
   upstream complete update is claimed
 - **Hypothesis boundary:** positive grid size; finite nonempty shift family; state- and
@@ -66,20 +66,20 @@ acceptance modules. The six signed statement bundles are digest-attested by
 - **Lean status:** all twelve signed theorem targets proved locally without placeholders
 - **Acceptance:** `Tests/R1Grid.lean`, `Tests/R1Convex.lean`,
   `Tests/R1OperatorContracts.lean`, `Tests/R1Signatures.lean`
-- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, exercised by
   `Tests/R1AxiomAudit.lean`
 - **Claim boundary:** classical real finite-grid interface results and a formal boundary
   counterexample only; no TVD, convergence, generated-solver, C, or IEEE-754 claim
 
 ## R2-UPWIND v2
 
-- **Declarations:** the eighteen public theorems in `CertifiedNumerics.SignedUpwind`, from
+- **Declarations:** the eighteen public theorems in `CourantKernel.SignedUpwind`, from
   `courant_nonnegative` through the two `Counterexample` boundary witnesses
 - **Informal spec:** `specs/R2-upwind.md`
 - **Statement identity:** SQ-R2-01 and SQ-R2-02 in bundle version 2; version 2 adds the
   `Nonempty StencilPoint` instance required by the R1 interface
-- **Signed bundle:** `specs/R2-STATEMENTS-v2.txt`, SHA-256
-  `d89ea98e6ab39cbddfbd59b2f19f1b0b6b7fcb1e6014812f3845c52b5fced606`
+- **Signed bundle:** `specs/R2-STATEMENTS-v3.txt`, SHA-256
+  `2bb83aa1608831fd244a3a28152dce811bb9c41af1c13ad94282f5c8e09f496e`
 - **Amendment:** v1 was rejected before proof search because `StencilPoint` lacked the `Nonempty`
   instance required by the R1 `FixedStencil` interface; v2 adds that instance
 - **Provenance:** project-selected signed-upwind flux and forward-Euler periodic update,
@@ -90,7 +90,7 @@ acceptance modules. The six signed statement bundles are digest-attested by
 - **Lean status:** all eighteen signed targets proved locally without placeholders
 - **Acceptance:** `Tests/R2Upwind.lean`, `Tests/R2Stability.lean`,
   `Tests/R2FluxBridge.lean`, `Tests/R2Counterexamples.lean`, `Tests/R2Signatures.lean`
-- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, exercised by
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, exercised by
   `Tests/R2AxiomAudit.lean`
 - **Claim boundary:** exact-real finite-periodic-grid certificates for a reconstructed project
   scheme; the negative-Courant result concerns only an affine coefficient extension; no general
@@ -99,12 +99,12 @@ acceptance modules. The six signed statement bundles are digest-attested by
 ## R3-ADVECTION-DIFFUSION v1
 
 - **Declarations:** the twenty-eight public theorems in
-  `CertifiedNumerics.AdvectionDiffusion`, from `diffusionStencil_weight` through the two
+  `CourantKernel.AdvectionDiffusion`, from `diffusionStencil_weight` through the two
   `Counterexample` high-number controls
 - **Informal spec:** `specs/R3-advection-diffusion.md`
 - **Statement identity:** SQ-R3-01 through SQ-R3-04, version 1
-- **Signed bundle:** `specs/R3-STATEMENTS-v1.txt`, SHA-256
-  `b1930a6cf03262edd586ac2f60cc8961edd7497dd5d47b568b0ed4333c330d5b`
+- **Signed bundle:** `specs/R3-STATEMENTS-v2.txt`, SHA-256
+  `e0ed8143d0f416c05d3d9103297f65ddafd105b242fb1b0010c53b944caaa054`
 - **Provenance:** project-selected centered diffusion and combined signed-upwind-plus-diffusion
   forward-Euler updates, reconstructed from frozen Lanyon components because the public generated
   repository supplies no complete simulation driver
@@ -114,7 +114,7 @@ acceptance modules. The six signed statement bundles are digest-attested by
 - **Lean status:** all twenty-eight signed targets proved locally without placeholders
 - **Acceptance:** `Tests/R3Signatures.lean`, `Tests/R3Diffusion.lean`,
   `Tests/R3Combined.lean`, `Tests/R3Stability.lean`, `Tests/R3Counterexamples.lean`
-- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, independently exercised by
   `Tests/R3AxiomAudit.lean`
 - **Claim boundary:** exact-real finite-periodic-grid certificates for reconstructed project
   updates; exact point controls at `μ = 1` and `|ν| + 2μ = 3`; no general CFL sharpness, TVD,
@@ -122,13 +122,13 @@ acceptance modules. The six signed statement bundles are digest-attested by
 
 ## R4-HARTEN v1
 
-- **Declarations:** the thirty-one public theorems in `CertifiedNumerics.PeriodicGrid` and
-  `CertifiedNumerics.Harten`, from `PeriodicGrid.sum_cyclicShift` through
+- **Declarations:** the thirty-one public theorems in `CourantKernel.PeriodicGrid` and
+  `CourantKernel.Harten`, from `PeriodicGrid.sum_cyclicShift` through
   `Harten.antiDiffusiveUpdate_has_no_certificate`
 - **Informal spec:** `specs/R4-harten.md`
 - **Statement identity:** SQ-R4-01 through SQ-R4-04, version 1
-- **Signed bundle:** `specs/R4-STATEMENTS-v1.txt`, SHA-256
-  `bf0097afecdb14c31da247b96be155a62621668a98988d5b83de85fd46979b58`
+- **Signed bundle:** `specs/R4-STATEMENTS-v2.txt`, SHA-256
+  `dcbb020ca0dda15b7f551b58bff1e675adcbd623c9326e01b131a96bff960483`
 - **Provenance:** project-defined exact-real certificate interface for the classical Harten
   incremental-form sufficient TVD argument; the R2/R3 operator instantiations retain their
   reconstructed-project provenance
@@ -138,7 +138,7 @@ acceptance modules. The six signed statement bundles are digest-attested by
 - **Lean status:** all thirty-one signed targets proved locally without placeholders
 - **Acceptance:** `Tests/R4Signatures.lean`, `Tests/R4Core.lean`,
   `Tests/R4Instantiations.lean`, `Tests/R4StateDependent.lean`
-- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, independently exercised by
   `Tests/R4AxiomAudit.lean`
 - **Claim boundary:** a classical sufficient exact-real TVD certificate interface, two existing
   reconstructed operator instantiations, a state-dependent witness, and exact boundary controls;
@@ -147,13 +147,13 @@ acceptance modules. The six signed statement bundles are digest-attested by
 
 ## R5-MINMOD v1
 
-- **Declarations:** the thirty-seven signed public theorems in `CertifiedNumerics.Minmod`, from
+- **Declarations:** the thirty-seven signed public theorems in `CourantKernel.Minmod`, from
   `leftReconstruction_eq_slope` through `Counterexample.aboveCFL_not_tvd`, plus the
   conservation extension `Minmod.update_massPreserving`
 - **Informal spec:** `specs/R5-minmod.md`
 - **Statement identity:** SQ-R5-01 through SQ-R5-03, version 1
-- **Signed bundle:** `specs/R5-STATEMENTS-v1.txt`, SHA-256
-  `2c28314c172c64cadeec257112245d6ca5c7b213162b1380ff7f7d606d014a45`
+- **Signed bundle:** `specs/R5-STATEMENTS-v2.txt`, SHA-256
+  `bdfb10c8774c122c292f451ae21d8b1c13884e6202babaddb938f10cbdde0e55`
 - **Provenance:** frozen Lanyon minmod and reconstruction components combined with the explicit
   project-selected interface states, signed-upwind flux, conservative spatial difference, and
   forward-Euler update
@@ -164,7 +164,7 @@ acceptance modules. The six signed statement bundles are digest-attested by
   the conservation extension proved locally without placeholders
 - **Acceptance:** `Tests/R5Signatures.lean`, `Tests/R5Scheme.lean`, `Tests/R5Limiter.lean`,
   `Tests/R5Certificate.lean`, `Tests/R5Boundary.lean`, `Tests/R5Mass.lean`
-- **Axiom audit:** `CertifiedNumerics/AxiomAudit.lean`, independently exercised by
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, independently exercised by
   `Tests/R5AxiomAudit.lean`
 - **Claim boundary:** exact-real TVD certification, a sharp uniform `2/3` CFL boundary for this
   specific reconstructed forward-Euler scheme, and periodic flux-difference mass preservation;

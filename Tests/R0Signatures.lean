@@ -1,6 +1,6 @@
-import CertifiedNumerics.Lanyon.LinearAdvection1D
+import CourantKernel.Lanyon.LinearAdvection1D
 
-open CertifiedNumerics.Lanyon.LinearAdvection1D
+open CourantKernel.Lanyon.LinearAdvection1D
 
 noncomputable section
 

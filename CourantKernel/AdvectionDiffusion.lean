@@ -1,6 +1,6 @@
-import CertifiedNumerics.Upwind
+import CourantKernel.Upwind
 
-namespace CertifiedNumerics
+namespace CourantKernel
 
 noncomputable section
 
@@ -497,4 +497,4 @@ end AdvectionDiffusion
 
 end
 
-end CertifiedNumerics
+end CourantKernel

@@ -1,7 +1,7 @@
-import CertifiedNumerics.AdvectionDiffusion
+import CourantKernel.AdvectionDiffusion
 
-open CertifiedNumerics
-open CertifiedNumerics.AdvectionDiffusion
+open CourantKernel
+open CourantKernel.AdvectionDiffusion
 
 #check Counterexample.diffusionNumberOne_breaks_range_and_positivity
 #check Counterexample.combinedNumberThree_breaks_range_and_positivity

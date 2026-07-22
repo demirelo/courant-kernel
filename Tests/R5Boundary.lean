@@ -1,7 +1,7 @@
-import CertifiedNumerics.Minmod
+import CourantKernel.Minmod
 
-open CertifiedNumerics
-open CertifiedNumerics.Minmod
+open CourantKernel
+open CourantKernel.Minmod
 
 noncomputable section
 
@@ -25,7 +25,7 @@ private theorem r5Boundary_negOne_ne_two :
     (-1 : PeriodicGrid.Cell Counterexample.grid) ≠ 2 := by decide
 
 example : positiveFactor Counterexample.alternatingState 1 = (3 : ℝ) / 2 := by
-  norm_num [positiveFactor, slopeJumpRatio, CertifiedNumerics.Minmod.slope,
+  norm_num [positiveFactor, slopeJumpRatio, CourantKernel.Minmod.slope,
     Lanyon.LinearAdvection1D.minmod, PeriodicGrid.forwardDifference,
     Counterexample.alternatingState, Counterexample.grid, r5Boundary_one_ne_zero,
     r5Boundary_two_ne_zero, r5Boundary_two_ne_one, r5Boundary_three_ne_zero,
@@ -33,7 +33,7 @@ example : positiveFactor Counterexample.alternatingState 1 = (3 : ℝ) / 2 := by
     r5Boundary_negOne_ne_one, r5Boundary_negOne_ne_two]
 
 example : negativeFactor Counterexample.alternatingState 0 = (3 : ℝ) / 2 := by
-  norm_num [negativeFactor, slopeJumpRatio, CertifiedNumerics.Minmod.slope,
+  norm_num [negativeFactor, slopeJumpRatio, CourantKernel.Minmod.slope,
     Lanyon.LinearAdvection1D.minmod, PeriodicGrid.forwardDifference,
     Counterexample.alternatingState, Counterexample.grid, r5Boundary_one_ne_zero,
     r5Boundary_two_ne_zero, r5Boundary_two_ne_one, r5Boundary_three_ne_zero,
@@ -44,7 +44,7 @@ example :
     (coefficients (G := Counterexample.grid) 1 ((2 : ℝ) / 3) 1).D
       Counterexample.alternatingState 1 = 1 := by
   norm_num [coefficients, positiveFactor, slopeJumpRatio,
-    CertifiedNumerics.Minmod.slope,
+    CourantKernel.Minmod.slope,
     Lanyon.LinearAdvection1D.minmod, PeriodicGrid.forwardDifference,
     SignedUpwind.courant, Counterexample.alternatingState, Counterexample.grid,
     r5Boundary_one_ne_zero, r5Boundary_two_ne_zero, r5Boundary_two_ne_one,
@@ -55,7 +55,7 @@ example :
     (coefficients (G := Counterexample.grid) (-1) ((2 : ℝ) / 3) 1).C
       Counterexample.alternatingState 0 = 1 := by
   norm_num [coefficients, negativeFactor, slopeJumpRatio,
-    CertifiedNumerics.Minmod.slope,
+    CourantKernel.Minmod.slope,
     Lanyon.LinearAdvection1D.minmod, PeriodicGrid.forwardDifference,
     SignedUpwind.courant, Counterexample.alternatingState, Counterexample.grid,
     r5Boundary_one_ne_zero, r5Boundary_two_ne_zero, r5Boundary_two_ne_one,

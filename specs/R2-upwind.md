@@ -1,8 +1,8 @@
 # R2 signed-upwind specification
 
 **Bundle:** the exact R2 v2 declaration bundle is
-[`R2-STATEMENTS-v2.txt`](R2-STATEMENTS-v2.txt), SHA-256
-`d89ea98e6ab39cbddfbd59b2f19f1b0b6b7fcb1e6014812f3845c52b5fced606`. Its definitions and
+[`R2-STATEMENTS-v3.txt`](R2-STATEMENTS-v3.txt), SHA-256
+`2bb83aa1608831fd244a3a28152dce811bb9c41af1c13ad94282f5c8e09f496e`. Its definitions and
 eighteen theorem targets are implemented locally.
 **Source boundary:** the physical flux and component-level wave/fluctuation evidence are mapped in [`SOURCE-MAP.md`](SOURCE-MAP.md). The interface flux and forward-Euler driver below are project choices reconstructed from those components.
 

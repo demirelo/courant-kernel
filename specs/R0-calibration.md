@@ -22,8 +22,8 @@ zero-velocity numerical scheme belongs to R2 and is not inferred from the publis
 
 ## Source-to-local map
 
-The local module is `CertifiedNumerics/Lanyon/LinearAdvection1D.lean`, in namespace
-`CertifiedNumerics.Lanyon.LinearAdvection1D`.
+The local module is `CourantKernel/Lanyon/LinearAdvection1D.lean`, in namespace
+`CourantKernel.Lanyon.LinearAdvection1D`.
 
 | Component | Frozen source lines | Local declaration | Status |
 |---|---:|---|---|
@@ -38,8 +38,8 @@ The local module is `CertifiedNumerics/Lanyon/LinearAdvection1D.lean`, in namesp
 
 ## Immutable v1 statement bundle
 
-The exact signed bundle is [`specs/R0-STATEMENTS-v1.txt`](R0-STATEMENTS-v1.txt). Its SHA-256
-digest is `72c35a216301fdcfe8145e52d352fd3b551976144a17dc8d47baa41eea0a6d7e`; CI recomputes it
+The exact signed bundle is [`specs/R0-STATEMENTS-v2.txt`](R0-STATEMENTS-v2.txt). Its SHA-256
+digest is `bc6e28c790ae1a3b65eca114b4b0326550c8f0d4bad577fb696fdabbf1b9e523`; CI recomputes it
 from the file bytes. The bundle binds both v1 statements as one review unit, not as per-theorem
 digests. This document retains the rationale, source map, and proof-route record around that
 immutable text.
