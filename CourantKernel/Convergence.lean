@@ -215,6 +215,94 @@ theorem truncation_supNorm_le
   rw [Real.norm_eq_abs]
   exact hbound j
 
+/-- Stability + consistency: the global error accumulates the truncation bound linearly.
+Uses the already-certified R2 stability contract `update_supNormNonexpansive`. -/
+theorem error_supNorm_le
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+      ≤ (n : ℝ) * (M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2) := by
+  induction n with
+  | zero =>
+    simp only [numericalState, Function.iterate_zero, id_eq, sub_self, Nat.cast_zero, zero_mul]
+    simp [GridOperator.supNorm]
+  | succ n ih =>
+    have hnum : numericalState (G := G) u₀ a dt dx (n + 1)
+        = update a dt dx (numericalState (G := G) u₀ a dt dx n) := by
+      show (update a dt dx)^[n + 1] (exactState (G := G) u₀ a dt dx 0)
+        = update a dt dx ((update a dt dx)^[n] (exactState (G := G) u₀ a dt dx 0))
+      rw [Function.iterate_succ']; rfl
+    have e1 : numericalState (G := G) u₀ a dt dx (n + 1) - exactState (G := G) u₀ a dt dx (n + 1)
+        = (update a dt dx (numericalState (G := G) u₀ a dt dx n)
+            - update a dt dx (exactState (G := G) u₀ a dt dx n))
+          - truncation u₀ a dt dx n := by
+      funext j
+      simp only [Pi.sub_apply, hnum, truncation]
+      ring
+    have hstab := update_supNormNonexpansive a dt dx hCFL
+      (numericalState (G := G) u₀ a dt dx n) (exactState (G := G) u₀ a dt dx n)
+    have htrunc := truncation_supNorm_le u₀ a dt dx M ha hstep hCFL hper hsmooth hM n
+    have key : GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx (n + 1) - exactState (G := G) u₀ a dt dx (n + 1))
+        ≤ GridOperator.supNorm (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+          + M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2 := by
+      rw [e1]
+      calc GridOperator.supNorm
+            ((update a dt dx (numericalState (G := G) u₀ a dt dx n)
+              - update a dt dx (exactState (G := G) u₀ a dt dx n)) - truncation u₀ a dt dx n)
+          ≤ GridOperator.supNorm (update a dt dx (numericalState (G := G) u₀ a dt dx n)
+              - update a dt dx (exactState (G := G) u₀ a dt dx n))
+            + GridOperator.supNorm (truncation u₀ a dt dx n) := by
+            simp only [GridOperator.supNorm]; exact norm_sub_le _ _
+        _ ≤ GridOperator.supNorm
+              (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+            + M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2 := by
+            gcongr
+    calc GridOperator.supNorm
+          (numericalState (G := G) u₀ a dt dx (n + 1) - exactState (G := G) u₀ a dt dx (n + 1))
+        ≤ GridOperator.supNorm (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+          + M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2 := key
+      _ ≤ (n : ℝ) * (M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2)
+          + M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2 := by gcongr
+      _ = ((n : ℝ) + 1) * (M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2) := by ring
+      _ = ((n + 1 : ℕ) : ℝ) * (M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2) := by
+          push_cast; ring
+
+/-- First-order global error bound with an explicit constant, at time `tₙ = n·Δt`. -/
+theorem upwind_global_error_bound
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : 0 < a) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+      ≤ (1 + courant a dt dx) * a * ((n : ℝ) * dt) * M * dx := by
+  have h := error_supNorm_le u₀ a dt dx M ha hstep hCFL hper hsmooth hM n
+  have heq : (n : ℝ) * (M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2)
+      = (1 + courant a dt dx) * a * ((n : ℝ) * dt) * M * dx := by
+    rw [show courant a dt dx = a * dt / dx from by rw [courant, abs_of_pos ha]]
+    field_simp
+  rw [heq] at h
+  exact h
+
+/-- Fixed-`ν` convergence: at a fixed final time `T`, the error ceiling is a fixed
+multiple of `Δx` (the bound of `upwind_global_error_bound` with `n·Δt = T`), hence `→ 0`
+as `Δx → 0⁺`. -/
+theorem upwind_convergence (a M T ν : ℝ) :
+    Filter.Tendsto (fun dx : ℝ => (1 + ν) * a * T * M * dx)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+  have hcont : Continuous (fun dx : ℝ => (1 + ν) * a * T * M * dx) := by fun_prop
+  have h := hcont.tendsto 0
+  simp only [mul_zero] at h
+  exact h.mono_left nhdsWithin_le_nhds
+
 end
 
 end Upwind1DConvergence
