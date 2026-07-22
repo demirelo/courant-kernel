@@ -1,8 +1,32 @@
 # Courant Kernel
 
-Courant Kernel is a Lean 4 library of machine-checked numerical-analysis certificates for
-one-dimensional finite-volume schemes. The proofs use exact real arithmetic on finite periodic
-grids.
+Courant Kernel is a collection of mathematical proofs — checked line by line by a computer and
+found airtight — about a simple, classic recipe from physics simulation: the **upwind scheme**,
+one of the oldest building blocks for modelling something carried along by a flow (dye spreading
+down a river, heat blown by wind).
+
+The key idea is **machine-checked**. Ordinary software is trusted because it passes tests: it
+behaves on the cases you tried. These certificates are different — a proof assistant (Lean 4)
+verifies that each statement holds for *every* input, the way a theorem is true rather than the
+way a test passes. Lean refuses the proof unless it is genuinely complete.
+
+Concretely, it proves — with that rigor — that the upwind scheme and a few relatives:
+
+- **stay stable** — the simulation won't blow up into garbage, provided the time-step obeys the
+  usual CFL limit;
+- **conserve mass** — the total amount of "stuff" is neither created nor destroyed;
+- **don't invent wiggles** — no fake oscillations appear (the total-variation-diminishing property);
+- **actually converge** — on a finer and finer grid the computed answer provably approaches the
+  true solution, at a quantified first-order rate — a machine-checked convergence proof for a
+  finite-volume scheme, which is a rarity in formal libraries;
+- **behave under rounding** — even accounting for the tiny errors real computer arithmetic makes
+  on every operation, one computed step provably stays within an explicit, minuscule distance of
+  the ideal answer.
+
+Every result is stated with an explicit **claim boundary**: it says exactly what it does and does
+not guarantee (see below). The proofs use exact real arithmetic on finite periodic grids; the
+floating-point result (v0.5.0) is a first, deliberately narrow step across the gap toward real
+machine arithmetic. This is a Lean 4 library — package and namespace `CourantKernel`.
 
 ## What is proved
 
