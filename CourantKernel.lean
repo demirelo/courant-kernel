@@ -7,4 +7,5 @@ import CourantKernel.AdvectionDiffusion
 import CourantKernel.Harten
 import CourantKernel.Minmod
 import CourantKernel.Examples
+import CourantKernel.Convergence
 import CourantKernel.AxiomAudit
