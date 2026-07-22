@@ -13,7 +13,7 @@ grids.
 | Advection–diffusion | Stability when `∣ν∣ + 2μ ≤ 1` |
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
-| Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) \|a\| (n Δt) M Δx`, and a `Δx → 0⁺` corollary at fixed final time |
+| Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) \|a\| (n Δt) M Δx` (this per-grid bound is itself the first-order convergence statement, being `≤ C·Δx` at fixed final time), plus a corollary recording that the error *ceiling* `(1+ν)\|a\| T M Δx → 0` as `Δx → 0⁺` |
 
 Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, `μ = D Δt / Δx²` is the
 dimensionless diffusion number, and `M` bounds `|u₀''|` for the convergence result (`u₀ ∈ C²`,
