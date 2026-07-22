@@ -1,0 +1,186 @@
+# API overview
+
+This is a map of Courant Kernel's public Lean surface: what to build on, what each scheme
+module exports as its entry point and main theorem, and what is internal proof machinery.
+Everything below lives in the `CourantKernel` namespace. Cross-references point into
+[`docs/THEOREM-INVENTORY.md`](THEOREM-INVENTORY.md), which is the statement-level source of
+truth for hypotheses, signed bundles, and claim boundaries.
+
+## Layer diagram
+
+`CourantKernel/Grid.lean` is the spine every other module builds on. The scheme layers sit on
+top of it (and, where noted, on top of each other); the audit infrastructure sits over the
+whole stack.
+
+```
+                     CourantKernel/Grid.lean  (spine)
+                     PeriodicGrid, GridOperator, property predicates
+                                   |
+                     CourantKernel/ConvexUpdate.lean
+                     StateDependentStencil, FixedStencil
+                                   |
+                     CourantKernel/Upwind.lean            <-- CourantKernel/Lanyon/LinearAdvection1D.lean
+                     SignedUpwind.update                       (frozen source calibration)
+                                   |
+                     CourantKernel/AdvectionDiffusion.lean
+                     AdvectionDiffusion.diffusionUpdate,
+                     AdvectionDiffusion.combinedUpdate
+                                   |
+                     CourantKernel/Harten.lean              <-- CourantKernel/Lanyon/LinearAdvection1D.lean
+                     Harten.Certificate, Harten.TVD              (minmod slope, used by Minmod below)
+                                   |
+                     CourantKernel/Minmod.lean
+                     Minmod.update
+                                   |
+                     CourantKernel/AxiomAudit.lean  (audit infrastructure — spans every module above)
+```
+
+`CourantKernel/Lanyon/LinearAdvection1D.lean` supplies frozen, source-calibrated components
+(physical flux, waves, fluctuations, minmod, reconstructions) that `Upwind.lean` and
+`Minmod.lean` build their schemes from; it is not itself a scheme layer.
+`CourantKernel/AxiomAudit.lean` imports every module above and checks the axiom footprint of
+their signed public theorems — it is audit infrastructure, not a scheme.
+
+## Stable public surface
+
+### `Grid.lean` — the spine
+
+| Declaration | Role |
+|---|---|
+| `PeriodicGrid` | Finite periodic grid (`cells : ℕ`, `positive : 0 < cells`) |
+| `PeriodicGrid.Cell` | Cell index type (`ZMod G.cells`) |
+| `PeriodicGrid.State` | Real-valued cell averages (`Cell G → ℝ`) |
+| `GridOperator` | A one-step operator on grid states |
+| `GridOperator.OrderPreserving` | Coordinatewise monotonicity predicate |
+| `GridOperator.TranslationEquivariant` | Constant-addition equivariance predicate |
+| `GridOperator.SupNormNonexpansive` | Two-state sup-norm nonexpansiveness predicate |
+| `GridOperator.MassPreserving` | Periodic discrete mass preservation predicate |
+| `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` | **Main theorem**: order-preserving + translation-equivariant ⇒ sup-norm nonexpansive |
+
+Inventory: **R1-FOUNDATION v1**.
+
+### `ConvexUpdate.lean` — row-stochastic shifted stencils
+
+| Declaration | Role |
+|---|---|
+| `StateDependentStencil.update` | Entry point: apply a state-dependent row-stochastic stencil |
+| `FixedStencil.update` | Entry point: apply a fixed-weight row-stochastic stencil |
+| `FixedStencil.update_orderPreserving` | Main theorem: order preservation |
+| `FixedStencil.update_translationEquivariant` | Main theorem: translation equivariance |
+| `FixedStencil.update_supNormNonexpansive` | Main theorem: sup-norm nonexpansiveness (via the `Grid.lean` composition theorem) |
+| `FixedStencil.update_massPreserving` | Main theorem: mass preservation |
+| `StateDependentStencil.update_massPreserving_of_inducedColumnStochastic` | Main theorem: mass preservation under induced column stochasticity |
+
+Inventory: **R1-FOUNDATION v1** (also includes the state-dependent negative control,
+`StateDependentNegativeControl.exists_switchingStencil_with_contract_failures`).
+
+### `Upwind.lean` — signed upwind scheme (`CourantKernel.SignedUpwind`)
+
+| Declaration | Role |
+|---|---|
+| `SignedUpwind.update` | Entry point: forward-Euler signed-upwind update |
+| `SignedUpwind.update_supNormNonexpansive` | Main theorem: stability under `SignedUpwind.CFL` (`\|ν\| ≤ 1`) |
+| `SignedUpwind.update_massPreserving` | Main theorem: mass preservation on the physical step domain |
+
+Inventory: **R2-UPWIND v2** (the eighteen public theorems in `CourantKernel.SignedUpwind`).
+
+### `AdvectionDiffusion.lean` — combined advection–diffusion scheme
+
+| Declaration | Role |
+|---|---|
+| `AdvectionDiffusion.diffusionUpdate` | Entry point: forward-Euler centered-diffusion update |
+| `AdvectionDiffusion.combinedUpdate` | Entry point: forward-Euler signed-upwind-plus-diffusion update |
+| `AdvectionDiffusion.diffusionUpdate_supNormNonexpansive` | Main theorem: diffusion stability under `DiffusionCFL` (`2μ ≤ 1`) |
+| `AdvectionDiffusion.diffusionUpdate_massPreserving` | Main theorem: diffusion mass preservation |
+| `AdvectionDiffusion.combinedUpdate_supNormNonexpansive` | Main theorem: combined stability under `CombinedCFL` (`\|ν\| + 2μ ≤ 1`) |
+| `AdvectionDiffusion.combinedUpdate_massPreserving` | Main theorem: combined mass preservation |
+
+Inventory: **R3-ADVECTION-DIFFUSION v1** (the twenty-eight public theorems in
+`CourantKernel.AdvectionDiffusion`).
+
+### `Harten.lean` — TVD certificate interface
+
+| Declaration | Role |
+|---|---|
+| `Harten.Coefficients` | State-dependent incremental-coefficient witness |
+| `Harten.Admissible` | The three pointwise coefficient inequalities (`C, D ≥ 0`, `C + D ≤ 1`) |
+| `Harten.Certificate` | Entry point: witness + realization + admissibility bundle for a `GridOperator` |
+| `Harten.TVD` | Total-variation-diminution predicate |
+| `Harten.Certificate.tvd` | Main theorem: any `Certificate` implies `TVD` |
+| `Harten.upwind_tvd` | Main theorem: the signed-upwind update is TVD under its CFL condition |
+| `Harten.combined_tvd` | Main theorem: the combined advection–diffusion update is TVD under its CFL condition |
+
+Inventory: **R4-HARTEN v1** (the thirty-one public theorems in `CourantKernel.PeriodicGrid` and
+`CourantKernel.Harten`).
+
+### `Minmod.lean` — frozen conservative minmod scheme
+
+| Declaration | Role |
+|---|---|
+| `Minmod.update` | Entry point: forward-Euler minmod update |
+| `Minmod.update_tvd` | Main theorem: TVD under `Minmod.CFL` (`3\|a\|Δt/Δx ≤ 2`) |
+| `Minmod.update_massPreserving` | Main theorem: periodic mass preservation, no CFL upper bound needed |
+
+Inventory: **R5-MINMOD v1** (the thirty-seven signed public theorems in `CourantKernel.Minmod`,
+plus the conservation extension `Minmod.update_massPreserving`).
+
+## Internal / not-a-stable-API
+
+Everything not listed above should be treated as internal proof machinery and may change
+without notice, even though it is not marked `private` in every case. This includes, without
+limitation:
+
+- Bridge/equality lemmas that relate an `update` to its underlying stencil representation
+  (e.g. `SignedUpwind.update_eq_nonnegativeVelocityStencil`,
+  `AdvectionDiffusion.diffusionUpdate_eq_stencil`, `Minmod.coefficients_realize`).
+- Spatial-operator and numerical-flux helpers
+  (`SignedUpwind.spatialOperator`, `SignedUpwind.numericalFlux`,
+  `AdvectionDiffusion.diffusionSpatialOperator`, `Minmod.spatialOperator`,
+  `Minmod.numericalFlux`).
+- Reconstruction and slope helpers (`Minmod.slope`, `Minmod.leftReconstruction`,
+  `Minmod.rightReconstruction`, `Minmod.slopeJumpRatio`, `Minmod.positiveFactor`,
+  `Minmod.negativeFactor`, and their bound lemmas).
+- Stencil bookkeeping (`ShiftFamily`, `StencilPoint` inductive types per module,
+  `ConvexUpdate.coefficientMatrix`, `FixedStencil.toStateDependent`).
+- Zero-velocity / zero-time / zero-diffusivity identity lemmas
+  (`update_zeroVelocity`, `update_zeroTime`, `diffusionUpdate_zeroDiffusivity`, etc.).
+- `Counterexample` namespaces in each scheme module — boundary witnesses and negative
+  controls, not scheme entry points.
+- `CourantKernel/Lanyon/LinearAdvection1D.lean` — frozen source-calibrated components
+  (`physicalFlux`, `wave1`, `wave2`, `minmod`, `leftReconstruction`, `rightReconstruction`,
+  etc.) consumed by `Upwind.lean` and `Minmod.lean`; downstream users should go through the
+  scheme entry points above, not this module directly.
+- `CourantKernel/AxiomAudit.lean` — the axiom-manifest audit elaborators
+  (`audit_axioms`, `audit_protected_axioms`) and their allowlist; consumed by the `Tests/*AxiomAudit.lean`
+  acceptance modules, not a scheme API.
+
+## Property-predicate composition
+
+The library's stability and conservation results are all instances of two composition
+patterns, established once in `Grid.lean` and reused by every scheme layer.
+
+**Order-preservation + translation-equivariance ⇒ sup-norm nonexpansiveness.**
+`GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` proves that
+any `GridOperator` which is both `GridOperator.OrderPreserving` and
+`GridOperator.TranslationEquivariant` is automatically `GridOperator.SupNormNonexpansive` — a
+monotone, constant-shift-commuting update cannot expand the sup-norm distance between two
+states. `FixedStencil.update_supNormNonexpansive` applies this directly to any fixed
+row-stochastic stencil, and every concrete scheme's stability theorem
+(`SignedUpwind.update_supNormNonexpansive`,
+`AdvectionDiffusion.diffusionUpdate_supNormNonexpansive`,
+`AdvectionDiffusion.combinedUpdate_supNormNonexpansive`) goes through this same route: prove
+the update equals a `FixedStencil.update` instance under the relevant CFL condition, then
+inherit order preservation, translation equivariance, and sup-norm nonexpansiveness for free.
+
+**Mass-preservation ⇒ conservation.** `GridOperator.MassPreserving` states that periodic
+discrete mass (`GridOperator.mass`, the sum of cell values) is unchanged by one application of
+the operator — this predicate *is* the library's formal notion of conservation.
+`FixedStencil.update_massPreserving` and
+`StateDependentStencil.update_massPreserving_of_inducedColumnStochastic` establish it once for
+row-stochastic stencils via row/column-stochastic coefficient-matrix arguments, and each scheme
+module's conservation theorem (`SignedUpwind.update_massPreserving`,
+`AdvectionDiffusion.diffusionUpdate_massPreserving`,
+`AdvectionDiffusion.combinedUpdate_massPreserving`, `Minmod.update_massPreserving`) instantiates
+or re-derives it directly from the periodic flux-difference form of the update — no CFL upper
+bound is required for any of these conservation results, only the physical step domain
+(`dt ≥ 0`, `dx > 0`).

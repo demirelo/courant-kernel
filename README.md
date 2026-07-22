@@ -57,6 +57,7 @@ the frozen contract checks, and the numerical reproduction checks.
 - `Tests/` — signatures, behavior, boundaries, and axiom audits
 - `specs/` — scheme definitions, signed declaration bundles, source map, and prior art
 - `docs/THEOREM-INVENTORY.md` — theorem groups and acceptance coverage
+- `docs/API.md` — public API surface and layer map
 - `docs/REAL-VS-FLOAT.md` — exact-real and floating-point boundary
 - `experiments/` — independent numerical reproductions
 
