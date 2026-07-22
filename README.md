@@ -30,7 +30,7 @@ Add Courant Kernel to a downstream Lake project's `lakefile.toml`:
 [[require]]
 name = "CourantKernel"
 git = "https://github.com/demirelo/courant-kernel.git"
-rev = "v0.3.0"
+rev = "v0.4.0"
 ```
 
 Then, in your own Lean file:
@@ -95,7 +95,7 @@ checks, the numerical reproduction checks, and the checker test suites.
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R5Signatures.lean` mechanically pin the public bundle
+`Tests/R0Signatures.lean` through `Tests/R7Signatures.lean` mechanically pin the public bundle
 types and definition bodies; the signed text bundles and their SHA-256 identities remain the
 statement-level source of truth.
 
