@@ -94,12 +94,19 @@ amended under the methodology's existing frozen-bundle procedure:
 - Update every reference to the old bundle filenames/versions in
   `docs/THEOREM-INVENTORY.md`, `specs/SOURCE-MAP.md`, the README, and the
   `Tests/R*Signatures.lean` header comments.
-- Append one methodology amendment event per gate category as required by
-  `tools/check_methodology_events.py`, recording the amendment reason:
-  *"namespace rename CertifiedNumerics→CourantKernel; no mathematical change."*
+- Record the amendment in a human-readable `CHANGELOG.md` (new file): the
+  reason (*"namespace rename CertifiedNumerics→CourantKernel; no mathematical
+  change"*), the six bundle version bumps, and the old→new SHA-256 digests.
+
+  Note: `tools/check_methodology_events.py` enforces **at most one event per
+  gate** (a duplicate gate is a hard error), so the machine event log cannot
+  take an appended amendment event without either tripping that check or
+  rewriting a passing event. The log stays at its six gate events, which still
+  pass on the renamed bundles; the CHANGELOG carries the amendment chain. The
+  machine checker is left untouched in this pass.
 
 This keeps the code and the signed statements consistent and produces a genuine,
-recorded amendment chain (a byproduct useful to a future task 3).
+recorded amendment chain (in the CHANGELOG) useful to a future task 3.
 
 ### 3. Packaging for distribution
 
