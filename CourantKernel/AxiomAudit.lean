@@ -5,6 +5,7 @@ import CourantKernel.AdvectionDiffusion
 import CourantKernel.Harten
 import CourantKernel.Minmod
 import CourantKernel.Convergence
+import CourantKernel.ConvergenceSigned
 import CourantKernel.Examples
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
@@ -47,7 +48,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 141 :
+audit_axioms 150 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -189,5 +190,14 @@ audit_axioms 141 :
   CourantKernel.Upwind1DConvergence.error_supNorm_le
   CourantKernel.Upwind1DConvergence.upwind_global_error_bound
   CourantKernel.Upwind1DConvergence.upwind_convergence
+  CourantKernel.Upwind1DConvergence.sample_shift_succ
+  CourantKernel.Upwind1DConvergence.update_exactState_apply_neg
+  CourantKernel.Upwind1DConvergence.courant_mul_dx_neg
+  CourantKernel.Upwind1DConvergence.truncation_apply_neg
+  CourantKernel.Upwind1DConvergence.truncation_supNorm_le_neg
+  CourantKernel.Upwind1DConvergence.error_supNorm_le_neg
+  CourantKernel.Upwind1DConvergence.upwind_global_error_bound_neg
+  CourantKernel.Upwind1DConvergence.upwind_global_error_bound_general
+  CourantKernel.Upwind1DConvergence.upwind_convergence_general
 
 end CourantKernel

@@ -1,0 +1,109 @@
+namespace CourantKernel
+
+noncomputable section
+
+namespace Upwind1DConvergence
+
+open SignedUpwind
+
+variable {G : PeriodicGrid}
+
+-- The R7 rung reuses the R6 definitions (`samplePoint`, `exactState`, `numericalState`,
+-- `truncation`) verbatim; they are frozen in `R6-STATEMENTS-v1.txt` and are NOT redefined
+-- here. This bundle carries only the new `a ≠ 0` theorem targets, which reference those
+-- shared definitions and the already-frozen R2 stability contract
+-- `SignedUpwind.update_supNormNonexpansive`.
+
+/-- The periodic sampling identity in the `+1` (right-shift) direction, used by the
+`a < 0` upwind stencil. Mirror of `sample_shift`. -/
+theorem sample_shift_succ
+    (u₀ : ℝ → ℝ) (dx c : ℝ)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (j : PeriodicGrid.Cell G) :
+    u₀ (samplePoint dx (j + 1) - c) = u₀ (samplePoint dx j + dx - c)
+
+/-- One upwind step on the sampled exact solution for `a < 0`, in shifted-sample form:
+the `j`-th updated value uses `u₀` at the physically shifted point `xⱼ + Δx`. -/
+theorem update_exactState_apply_neg
+    (u₀ : ℝ → ℝ) (a dt dx : ℝ) (ha : a < 0) (hstep : StepAdmissible dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (n : ℕ) (j : PeriodicGrid.Cell G) :
+    update a dt dx (exactState u₀ a dt dx n) j
+      = (1 - courant a dt dx) * exactState u₀ a dt dx n j
+        + courant a dt dx * u₀ (samplePoint dx j + dx - a * n * dt)
+
+/-- `courant · Δx = -(a · Δt)` in the `a < 0`, `Δx > 0` regime. -/
+theorem courant_mul_dx_neg (a dt dx : ℝ) (ha : a < 0) (hstep : StepAdmissible dt dx) :
+    courant a dt dx * dx = -(a * dt)
+
+/-- The `a < 0` truncation in shifted-difference form at `y = xⱼ − a·n·Δt`. -/
+theorem truncation_apply_neg
+    (u₀ : ℝ → ℝ) (a dt dx : ℝ) (ha : a < 0) (hstep : StepAdmissible dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (n : ℕ) (j : PeriodicGrid.Cell G) :
+    truncation u₀ a dt dx n j
+      = (u₀ (samplePoint dx j - a * (n : ℝ) * dt + courant a dt dx * dx)
+           - u₀ (samplePoint dx j - a * (n : ℝ) * dt))
+        - courant a dt dx
+            * (u₀ (samplePoint dx j - a * (n : ℝ) * dt + dx)
+               - u₀ (samplePoint dx j - a * (n : ℝ) * dt))
+
+/-- The `a < 0` second-order local truncation bound: `‖τⁿ‖∞ ≤ M·ν(1+ν)·Δx²`. -/
+theorem truncation_supNorm_le_neg
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : a < 0) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm (truncation (G := G) u₀ a dt dx n)
+      ≤ M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2
+
+/-- `a < 0` error accumulation, mirroring R6's `error_supNorm_le`. -/
+theorem error_supNorm_le_neg
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : a < 0) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+      ≤ (n : ℝ) * (M * courant a dt dx * (1 + courant a dt dx) * dx ^ 2)
+
+/-- First-order global error bound for `a < 0`, stated with `|a| = -a`. -/
+theorem upwind_global_error_bound_neg
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : a < 0) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+      ≤ (1 + courant a dt dx) * |a| * ((n : ℝ) * dt) * M * dx
+
+/-- Unified first-order global error bound for any nonzero velocity `a ≠ 0`,
+stated with `|a|`. Subsumes R6's `a > 0` result. -/
+theorem upwind_global_error_bound_general
+    (u₀ : ℝ → ℝ) (a dt dx M : ℝ) (ha : a ≠ 0) (hstep : StepAdmissible dt dx)
+    (hCFL : CFL a dt dx)
+    (hper : Function.Periodic u₀ ((G.cells : ℝ) * dx))
+    (hsmooth : ContDiff ℝ 2 u₀)
+    (hM : ∀ x, |iteratedDeriv 2 u₀ x| ≤ M)
+    (n : ℕ) :
+    GridOperator.supNorm
+        (numericalState (G := G) u₀ a dt dx n - exactState (G := G) u₀ a dt dx n)
+      ≤ (1 + courant a dt dx) * |a| * ((n : ℝ) * dt) * M * dx
+
+/-- Fixed-`ν` convergence of the unified `a ≠ 0` ceiling: the error bound is a fixed
+multiple of `Δx`, hence `→ 0` as `Δx → 0⁺`. -/
+theorem upwind_convergence_general (a M T ν : ℝ) :
+    Filter.Tendsto (fun dx : ℝ => (1 + ν) * |a| * T * M * dx)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+
+end Upwind1DConvergence
+
+end
+
+end CourantKernel
