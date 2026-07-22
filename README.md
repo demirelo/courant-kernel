@@ -26,7 +26,7 @@ Add Courant Kernel to a downstream Lake project's `lakefile.toml`:
 
 ```toml
 [[require]]
-name = "courantKernel"
+name = "CourantKernel"
 git = "https://github.com/demirelo/courant-kernel.git"
 rev = "v0.2.0"
 ```
