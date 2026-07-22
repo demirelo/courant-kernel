@@ -9,10 +9,13 @@ grids.
 | Layer | Main result |
 |---|---|
 | Convex updates | Range, positivity, monotonicity, sup-norm, and conservation contracts |
-| Signed upwind | Stability and mass preservation under the usual CFL condition |
-| Advection–diffusion | Stability for `|ν| + 2μ ≤ 1` |
+| Signed upwind | Stability and mass preservation when `∣ν∣ ≤ 1` (the usual CFL condition) |
+| Advection–diffusion | Stability when `∣ν∣ + 2μ ≤ 1` |
 | Harten interface | TVD from state-dependent incremental coefficients |
-| Minmod scheme | TVD for `3 |a| dt / dx ≤ 2`, periodic mass preservation, and an exact boundary family |
+| Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
+
+Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, and
+`μ = D Δt / Δx²` is the dimensionless diffusion number.
 
 The library also includes zero-velocity and zero-time cases, small-grid edge cases, negative
 controls, and a public axiom audit.
