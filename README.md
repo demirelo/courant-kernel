@@ -31,7 +31,7 @@ Add Courant Kernel to a downstream Lake project's `lakefile.toml`:
 [[require]]
 name = "CourantKernel"
 git = "https://github.com/demirelo/courant-kernel.git"
-rev = "v0.4.0"
+rev = "v0.5.0"
 ```
 
 Then, in your own Lean file:
