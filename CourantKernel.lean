@@ -9,4 +9,5 @@ import CourantKernel.Minmod
 import CourantKernel.Examples
 import CourantKernel.Convergence
 import CourantKernel.ConvergenceSigned
+import CourantKernel.FloatBridge
 import CourantKernel.AxiomAudit
