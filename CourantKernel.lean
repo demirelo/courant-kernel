@@ -6,4 +6,5 @@ import CourantKernel.Upwind
 import CourantKernel.AdvectionDiffusion
 import CourantKernel.Harten
 import CourantKernel.Minmod
+import CourantKernel.Examples
 import CourantKernel.AxiomAudit

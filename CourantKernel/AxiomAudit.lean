@@ -4,6 +4,7 @@ import CourantKernel.Upwind
 import CourantKernel.AdvectionDiffusion
 import CourantKernel.Harten
 import CourantKernel.Minmod
+import CourantKernel.Examples
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
@@ -45,7 +46,10 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 129 :
+audit_axioms 132 :
+  CourantKernel.Examples.shiftForward_orderPreserving
+  CourantKernel.Examples.shiftForward_translationEquivariant
+  CourantKernel.Examples.shiftForward_supNormNonexpansive
   CourantKernel.Lanyon.LinearAdvection1D.fluxJump_eq_fluctuationSum
   CourantKernel.Lanyon.LinearAdvection1D.minmod_reconstruction_linearity
   CourantKernel.GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant
