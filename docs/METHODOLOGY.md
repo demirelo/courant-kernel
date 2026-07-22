@@ -16,8 +16,12 @@ project choices are assembled explicitly. The source map is the authoritative co
 [`specs/SOURCE-MAP.md`](../specs/SOURCE-MAP.md).
 
 The public artifact claims exact-real theorems for the named declarations under their stated
-hypotheses. It does not claim generated-solver equivalence, C/IEEE-754 correspondence, convergence,
-accuracy order, or new numerical-analysis mathematics.
+hypotheses. As of R6–R7 it does claim a first-order **per-grid** convergence error bound for signed
+upwind (`‖computed − exact‖ ≤ C·Δx`, `C` grid-independent, `C²` periodic data), and as of R8 a
+**conditional** one-step floating-point rounding-error bound under an assumed `(1+δ)` model. It does
+not claim generated-solver equivalence, C/IEEE-754 correspondence, a formalized refinement-limit
+convergence theorem, accuracy order beyond first order, a sharp constant, or new numerical-analysis
+mathematics.
 
 ## Six controlled gate categories
 
@@ -43,8 +47,9 @@ present and its relevant command has passed on the frozen tree.
    pass; the release tree contains no credentials, private paths, provider transcripts, or internal
    planning logs.
 
-The six signed bundles are all CI-attested: R0's component-level calibration is frozen in
-`specs/R0-STATEMENTS-v2.txt`, while R1--R5 use their versioned declaration bundles. The Lean
+The nine signed bundles are all CI-attested: R0's component-level calibration is frozen in
+`specs/R0-STATEMENTS-v2.txt`, while R1--R8 use their versioned declaration bundles (R6/R7 add the
+convergence error bounds, R8 the conditional floating-point rounding bound). The Lean
 signature modules under `Tests/` bind those public definitions and theorem types to the accepted
 implementation, and the source-level manifest checker binds the public theorem surface to the
 axiom audit.

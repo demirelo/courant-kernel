@@ -16,12 +16,16 @@ Concretely, it proves — with that rigor — that the upwind scheme and a few r
   usual CFL limit;
 - **conserve mass** — the total amount of "stuff" is neither created nor destroyed;
 - **don't invent wiggles** — no fake oscillations appear (the total-variation-diminishing property);
-- **actually converge** — on a finer and finer grid the computed answer provably approaches the
-  true solution, at a quantified first-order rate — a machine-checked convergence proof for a
-  finite-volume scheme, which is a rarity in formal libraries;
-- **behave under rounding** — even accounting for the tiny errors real computer arithmetic makes
-  on every operation, one computed step provably stays within an explicit, minuscule distance of
-  the ideal answer.
+- **come with an explicit error bound** — on any grid, the computed answer provably stays within an
+  explicit first-order bound (proportional to the grid spacing Δx, with a constant that does not
+  depend on the grid) of the true solution sampled at the grid points. A grid-independent `C·Δx`
+  bound is the textbook meaning of first-order convergence, and machine-checking one for a scheme
+  like this is rare. (What is formalized is the per-grid bound itself; a full refinement-limit
+  theorem over a family of ever-finer grids is not yet formalized — see the claim boundary.)
+- **behave under rounding** — under the standard `(1+δ)` model of floating-point rounding error
+  (an assumption, not a theorem about real hardware), one computed step provably stays within an
+  explicit, minuscule distance of the ideal answer — a first, deliberately narrow step toward
+  reasoning about machine arithmetic.
 
 Every result is stated with an explicit **claim boundary**: it says exactly what it does and does
 not guarantee (see below). The proofs use exact real arithmetic on finite periodic grids; the
@@ -40,9 +44,10 @@ machine arithmetic. This is a Lean 4 library — package and namespace `CourantK
 | Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) ∣a∣ (n Δt) M Δx` (this per-grid bound is itself the first-order convergence statement, being `≤ C·Δx` at fixed final time), plus a corollary recording that the error *ceiling* `(1+ν)∣a∣ T M Δx → 0` as `Δx → 0⁺` |
 | Floating point | **Conditional** one-step forward rounding-error bound: under the standard `(1+δ)` binary64 model (an *assumed* contract, not a theorem about any concrete float type), one computed upwind step differs from the exact-real update by `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (`u = 2⁻⁵³`); a `γ₃` variant covers a runtime-rounded `1−ν` |
 
-Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, `μ = D Δt / Δx²` is the
-dimensionless diffusion number, and `M` bounds `|u₀''|` for the convergence result (`u₀ ∈ C²`,
-periodic).
+Here `ν = ∣a∣ Δt / Δx` is the dimensionless Courant number (a nonnegative magnitude — it matches
+the Lean definition `courant = |a| dt / dx`, so the factor `1+ν` is correct for both signs of `a`),
+`μ = D Δt / Δx²` is the dimensionless diffusion number, and `M` bounds `|u₀''|` for the convergence
+result (`u₀ ∈ C²`, periodic).
 
 The library also includes zero-velocity and zero-time cases, small-grid edge cases, negative
 controls, and a public axiom audit.
@@ -131,11 +136,15 @@ not a complete time-stepping driver. Courant Kernel therefore certifies mathemat
 reconstructed from those published components and explicit project choices. The exact mapping is in
 [`specs/SOURCE-MAP.md`](specs/SOURCE-MAP.md).
 
-R6 certified first-order convergence of the signed-upwind scheme at `a > 0` on `C²` periodic
-initial data, with an explicit constant and no `1/2` factor (within a factor 2 of the textbook
-sharp `M/2` local constant — a deliberate, disclosed coarsening). R7 extends this to `a < 0` and
-unifies both signed branches: convergence now holds for **any nonzero velocity** `a ≠ 0`, with
-the same explicit constant stated using `|a|`, subsuming R6's `a > 0` result. See
+R6 certified a first-order per-grid error bound for the signed-upwind scheme at `a > 0` on `C²`
+periodic initial data, with an explicit constant. The constant is not claimed to be sharp: the
+*local* Taylor-remainder step is within a factor 2 of the textbook `M/2`, but the *assembled*
+global constant `ν(1+ν)M` is looser still (for instance it does not vanish at `ν = 1`, where upwind
+is an exact grid shift with zero error). R7 extends this to `a < 0` and unifies both signed
+branches: the bound holds for **any nonzero velocity** `a ≠ 0`, stated using `|a|`, subsuming R6's
+`a > 0` result. Note this is a **per-grid** error bound `‖·‖ ≤ C·Δx` with `C` independent of the
+grid — the standard meaning of first-order convergence — not a formalized limit theorem over a
+refinement family (the `Δx → 0` corollary only sends the scalar bound to zero). See
 [`docs/THEOREM-INVENTORY.md`](docs/THEOREM-INVENTORY.md) (`R6-CONVERGENCE v1`,
 `R7-CONVERGENCE-SIGNED v1`), [`specs/R6-convergence.md`](specs/R6-convergence.md), and
 [`specs/R7-convergence-signed.md`](specs/R7-convergence-signed.md) for the exact statements and
