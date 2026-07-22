@@ -419,6 +419,25 @@
       "max_norm_error": "0.0190881140694",
       "error_ceiling": "0.115659426575",
       "reference_kind": "analytic periodic translation (R6 upwind_global_error_bound witness)"
+    },
+    {
+      "scenario": "upwind-convergence-sine-negative",
+      "scheme": "signed-upwind-advection",
+      "arithmetic": "binary64",
+      "n": "128",
+      "steps": "64",
+      "nu": "-0.5",
+      "mu": "0",
+      "initial_tv": "3.99879527478",
+      "final_tv": "3.92244281851",
+      "initial_min": "-0.999698818696",
+      "final_min": "-0.980610704627",
+      "initial_max": "0.999698818696",
+      "final_max": "0.980610704627",
+      "mass_error": "0",
+      "max_norm_error": "0.0190881140694",
+      "error_ceiling": "0.115659426575",
+      "reference_kind": "analytic periodic translation (R7 upwind_global_error_bound_general witness, a < 0)"
     }
   ]
 }

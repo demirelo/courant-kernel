@@ -301,6 +301,28 @@ def float_runs() -> list[Run]:
     # ||numerical_n - exact_n||_inf <= (1 + nu) * a * (n*dt) * M * dx
     ceiling_bound = (1.0 + ceiling_nu) * ceiling_a * ceiling_time * ceiling_m * ceiling_dx
 
+    # R7 upwind global-error-ceiling reproduction, negative-velocity mirror: same
+    # grid and Courant number as the R6 witness above, but a = -1 (negative), so
+    # nu = a*dt/dx is negative and upwind_step takes its a<0 (right-shift) branch.
+    # The proven ceiling (upwind_global_error_bound_general, no 1/2 factor) is
+    # stated with |a|, so the numeric ceiling value is identical to the R6 one:
+    # ||numerical_n - exact_n||_inf <= (1 + |nu|) * |a| * (n*dt) * M * dx
+    neg_ceiling_a = -1.0
+    neg_ceiling_abs_a = abs(neg_ceiling_a)
+    neg_ceiling_dt = ceiling_nu * ceiling_dx / neg_ceiling_abs_a
+    neg_ceiling_signed_nu = neg_ceiling_a * neg_ceiling_dt / ceiling_dx  # = -ceiling_nu
+    neg_ceiling_final = evolve(
+        ceiling_initial, ceiling_steps, lambda u: upwind_step(u, neg_ceiling_signed_nu)
+    )
+    neg_ceiling_time = ceiling_steps * neg_ceiling_dt
+    neg_ceiling_reference = [
+        math.sin((j + 0.5) * ceiling_dx - neg_ceiling_a * neg_ceiling_time)
+        for j in range(ceiling_n)
+    ]
+    neg_ceiling_bound = (
+        (1.0 + ceiling_nu) * neg_ceiling_abs_a * neg_ceiling_time * ceiling_m * ceiling_dx
+    )
+
     return [
         Run("periodic-sine-upwind", "signed-upwind-advection", "binary64", n, adv_steps, nu,
             0.0, initial, upwind_final, adv_reference, "analytic periodic translation"),
@@ -321,6 +343,12 @@ def float_runs() -> list[Run]:
             ceiling_steps, ceiling_nu, 0.0, ceiling_initial, ceiling_final, ceiling_reference,
             "analytic periodic translation (R6 upwind_global_error_bound witness)",
             error_ceiling=ceiling_bound),
+        Run("upwind-convergence-sine-negative", "signed-upwind-advection", "binary64",
+            ceiling_n, ceiling_steps, neg_ceiling_signed_nu, 0.0, ceiling_initial,
+            neg_ceiling_final, neg_ceiling_reference,
+            "analytic periodic translation (R7 upwind_global_error_bound_general "
+            "witness, a < 0)",
+            error_ceiling=neg_ceiling_bound),
     ]
 
 
@@ -427,6 +455,35 @@ def validate_runs(runs: Sequence[Run]) -> None:
         raise AssertionError(
             f"upwind-convergence-sine: measured error {convergence_error} exceeds the "
             f"proven ceiling {convergence_run.error_ceiling}"
+        )
+
+    # R7 live guard: the measured negative-velocity upwind error must not exceed the
+    # PROVEN ceiling from upwind_global_error_bound_general,
+    # ||e_n||_inf <= (1+|nu|)*|a|*(n*dt)*M*dx (no 1/2 factor), for a < 0. This is a
+    # genuine nonzero-M check (M = 1 for sin), so both the measured error and the
+    # ceiling are real positive numbers.
+    neg_convergence_run = by_name["upwind-convergence-sine-negative"]
+    if neg_convergence_run.error_ceiling is None:
+        raise AssertionError("upwind-convergence-sine-negative: missing proven ceiling")
+    if neg_convergence_run.reference is None:
+        raise AssertionError("upwind-convergence-sine-negative: missing analytic reference")
+    if neg_convergence_run.error_ceiling <= 0:
+        raise AssertionError(
+            "upwind-convergence-sine-negative: ceiling must be a nonzero-M positive bound"
+        )
+    if neg_convergence_run.nu >= 0:
+        raise AssertionError("upwind-convergence-sine-negative: nu must be negative")
+    neg_convergence_error = float(
+        max_error(neg_convergence_run.final, neg_convergence_run.reference)
+    )
+    if neg_convergence_error <= 0:
+        raise AssertionError(
+            "upwind-convergence-sine-negative: measured error must be strictly positive"
+        )
+    if neg_convergence_error > neg_convergence_run.error_ceiling + BINARY64_TOLERANCE:
+        raise AssertionError(
+            f"upwind-convergence-sine-negative: measured error {neg_convergence_error} "
+            f"exceeds the proven ceiling {neg_convergence_run.error_ceiling}"
         )
 
 

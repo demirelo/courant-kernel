@@ -1,9 +1,9 @@
 # Theorem inventory
 
-This inventory lists the 141 public theorem identities, their hypotheses, source boundaries, and
-acceptance modules: 138 covered by the seven signed statement bundles and their disclosed
+This inventory lists the 150 public theorem identities, their hypotheses, source boundaries, and
+acceptance modules: 147 covered by the eight signed statement bundles and their disclosed
 extensions, plus the three worked-example theorems of the `EXAMPLES-EXTENSION` group below. The
-seven signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
+eight signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
 signature modules pin their public types and bodies.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -207,6 +207,40 @@ at two cells, and the minmod sharpness family uses a four-cell grid.
   coarsening) — plus the `Δx → 0⁺` corollary at fixed final time; no higher-order accuracy, no
   sharp constant, no `a ≤ 0` (including `a = 0`) convergence, no convergence claim for the
   diffusion/Harten/minmod schemes, and no generated-driver or C/IEEE-754 correspondence
+
+## R7-CONVERGENCE-SIGNED v1
+
+- **Declarations:** the nine public theorems in `CourantKernel.Upwind1DConvergence` added by
+  `CourantKernel/ConvergenceSigned.lean`: `sample_shift_succ`, `update_exactState_apply_neg`,
+  `courant_mul_dx_neg`, `truncation_apply_neg`, `truncation_supNorm_le_neg`,
+  `error_supNorm_le_neg`, `upwind_global_error_bound_neg`, `upwind_global_error_bound_general`,
+  and `upwind_convergence_general`
+- **Informal spec:** `specs/R7-convergence-signed.md`
+- **Statement identity:** SQ-R7-01 through SQ-R7-09, version 1
+- **Signed bundle:** `specs/R7-STATEMENTS-v1.txt`, SHA-256
+  `9a7c0667f56bbcbba5cc827512adb4dd6e7a5811d323a256b842be8fadae2b39`
+- **Provenance:** project extension — extends R6's `a > 0` argument to `a < 0` by mirroring the
+  sampling-shift, truncation, and error-accumulation halves on the right-shift upwind stencil,
+  then unifies both signed branches into a single `a ≠ 0` bound; reuses the R6 definitions
+  (`samplePoint`, `exactState`, `numericalState`, `truncation`) verbatim (no redefinition), the
+  R2 stability contract `SignedUpwind.update_supNormNonexpansive` for the stability half, and the
+  direction-agnostic R6 Taylor bound `remainder_bound` for the consistency half
+- **Hypothesis boundary:** `a ≠ 0` (nonzero velocity, both signs), with the branch lemmas
+  specialized to `a < 0`; the unified bound covers `a > 0` (via R6) and `a < 0` together;
+  `StepAdmissible dt dx` (`dt ≥ 0`, `dx > 0`) plus the R2 CFL condition `CFL a dt dx` (`ν ≤ 1`,
+  `ν = |a| dt / dx`); `u₀` periodic with period `N · dx` and `ContDiff ℝ 2` with a global bound
+  `M` on `|u₀''|`
+- **Lean status:** all nine signed targets proved locally without placeholders
+- **Acceptance:** `Tests/R7Signatures.lean`, `Tests/R7Convergence.lean`, `Tests/R7AxiomAudit.lean`
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, independently exercised by
+  `Tests/R7AxiomAudit.lean`
+- **Claim boundary:** exact-real first-order convergence of signed upwind for **any nonzero
+  velocity** `a ≠ 0`, with an explicit, fully machine-checked constant stated with `|a|` —
+  global error `‖eⁿ‖∞ ≤ (1+ν)·|a|·(n·Δt)·M·Δx`, the same explicit constant as R6 (no `1/2`
+  factor), now covering both signed branches; this rung **subsumes** R6-CONVERGENCE's `a > 0`
+  result. No `a = 0` convergence, no higher-order accuracy, no sharp constant, and no
+  convergence claim for any scheme besides signed upwind or for generated-driver/C/IEEE-754
+  correspondence
 
 ## EXAMPLES-EXTENSION (project extension, outside the signed bundles)
 

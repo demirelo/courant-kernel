@@ -6,6 +6,36 @@ bytes is recorded below as an amendment with old→new digests.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-07-22
+
+### Added
+- R7 unified `a ≠ 0` convergence certificate: nine machine-checked theorems in
+  `CourantKernel/ConvergenceSigned.lean` (namespace `CourantKernel.Upwind1DConvergence`)
+  extending R6's `a > 0` first-order global error bound to `a < 0` by mirroring the
+  sampling-shift, truncation, and error-accumulation halves on the right-shift upwind stencil,
+  then unifying both signed branches into a single bound for any nonzero velocity:
+  `‖numerical − exact‖∞ ≤ (1+ν)·|a|·(n·Δt)·M·Δx`, the same explicit constant as R6 (no `1/2`
+  factor), plus the corresponding `Δx → 0⁺` convergence corollary. R7 introduces no new
+  definitions — it reuses the R6 definitions verbatim — and reuses the R2 stability contract
+  `SignedUpwind.update_supNormNonexpansive` and the direction-agnostic R6 Taylor bound
+  `remainder_bound` rather than reproving either. This rung subsumes R6-CONVERGENCE's `a > 0`
+  result.
+- Eighth signed statement bundle `specs/R7-STATEMENTS-v1.txt`, SHA-256
+  `9a7c0667f56bbcbba5cc827512adb4dd6e7a5811d323a256b842be8fadae2b39`, with informal spec
+  `specs/R7-convergence-signed.md` and acceptance modules `Tests/R7Signatures.lean`,
+  `Tests/R7Convergence.lean`, and `Tests/R7AxiomAudit.lean`.
+- Independent binary64 reproduction of the R7 negative-velocity error ceiling in
+  `experiments/reproduce.py` (`upwind-convergence-sine-negative`), gated on the proven
+  `upwind_global_error_bound_general` bound.
+
+### Changed
+- `docs/THEOREM-INVENTORY.md` theorem count `141` → `150` with a new
+  `R7-CONVERGENCE-SIGNED v1` group; `docs/API.md` gains a `ConvergenceSigned.lean`
+  stable-surface entry; `specs/SOURCE-MAP.md` records R7 as a project extension.
+- README "What is proved" convergence row now states convergence for any nonzero velocity
+  `a ≠ 0` (bound `(1+ν)|a|(nΔt)MΔx`), and the claim boundary discloses the R7 unification
+  while still disclaiming `a = 0`, higher-order accuracy, sharp constants, and other schemes.
+
 ### Fixed
 - Repo-audit fix wave: the axiom-manifest source checker now discovers `protected` and
   attribute-decorated theorems (and documents the deliberate exclusion of `private` theorems),

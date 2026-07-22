@@ -35,6 +35,9 @@ whole stack.
                      CourantKernel/Convergence.lean         <-- CourantKernel/Upwind.lean
                      Upwind1DConvergence.upwind_global_error_bound   (reuses R2 stability contract)
                                    |
+                     CourantKernel/ConvergenceSigned.lean    <-- CourantKernel/Convergence.lean
+                     Upwind1DConvergence.upwind_global_error_bound_general   (reuses R6 + R2)
+                                   |
                      CourantKernel/AxiomAudit.lean  (audit infrastructure — spans every module above)
 ```
 
@@ -144,6 +147,24 @@ error-accumulation halves itself, over exact reals with `a > 0` and `C²` period
 
 Inventory: **R6-CONVERGENCE v1** (the nine public theorems in
 `CourantKernel.Upwind1DConvergence`).
+
+### `ConvergenceSigned.lean` — unified `a ≠ 0` convergence of signed upwind (`CourantKernel.Upwind1DConvergence`)
+
+| Declaration | Role |
+|---|---|
+| `Upwind1DConvergence.sample_shift_succ` | The `+1`-direction periodic sampling identity used by the `a < 0` stencil (mirror of R6's `sample_shift`) |
+| `Upwind1DConvergence.upwind_global_error_bound_neg` | First-order global error bound for `a < 0`, stated with `\|a\| = -a` |
+| `Upwind1DConvergence.upwind_global_error_bound_general` | **Main theorem**: unified first-order global error bound for any nonzero velocity `a ≠ 0`, `‖numerical − exact‖∞ ≤ (1+ν)·\|a\|·(n·Δt)·M·Δx` — subsumes R6's `a > 0` result |
+| `Upwind1DConvergence.upwind_convergence_general` | **Main theorem**: the fixed-`ν`, fixed-final-time unified error ceiling `→ 0` as `Δx → 0⁺` |
+
+This module consumes R6's definitions (`samplePoint`, `exactState`, `numericalState`,
+`truncation`) and headline theorem (`upwind_global_error_bound`, for the `a > 0` half of the
+unified bound) verbatim, plus the R2 stability contract
+`SignedUpwind.update_supNormNonexpansive` directly; it supplies the `a < 0` sampling,
+consistency, and error-accumulation halves itself, then unifies both signed branches.
+
+Inventory: **R7-CONVERGENCE-SIGNED v1** (the nine public theorems added by
+`CourantKernel/ConvergenceSigned.lean`).
 
 ### `Examples.lean` — worked downstream-reuse example
 

@@ -134,6 +134,35 @@ Lax-equivalence argument. The exact public declarations are frozen in
 
 `Tests/R6Signatures.lean` pins the four R6 definition bodies and all nine signed theorem types.
 
+## R7 certificate bindings
+
+R7 is a project extension: it extends R6's `a > 0` convergence argument to `a < 0` by mirroring
+the sampling-shift, truncation, and error-accumulation halves on the right-shift upwind stencil,
+then unifies both signed branches into a single `a ≠ 0` first-order global error bound. It
+introduces no new definitions — it reuses the R6 definitions (`samplePoint`, `exactState`,
+`numericalState`, `truncation`) verbatim — and reuses the already-certified R2 stability contract
+`SignedUpwind.update_supNormNonexpansive` and the R6 Taylor bound `remainder_bound` (frozen and
+direction-agnostic) rather than reproving either. The exact public declarations are frozen in
+`specs/R7-STATEMENTS-v1.txt` at SHA-256
+`9a7c0667f56bbcbba5cc827512adb4dd6e7a5811d323a256b842be8fadae2b39`.
+
+| Statement identity | Local declaration | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R7-01` | `sample_shift_succ` | Project-defined periodic-sampling identity for the `+1` (right-shift) direction, mirroring R6's `sample_shift` | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-02` | `update_exactState_apply_neg` | Project-defined shifted-sample form of one upwind step on sampled exact data, `a < 0` | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-03` | `courant_mul_dx_neg` | Direct exact-real algebra, `ν·Δx = -(a·Δt)` at `a < 0` | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-04` | `truncation_apply_neg` | Project-defined shifted-difference form of the local truncation error, `a < 0` | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-05` | `truncation_supNorm_le_neg` | Project assembly reusing the frozen direction-agnostic R6 Taylor remainder bound (`remainder_bound`) for the `a < 0` stencil | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-06` | `error_supNorm_le_neg` | Project error-accumulation induction for `a < 0`, reusing the R2 `update_supNormNonexpansive` stability contract | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-07` | `upwind_global_error_bound_neg` | Direct exact-real algebra rewriting the accumulated `a < 0` bound with an explicit `\|a\|` constant | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-08` | `upwind_global_error_bound_general` | Unifies the `a > 0` (R6) and `a < 0` (R7) branches into a single `a ≠ 0` bound by case split on sign | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R7-09` | `upwind_convergence_general` | Classical continuity-of-a-linear-map argument giving the unified `Δx → 0⁺` corollary at fixed final time | 1 | all six controlled gates and release-order checks complete |
+
+`Tests/R7Signatures.lean` pins all nine R7 signed theorem types; R7 introduces no new
+definitions to pin. R7 **subsumes** R6-CONVERGENCE's `a > 0` result: the unified
+`upwind_global_error_bound_general` covers every nonzero velocity with the same explicit
+constant, stated with `|a|`.
+
 ## Component matrix
 
 | Component | Commit-pinned evidence | Local mathematical use | Status | Boundary or open issue |
