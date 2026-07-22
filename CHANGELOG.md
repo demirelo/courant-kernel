@@ -16,6 +16,30 @@ bytes is recorded below as an amendment with old→new digests.
   `Examples.lean` theorems are disclosed in the theorem inventory and API overview as
   `EXAMPLES-EXTENSION`.
 
+## [0.3.0] - 2026-07-22
+
+### Added
+- R6 convergence certificate: nine machine-checked theorems in `CourantKernel/Convergence.lean`
+  (namespace `CourantKernel.Upwind1DConvergence`) proving a second-order local truncation bound
+  `‖τⁿ‖∞ ≤ M·ν(1+ν)·Δx²` and a first-order global error bound `‖eⁿ‖∞ ≤ (1+ν)·a·(n·Δt)·M·Δx` for
+  the signed-upwind scheme at `a > 0` on `C²` periodic initial data, plus a `Δx → 0⁺`
+  convergence corollary at fixed final time. Both constants are proved exactly as stated, with
+  no `1/2` factor, reusing the already-certified R2 stability contract
+  `SignedUpwind.update_supNormNonexpansive` for the stability half.
+- Seventh signed statement bundle `specs/R6-STATEMENTS-v1.txt`, SHA-256
+  `0b3fd87dc3e4dac9fac47b9caae869efb571ac9573dcd14a173aaf3727591fd7`, with informal spec
+  `specs/R6-convergence.md` and acceptance modules `Tests/R6Signatures.lean`,
+  `Tests/R6Convergence.lean`, and `Tests/R6AxiomAudit.lean`.
+- Independent binary64 reproduction of the R6 error ceiling in `experiments/reproduce.py`
+  (`upwind-convergence-sine`), gated on the proven bound.
+
+### Changed
+- `docs/THEOREM-INVENTORY.md` theorem count `132` → `141` with a new `R6-CONVERGENCE v1` group;
+  `docs/API.md` gains a `Convergence.lean` stable-surface entry; `specs/SOURCE-MAP.md` records R6
+  as a project extension.
+- README "What is proved" table gains a convergence row, and the claim boundary now discloses
+  the certified first-order convergence result instead of the prior blanket disclaimer.
+
 ## [0.2.0] - 2026-07-22
 
 ### Changed

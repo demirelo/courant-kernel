@@ -1,9 +1,9 @@
 # Theorem inventory
 
-This inventory lists the 132 public theorem identities, their hypotheses, source boundaries, and
-acceptance modules: 129 covered by the six signed statement bundles and their disclosed
+This inventory lists the 141 public theorem identities, their hypotheses, source boundaries, and
+acceptance modules: 138 covered by the seven signed statement bundles and their disclosed
 extensions, plus the three worked-example theorems of the `EXAMPLES-EXTENSION` group below. The
-six signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
+seven signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
 signature modules pin their public types and bodies.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -177,6 +177,36 @@ at two cells, and the minmod sharpness family uses a four-cell grid.
   specific reconstructed forward-Euler scheme, and periodic flux-difference mass preservation;
   no necessity theorem for Harten coefficients, generated-driver or C/IEEE-754 correspondence,
   convergence, accuracy order, SSP-RK2, diffusion, or mathematical novelty claim
+
+## R6-CONVERGENCE v1
+
+- **Declarations:** the nine public theorems in `CourantKernel.Upwind1DConvergence`:
+  `sample_shift`, `update_exactState_apply`, `courant_mul_dx`, `truncation_apply`,
+  `remainder_bound`, `truncation_supNorm_le`, `error_supNorm_le`, `upwind_global_error_bound`,
+  and `upwind_convergence`
+- **Informal spec:** `specs/R6-convergence.md`
+- **Statement identity:** SQ-R6-01 through SQ-R6-09, version 1
+- **Signed bundle:** `specs/R6-STATEMENTS-v1.txt`, SHA-256
+  `0b3fd87dc3e4dac9fac47b9caae869efb571ac9573dcd14a173aaf3727591fd7`
+- **Provenance:** project extension — the continuous exact-real advection problem, its periodic
+  sampling, the local truncation identity, and the error-accumulation argument are explicit
+  project constructions with no upstream driver; the stability half reuses the already-certified
+  R2 contract `SignedUpwind.update_supNormNonexpansive`
+- **Hypothesis boundary:** `a > 0` (strictly positive velocity, the signed-upwind left branch);
+  `StepAdmissible dt dx` (`dt ≥ 0`, `dx > 0`) plus the R2 CFL condition `CFL a dt dx` (`ν ≤ 1`,
+  `ν = a dt / dx`); `u₀` periodic with period `N · dx` and `ContDiff ℝ 2` with a global bound `M`
+  on `|u₀''|`
+- **Lean status:** all nine signed targets proved locally without placeholders
+- **Acceptance:** `Tests/R6Signatures.lean`, `Tests/R6Convergence.lean`, `Tests/R6AxiomAudit.lean`
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean`, independently exercised by
+  `Tests/R6AxiomAudit.lean`
+- **Claim boundary:** exact-real first-order convergence of signed upwind at `a > 0` with an
+  explicit, fully machine-checked constant — local truncation `‖τⁿ‖∞ ≤ M·ν(1+ν)·Δx²` and global
+  error `‖eⁿ‖∞ ≤ (1+ν)·a·(n·Δt)·M·Δx`, both proved with constant `M` and **no** `1/2` factor
+  (within a factor 2 of the textbook sharp `M/2` local constant, a deliberate disclosed
+  coarsening) — plus the `Δx → 0⁺` corollary at fixed final time; no higher-order accuracy, no
+  sharp constant, no `a ≤ 0` (including `a = 0`) convergence, no convergence claim for the
+  diffusion/Harten/minmod schemes, and no generated-driver or C/IEEE-754 correspondence
 
 ## EXAMPLES-EXTENSION (project extension, outside the signed bundles)
 

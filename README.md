@@ -13,9 +13,11 @@ grids.
 | Advection–diffusion | Stability when `∣ν∣ + 2μ ≤ 1` |
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
+| Convergence | First-order global error bound with an explicit constant for signed upwind at `a > 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) a (n Δt) M Δx`, and a `Δx → 0⁺` corollary at fixed final time |
 
-Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, and
-`μ = D Δt / Δx²` is the dimensionless diffusion number.
+Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, `μ = D Δt / Δx²` is the
+dimensionless diffusion number, and `M` bounds `|u₀''|` for the convergence result (`u₀ ∈ C²`,
+periodic).
 
 The library also includes zero-velocity and zero-time cases, small-grid edge cases, negative
 controls, and a public axiom audit.
@@ -104,11 +106,18 @@ not a complete time-stepping driver. Courant Kernel therefore certifies mathemat
 reconstructed from those published components and explicit project choices. The exact mapping is in
 [`specs/SOURCE-MAP.md`](specs/SOURCE-MAP.md).
 
+R6 certifies first-order convergence of the signed-upwind scheme at `a > 0` on `C²` periodic
+initial data, with an explicit constant and no `1/2` factor (within a factor 2 of the textbook
+sharp `M/2` local constant — a deliberate, disclosed coarsening). See
+[`docs/THEOREM-INVENTORY.md`](docs/THEOREM-INVENTORY.md) (`R6-CONVERGENCE v1`) and
+[`specs/R6-convergence.md`](specs/R6-convergence.md) for the exact statements and hypotheses.
+
 The project does not claim:
 
 - equivalence to a complete generated solver;
 - correspondence with generated C or IEEE-754 execution;
-- a convergence or accuracy-order theorem; or
+- accuracy order beyond first order, a sharp constant, convergence for `a ≤ 0` (including
+  `a = 0`), or convergence for any scheme besides signed upwind; or
 - new numerical-analysis mathematics.
 
 See the [theorem inventory](docs/THEOREM-INVENTORY.md), [source map](specs/SOURCE-MAP.md),

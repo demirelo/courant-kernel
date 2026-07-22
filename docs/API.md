@@ -32,6 +32,9 @@ whole stack.
                      CourantKernel/Minmod.lean
                      Minmod.update
                                    |
+                     CourantKernel/Convergence.lean         <-- CourantKernel/Upwind.lean
+                     Upwind1DConvergence.upwind_global_error_bound   (reuses R2 stability contract)
+                                   |
                      CourantKernel/AxiomAudit.lean  (audit infrastructure — spans every module above)
 ```
 
@@ -123,6 +126,24 @@ Inventory: **R4-HARTEN v1** (the thirty-one public theorems in `CourantKernel.Pe
 
 Inventory: **R5-MINMOD v1** (the thirty-seven signed public theorems in `CourantKernel.Minmod`,
 plus the conservation extension `Minmod.update_massPreserving`).
+
+### `Convergence.lean` — first-order convergence of signed upwind (`CourantKernel.Upwind1DConvergence`)
+
+| Declaration | Role |
+|---|---|
+| `Upwind1DConvergence.samplePoint` | Grid sample point `xⱼ = j·Δx` |
+| `Upwind1DConvergence.exactState` | Exact advection solution `u₀(x − a t)` sampled on the grid |
+| `Upwind1DConvergence.numericalState` | `n` upwind steps applied to the exactly-sampled initial data |
+| `Upwind1DConvergence.truncation` | Local truncation error: the exact solution's failure to satisfy one scheme step |
+| `Upwind1DConvergence.upwind_global_error_bound` | **Main theorem**: first-order global error bound with an explicit constant, `‖numerical − exact‖∞ ≤ (1+ν)·a·(n·Δt)·M·Δx` |
+| `Upwind1DConvergence.upwind_convergence` | **Main theorem**: the fixed-`ν`, fixed-final-time error ceiling `→ 0` as `Δx → 0⁺` |
+
+This module consumes the R2 stability contract `SignedUpwind.update_supNormNonexpansive`
+directly (the stability half of the Lax-equivalence argument) and supplies the consistency and
+error-accumulation halves itself, over exact reals with `a > 0` and `C²` periodic initial data.
+
+Inventory: **R6-CONVERGENCE v1** (the nine public theorems in
+`CourantKernel.Upwind1DConvergence`).
 
 ### `Examples.lean` — worked downstream-reuse example
 

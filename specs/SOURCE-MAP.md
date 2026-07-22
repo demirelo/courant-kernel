@@ -110,6 +110,30 @@ exact public declarations are frozen in `specs/R5-STATEMENTS-v2.txt` at SHA-256
 | `SQ-R5-03` | state-dependent coefficients, realization, admissibility, certificate/TVD results, and four-cell boundary family | Project-defined Harten witness for the reconstructed update; exact four-cell boundary control supports sharpness only for this scheme's uniform CFL constant | 1 | all six controlled gates and release-order checks complete; fresh release-only retry approved the repaired snapshot |
 | `R5-MASS-EXTENSION` | `CourantKernel.Minmod.update_massPreserving` | Periodic flux-difference conservation of the reconstructed minmod update | Project extension | all six controlled gates and release-order checks complete; outside the signed R5 bundle; no additional CFL upper bound is used |
 
+## R6 certificate bindings
+
+R6 is a project extension: the continuous exact-real advection problem, its periodic sampling,
+the local truncation identity, and the error-accumulation argument are explicit project
+constructions with no upstream driver. It reuses the already-certified R2 signed-upwind
+stability contract `SignedUpwind.update_supNormNonexpansive` for the stability half of the
+Lax-equivalence argument. The exact public declarations are frozen in
+`specs/R6-STATEMENTS-v1.txt` at SHA-256
+`0b3fd87dc3e4dac9fac47b9caae869efb571ac9573dcd14a173aaf3727591fd7`.
+
+| Statement identity | Local declaration | Provenance | Version | Controlled-gate status |
+|---|---|---|---:|---|
+| `SQ-R6-01` | `sample_shift` | Project-defined periodic-sampling identity: an index shift equals a `Δx` shift of the continuous argument | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-02` | `update_exactState_apply` | Project-defined shifted-sample form of one upwind step on sampled exact data | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-03` | `courant_mul_dx` | Direct exact-real algebra, `ν·Δx = a·Δt` at `a > 0` | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-04` | `truncation_apply` | Project-defined shifted-difference form of the local truncation error | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-05` | `remainder_bound` | Classical Taylor-remainder argument, proved with constant `M` (not the sharp `M/2`) | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-06` | `truncation_supNorm_le` | Project assembly of the Taylor remainder bound into a second-order local truncation ceiling | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-07` | `error_supNorm_le` | Project error-accumulation induction, reusing the R2 `update_supNormNonexpansive` stability contract | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-08` | `upwind_global_error_bound` | Direct exact-real algebra rewriting the accumulated bound with an explicit constant | 1 | all six controlled gates and release-order checks complete |
+| `SQ-R6-09` | `upwind_convergence` | Classical continuity-of-a-linear-map argument giving the `Δx → 0⁺` corollary at fixed final time | 1 | all six controlled gates and release-order checks complete |
+
+`Tests/R6Signatures.lean` pins the four R6 definition bodies and all nine signed theorem types.
+
 ## Component matrix
 
 | Component | Commit-pinned evidence | Local mathematical use | Status | Boundary or open issue |
