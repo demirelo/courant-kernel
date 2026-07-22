@@ -20,6 +20,32 @@ Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, and
 The library also includes zero-velocity and zero-time cases, small-grid edge cases, negative
 controls, and a public axiom audit.
 
+## Use as a dependency
+
+Add Courant Kernel to a downstream Lake project's `lakefile.toml`:
+
+```toml
+[[require]]
+name = "courantKernel"
+git = "https://github.com/demirelo/courant-kernel.git"
+rev = "v0.2.0"
+```
+
+Then, in your own Lean file:
+
+```lean
+import CourantKernel
+open CourantKernel
+```
+
+The library's reusable pattern is: define your own `GridOperator`, prove it `OrderPreserving`
+and `TranslationEquivariant`, and get `SupNormNonexpansive` for free from
+`GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` — no
+per-scheme sup-norm proof required. `CourantKernel/Examples.lean` works this pattern end to
+end on a small worked example (`Examples.shiftForward`, a periodic forward shift): it proves
+`shiftForward_orderPreserving` and `shiftForward_translationEquivariant` directly, then derives
+`shiftForward_supNormNonexpansive` from the spine theorem rather than reproving it from scratch.
+
 ## Build and test
 
 The repository pins Lean `v4.31.0` and the Mathlib revision in the committed
@@ -61,7 +87,7 @@ the frozen contract checks, and the numerical reproduction checks.
 - `docs/REAL-VS-FLOAT.md` — exact-real and floating-point boundary
 - `experiments/` — independent numerical reproductions
 
-The Lake package and Lean namespace remain `CourantKernel` for API compatibility.
+The Lake package and Lean namespace are `CourantKernel`.
 
 `Tests/R0Signatures.lean` through `Tests/R5Signatures.lean` mechanically pin the public bundle
 types and definition bodies; the signed text bundles and their SHA-256 identities remain the
