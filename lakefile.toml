@@ -1,5 +1,11 @@
 name = "CertifiedNumerics"
-version = "0.1.0"
+version = "0.2.0"
+description = "Machine-checked stability, conservation, and TVD certificates for 1D finite-volume schemes over exact reals."
+keywords = ["numerical-analysis", "finite-volume", "TVD", "formal-verification", "PDE"]
+homepage = "https://github.com/demirelo/courant-kernel"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+readmeFile = "README.md"
 defaultTargets = ["CertifiedNumerics"]
 
 [[require]]
