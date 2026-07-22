@@ -1,8 +1,15 @@
 # Theorem inventory
 
-This inventory lists the 129 public theorem identities, their hypotheses, source boundaries, and
-acceptance modules. The six signed statement bundles are digest-attested by
-`tools/check_repo_contracts.py`; the Lean signature modules pin their public types and bodies.
+This inventory lists the 132 public theorem identities, their hypotheses, source boundaries, and
+acceptance modules: 129 covered by the six signed statement bundles and their disclosed
+extensions, plus the three worked-example theorems of the `EXAMPLES-EXTENSION` group below. The
+six signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
+signature modules pin their public types and bodies.
+
+A domain note that applies to every total-variation statement: the admissible grid domain
+includes the degenerate one-cell grid, on which the periodic total variation of every state is
+zero and the TVD conclusions hold trivially. The substantive content of the TVD theorems begins
+at two cells, and the minmod sharpness family uses a four-cell grid.
 
 ## R0-FLUX-FLUCTUATION v1
 
@@ -170,3 +177,24 @@ acceptance modules. The six signed statement bundles are digest-attested by
   specific reconstructed forward-Euler scheme, and periodic flux-difference mass preservation;
   no necessity theorem for Harten coefficients, generated-driver or C/IEEE-754 correspondence,
   convergence, accuracy order, SSP-RK2, diffusion, or mathematical novelty claim
+
+## EXAMPLES-EXTENSION (project extension, outside the signed bundles)
+
+- **Declarations:** `CourantKernel.Examples.shiftForward_orderPreserving`,
+  `CourantKernel.Examples.shiftForward_translationEquivariant`,
+  `CourantKernel.Examples.shiftForward_supNormNonexpansive`
+- **Purpose:** a worked downstream-reuse example: a fresh operator
+  (`Examples.shiftForward`, the periodic forward shift) is proved order-preserving and
+  translation-equivariant, and its sup-norm nonexpansiveness is then obtained by applying
+  `GridOperator.supNormNonexpansive_of_orderPreserving_of_translationEquivariant` rather than
+  being reproved from scratch
+- **Provenance:** project extension added for the v0.2.0 packaging release; not part of any
+  signed statement bundle and not reconstructed from upstream components
+- **Hypothesis boundary:** positive periodic grid; exact-real arithmetic; note that the shift
+  is a coordinate permutation, so its nonexpansiveness is also derivable as an isometry — the
+  example demonstrates the derivation pattern, not a difficult stability fact
+- **Lean status:** all three theorems proved locally without placeholders
+- **Acceptance:** `Tests/ExamplesSignatures.lean`
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean` (manifest count includes all three)
+- **Claim boundary:** a documentation-grade reuse demonstration; no scheme, stability, or
+  novelty claim beyond the composition of already-signed library results

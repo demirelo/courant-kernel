@@ -124,6 +124,19 @@ Inventory: **R4-HARTEN v1** (the thirty-one public theorems in `CourantKernel.Pe
 Inventory: **R5-MINMOD v1** (the thirty-seven signed public theorems in `CourantKernel.Minmod`,
 plus the conservation extension `Minmod.update_massPreserving`).
 
+### `Examples.lean` — worked downstream-reuse example
+
+| Declaration | Role |
+|---|---|
+| `Examples.shiftForward` | A downstream-style operator: the periodic forward shift |
+| `Examples.shiftForward_orderPreserving` | Hypothesis 1, proved directly |
+| `Examples.shiftForward_translationEquivariant` | Hypothesis 2, proved directly |
+| `Examples.shiftForward_supNormNonexpansive` | Stability obtained by applying the spine theorem |
+
+Inventory: **EXAMPLES-EXTENSION** (project extension, outside the signed bundles). This module
+demonstrates the reuse pattern rather than a difficult stability fact — the shift is a
+coordinate permutation, so its nonexpansiveness is also derivable as an isometry.
+
 ## Internal / not-a-stable-API
 
 Everything not listed above should be treated as internal proof machinery and may change

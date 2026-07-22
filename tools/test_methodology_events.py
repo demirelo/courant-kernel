@@ -42,6 +42,19 @@ class MethodologyEventTests(unittest.TestCase):
         self.assertTrue(any("duplicate gate" in error for error in errors))
         self.assertTrue(any("missing methodology gate: release_hygiene" in error for error in errors))
 
+    def test_dashless_date_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = Path(temporary_directory) / "events.jsonl"
+            lines = EVENTS.read_text(encoding="utf-8").splitlines()
+            first = json.loads(lines[0])
+            first["recorded_at"] = first["recorded_at"].replace("-", "")
+            lines[0] = json.dumps(first)
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            errors = validate_events(path)
+        self.assertTrue(
+            any("recorded_at must be YYYY-MM-DD" in error for error in errors)
+        )
+
     def test_schema_and_required_fields_are_checked(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "events.jsonl"

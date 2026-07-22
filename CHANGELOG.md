@@ -6,6 +6,18 @@ bytes is recorded below as an amendment with old→new digests.
 
 ## [Unreleased]
 
+### Fixed
+- Repo-audit fix wave: the axiom-manifest source checker now discovers `protected` and
+  attribute-decorated theorems (and documents the deliberate exclusion of `private` theorems),
+  tracks named sections without popping enclosing namespaces, and ignores comment markers
+  inside string literals; the methodology-event checker rejects dashless dates; the binary64
+  reproduction scenarios now gate on sup-norm distance to their analytic references; the
+  checker regression suite's stale theorem count (129) was updated to 132; the three
+  `Examples.lean` theorems are disclosed in the theorem inventory and API overview as
+  `EXAMPLES-EXTENSION`.
+
+## [0.2.0] - 2026-07-22
+
 ### Changed
 - Renamed the Lake package and Lean namespace `CertifiedNumerics` → `CourantKernel`.
   This is a packaging rename with no change to any mathematical statement or proof.

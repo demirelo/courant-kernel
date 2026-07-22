@@ -4,6 +4,12 @@
 The Lean audit checks the dependencies of the declarations named by its manifest.  This
 source-level check closes the complementary omission gap: adding a public theorem without
 adding it to that manifest is a release failure.
+
+Discovery covers plain, ``protected``, and attribute-decorated (``@[...]``) theorem
+declarations.  ``private theorem`` declarations are deliberately excluded: they are not
+part of the public surface, and any ``sorryAx``/unexpected axiom they introduce is still
+caught transitively when the Lean audit collects the axioms of the public theorems that
+use them.
 """
 
 from __future__ import annotations
@@ -16,8 +22,14 @@ from pathlib import Path
 
 
 IDENTIFIER = r"[A-Za-z_][A-Za-z0-9_']*"
-THEOREM_RE = re.compile(rf"^\s*theorem\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\b")
+THEOREM_RE = re.compile(
+    rf"^\s*(?:@\[[^\]]*\]\s*)*(?:(private|protected)\s+)?theorem\s+"
+    rf"({IDENTIFIER}(?:\.{IDENTIFIER})*)\b"
+)
 NAMESPACE_RE = re.compile(rf"^\s*namespace\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\s*$")
+SECTION_RE = re.compile(
+    rf"^\s*(?:noncomputable\s+)?section(?:\s+({IDENTIFIER}(?:\.{IDENTIFIER})*))?\s*$"
+)
 END_RE = re.compile(rf"^\s*end(?:\s+({IDENTIFIER}(?:\.{IDENTIFIER})*))?\s*$")
 MANIFEST_NAME_RE = re.compile(rf"^\s+({IDENTIFIER}(?:\.{IDENTIFIER})+)\s*$")
 
@@ -29,7 +41,11 @@ class TheoremLocation:
 
 
 def _strip_comments(text: str) -> str:
-    """Remove Lean line and nested block comments while preserving line numbers."""
+    """Remove Lean line and nested block comments while preserving line numbers.
+
+    Double-quoted string literals are copied through verbatim so that ``--`` or
+    ``/-`` inside a string is never mistaken for a comment opener.
+    """
 
     output: list[str] = []
     index = 0
@@ -47,6 +63,20 @@ def _strip_comments(text: str) -> str:
             else:
                 output.append("\n" if text[index] == "\n" else " ")
                 index += 1
+        elif text[index] == '"':
+            output.append('"')
+            index += 1
+            while index < len(text) and text[index] != '"':
+                if text[index] == "\\" and index + 1 < len(text):
+                    output.append(text[index])
+                    output.append(text[index + 1])
+                    index += 2
+                else:
+                    output.append(text[index])
+                    index += 1
+            if index < len(text):
+                output.append('"')
+                index += 1
         elif text.startswith("--", index):
             while index < len(text) and text[index] != "\n":
                 output.append(" ")
@@ -61,8 +91,13 @@ def _strip_comments(text: str) -> str:
     return "".join(output)
 
 
-def _qualified_namespace(stack: list[str]) -> str:
-    return stack[-1] if stack else ""
+def _qualified_namespace(frames: list[tuple[str, str | None]]) -> str:
+    """Return the innermost enclosing namespace among the open scope frames."""
+
+    for kind, name in reversed(frames):
+        if kind == "namespace" and name is not None:
+            return name
+    return ""
 
 
 def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
@@ -75,35 +110,56 @@ def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
         if path.name == "AxiomAudit.lean":
             continue
         cleaned = _strip_comments(path.read_text(encoding="utf-8"))
-        namespace_stack: list[str] = []
+        # Open scope frames, innermost last: ("namespace", qualified-name) or
+        # ("section", name-or-None).  Tracking sections separately keeps a named
+        # `section Foo ... end Foo` from popping an enclosing namespace whose
+        # trailing component happens to also be `Foo`.
+        frames: list[tuple[str, str | None]] = []
         for line_number, line in enumerate(cleaned.splitlines(), start=1):
             namespace_match = NAMESPACE_RE.match(line)
             if namespace_match:
                 name = namespace_match.group(1)
+                current = _qualified_namespace(frames)
                 if name == "CourantKernel" or name.startswith("CourantKernel."):
-                    namespace_stack.append(name)
-                elif namespace_stack:
-                    namespace_stack.append(f"{_qualified_namespace(namespace_stack)}.{name}")
+                    frames.append(("namespace", name))
+                elif current:
+                    frames.append(("namespace", f"{current}.{name}"))
                 else:
-                    namespace_stack.append(name)
+                    frames.append(("namespace", name))
+                continue
+
+            section_match = SECTION_RE.match(line)
+            if section_match:
+                frames.append(("section", section_match.group(1)))
                 continue
 
             end_match = END_RE.match(line)
-            if end_match and end_match.group(1) and namespace_stack:
+            if end_match:
                 name = end_match.group(1)
-                current = _qualified_namespace(namespace_stack)
-                if current == name or current.endswith(f".{name}"):
-                    namespace_stack.pop()
+                if frames:
+                    top_kind, top_name = frames[-1]
+                    if name is None:
+                        if top_kind == "section" and top_name is None:
+                            frames.pop()
+                    elif top_kind == "section":
+                        if top_name == name:
+                            frames.pop()
+                    elif top_name is not None and (
+                        top_name == name or top_name.endswith(f".{name}")
+                    ):
+                        frames.pop()
                 continue
 
             theorem_match = THEOREM_RE.match(line)
             if not theorem_match:
                 continue
-            declaration = theorem_match.group(1)
+            if theorem_match.group(1) == "private":
+                continue
+            declaration = theorem_match.group(2)
             if declaration.startswith("CourantKernel."):
                 qualified = declaration
-            elif namespace_stack:
-                qualified = f"{_qualified_namespace(namespace_stack)}.{declaration}"
+            elif _qualified_namespace(frames):
+                qualified = f"{_qualified_namespace(frames)}.{declaration}"
             else:
                 qualified = declaration
             declarations[qualified] = TheoremLocation(

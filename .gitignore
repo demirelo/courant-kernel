@@ -1,5 +1,6 @@
 /.lake/
 /.worktrees/
+/.superpowers/
 /default.profraw
 *.olean
 *.ilean

@@ -71,11 +71,15 @@ python3 tools/check_axiom_manifest.py
 python3 tools/check_methodology_events.py
 python3 experiments/reproduce.py --check
 python3 -m unittest -v experiments/test_reproductions.py
+python3 -m unittest -v tools/test_check_repo_contracts.py
+python3 -m unittest -v tools/test_check_axiom_manifest.py
+python3 -m unittest -v tools/test_methodology_events.py
 ```
 
 The warning-fatal build checks the library; the `Tests/**/*.lean` loop checks every acceptance
-module, including newly added modules. CI runs this same dynamically discovered Lean surface,
-the frozen contract checks, and the numerical reproduction checks.
+module, including newly added modules; the three `tools/test_*.py` suites regression-test the
+checkers themselves. CI runs this same dynamically discovered Lean surface, the frozen contract
+checks, the numerical reproduction checks, and the checker test suites.
 
 ## Repository guide
 

@@ -349,17 +349,31 @@ def validate_runs(runs: Sequence[Run]) -> None:
         if not (min(run.final) < min(run.initial) and max(run.final) > max(run.initial)):
             raise AssertionError(f"{name}: witness must violate the input range")
 
-    for name in (
-        "periodic-sine-upwind",
-        "periodic-sine-minmod",
-        "diffusion-only-sine",
-        "combined-sine",
-        "periodic-sine-upwind-negative",
-        "periodic-sine-minmod-negative",
-    ):
+    # Per-scenario ceilings on the sup-norm distance to the analytic reference.
+    # These are honest first-order discretization errors at the chosen grids
+    # (recorded values ~0.143, ~0.256, ~5.3e-5, ~0.048) with modest headroom;
+    # they gate accuracy so a wrong scheme or a wrong reference cannot pass on
+    # mass/TV checks alone.
+    analytic_error_ceilings = {
+        "periodic-sine-upwind": 0.15,
+        "periodic-sine-minmod": 0.27,
+        "diffusion-only-sine": 1.0e-4,
+        "combined-sine": 0.05,
+        "periodic-sine-upwind-negative": 0.15,
+        "periodic-sine-minmod-negative": 0.27,
+    }
+    for name, ceiling in analytic_error_ceilings.items():
         run = by_name[name]
         if total_variation(run.final) > total_variation(run.initial) + BINARY64_TOLERANCE:
             raise AssertionError(f"{name}: binary64 TV increased beyond tolerance")
+        if run.reference is None:
+            raise AssertionError(f"{name}: analytic scenario must carry a reference")
+        error = float(max_error(run.final, run.reference))
+        if error > ceiling:
+            raise AssertionError(
+                f"{name}: sup-norm distance to analytic reference {error} "
+                f"exceeds ceiling {ceiling}"
+            )
 
 
 SUMMARY_FIELDS = [

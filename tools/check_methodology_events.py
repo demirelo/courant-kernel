@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import date
 from pathlib import Path
 
 
 SCHEMA = "courant-kernel.audit.v1"
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 EXPECTED_GATES = (
     "statement_signoff",
     "source_conformance",
@@ -90,7 +92,9 @@ def validate_events(path: Path) -> list[str]:
         ):
             errors.append(f"line {line_number}: claim_boundary must be non-empty")
         recorded_at = event.get("recorded_at")
-        if not isinstance(recorded_at, str):
+        if not isinstance(recorded_at, str) or not DATE_RE.fullmatch(recorded_at):
+            # date.fromisoformat alone is too permissive (Python >= 3.11 accepts
+            # the dashless basic format), so the dashed shape is enforced first.
             errors.append(f"line {line_number}: recorded_at must be YYYY-MM-DD")
         else:
             try:
