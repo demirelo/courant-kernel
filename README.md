@@ -37,7 +37,7 @@ machine arithmetic. This is a Lean 4 library — package and namespace `CourantK
 | Advection–diffusion | Stability when `∣ν∣ + 2μ ≤ 1` |
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
-| Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) \|a\| (n Δt) M Δx` (this per-grid bound is itself the first-order convergence statement, being `≤ C·Δx` at fixed final time), plus a corollary recording that the error *ceiling* `(1+ν)\|a\| T M Δx → 0` as `Δx → 0⁺` |
+| Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) ∣a∣ (n Δt) M Δx` (this per-grid bound is itself the first-order convergence statement, being `≤ C·Δx` at fixed final time), plus a corollary recording that the error *ceiling* `(1+ν)∣a∣ T M Δx → 0` as `Δx → 0⁺` |
 | Floating point | **Conditional** one-step forward rounding-error bound: under the standard `(1+δ)` binary64 model (an *assumed* contract, not a theorem about any concrete float type), one computed upwind step differs from the exact-real update by `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (`u = 2⁻⁵³`); a `γ₃` variant covers a runtime-rounded `1−ν` |
 
 Here `ν = a Δt / Δx` is the dimensionless advection (Courant) number, `μ = D Δt / Δx²` is the
