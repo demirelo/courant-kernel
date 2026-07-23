@@ -22,9 +22,17 @@ from pathlib import Path
 
 
 IDENTIFIER = r"[A-Za-z_][A-Za-z0-9_']*"
+# `lemma` is a Lean/Mathlib alias for `theorem`; both are public proof declarations and must be
+# covered by the axiom-audit manifest, so discovery treats them identically.
 THEOREM_RE = re.compile(
-    rf"^\s*(?:@\[[^\]]*\]\s*)*(?:(private|protected)\s+)?theorem\s+"
+    rf"^\s*(?:@\[[^\]]*\]\s*)*(?:(private|protected)\s+)?(?:theorem|lemma)\s+"
     rf"({IDENTIFIER}(?:\.{IDENTIFIER})*)\b"
+)
+# A raw `axiom` declaration bypasses proof entirely; it must never appear in the production
+# proof surface (the only trusted axioms are the allowlisted propext/Classical.choice/Quot.sound,
+# which are Lean core, not local `axiom` declarations).
+AXIOM_RE = re.compile(
+    rf"^\s*(?:@\[[^\]]*\]\s*)*axiom\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\b"
 )
 NAMESPACE_RE = re.compile(rf"^\s*namespace\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\s*$")
 SECTION_RE = re.compile(
@@ -168,6 +176,23 @@ def discover_public_theorems(root: Path) -> dict[str, TheoremLocation]:
     return declarations
 
 
+def discover_axioms(root: Path) -> list[tuple[str, TheoremLocation]]:
+    """Find raw ``axiom`` declarations in the library source (forbidden in production)."""
+
+    root = Path(root)
+    found: list[tuple[str, TheoremLocation]] = []
+    source_root = root / "CourantKernel"
+    for path in sorted(source_root.rglob("*.lean")):
+        cleaned = _strip_comments(path.read_text(encoding="utf-8"))
+        for line_number, line in enumerate(cleaned.splitlines(), start=1):
+            match = AXIOM_RE.match(line)
+            if match:
+                found.append(
+                    (match.group(1), TheoremLocation(path=str(path.relative_to(root)), line=line_number))
+                )
+    return found
+
+
 def manifest_declarations(root: Path) -> list[str]:
     """Read the declaration names listed by ``audit_axioms`` in the Lean manifest."""
 
@@ -212,6 +237,11 @@ def verify_manifest(root: Path) -> list[str]:
     if len(manifest) != len(source):
         errors.append(
             f"manifest/source theorem count mismatch: manifest {len(manifest)}, source {len(source)}"
+        )
+    for name, location in discover_axioms(root):
+        errors.append(
+            f"forbidden 'axiom' declaration in production source: {name} "
+            f"({location.path}:{location.line})"
         )
     return errors
 

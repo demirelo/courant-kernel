@@ -128,6 +128,38 @@ class AxiomManifestTests(unittest.TestCase):
             declarations = discover_public_theorems(root)
         self.assertIn("CourantKernel.Foo.after_string", declarations)
 
+    def test_public_lemma_is_discovered(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            shutil.copytree(REPOSITORY_ROOT / "CourantKernel", root / "CourantKernel")
+            source = root / "CourantKernel" / "Grid.lean"
+            source.write_text(
+                source.read_text(encoding="utf-8")
+                + "\nnamespace CourantKernel.GridOperator\n"
+                + "lemma escaped_by_lemma : True := trivial\n"
+                + "end CourantKernel.GridOperator\n",
+                encoding="utf-8",
+            )
+            declarations = discover_public_theorems(root)
+            errors = verify_manifest(root)
+        self.assertIn("CourantKernel.GridOperator.escaped_by_lemma", declarations)
+        self.assertTrue(any("escaped_by_lemma" in error for error in errors))
+
+    def test_axiom_declaration_is_forbidden(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            shutil.copytree(REPOSITORY_ROOT / "CourantKernel", root / "CourantKernel")
+            source = root / "CourantKernel" / "Grid.lean"
+            source.write_text(
+                source.read_text(encoding="utf-8")
+                + "\nnamespace CourantKernel.GridOperator\n"
+                + "axiom sneaky_axiom : False\n"
+                + "end CourantKernel.GridOperator\n",
+                encoding="utf-8",
+            )
+            errors = verify_manifest(root)
+        self.assertTrue(any("forbidden 'axiom'" in error and "sneaky_axiom" in error for error in errors))
+
     def test_doc_comment_theorem_line_is_ignored(self) -> None:
         declarations = discover_public_theorems(REPOSITORY_ROOT)
         self.assertNotIn("CourantKernel.Lanyon.LinearAdvection1D.340", declarations)

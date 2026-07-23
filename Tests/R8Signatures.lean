@@ -21,6 +21,22 @@ example : ∀ {G : PeriodicGrid}, RoundingModel → ℝ →
 example : ∀ {G : PeriodicGrid}, RoundingModel → ℝ →
     PeriodicGrid.State G → PeriodicGrid.Cell G → ℝ := @flUpdateRoundedW0
 
+-- Definition bodies pin the computed-update content (the exact flop structure), not just types.
+-- Without these, `flUpdate`'s body could be silently changed (e.g. to exact arithmetic) while every
+-- type pin still passed, voiding the "this is what the machine computes" meaning of the R8 claim.
+example (fl : ℝ → ℝ) (u x : ℝ) :
+    RelativeRoundAt fl u x = ∃ δ : ℝ, |δ| ≤ u ∧ fl x = x * (1 + δ) := rfl
+example (k : ℕ) (u : ℝ) : gamma k u = (k : ℝ) * u / (1 - (k : ℝ) * u) := rfl
+example : binary64UnitRoundoff = 1 / (2 : ℝ) ^ 53 := rfl
+example (R : RoundingModel) (w0 w1 x y : ℝ) :
+    flCombine R w0 w1 x y = R.fl (R.fl (w0 * x) + R.fl (w1 * y)) := rfl
+example {G : PeriodicGrid} (R : RoundingModel) (ν : ℝ)
+    (v : PeriodicGrid.State G) (j : PeriodicGrid.Cell G) :
+    flUpdate R ν v j = flCombine R (1 - ν) ν (v j) (v (j - 1)) := rfl
+example {G : PeriodicGrid} (R : RoundingModel) (ν : ℝ)
+    (v : PeriodicGrid.State G) (j : PeriodicGrid.Cell G) :
+    flUpdateRoundedW0 R ν v j = flCombine R (R.fl (1 - ν)) ν (v j) (v (j - 1)) := rfl
+
 -- Theorem type pins.
 example : 0 < binary64UnitRoundoff := binary64UnitRoundoff_pos
 example : 2 * binary64UnitRoundoff < 1 := binary64_two_mul_lt_one
