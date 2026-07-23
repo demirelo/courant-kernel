@@ -71,7 +71,8 @@ the exact-real trajectory `(update a Δt Δx)^[n] v₀` by at most
 
 `‖(flUpdate R ν)^[n] v₀ − (update a Δt Δx)^[n] v₀‖∞ ≤ ((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`,
 
-so accumulated roundoff grows at worst linearly in the step count. The claim boundary is unchanged
+so accumulated roundoff grows linearly in `n` to first order (`(1+γ₂)ⁿ − 1 ≈ nγ₂` while `nγ₂ ≪ 1`;
+the exact envelope is geometric, not linear, for unrestricted `n`). The claim boundary is unchanged
 from R8 in kind: it is **conditional** on the model (not a `Float`/IEEE-754 theorem), it is
 **computed-vs-exact-scheme** (not computed-vs-true-PDE — composing with the R6/R7 convergence result
 would give computed-vs-true-solution, but only under the model, and R9 does not sign that
@@ -134,9 +135,10 @@ Use:
 
 > Lean proves exact-real properties of a finite periodic mathematical update reconstructed from
 > published components, plus (R8/R9) conditional forward rounding-error bounds for one upwind step
-> and for `n` iterated steps under the standard `(1+δ)` binary64 rounding model — an assumption, not
-> a theorem about any concrete float type. Independent rational and binary64 experiments reproduce
-> selected behaviors; no generated-C or IEEE-754 correspondence theorem is claimed.
+> and for `n` iterated steps — for `a > 0`, computed-vs-exact-scheme (not vs the true PDE solution) —
+> under the standard `(1+δ)` binary64 rounding model, an assumption, not a theorem about any concrete
+> float type. Independent rational and binary64 experiments reproduce selected behaviors; no
+> generated-C or IEEE-754 correspondence theorem is claimed.
 
 Do not shorten this to “the generated solver is verified,” “the C implementation is TVD,” or “the
 floating-point simulation inherits the Lean proof.” For R8 specifically, do not drop the

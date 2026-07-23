@@ -21,18 +21,23 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-IDENTIFIER = r"[A-Za-z_][A-Za-z0-9_']*"
+# Unicode-aware: `[^\W\d]` is any word character that is not a digit (a letter or `_`, including
+# non-ASCII letters such as Greek), so a declaration named with Unicode does not escape discovery.
+IDENTIFIER = r"[^\W\d][\w']*"
+# `(?:.*?\bin\s+)?` also catches a declaration wrapped on the same line by the `in` combinator,
+# e.g. `set_option autoImplicit false in theorem foo ...`, which a start-anchored pattern misses.
+_IN_COMBINATOR = r"(?:.*?\bin\s+)?"
 # `lemma` is a Lean/Mathlib alias for `theorem`; both are public proof declarations and must be
 # covered by the axiom-audit manifest, so discovery treats them identically.
 THEOREM_RE = re.compile(
-    rf"^\s*(?:@\[[^\]]*\]\s*)*(?:(private|protected)\s+)?(?:theorem|lemma)\s+"
+    rf"^\s*{_IN_COMBINATOR}(?:@\[[^\]]*\]\s*)*(?:(private|protected)\s+)?(?:theorem|lemma)\s+"
     rf"({IDENTIFIER}(?:\.{IDENTIFIER})*)\b"
 )
 # A raw `axiom` declaration bypasses proof entirely; it must never appear in the production
 # proof surface (the only trusted axioms are the allowlisted propext/Classical.choice/Quot.sound,
 # which are Lean core, not local `axiom` declarations).
 AXIOM_RE = re.compile(
-    rf"^\s*(?:@\[[^\]]*\]\s*)*axiom\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\b"
+    rf"^\s*{_IN_COMBINATOR}(?:@\[[^\]]*\]\s*)*axiom\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\b"
 )
 NAMESPACE_RE = re.compile(rf"^\s*namespace\s+({IDENTIFIER}(?:\.{IDENTIFIER})*)\s*$")
 SECTION_RE = re.compile(

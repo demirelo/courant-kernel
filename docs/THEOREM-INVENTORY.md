@@ -288,7 +288,7 @@ at two cells, and the minmod sharpness family uses a four-cell grid.
   bound iterates the R8 kernel; no overflow/underflow/NaN/Inf
 - **Lean status:** all three theorems proved locally without placeholders; non-vacuous (the
   identity oracle inhabits `RoundingModel`)
-- **Acceptance:** `Tests/R9Signatures.lean`, `Tests/R9FloatBridgeMultiStep.lean`,
+- **Acceptance:** `Tests/R9Signatures.lean`, `Tests/R9MultiStep.lean`,
   `Tests/R9AxiomAudit.lean`
 - **Axiom audit:** `CourantKernel/AxiomAudit.lean` (manifest count includes all three); axiom-clean
   (`propext`, `Classical.choice`, `Quot.sound` only)

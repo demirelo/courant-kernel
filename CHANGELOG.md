@@ -15,7 +15,7 @@ bytes is recorded below as an amendment with old→new digests.
   `‖update w‖∞ ≤ ‖w‖∞`, under CFL), `iteratedUpdate_supNorm_le` (the exact-real trajectory never
   exceeds the initial sup norm, `‖(update)^[n] v₀‖∞ ≤ ‖v₀‖∞`), and the headline
   `flUpdate_iterate_error_le`. Under the same assumed `(1+δ)` binary64 rounding model as R8
-  (`RoundingModel`, now requiring `2u < 1`), for `a > 0`, CFL, and `ν = courant a dt dx`, the
+  (`RoundingModel`; the headline hypothesizes `2u < 1`, as R8's already did), for `a > 0`, CFL, and `ν = courant a dt dx`, the
   iterated computed trajectory differs from the certified exact-real trajectory by at most
   `((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`. The proof composes the R8 one-step bound
   (`flUpdate_error_le_update`) with the R2 stability contracts (`update_supNormNonexpansive`,
@@ -28,7 +28,7 @@ bytes is recorded below as an amendment with old→new digests.
 - Tenth signed statement bundle `specs/R9-STATEMENTS-v1.txt`, SHA-256
   `9a68ce9673acc3c39370ea468e452b7c66d398793584ca87f6e9526738e6520d`, with informal spec
   `specs/R9-multistep-fp.md` and acceptance modules `Tests/R9Signatures.lean`,
-  `Tests/R9FloatBridgeMultiStep.lean`, and `Tests/R9AxiomAudit.lean`.
+  `Tests/R9MultiStep.lean`, and `Tests/R9AxiomAudit.lean`.
 - Illustrative binary64 reproduction of the n-step rounding bound in `experiments/reproduce.py`.
 
 ### Changed

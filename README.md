@@ -23,13 +23,14 @@ Concretely, it proves — with that rigor — that the upwind scheme and a few r
   like this is rare. (What is formalized is the per-grid bound itself; a full refinement-limit
   theorem over a family of ever-finer grids is not yet formalized — see the claim boundary.)
 - **behave under rounding** — under the standard `(1+δ)` model of floating-point rounding error
-  (an assumption, not a theorem about real hardware), one computed step provably stays within an
-  explicit, minuscule distance of the ideal answer — a first, deliberately narrow step toward
+  (an assumption, not a theorem about real hardware), a computed step — and, over `n` steps, the
+  whole computed run — provably stays within an explicit, minuscule distance of the ideal answer,
+  the gap growing linearly in `n` to first order. A deliberately narrow but real step toward
   reasoning about machine arithmetic.
 
 Every result is stated with an explicit **claim boundary**: it says exactly what it does and does
 not guarantee (see below). The proofs use exact real arithmetic on finite periodic grids; the
-floating-point result (v0.5.0) is a first, deliberately narrow step across the gap toward real
+floating-point results (v0.6.0) are a first, deliberately narrow step across the gap toward real
 machine arithmetic. This is a Lean 4 library — package and namespace `CourantKernel`.
 
 ## What is proved
@@ -42,7 +43,7 @@ machine arithmetic. This is a Lean 4 library — package and namespace `CourantK
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
 | Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) ∣a∣ (n Δt) M Δx` (this per-grid bound is itself the first-order convergence statement, being `≤ C·Δx` at fixed final time), plus a corollary recording that the error *ceiling* `(1+ν)∣a∣ T M Δx → 0` as `Δx → 0⁺` |
-| Floating point | **Conditional** forward rounding-error bounds under the standard `(1+δ)` binary64 model (an *assumed* contract, not a theorem about any concrete float type): one computed upwind step differs from the exact-real update by `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (`u = 2⁻⁵³`, `γ₃` variant for a runtime-rounded `1−ν`); and `n` iterated computed steps differ from `n` exact-real steps by `≤ ((1+γ₂(u))ⁿ−1)‖v₀‖∞ ≈ n·γ₂(u)‖v₀‖∞` — roundoff accumulates at worst linearly |
+| Floating point | **Conditional** forward rounding-error bounds under the standard `(1+δ)` binary64 model (an *assumed* contract, not a theorem about any concrete float type): one computed upwind step differs from the exact-real update by `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (`u = 2⁻⁵³`, `γ₃` variant for a runtime-rounded `1−ν`); and `n` iterated computed steps differ from `n` exact-real steps by `≤ ((1+γ₂(u))ⁿ−1)‖v₀‖∞`, i.e. `≈ n·γ₂(u)‖v₀‖∞` — linear in `n` to first order (while `n·γ₂ ≪ 1`; the exact envelope is geometric) |
 
 Here `ν = ∣a∣ Δt / Δx` is the dimensionless Courant number (a nonnegative magnitude — it matches
 the Lean definition `courant = |a| dt / dx`, so the factor `1+ν` is correct for both signs of `a`),
@@ -60,7 +61,7 @@ Add Courant Kernel to a downstream Lake project's `lakefile.toml`:
 [[require]]
 name = "CourantKernel"
 git = "https://github.com/demirelo/courant-kernel.git"
-rev = "v0.5.0"
+rev = "v0.6.0"
 ```
 
 Then, in your own Lean file:
@@ -125,7 +126,7 @@ checks, the numerical reproduction checks, and the checker test suites.
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R7Signatures.lean` mechanically pin the public bundle
+`Tests/R0Signatures.lean` through `Tests/R9Signatures.lean` mechanically pin the public bundle
 types and definition bodies; the signed text bundles and their SHA-256 identities remain the
 statement-level source of truth.
 
@@ -162,9 +163,10 @@ The project does not claim:
 
 - equivalence to a complete generated solver;
 - correspondence with generated C or IEEE-754 execution, or that any concrete float type satisfies
-  the `(1+δ)` model R8 assumes;
-- multi-step floating-point accumulation, stability under rounding, or absence of overflow /
-  underflow / subnormal / NaN behavior — R8 is a single-step conditional bound;
+  the `(1+δ)` model R8/R9 assume;
+- any *unconditional* floating-point guarantee: the R8 one-step and R9 `n`-step bounds hold only
+  under the assumed `(1+δ)` model, are computed-vs-exact-scheme (not vs the true PDE solution), and
+  are scoped to `a > 0`; they say nothing about overflow / underflow / subnormal / NaN behavior;
 - accuracy order beyond first order, a sharp constant, convergence for `a = 0` (the zero-velocity
   case is a trivial identity and is deliberately excluded), or convergence for any scheme besides
   signed upwind; or

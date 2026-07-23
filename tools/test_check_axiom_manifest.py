@@ -145,6 +145,28 @@ class AxiomManifestTests(unittest.TestCase):
         self.assertIn("CourantKernel.GridOperator.escaped_by_lemma", declarations)
         self.assertTrue(any("escaped_by_lemma" in error for error in errors))
 
+    def test_in_combinator_and_unicode_declarations_do_not_escape(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            shutil.copytree(REPOSITORY_ROOT / "CourantKernel", root / "CourantKernel")
+            source = root / "CourantKernel" / "Grid.lean"
+            source.write_text(
+                source.read_text(encoding="utf-8")
+                + "\nnamespace CourantKernel.GridOperator\n"
+                + "set_option autoImplicit false in axiom escaped_via_in_axiom : False\n"
+                + "set_option autoImplicit false in theorem escaped_via_in_thm : True := trivial\n"
+                + "theorem φ_unicode_named : True := trivial\n"
+                + "end CourantKernel.GridOperator\n",
+                encoding="utf-8",
+            )
+            declarations = discover_public_theorems(root)
+            errors = verify_manifest(root)
+        self.assertTrue(any("escaped_via_in_thm" in d for d in declarations))
+        self.assertTrue(any("φ_unicode_named" in d for d in declarations))
+        self.assertTrue(
+            any("forbidden 'axiom'" in e and "escaped_via_in_axiom" in e for e in errors)
+        )
+
     def test_axiom_declaration_is_forbidden(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

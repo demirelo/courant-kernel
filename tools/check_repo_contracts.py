@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Attest the SHA-256 identities of the frozen R0-R8 statement bundles."""
+"""Attest the SHA-256 identities of the frozen R0-R9 statement bundles."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def verify_contracts(root: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Verify the frozen R0-R8 statement-bundle SHA-256 digests."
+        description="Verify the frozen R0-R9 statement-bundle SHA-256 digests."
     )
     parser.add_argument(
         "--root",

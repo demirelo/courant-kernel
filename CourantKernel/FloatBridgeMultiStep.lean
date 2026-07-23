@@ -10,8 +10,9 @@ explicit closed-form distance of the exact-real trajectory `(update a Δt Δx)^[
 
 `‖(flUpdate R ν)^[n] v₀ − (update a Δt Δx)^[n] v₀‖∞ ≤ ((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞`.
 
-For small `γ₂` this is `≈ n·γ₂·‖v₀‖∞`: roundoff accumulates at worst linearly in the
-step count. This is the floating-point analogue of the R6/R7 convergence result.
+For small `γ₂` this is `≈ n·γ₂·‖v₀‖∞`: roundoff grows linearly in the step count to first
+order (while `n·γ₂ ≪ 1`; the exact envelope `(1+γ₂)ⁿ − 1` is geometric for unrestricted `n`).
+This is the floating-point analogue of the R6/R7 convergence result.
 
 Same claim boundary as R8: the rounding model is an assumed real-arithmetic contract,
 NOT a theorem about Lean `Float` / IEEE-754; the bound is computed-vs-exact-scheme, not

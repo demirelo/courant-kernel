@@ -590,6 +590,7 @@ def validate_float_bridge_multistep() -> None:
     b_inf = max(abs(Fraction(x)) for x in v0)
     comp = list(v0)                               # binary64 trajectory (per-op round-to-nearest)
     exact = [Fraction(x) for x in v0]             # exact-rational trajectory
+    saw_rounding = False                           # guard: the check must not pass vacuously
     for n in range(1, 65):
         # one flUpdate step: fl(fl(w0*u_j) + fl(w1*u_{j-1})); float(Fraction) is round-to-nearest b64
         nxt = []
@@ -600,12 +601,18 @@ def validate_float_bridge_multistep() -> None:
         comp = nxt
         exact = [w1 * exact[(j - 1) % m] + w0 * exact[j] for j in range(m)]
         error = max(abs(Fraction(comp[j]) - exact[j]) for j in range(m))
+        if error > 0:
+            saw_rounding = True
         ceiling = ((1 + gamma2) ** n - 1) * b_inf
         if error > ceiling:
             raise AssertionError(
                 f"float-bridge multistep n={n}: measured error {float(error):.3e} exceeds "
                 f"((1+gamma_2)^n - 1)*||v0|| ceiling {float(ceiling):.3e}"
             )
+    if not saw_rounding:
+        raise AssertionError(
+            "float-bridge multistep exercised no rounding (all steps exact) — check is vacuous"
+        )
 
 
 def render_outputs() -> dict[Path, bytes]:
