@@ -1,0 +1,35 @@
+namespace CourantKernel
+
+noncomputable section
+
+namespace FloatBridge
+
+open SignedUpwind GridOperator
+
+variable {G : PeriodicGrid}
+
+/-- One exact-real `update` does not increase the sup norm (convex combination of cells). -/
+theorem update_supNorm_le (a dt dx : ℝ) (hCFL : CFL a dt dx)
+    (w : PeriodicGrid.State G) :
+    supNorm (update a dt dx w) ≤ supNorm w
+
+/-- The exact-real trajectory never exceeds the initial sup norm. -/
+theorem iteratedUpdate_supNorm_le (a dt dx : ℝ) (hCFL : CFL a dt dx)
+    (v₀ : PeriodicGrid.State G) :
+    ∀ n, supNorm ((update a dt dx)^[n] v₀) ≤ supNorm v₀
+
+/-- **Headline (R9)**: under the assumed `(1+δ)` binary64 rounding model, `n` computed
+upwind steps differ from `n` exact-real steps by at most `((1+γ₂(u))ⁿ − 1)·‖v₀‖∞`
+(≈ `n·γ₂·‖v₀‖∞`). Conditional on the model; computed-vs-exact-scheme; `a > 0`. -/
+theorem flUpdate_iterate_error_le (R : RoundingModel) (a dt dx ν : ℝ)
+    (ha : 0 < a) (hCFL : CFL a dt dx) (hν : ν = courant a dt dx)
+    (hsmall : 2 * R.unitRoundoff < 1)
+    (v₀ : PeriodicGrid.State G) (n : ℕ) :
+    supNorm ((flUpdate R ν)^[n] v₀ - (update a dt dx)^[n] v₀)
+      ≤ ((1 + gamma 2 R.unitRoundoff) ^ n - 1) * supNorm v₀
+
+end FloatBridge
+
+end
+
+end CourantKernel

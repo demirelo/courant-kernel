@@ -28,6 +28,8 @@ FROZEN_BUNDLES: Mapping[str, str] = {
         "9a7c0667f56bbcbba5cc827512adb4dd6e7a5811d323a256b842be8fadae2b39",
     "specs/R8-STATEMENTS-v1.txt":
         "ec348ae94416c1fad6c6a7d575425aafab9444130e39447d9106fba8d338fd25",
+    "specs/R9-STATEMENTS-v1.txt":
+        "9a68ce9673acc3c39370ea468e452b7c66d398793584ca87f6e9526738e6520d",
 }
 
 

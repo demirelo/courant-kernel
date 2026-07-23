@@ -7,6 +7,7 @@ import CourantKernel.Minmod
 import CourantKernel.Convergence
 import CourantKernel.ConvergenceSigned
 import CourantKernel.FloatBridge
+import CourantKernel.FloatBridgeMultiStep
 import CourantKernel.Examples
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
@@ -49,7 +50,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 164 :
+audit_axioms 167 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -214,5 +215,8 @@ audit_axioms 164 :
   CourantKernel.FloatBridge.flUpdate_error_le_update
   CourantKernel.FloatBridge.flUpdateRoundedW0_error_le
   CourantKernel.FloatBridge.flUpdateRoundedW0_error_le_update
+  CourantKernel.FloatBridge.update_supNorm_le
+  CourantKernel.FloatBridge.iteratedUpdate_supNorm_le
+  CourantKernel.FloatBridge.flUpdate_iterate_error_le
 
 end CourantKernel

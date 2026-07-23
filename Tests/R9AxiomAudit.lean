@@ -1,0 +1,11 @@
+import CourantKernel.AxiomAudit
+import CourantKernel.FloatBridgeMultiStep
+
+namespace CourantKernel.R9ProtectedAudit
+
+audit_protected_axioms
+  CourantKernel.FloatBridge.update_supNorm_le
+  CourantKernel.FloatBridge.iteratedUpdate_supNorm_le
+  CourantKernel.FloatBridge.flUpdate_iterate_error_le
+
+end CourantKernel.R9ProtectedAudit
