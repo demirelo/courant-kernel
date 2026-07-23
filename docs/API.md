@@ -41,6 +41,9 @@ whole stack.
                      CourantKernel/FloatBridge.lean          <-- CourantKernel/Upwind.lean
                      FloatBridge.flUpdate_error_le_update   (conditional one-step rounding bound)
                                    |
+                     CourantKernel/FloatBridgeMultiStep.lean  <-- CourantKernel/FloatBridge.lean
+                     FloatBridge.flUpdate_iterate_error_le  (conditional n-step rounding bound)
+                                   |
                      CourantKernel/AxiomAudit.lean  (audit infrastructure — spans every module above)
 ```
 
@@ -182,6 +185,21 @@ Inventory: **R7-CONVERGENCE-SIGNED v1** (the nine public theorems added by
 Inventory: **R8-FLOAT-BRIDGE v1**. Consumes R2 (`SignedUpwind.update`) only. This is a *conditional*
 bound under an assumed rounding model — see `docs/REAL-VS-FLOAT.md`; it is not an IEEE-754,
 generated-C, or Lean-`Float` correspondence theorem.
+
+### `FloatBridgeMultiStep.lean` — conditional n-step floating-point bound (`CourantKernel.FloatBridge`)
+
+| Declaration | Role |
+|---|---|
+| `update_supNorm_le` | One exact-real `update` step does not increase the sup norm: `‖update w‖∞ ≤ ‖w‖∞` under CFL |
+| `iteratedUpdate_supNorm_le` | The exact-real trajectory never exceeds the initial sup norm: `‖(update)^[n] v₀‖∞ ≤ ‖v₀‖∞` |
+| `flUpdate_iterate_error_le` | **Headline**: `‖(flUpdate)^[n] v₀ − (update)^[n] v₀‖∞ ≤ ((1+γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞` (`a>0`, `ν=courant`) |
+
+Inventory: **R9-FP-MULTISTEP v1**. Consumes R8 (`flUpdate_error_le_update`) + R2
+(`update_supNormNonexpansive`, `update_global_range`); it composes the R8 one-step bound with R2
+stability to accumulate over `n` steps, adding no new numerical-analysis mathematics. Like R8 this
+is a *conditional* bound under the assumed `(1+δ)` model (needs `2u<1`) — see
+`docs/REAL-VS-FLOAT.md`; it is computed-vs-exact-scheme (not computed-vs-true-PDE) and is not an
+IEEE-754, generated-C, or Lean-`Float` correspondence theorem.
 
 ### `Examples.lean` — worked downstream-reuse example
 

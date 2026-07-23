@@ -570,10 +570,49 @@ def validate_float_bridge() -> None:
             )
 
 
+def validate_float_bridge_multistep() -> None:
+    """Illustrative binary64 check of the R9 multi-step forward rounding-error bound.
+
+    Runs `n` real binary64 upwind steps (each cell `fl(fl(w0*u_j) + fl(w1*u_{j-1}))`,
+    `w0 = 1-ν`, `w1 = ν`) from an exactly-representable `v₀`, alongside the exact-rational
+    trajectory, and checks the measured sup-norm deviation against the proven ceiling
+    `((1+γ₂)^n − 1)·‖v₀‖∞` (`γ₂ = 2u/(1-2u)`, `u = 2⁻⁵³`) from `flUpdate_iterate_error_le`.
+    NOT a proof of the Lean theorem (which is over the assumed model); evidence that binary64
+    is a realistic instance and that the accumulated error stays under the certified envelope.
+    """
+    u = Fraction(1, 2 ** 53)
+    gamma2 = (2 * u) / (1 - 2 * u)
+    nu = Fraction(1, 10)                          # ν = 1/10 (a=1/10, dt=dx=1): products DO round
+    w0 = 1 - nu                                   # exact weights (flUpdate γ₂ path, not runtime-rounded)
+    w1 = nu
+    v0 = [1.0, 0.0, -1.0, 0.5, 0.25, -0.75]       # all exactly representable ⇒ e₀ = 0
+    m = len(v0)
+    b_inf = max(abs(Fraction(x)) for x in v0)
+    comp = list(v0)                               # binary64 trajectory (per-op round-to-nearest)
+    exact = [Fraction(x) for x in v0]             # exact-rational trajectory
+    for n in range(1, 65):
+        # one flUpdate step: fl(fl(w0*u_j) + fl(w1*u_{j-1})); float(Fraction) is round-to-nearest b64
+        nxt = []
+        for j in range(m):
+            p0 = float(w0 * Fraction(comp[j]))
+            p1 = float(w1 * Fraction(comp[(j - 1) % m]))
+            nxt.append(float(Fraction(p0) + Fraction(p1)))
+        comp = nxt
+        exact = [w1 * exact[(j - 1) % m] + w0 * exact[j] for j in range(m)]
+        error = max(abs(Fraction(comp[j]) - exact[j]) for j in range(m))
+        ceiling = ((1 + gamma2) ** n - 1) * b_inf
+        if error > ceiling:
+            raise AssertionError(
+                f"float-bridge multistep n={n}: measured error {float(error):.3e} exceeds "
+                f"((1+gamma_2)^n - 1)*||v0|| ceiling {float(ceiling):.3e}"
+            )
+
+
 def render_outputs() -> dict[Path, bytes]:
     runs = exact_runs() + float_runs()
     validate_runs(runs)
     validate_float_bridge()
+    validate_float_bridge_multistep()
     outputs: dict[Path, bytes] = {}
     rows = [run.row() for run in runs]
     outputs[Path("results/summary.csv")] = csv_bytes(SUMMARY_FIELDS, rows)

@@ -1,9 +1,9 @@
 # Theorem inventory
 
-This inventory lists the 164 public theorem identities, their hypotheses, source boundaries, and
-acceptance modules: 161 covered by the nine signed statement bundles and their disclosed
+This inventory lists the 167 public theorem identities, their hypotheses, source boundaries, and
+acceptance modules: 164 covered by the ten signed statement bundles and their disclosed
 extensions, plus the three worked-example theorems of the `EXAMPLES-EXTENSION` group below. The
-nine signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
+ten signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
 signature modules pin their public types and bodies.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -269,6 +269,37 @@ at two cells, and the minmod sharpness family uses a four-cell grid.
   establishes NO IEEE-754/generated-C/Lean-`Float` correspondence, no multi-step accumulation, no
   stability-under-rounding, no overflow/underflow claim, and no coefficient-pipeline analysis. The
   `(1+δ)` model is assumed, not proved of any concrete float type. See `docs/REAL-VS-FLOAT.md`
+
+## R9-FP-MULTISTEP v1
+
+- **Declarations:** the three public theorems in `CourantKernel.FloatBridge`
+  (`CourantKernel/FloatBridgeMultiStep.lean`): `update_supNorm_le`,
+  `iteratedUpdate_supNorm_le`, and `flUpdate_iterate_error_le`
+- **Informal spec:** `specs/R9-multistep-fp.md`
+- **Signed bundle:** `specs/R9-STATEMENTS-v1.txt`, SHA-256
+  `9a68ce9673acc3c39370ea468e452b7c66d398793584ca87f6e9526738e6520d`
+- **Provenance:** project extension — no upstream driver. Composes the R8 one-step forward
+  rounding bound (`flUpdate_error_le_update`) with the R2 exact-real stability contracts
+  (`update_supNormNonexpansive`, `update_global_range`) to accumulate the one-step bound over `n`
+  steps; adds no new numerical-analysis mathematics
+- **Hypothesis boundary:** an abstract `RoundingModel` (relative rounding `|δ| ≤ u`) with
+  `2u < 1`; `a > 0`, `CFL a dt dx`, `ν = courant a dt dx`; the two exact-real trajectory bounds
+  (`update_supNorm_le`, `iteratedUpdate_supNorm_le`) hold under CFL; the headline multi-step
+  bound iterates the R8 kernel; no overflow/underflow/NaN/Inf
+- **Lean status:** all three theorems proved locally without placeholders; non-vacuous (the
+  identity oracle inhabits `RoundingModel`)
+- **Acceptance:** `Tests/R9Signatures.lean`, `Tests/R9FloatBridgeMultiStep.lean`,
+  `Tests/R9AxiomAudit.lean`
+- **Axiom audit:** `CourantKernel/AxiomAudit.lean` (manifest count includes all three); axiom-clean
+  (`propext`, `Classical.choice`, `Quot.sound` only)
+- **Claim boundary:** a CONDITIONAL multi-step forward rounding-error bound for the iterated
+  signed-upwind trajectory under the assumed binary64 `(1+δ)` model —
+  `‖(flUpdate)^[n] v₀ − (update)^[n] v₀‖∞ ≤ ((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`. This is
+  computed-vs-exact-scheme, NOT computed-vs-true-PDE (composing with R6/R7 would give
+  computed-vs-true-solution, but only under the model, and R9 does not sign that); scope `a > 0`.
+  It establishes NO IEEE-754/generated-C/Lean-`Float` correspondence and no overflow/underflow
+  claim; the `(1+δ)` model is assumed, not proved of any concrete float type. See
+  `docs/REAL-VS-FLOAT.md`
 
 ## EXAMPLES-EXTENSION (project extension, outside the signed bundles)
 

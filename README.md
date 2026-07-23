@@ -42,7 +42,7 @@ machine arithmetic. This is a Lean 4 library — package and namespace `CourantK
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
 | Convergence | First-order global error bound with an explicit constant for signed upwind for **any nonzero velocity** `a ≠ 0` on `C²` periodic data: `‖numerical − exact‖∞ ≤ (1+ν) ∣a∣ (n Δt) M Δx` (this per-grid bound is itself the first-order convergence statement, being `≤ C·Δx` at fixed final time), plus a corollary recording that the error *ceiling* `(1+ν)∣a∣ T M Δx → 0` as `Δx → 0⁺` |
-| Floating point | **Conditional** one-step forward rounding-error bound: under the standard `(1+δ)` binary64 model (an *assumed* contract, not a theorem about any concrete float type), one computed upwind step differs from the exact-real update by `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (`u = 2⁻⁵³`); a `γ₃` variant covers a runtime-rounded `1−ν` |
+| Floating point | **Conditional** forward rounding-error bounds under the standard `(1+δ)` binary64 model (an *assumed* contract, not a theorem about any concrete float type): one computed upwind step differs from the exact-real update by `≤ γ₂(u)‖v‖∞ = ‖v‖∞/(2⁵²−1)` (`u = 2⁻⁵³`, `γ₃` variant for a runtime-rounded `1−ν`); and `n` iterated computed steps differ from `n` exact-real steps by `≤ ((1+γ₂(u))ⁿ−1)‖v₀‖∞ ≈ n·γ₂(u)‖v₀‖∞` — roundoff accumulates at worst linearly |
 
 Here `ν = ∣a∣ Δt / Δx` is the dimensionless Courant number (a nonnegative magnitude — it matches
 the Lean definition `courant = |a| dt / dx`, so the factor `1+ν` is correct for both signs of `a`),

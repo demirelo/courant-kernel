@@ -230,3 +230,18 @@ proves a conditional one-step forward rounding-error bound for the signed-upwind
 `1−ν`). The rounding model is **assumed**, not reconstructed from any published component and not
 a theorem about a concrete float type; no correspondence with the frozen Lanyon C components,
 IEEE-754, or Lean's native `Float` is asserted. See `docs/REAL-VS-FLOAT.md`.
+
+## R9 — multi-step floating-point bridge (project extension)
+
+R9 (`CourantKernel/FloatBridgeMultiStep.lean`) is a project extension with **no upstream-driver
+match**. It builds on R8 + R2: it composes the R8 conditional one-step rounding bound
+(`flUpdate_error_le_update`) with the R2 exact-real stability contracts
+(`update_supNormNonexpansive`, `update_global_range`) to accumulate the one-step error over `n`
+steps, adding no new numerical-analysis mathematics. Under the same assumed binary64 `(1+δ)` model
+(`RoundingModel`, now requiring `2u < 1`), for `a > 0` and `ν = courant a dt dx`, the iterated
+trajectory satisfies
+`‖(flUpdate)^[n] v₀ − (update)^[n] v₀‖∞ ≤ ((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`. The rounding
+model remains **assumed**, not reconstructed from any published component and not a theorem about a
+concrete float type; the bound is **conditional** and computed-vs-exact-scheme (not
+computed-vs-true-PDE). No correspondence with the frozen Lanyon C components, IEEE-754, or Lean's
+native `Float` is asserted. See `docs/REAL-VS-FLOAT.md`.

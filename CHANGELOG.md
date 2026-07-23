@@ -6,6 +6,36 @@ bytes is recorded below as an amendment with old→new digests.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-07-23
+
+### Added
+- R9 multi-step floating-point bridge (`CourantKernel/FloatBridgeMultiStep.lean`, namespace
+  `CourantKernel.FloatBridge`): the first multi-step floating-point result. Three machine-checked
+  theorems — `update_supNorm_le` (one exact-real `update` step does not increase the sup norm,
+  `‖update w‖∞ ≤ ‖w‖∞`, under CFL), `iteratedUpdate_supNorm_le` (the exact-real trajectory never
+  exceeds the initial sup norm, `‖(update)^[n] v₀‖∞ ≤ ‖v₀‖∞`), and the headline
+  `flUpdate_iterate_error_le`. Under the same assumed `(1+δ)` binary64 rounding model as R8
+  (`RoundingModel`, now requiring `2u < 1`), for `a > 0`, CFL, and `ν = courant a dt dx`, the
+  iterated computed trajectory differs from the certified exact-real trajectory by at most
+  `((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`. The proof composes the R8 one-step bound
+  (`flUpdate_error_le_update`) with the R2 stability contracts (`update_supNormNonexpansive`,
+  `update_global_range`) and adds no new numerical-analysis mathematics. Axiom-clean (`propext`,
+  `Classical.choice`, `Quot.sound` only), non-vacuous (identity-oracle witness); the axiom-audit
+  manifest count rises `164` → `167` (R9 adds three). This is a
+  CONDITIONAL bound — it is computed-vs-exact-scheme (NOT computed-vs-true-PDE; composing with
+  R6/R7 would give computed-vs-true-solution, but only under the model, and R9 does not sign
+  that), scope `a > 0`, and asserts no IEEE-754/C/`Float` correspondence.
+- Tenth signed statement bundle `specs/R9-STATEMENTS-v1.txt`, SHA-256
+  `9a68ce9673acc3c39370ea468e452b7c66d398793584ca87f6e9526738e6520d`, with informal spec
+  `specs/R9-multistep-fp.md` and acceptance modules `Tests/R9Signatures.lean`,
+  `Tests/R9FloatBridgeMultiStep.lean`, and `Tests/R9AxiomAudit.lean`.
+- Illustrative binary64 reproduction of the n-step rounding bound in `experiments/reproduce.py`.
+
+### Changed
+- `docs/THEOREM-INVENTORY.md` count `164` → `167` with a new `R9-FP-MULTISTEP v1` group and the
+  header updated from nine to ten signed statement bundles; `docs/API.md` gains a
+  `FloatBridgeMultiStep.lean` entry; `specs/SOURCE-MAP.md` records R9 as a project extension.
+
 ## [0.5.0] - 2026-07-22
 
 ### Added
