@@ -10,7 +10,8 @@ of each product and sum from a C execution on supplied data.
 The [native solver](docs/AD2.md) advances a batch of tracer fields through
 one steady flow on a periodic square. It checks the face velocities and
 precomputes the centered update. The [Lanyon comparison](benchmarks/ad2/README.md)
-reports direct face evaluations and precomputed alternatives separately.
+uses the same solver loop and gives both coefficient sources equal reuse.
+Neither source showed a consistent timing advantage.
 
 ## Try a certificate
 

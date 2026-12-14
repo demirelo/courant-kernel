@@ -1,0 +1,289 @@
+{
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-mcpu=native",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-shared",
+    "-fPIC"
+  ],
+  "os": "macOS-27.2.1-arm64-arm-64bit",
+  "source_sha256": "b58cace907a96a371cebdc9f9ade2ced6742c00fc7c70a591ad738dfdab65af0",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "cpu": "Apple M4 Max",
+  "rows": [
+    {
+      "batch": 0,
+      "condition": "swept",
+      "first": "cpp",
+      "ns": {
+        "cpp": 386372834,
+        "asm": 454001084
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 0,
+      "condition": "primed",
+      "first": "cpp",
+      "ns": {
+        "cpp": 390055250,
+        "asm": 450530167
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 1,
+      "condition": "swept",
+      "first": "cpp",
+      "ns": {
+        "cpp": 381900916,
+        "asm": 457527459
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 1,
+      "condition": "primed",
+      "first": "asm",
+      "ns": {
+        "asm": 452850625,
+        "cpp": 386750708
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 2,
+      "condition": "primed",
+      "first": "asm",
+      "ns": {
+        "asm": 448640750,
+        "cpp": 384366542
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 2,
+      "condition": "swept",
+      "first": "cpp",
+      "ns": {
+        "cpp": 381536958,
+        "asm": 447682708
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 3,
+      "condition": "swept",
+      "first": "cpp",
+      "ns": {
+        "cpp": 402165667,
+        "asm": 455695875
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 3,
+      "condition": "primed",
+      "first": "cpp",
+      "ns": {
+        "cpp": 378076125,
+        "asm": 454943167
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 4,
+      "condition": "swept",
+      "first": "cpp",
+      "ns": {
+        "cpp": 370273833,
+        "asm": 435351708
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 4,
+      "condition": "primed",
+      "first": "asm",
+      "ns": {
+        "asm": 443883667,
+        "cpp": 382959500
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 5,
+      "condition": "swept",
+      "first": "asm",
+      "ns": {
+        "asm": 438698625,
+        "cpp": 375327584
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 5,
+      "condition": "primed",
+      "first": "asm",
+      "ns": {
+        "asm": 437056833,
+        "cpp": 374911791
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 6,
+      "condition": "primed",
+      "first": "cpp",
+      "ns": {
+        "cpp": 398384583,
+        "asm": 470975041
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 6,
+      "condition": "swept",
+      "first": "asm",
+      "ns": {
+        "asm": 501879833,
+        "cpp": 407470958
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 7,
+      "condition": "primed",
+      "first": "asm",
+      "ns": {
+        "asm": 472701541,
+        "cpp": 398374333
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 7,
+      "condition": "swept",
+      "first": "cpp",
+      "ns": {
+        "cpp": 397087917,
+        "asm": 471238583
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 8,
+      "condition": "swept",
+      "first": "asm",
+      "ns": {
+        "asm": 474748166,
+        "cpp": 405193208
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 8,
+      "condition": "primed",
+      "first": "cpp",
+      "ns": {
+        "cpp": 398857458,
+        "asm": 476852250
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 9,
+      "condition": "primed",
+      "first": "cpp",
+      "ns": {
+        "cpp": 399310000,
+        "asm": 470371458
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 9,
+      "condition": "swept",
+      "first": "asm",
+      "ns": {
+        "asm": 469444375,
+        "cpp": 396443583
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 10,
+      "condition": "primed",
+      "first": "cpp",
+      "ns": {
+        "cpp": 392966666,
+        "asm": 449614667
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 10,
+      "condition": "swept",
+      "first": "asm",
+      "ns": {
+        "asm": 455239083,
+        "cpp": 384094417
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 11,
+      "condition": "primed",
+      "first": "asm",
+      "ns": {
+        "asm": 451885500,
+        "cpp": 386023708
+      },
+      "bitwise_equal": true
+    },
+    {
+      "batch": 11,
+      "condition": "swept",
+      "first": "asm",
+      "ns": {
+        "asm": 444014250,
+        "cpp": 382480250
+      },
+      "bitwise_equal": true
+    }
+  ],
+  "summary": {
+    "swept": {
+      "median_ms": [
+        385.2336255,
+        455.467479
+      ],
+      "cpp_over_asm": 0.850778001608211,
+      "range": [
+        0.8118894827160748,
+        0.8825308480134915
+      ],
+      "by_first": {
+        "cpp": 0.850778001608211,
+        "asm": 0.8489930825112184
+      }
+    },
+    "primed": {
+      "median_ms": [
+        388.40297899999996,
+        452.36806249999995
+      ],
+      "cpp_over_asm": 0.8541435436255069,
+      "range": [
+        0.8310403417928464,
+        0.8740076666582587
+      ],
+      "by_first": {
+        "cpp": 0.8473983864283041,
+        "asm": 0.8554934193799255
+      }
+    }
+  }
+}

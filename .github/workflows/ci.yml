@@ -62,3 +62,12 @@ jobs:
           python3 -m venv .lake/ad2-env
           .lake/ad2-env/bin/python -m pip install 'numpy>=1.26,<3'
           .lake/ad2-env/bin/python -m unittest -v tools/test_ad2.py
+      - name: Verify matched measurements and test pinned upstream components
+        run: |
+          .lake/ad2-env/bin/python benchmarks/ad2/audit.py
+          .lake/ad2-env/bin/python benchmarks/ad2/verify.py
+          .lake/ad2-env/bin/python benchmarks/ad2/check.py
+          .lake/ad2-env/bin/python -m unittest -v tools/test_matched.py
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-fast-math -ffp-contract=off \
+            solver/ck_ad2.c solver/test_ad2.c -o .lake/test_ad2_asan -lm
+          .lake/test_ad2_asan

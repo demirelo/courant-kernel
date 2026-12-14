@@ -1,10 +1,12 @@
-"""Optional upstream adapter checks. Use the same pinned source as run.py."""
+"""Integration tests with the pinned upstream source."""
 import argparse
 import tempfile
 from pathlib import Path
 
 import numpy as np
-from run import compile_adapter, ad2, ref
+from run import ad2, ref
+import trial
+import integration
 
 
 def limited_oracle(q, east, north, d, dt):
@@ -25,7 +27,11 @@ def main():
     p.add_argument("--source", type=Path)
     args = p.parse_args()
     with tempfile.TemporaryDirectory() as td:
-        lib, _ = compile_adapter(Path(td), args.source)
+        folder = Path(td)
+        trial.build(folder, args.source)
+        lib = trial.load(folder/"trial.so")
+        integration.integration(folder)
+        integration.convergence(lib)
         rng = np.random.default_rng(137)
         for n in (5, 8, 17):
             q = rng.normal(size=(n,n,7))
@@ -35,7 +41,7 @@ def main():
                 base, info = ad2.solve(lib,q,*faces,d,dt)
                 if info["steps"] != 1:
                     raise RuntimeError("expected exactly one step")
-                for mode in range(6):
+                for mode in range(7):
                     out,_ = ad2.solve(lib,q,*faces,d,dt,mode=mode)
                     target = limited_oracle(q,*faces,d,dt) if mode==5 else base
                     np.testing.assert_allclose(out,target,rtol=0,atol=3e-15)

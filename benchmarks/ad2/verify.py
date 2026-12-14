@@ -1,11 +1,11 @@
-"""Check the recorded benchmark against this checkout without timing any solves."""
+"""Check the historical, unmatched trial. Use audit.py for the matched results."""
 import json
 import math
 from pathlib import Path
 
 import numpy as np
 
-from run import HERE, ROOT, SHA, URL, SEED, PATHS, digest, summarize
+from run import ad2, HERE, ROOT, SHA, URL, SEED, PATHS, digest, summarize
 
 
 def require(condition, message):
@@ -13,15 +13,17 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify(record):
+def verify(record, historical=False):
     meta = record["metadata"]
     require((meta["source"], meta["upstream_sha256"], meta["seed"], meta["threads"])
             == (URL, SHA, SEED, 1), "unexpected experiment settings")
     expected = {"solver/ck_ad2.c", "solver/ck_ad2.h", "tools/ad2.py", "docs/AD2-PRD.md",
                 "benchmarks/ad2/adapter.c", "benchmarks/ad2/reference.py", "benchmarks/ad2/run.py"}
     require(set(meta["hashes"]) == expected, "missing source hash")
-    for path, sha in meta["hashes"].items():
-        require(digest((ROOT/path).read_bytes()) == sha, f"source changed: {path}")
+    require(meta["flags"] == ad2.FLAGS, "unexpected compiler flags")
+    if not historical:
+        for path, sha in meta["hashes"].items():
+            require(digest((ROOT/path).read_bytes()) == sha, f"source changed: {path}")
     require(0 <= meta["reference_max_change"] <= 1e-5, "reference did not converge")
     rows = record["batches"]
     require(len(rows) == 50, "expected 50 primary batches")
@@ -65,5 +67,13 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("result", nargs="?", type=Path, default=HERE/"results-m4-max.json")
-    verify(json.loads(parser.parse_args().result.read_text()))
-    print("Source hashes, 255 solve records, thresholds and paired statistics agree.")
+    path = parser.parse_args().result
+    raw = path.read_bytes()
+    historical = path.resolve() == HERE/"results-m4-max.json"
+    if historical:
+        # The archived experiment used the tree at dbfd46d, before the shared loop.
+        require(digest(raw) == "8d69f94eacd52a25480f767b67a01289fd830130433205d2b283eb5915d865c4",
+                "archived record changed")
+    verify(json.loads(raw), historical)
+    print("Historical trial only. The 255 solve records and statistics agree.")
+    print("Use audit.py for the matched comparison.")

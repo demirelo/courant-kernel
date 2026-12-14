@@ -1,0 +1,4629 @@
+{
+  "metadata": {
+    "cpu": "Apple M4 Max",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.12",
+    "numpy": "2.5.5",
+    "flags": [
+      "-std=c11",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-shared",
+      "-fPIC"
+    ],
+    "seed": 822073,
+    "sweep_mib": 512,
+    "threads": 1,
+    "source": "https://raw.githubusercontent.com/lanyonai/AdvectionDiffusion/71d2724e9d5bee03913a5a0fd151255f0478feed/implementations/advection_diffusion_iso_2d.c",
+    "upstream_sha256": "efbfe1901960fea2fa7dc9c475d4121058152dce58f68053c1d4f2b78bc1811e",
+    "hashes": {
+      "solver/ck_ad2.c": "7369a65ab55224d1d218dec81a404503e3b7421fcedaaf7258e9df3e5e8ba2cd",
+      "solver/ck_ad2.h": "4413db27468a5368070aa1225d3abcdbcc2d191fb9df7289d5c9c8f9eec13e67",
+      "tools/ad2.py": "c2a59895364d724e751e53937a96fad1b28a45ab5cd035a4528c21fd85d7b53a",
+      "benchmarks/ad2/adapter.c": "2cd08bff0fb98ffdb4d53fee17ea4fa8303a8b4f4f00ed77d7a08373e9e78536",
+      "benchmarks/ad2/matched.c": "eeba7ae879e011e3912f75276a42f54e0c978338a956fecd957c669074cc3234",
+      "benchmarks/ad2/run.py": "df567c9e4b578dd8a2aadd9b0bc4282332692844d3bdbc9bb9dcd1eb294a0e5b",
+      "benchmarks/ad2/reference.py": "01d680965b9c9caed9df3a2f9bab8be3b8cc73a26f58820fb110f94dc1759e33",
+      "benchmarks/ad2/trial.py": "37866b65827f04884dd9a87e4d054a45b7b86e70e79952f9baa0fbf6a4cefdba",
+      "benchmarks/ad2/MATCHED.md": "512bb34574453555f3c42769097cd1173a3524719c9a80d70bce3e32bd9edbe1"
+    },
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "compile_seconds": 0.2120418330305256,
+    "binary_sha256": "04e3ee711a05c5767c371bb4ded0aaaa368ac92c3d5cbb5604d61db1afe03fdd",
+    "vortex_change": 2.3098589608685648e-11,
+    "shear_change": 3.7352107507674334e-11
+  },
+  "shear": {
+    "process": 4,
+    "index": null,
+    "shift": [
+      0,
+      0
+    ],
+    "cases": [
+      "fresh",
+      "reused"
+    ],
+    "first": {
+      "fresh": "ck",
+      "reused": "lanyon"
+    },
+    "inputs": [
+      "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+      "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+      "b7de0f794bb4f3e7196fb2a4c5da50595d078b812ca62b01764e966dc1255fe7",
+      "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541"
+    ],
+    "measurements": {
+      "fresh": {
+        "pair": {
+          "ck": {
+            "ns": 426166000,
+            "setup_ns": 321000,
+            "apply_ns": 425842000,
+            "disposal_ns": 3000,
+            "steps": 583,
+            "dt": 0.0017152658662092624,
+            "max_peclet": 0.31081829024732066,
+            "max_abs_divergence": 0.0,
+            "minimum": 0.03807696374574674,
+            "maximum": 0.9619230362542539,
+            "error": 0.001620907585201059,
+            "drift": 3.774758283725519e-15
+          },
+          "lanyon": {
+            "ns": 442854000,
+            "setup_ns": 341000,
+            "apply_ns": 442510000,
+            "disposal_ns": 3000,
+            "steps": 583,
+            "dt": 0.0017152658662092624,
+            "max_peclet": 0.31081829024732066,
+            "max_abs_divergence": 0.0,
+            "minimum": 0.038076963745746956,
+            "maximum": 0.9619230362542589,
+            "error": 0.0016209075852049448,
+            "drift": 5.773159728050814e-15
+          }
+        },
+        "gap": 6.328271240363392e-15
+      },
+      "reused": {
+        "pair": {
+          "lanyon": {
+            "ns": 433300000,
+            "setup_ns": null,
+            "apply_ns": 433300000,
+            "disposal_ns": null,
+            "steps": 583,
+            "dt": 0.0017152658662092624,
+            "max_peclet": 0.31081829024732066,
+            "max_abs_divergence": 0.0,
+            "minimum": 0.038076963745746956,
+            "maximum": 0.9619230362542589,
+            "error": 0.0016209075852049448,
+            "drift": 5.773159728050814e-15
+          },
+          "ck": {
+            "ns": 436947000,
+            "setup_ns": null,
+            "apply_ns": 436947000,
+            "disposal_ns": null,
+            "steps": 583,
+            "dt": 0.0017152658662092624,
+            "max_peclet": 0.31081829024732066,
+            "max_abs_divergence": 0.0,
+            "minimum": 0.03807696374574674,
+            "maximum": 0.9619230362542539,
+            "error": 0.001620907585201059,
+            "drift": 3.774758283725519e-15
+          }
+        },
+        "gap": 6.328271240363392e-15
+      }
+    }
+  },
+  "batches": [
+    {
+      "process": 0,
+      "index": 21,
+      "shift": [
+        9,
+        253
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "27043f5b78f3ac362286b2d61bcdf677fb08ccf73f0eedae5552dc5d497d3464",
+        "7ae0761a0a432172fc3828cd2f71c59c52d4e1dcd899dcf828ac8d105de53fe0"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 379947000,
+              "setup_ns": null,
+              "apply_ns": 379947000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515697,
+              "maximum": 0.9809340696724844,
+              "error": 0.0012854416392122925,
+              "drift": 1.6209256159527285e-14
+            },
+            "lanyon": {
+              "ns": 381605000,
+              "setup_ns": null,
+              "apply_ns": 381605000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515884,
+              "maximum": 0.9809340696724927,
+              "error": 0.0012854416392181767,
+              "drift": 2.0206059048177846e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 383285000,
+              "setup_ns": 291000,
+              "apply_ns": 382991000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515697,
+              "maximum": 0.9809340696724844,
+              "error": 0.0012854416392122925,
+              "drift": 1.6209256159527285e-14
+            },
+            "lanyon": {
+              "ns": 387521000,
+              "setup_ns": 324000,
+              "apply_ns": 387193000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515884,
+              "maximum": 0.9809340696724927,
+              "error": 0.0012854416392181767,
+              "drift": 2.0206059048177846e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 45,
+      "shift": [
+        129,
+        213
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "5d5d91ab531a4205c7a0d530040a0e21f2d71e72edbf219dd98adb84f0a65e7d",
+        "b133d39670c95a1e1de86464a877ec8d32ec2d35e12c5df2f903be3d4215c0e0"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 384751000,
+              "setup_ns": null,
+              "apply_ns": 384751000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864763563513848,
+              "maximum": 0.9813523643648708,
+              "error": 0.0012856109192762588,
+              "drift": 2.5979218776228663e-14
+            },
+            "ck": {
+              "ns": 377925000,
+              "setup_ns": null,
+              "apply_ns": 377925000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138333,
+              "maximum": 0.9813523643648616,
+              "error": 0.0012856109192704857,
+              "drift": 1.7985612998927536e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 391646000,
+              "setup_ns": 280000,
+              "apply_ns": 391363000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138333,
+              "maximum": 0.9813523643648616,
+              "error": 0.0012856109192704857,
+              "drift": 1.7985612998927536e-14
+            },
+            "lanyon": {
+              "ns": 391051000,
+              "setup_ns": 317000,
+              "apply_ns": 390731000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864763563513848,
+              "maximum": 0.9813523643648708,
+              "error": 0.0012856109192762588,
+              "drift": 2.5979218776228663e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 18,
+      "shift": [
+        154,
+        34
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "1370f59c709a7d2298a638b77790e6ca2bca125e8892c82ee90afc1d7fe35236",
+        "bc6c5cd11f7dc255d37b0023930cb4d95fcc38cde441eff528c300c27c63d7a3"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 384002000,
+              "setup_ns": 318000,
+              "apply_ns": 383681000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713315,
+              "maximum": 0.9811704035632953,
+              "error": 0.0012867144771174788,
+              "drift": 1.9317880628477724e-14
+            },
+            "ck": {
+              "ns": 380461000,
+              "setup_ns": 310000,
+              "apply_ns": 380148000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713142,
+              "maximum": 0.981170403563287,
+              "error": 0.0012867144771124828,
+              "drift": 1.965094753586527e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 387385000,
+              "setup_ns": null,
+              "apply_ns": 387385000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713315,
+              "maximum": 0.9811704035632953,
+              "error": 0.0012867144771174788,
+              "drift": 1.9317880628477724e-14
+            },
+            "ck": {
+              "ns": 384867000,
+              "setup_ns": null,
+              "apply_ns": 384867000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713142,
+              "maximum": 0.981170403563287,
+              "error": 0.0012867144771124828,
+              "drift": 1.965094753586527e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 35,
+      "shift": [
+        15,
+        251
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "867d6dceb9a40d35cf97825394412ff551b5e4eb90c30c0ec2149946030e9913",
+        "ecd5a6c8444967d0945e66e2edc6f3728de367bbb61419da8002936b38e6ad6f"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 384888000,
+              "setup_ns": 327000,
+              "apply_ns": 384554000,
+              "disposal_ns": 7000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019838827117515036,
+              "maximum": 0.9801611728824925,
+              "error": 0.0012868759637264526,
+              "drift": 1.9984014443252818e-14
+            },
+            "ck": {
+              "ns": 385652000,
+              "setup_ns": 299000,
+              "apply_ns": 385351000,
+              "disposal_ns": 2000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019838827117514862,
+              "maximum": 0.9801611728824852,
+              "error": 0.0012868759637216787,
+              "drift": 1.2656542480726785e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 389434000,
+              "setup_ns": null,
+              "apply_ns": 389434000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019838827117514862,
+              "maximum": 0.9801611728824852,
+              "error": 0.0012868759637216787,
+              "drift": 1.2656542480726785e-14
+            },
+            "lanyon": {
+              "ns": 384659000,
+              "setup_ns": null,
+              "apply_ns": 384659000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019838827117515036,
+              "maximum": 0.9801611728824925,
+              "error": 0.0012868759637264526,
+              "drift": 1.9984014443252818e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 49,
+      "shift": [
+        21,
+        249
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "34eadab17cb8888ad7b148ed782898889b037dd9be3ce38939ea16dbc567fc03",
+        "b1e6855d14d4aa4dd2b4966d6aa2fa1f414d2383f6011b49faddbcb8a58233e3"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 390771000,
+              "setup_ns": 315000,
+              "apply_ns": 390454000,
+              "disposal_ns": 2000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168863,
+              "maximum": 0.9807277903638312,
+              "error": 0.0012881233631727995,
+              "drift": 1.7763568394002505e-14
+            },
+            "lanyon": {
+              "ns": 405340000,
+              "setup_ns": 325000,
+              "apply_ns": 405013000,
+              "disposal_ns": 2000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01927220963616902,
+              "maximum": 0.9807277903638398,
+              "error": 0.001288123363177518,
+              "drift": 2.5757174171303632e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 383062000,
+              "setup_ns": null,
+              "apply_ns": 383062000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168863,
+              "maximum": 0.9807277903638312,
+              "error": 0.0012881233631727995,
+              "drift": 1.7763568394002505e-14
+            },
+            "lanyon": {
+              "ns": 388464000,
+              "setup_ns": null,
+              "apply_ns": 388464000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01927220963616902,
+              "maximum": 0.9807277903638398,
+              "error": 0.001288123363177518,
+              "drift": 2.5757174171303632e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 3,
+      "shift": [
+        111,
+        219
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "d4008c485a9cbafa73d18f956948c206374fe709597def57bc439470801b8d3d",
+        "568b0c69f83096dbf0b169857156acf8af26592be52d0a0aa40a565a64fc0b5a"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 391406000,
+              "setup_ns": null,
+              "apply_ns": 391406000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01983882711751487,
+              "maximum": 0.9801611728824856,
+              "error": 0.0012868759637220117,
+              "drift": 1.3655743202889427e-14
+            },
+            "lanyon": {
+              "ns": 398046000,
+              "setup_ns": null,
+              "apply_ns": 398046000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019838827117515015,
+              "maximum": 0.9801611728824939,
+              "error": 0.0012868759637271188,
+              "drift": 2.2093438190040618e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 392710000,
+              "setup_ns": 294000,
+              "apply_ns": 392413000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01983882711751487,
+              "maximum": 0.9801611728824856,
+              "error": 0.0012868759637220117,
+              "drift": 1.3655743202889427e-14
+            },
+            "lanyon": {
+              "ns": 394624000,
+              "setup_ns": 332000,
+              "apply_ns": 394289000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019838827117515015,
+              "maximum": 0.9801611728824939,
+              "error": 0.0012868759637271188,
+              "drift": 2.2093438190040618e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 36,
+      "shift": [
+        52,
+        68
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "8e5bb2db0972175826d4cd83b6922bbf3d32fcdeb74e3c39f06d6726385c7d14",
+        "27239f8db10e13e9cde3ccc7626dc38ad361264a3f9c66df380a31da3542fcd6"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 390676000,
+              "setup_ns": 348000,
+              "apply_ns": 390324000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019396483524343033,
+              "maximum": 0.9806035164756657,
+              "error": 0.0012874655678233315,
+              "drift": 2.5979218776228663e-14
+            },
+            "ck": {
+              "ns": 390691000,
+              "setup_ns": 293000,
+              "apply_ns": 390395000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01939648352434289,
+              "maximum": 0.9806035164756572,
+              "error": 0.0012874655678185576,
+              "drift": 2.0206059048177776e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 383976000,
+              "setup_ns": null,
+              "apply_ns": 383976000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019396483524343033,
+              "maximum": 0.9806035164756657,
+              "error": 0.0012874655678233315,
+              "drift": 2.5979218776228663e-14
+            },
+            "ck": {
+              "ns": 387893000,
+              "setup_ns": null,
+              "apply_ns": 387893000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01939648352434289,
+              "maximum": 0.9806035164756572,
+              "error": 0.0012874655678185576,
+              "drift": 2.0206059048177776e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 44,
+      "shift": [
+        92,
+        140
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "dd8a30692c38173d9c566b3a955c08bc1548d0ae4cbf12455febf71a6ff46d87",
+        "8dad7079649fafaad92c815a3a3753ae7d8dfc7ef87b7af2bf5e38aec5258c60"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 390157000,
+              "setup_ns": 340000,
+              "apply_ns": 389813000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980433,
+              "maximum": 0.9812758910520284,
+              "error": 0.001286041265318394,
+              "drift": 2.1094237467877974e-14
+            },
+            "ck": {
+              "ns": 383022000,
+              "setup_ns": 300000,
+              "apply_ns": 382715000,
+              "disposal_ns": 7000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980288,
+              "maximum": 0.98127589105202,
+              "error": 0.001286041265312926,
+              "drift": 1.3766765505351941e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 396187000,
+              "setup_ns": null,
+              "apply_ns": 396187000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980288,
+              "maximum": 0.98127589105202,
+              "error": 0.001286041265312926,
+              "drift": 1.3766765505351941e-14
+            },
+            "lanyon": {
+              "ns": 391091000,
+              "setup_ns": null,
+              "apply_ns": 391091000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980433,
+              "maximum": 0.9812758910520284,
+              "error": 0.001286041265318394,
+              "drift": 2.1094237467877974e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 30,
+      "shift": [
+        86,
+        142
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "5fafe983c9e810d2e8f79f8122e05bd05427a7f78eef57ade1e3ff886fa4dc16",
+        "43e4ad4f515e84e3189eb8435cd6c668641231d6e3d2ed8a6d583cb4e97a2a3d"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 391775000,
+              "setup_ns": null,
+              "apply_ns": 391775000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.0191618089709456,
+              "maximum": 0.9808381910290634,
+              "error": 0.0012845338622331504,
+              "drift": 1.687538997430238e-14
+            },
+            "ck": {
+              "ns": 391479000,
+              "setup_ns": null,
+              "apply_ns": 391479000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945444,
+              "maximum": 0.9808381910290546,
+              "error": 0.0012845338622275992,
+              "drift": 1.887379141862766e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 398910000,
+              "setup_ns": 324000,
+              "apply_ns": 398582000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.0191618089709456,
+              "maximum": 0.9808381910290634,
+              "error": 0.0012845338622331504,
+              "drift": 1.687538997430238e-14
+            },
+            "ck": {
+              "ns": 396058000,
+              "setup_ns": 303000,
+              "apply_ns": 395752000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945444,
+              "maximum": 0.9808381910290546,
+              "error": 0.0012845338622275992,
+              "drift": 1.887379141862766e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        }
+      }
+    },
+    {
+      "process": 0,
+      "index": 1,
+      "shift": [
+        37,
+        73
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "6ca938bedb12638ff1a5e6cc84dc426c297c39c6b015f78749c375622de07950",
+        "ceb4b102d51e140ed2ddc7257d7fd0045c8a35872e3bc01a9c584d19643c001e"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 387028000,
+              "setup_ns": null,
+              "apply_ns": 387028000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018773483072480415,
+              "maximum": 0.98122651692753,
+              "error": 0.001283495178306171,
+              "drift": 2.2426505097428162e-14
+            },
+            "ck": {
+              "ns": 394243000,
+              "setup_ns": null,
+              "apply_ns": 394243000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01877348307248026,
+              "maximum": 0.9812265169275196,
+              "error": 0.001283495178300731,
+              "drift": 1.4654943925052066e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 390099000,
+              "setup_ns": 301000,
+              "apply_ns": 389795000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01877348307248026,
+              "maximum": 0.9812265169275196,
+              "error": 0.001283495178300731,
+              "drift": 1.4654943925052066e-14
+            },
+            "lanyon": {
+              "ns": 391583000,
+              "setup_ns": 312000,
+              "apply_ns": 391267000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018773483072480415,
+              "maximum": 0.98122651692753,
+              "error": 0.001283495178306171,
+              "drift": 2.2426505097428162e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 2,
+      "shift": [
+        74,
+        146
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "cd5a03eac99febc7489bad549efb6dba48753ec011c9b3e59abff594ab0fd1d2",
+        "1238ce7639ab45df0b48be36fd3652bfb4c0dce741d0047b7a1d9c860e7866c6"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 396557000,
+              "setup_ns": 309000,
+              "apply_ns": 396245000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945434,
+              "maximum": 0.9808381910290545,
+              "error": 0.0012845338622275992,
+              "drift": 1.865174681370263e-14
+            },
+            "lanyon": {
+              "ns": 390306000,
+              "setup_ns": 330000,
+              "apply_ns": 389972000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945587,
+              "maximum": 0.9808381910290641,
+              "error": 0.0012845338622332614,
+              "drift": 2.531308496145357e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 388423000,
+              "setup_ns": null,
+              "apply_ns": 388423000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945434,
+              "maximum": 0.9808381910290545,
+              "error": 0.0012845338622275992,
+              "drift": 1.865174681370263e-14
+            },
+            "lanyon": {
+              "ns": 391655000,
+              "setup_ns": null,
+              "apply_ns": 391655000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945587,
+              "maximum": 0.9808381910290641,
+              "error": 0.0012845338622332614,
+              "drift": 2.531308496145357e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 28,
+      "shift": [
+        12,
+        252
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "afdbe07345fc0d178a7f789be60ad698a0c111a2494de3e98401535bd12e22b1",
+        "8e2bb758fb8f1cafdc3431b39ee4ea3a256ec133dec9a55ea236c5d2abbe4121"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 393183000,
+              "setup_ns": 348000,
+              "apply_ns": 392831000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01939648352434307,
+              "maximum": 0.9806035164756652,
+              "error": 0.0012874655678234426,
+              "drift": 1.8651746813702633e-14
+            },
+            "ck": {
+              "ns": 389648000,
+              "setup_ns": 311000,
+              "apply_ns": 389334000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01939648352434289,
+              "maximum": 0.9806035164756571,
+              "error": 0.0012874655678187241,
+              "drift": 1.3322676295501878e-14
+            }
+          },
+          "gap": 9.880984919163893e-15
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 390605000,
+              "setup_ns": null,
+              "apply_ns": 390605000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01939648352434289,
+              "maximum": 0.9806035164756571,
+              "error": 0.0012874655678187241,
+              "drift": 1.3322676295501878e-14
+            },
+            "lanyon": {
+              "ns": 400295000,
+              "setup_ns": null,
+              "apply_ns": 400295000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01939648352434307,
+              "maximum": 0.9806035164756652,
+              "error": 0.0012874655678234426,
+              "drift": 1.8651746813702633e-14
+            }
+          },
+          "gap": 9.880984919163893e-15
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 25,
+      "shift": [
+        157,
+        33
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "5a0ebe2607556f96747fb84565722e98a2d7c004051057d6dac6c65da146c96e",
+        "395b7827681bdbc94a29a5f6dbef6458a889b4d882d39722f3c7deff34e9e120"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 396299000,
+              "setup_ns": null,
+              "apply_ns": 396299000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356765,
+              "maximum": 0.9813084493726518,
+              "error": 0.001286318440374301,
+              "drift": 2.2870594307278225e-14
+            },
+            "ck": {
+              "ns": 396654000,
+              "setup_ns": null,
+              "apply_ns": 396654000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356605,
+              "maximum": 0.9813084493726436,
+              "error": 0.00128631844036875,
+              "drift": 1.4210854715202004e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 391728000,
+              "setup_ns": 303000,
+              "apply_ns": 391422000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356605,
+              "maximum": 0.9813084493726436,
+              "error": 0.00128631844036875,
+              "drift": 1.4210854715202004e-14
+            },
+            "lanyon": {
+              "ns": 388736000,
+              "setup_ns": 331000,
+              "apply_ns": 388400000,
+              "disposal_ns": 5000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356765,
+              "maximum": 0.9813084493726518,
+              "error": 0.001286318440374301,
+              "drift": 2.2870594307278225e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 17,
+      "shift": [
+        117,
+        217
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "792f96bca0c226dafc9832b04c413b868aa901345cd9b7fbd41199efd273cc50",
+        "b6692c0485fa79151029a1ef2ec36d3eaf71fdec6004e9f2bdd9982a6d486f23"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 409820000,
+              "setup_ns": null,
+              "apply_ns": 409820000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01927220963616901,
+              "maximum": 0.9807277903638398,
+              "error": 0.001288123363177962,
+              "drift": 2.3092638912203256e-14
+            },
+            "ck": {
+              "ns": 412003000,
+              "setup_ns": null,
+              "apply_ns": 412003000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168863,
+              "maximum": 0.9807277903638312,
+              "error": 0.001288123363172966,
+              "drift": 1.354472090042691e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 417988000,
+              "setup_ns": 315000,
+              "apply_ns": 417670000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01927220963616901,
+              "maximum": 0.9807277903638398,
+              "error": 0.001288123363177962,
+              "drift": 2.3092638912203256e-14
+            },
+            "ck": {
+              "ns": 408054000,
+              "setup_ns": 306000,
+              "apply_ns": 407745000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168863,
+              "maximum": 0.9807277903638312,
+              "error": 0.001288123363172966,
+              "drift": 1.354472090042691e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 13,
+      "shift": [
+        225,
+        181
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "4f0b956b009bd715b3c4c9829a244a7bf69f985d22af2790bba8f5429e39e4f5",
+        "b530c902facd79d7d85a320ba5f01fd7e72cd2ee124d5fd54241d722359e0da4"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 415497000,
+              "setup_ns": 309000,
+              "apply_ns": 415184000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864763563513835,
+              "maximum": 0.9813523643648617,
+              "error": 0.0012856109192705967,
+              "drift": 1.7541523789077473e-14
+            },
+            "lanyon": {
+              "ns": 400801000,
+              "setup_ns": 358000,
+              "apply_ns": 400440000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138528,
+              "maximum": 0.9813523643648695,
+              "error": 0.0012856109192760368,
+              "drift": 2.55351295663786e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 419447000,
+              "setup_ns": null,
+              "apply_ns": 419447000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864763563513835,
+              "maximum": 0.9813523643648617,
+              "error": 0.0012856109192705967,
+              "drift": 1.7541523789077473e-14
+            },
+            "lanyon": {
+              "ns": 409208000,
+              "setup_ns": null,
+              "apply_ns": 409208000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138528,
+              "maximum": 0.9813523643648695,
+              "error": 0.0012856109192760368,
+              "drift": 2.55351295663786e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 12,
+      "shift": [
+        188,
+        108
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "27969cc3b440073d66beee2d4a00be6b03539311b1b01a26d95ea88584fcd151",
+        "076004294effe5dfb407a1d1a74acfbefc31a23434e57b66dc2fd5d93fa9e4a3"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 410873000,
+              "setup_ns": null,
+              "apply_ns": 410873000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980277,
+              "maximum": 0.98127589105202,
+              "error": 0.0012860412653131759,
+              "drift": 1.2656542480726785e-14
+            },
+            "lanyon": {
+              "ns": 404132000,
+              "setup_ns": null,
+              "apply_ns": 404132000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980437,
+              "maximum": 0.9812758910520278,
+              "error": 0.001286041265318949,
+              "drift": 1.865174681370263e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 403591000,
+              "setup_ns": 309000,
+              "apply_ns": 403278000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980277,
+              "maximum": 0.98127589105202,
+              "error": 0.0012860412653131759,
+              "drift": 1.2656542480726785e-14
+            },
+            "lanyon": {
+              "ns": 404996000,
+              "setup_ns": 347000,
+              "apply_ns": 404645000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980437,
+              "maximum": 0.9812758910520278,
+              "error": 0.001286041265318949,
+              "drift": 1.865174681370263e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 37,
+      "shift": [
+        89,
+        141
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "845a47f4e3ae82d7ce4a317f793967c20774a77df9e628a93fe63ead248cc9f0",
+        "e100b77eee458c97263e577f8a3fdbd03590e38c64b463ac54900c563cab3091"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 416592000,
+              "setup_ns": 329000,
+              "apply_ns": 416260000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652662,
+              "maximum": 0.9811056442723561,
+              "error": 0.0012873991335571322,
+              "drift": 1.84297022087776e-14
+            },
+            "ck": {
+              "ns": 424377000,
+              "setup_ns": 317000,
+              "apply_ns": 424056000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.0188943557276525,
+              "maximum": 0.9811056442723476,
+              "error": 0.0012873991335521362,
+              "drift": 1.2101430968414206e-14
+            }
+          },
+          "gap": 1.0658141036401503e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 404253000,
+              "setup_ns": null,
+              "apply_ns": 404253000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.0188943557276525,
+              "maximum": 0.9811056442723476,
+              "error": 0.0012873991335521362,
+              "drift": 1.2101430968414206e-14
+            },
+            "lanyon": {
+              "ns": 403913000,
+              "setup_ns": null,
+              "apply_ns": 403913000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652662,
+              "maximum": 0.9811056442723561,
+              "error": 0.0012873991335571322,
+              "drift": 1.84297022087776e-14
+            }
+          },
+          "gap": 1.0658141036401503e-14
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 23,
+      "shift": [
+        83,
+        143
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "f0d2b582f0edb607bd8c6b13c46bb507b2ccfbd258cfd57894402e1193921f80",
+        "a9daea79c7d273039b1645f4eb53ea2d42f649044a031602a156d54024ddd86e"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 400869000,
+              "setup_ns": null,
+              "apply_ns": 400869000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125822,
+              "maximum": 0.9804660031818827,
+              "error": 0.0012873905260781804,
+              "drift": 2.042810365310288e-14
+            },
+            "ck": {
+              "ns": 413077000,
+              "setup_ns": null,
+              "apply_ns": 413077000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125687,
+              "maximum": 0.9804660031818744,
+              "error": 0.0012873905260724627,
+              "drift": 1.3322676295501878e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 415217000,
+              "setup_ns": 328000,
+              "apply_ns": 414885000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125822,
+              "maximum": 0.9804660031818827,
+              "error": 0.0012873905260781804,
+              "drift": 2.042810365310288e-14
+            },
+            "ck": {
+              "ns": 402869000,
+              "setup_ns": 289000,
+              "apply_ns": 402577000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125687,
+              "maximum": 0.9804660031818744,
+              "error": 0.0012873905260724627,
+              "drift": 1.3322676295501878e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 0,
+      "shift": [
+        0,
+        0
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "63ad88b6c0e340ce6e2e02e670192df52e4523a15437dd44a100ba1b085fa559",
+        "052f4e60f0d794ab323558915960bc8fd60d2dbfa518d245b9fdb3663902ed8d"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 402679000,
+              "setup_ns": null,
+              "apply_ns": 402679000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864834399719692,
+              "maximum": 0.9813516560028112,
+              "error": 0.0012820189941031845,
+              "drift": 1.4654943925052066e-14
+            },
+            "ck": {
+              "ns": 405466000,
+              "setup_ns": null,
+              "apply_ns": 405466000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864834399719675,
+              "maximum": 0.9813516560028033,
+              "error": 0.0012820189940976334,
+              "drift": 9.325873406851313e-15
+            }
+          },
+          "gap": 9.992007221626409e-15
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 403539000,
+              "setup_ns": 304000,
+              "apply_ns": 403231000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864834399719675,
+              "maximum": 0.9813516560028033,
+              "error": 0.0012820189940976334,
+              "drift": 9.325873406851313e-15
+            },
+            "lanyon": {
+              "ns": 404009000,
+              "setup_ns": 342000,
+              "apply_ns": 403664000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864834399719692,
+              "maximum": 0.9813516560028112,
+              "error": 0.0012820189941031845,
+              "drift": 1.4654943925052066e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        }
+      }
+    },
+    {
+      "process": 1,
+      "index": 26,
+      "shift": [
+        194,
+        106
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "5122d5554f27da8643a65287c31230ec2586c6699a9666f07932bb85fd7bd8bd",
+        "23af4e9ff5e8e72bff293273fd54bf68fc32d8885094b70e9eb2d1aede70ca08"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 402933000,
+              "setup_ns": 339000,
+              "apply_ns": 402591000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799647,
+              "maximum": 0.9813356812252085,
+              "error": 0.0012880052411839982,
+              "drift": 2.2648549702353193e-14
+            },
+            "ck": {
+              "ns": 401436000,
+              "setup_ns": 307000,
+              "apply_ns": 401126000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799467,
+              "maximum": 0.9813356812252005,
+              "error": 0.0012880052411791132,
+              "drift": 1.3766765505351941e-14
+            }
+          },
+          "gap": 9.547918011776346e-15
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 398838000,
+              "setup_ns": null,
+              "apply_ns": 398838000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799647,
+              "maximum": 0.9813356812252085,
+              "error": 0.0012880052411839982,
+              "drift": 2.2648549702353193e-14
+            },
+            "ck": {
+              "ns": 402007000,
+              "setup_ns": null,
+              "apply_ns": 402007000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799467,
+              "maximum": 0.9813356812252005,
+              "error": 0.0012880052411791132,
+              "drift": 1.3766765505351941e-14
+            }
+          },
+          "gap": 9.547918011776346e-15
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 32,
+      "shift": [
+        160,
+        32
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "4fd6647240efa630c52c65fc6b760b244bd7a4ac74a7cc0186398edd114cb125",
+        "88f3e9b4f2940e2d79f69f93ae0a0d1ee522e167c75d62fe4153f2cd35e33e28"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 395616000,
+              "setup_ns": null,
+              "apply_ns": 395616000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018648343997196754,
+              "maximum": 0.9813516560028033,
+              "error": 0.0012820189940976334,
+              "drift": 1.965094753586527e-14
+            },
+            "lanyon": {
+              "ns": 421972000,
+              "setup_ns": null,
+              "apply_ns": 421972000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864834399719692,
+              "maximum": 0.9813516560028112,
+              "error": 0.0012820189941031845,
+              "drift": 1.84297022087776e-14
+            }
+          },
+          "gap": 9.769962616701378e-15
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 400380000,
+              "setup_ns": 311000,
+              "apply_ns": 400065000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01864834399719692,
+              "maximum": 0.9813516560028112,
+              "error": 0.0012820189941031845,
+              "drift": 1.84297022087776e-14
+            },
+            "ck": {
+              "ns": 411719000,
+              "setup_ns": 287000,
+              "apply_ns": 411428000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018648343997196754,
+              "maximum": 0.9813516560028033,
+              "error": 0.0012820189940976334,
+              "drift": 1.965094753586527e-14
+            }
+          },
+          "gap": 9.769962616701378e-15
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 19,
+      "shift": [
+        191,
+        107
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "8d383bc259af680055031a01d7e205324eabffb6395296cf76c24c8898f53d41",
+        "67c3da7cfbaa8724f6b5b23eb563a6e6ffca6740571e72772e860a0de2e1aacc"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 432559000,
+              "setup_ns": 316000,
+              "apply_ns": 432240000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138344,
+              "maximum": 0.9813523643648617,
+              "error": 0.0012856109192705967,
+              "drift": 1.7208456881689923e-14
+            },
+            "lanyon": {
+              "ns": 421698000,
+              "setup_ns": 336000,
+              "apply_ns": 421358000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138507,
+              "maximum": 0.9813523643648695,
+              "error": 0.0012856109192764809,
+              "drift": 2.020605904817785e-14
+            }
+          },
+          "gap": 9.43689570931383e-15
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 421644000,
+              "setup_ns": null,
+              "apply_ns": 421644000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138344,
+              "maximum": 0.9813523643648617,
+              "error": 0.0012856109192705967,
+              "drift": 1.7208456881689923e-14
+            },
+            "lanyon": {
+              "ns": 430938000,
+              "setup_ns": null,
+              "apply_ns": 430938000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018647635635138507,
+              "maximum": 0.9813523643648695,
+              "error": 0.0012856109192764809,
+              "drift": 2.020605904817785e-14
+            }
+          },
+          "gap": 9.43689570931383e-15
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 46,
+      "shift": [
+        166,
+        30
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "b2235aa42939d085c91f60daca73048c84c1b89110d0e5c4c3495edda7822140",
+        "704638f7bda09dbf20b1b39ef68a0ba0af7bf26745a36cba891a9380a3dcba2c"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 433278000,
+              "setup_ns": 292000,
+              "apply_ns": 432983000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713135,
+              "maximum": 0.9811704035632867,
+              "error": 0.0012867144771127048,
+              "drift": 1.9984014443252818e-14
+            },
+            "lanyon": {
+              "ns": 418775000,
+              "setup_ns": 358000,
+              "apply_ns": 418414000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01882959643671333,
+              "maximum": 0.981170403563295,
+              "error": 0.0012867144771175898,
+              "drift": 2.6201263381153694e-14
+            }
+          },
+          "gap": 9.547918011776346e-15
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 444424000,
+              "setup_ns": null,
+              "apply_ns": 444424000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01882959643671333,
+              "maximum": 0.981170403563295,
+              "error": 0.0012867144771175898,
+              "drift": 2.6201263381153694e-14
+            },
+            "ck": {
+              "ns": 430540000,
+              "setup_ns": null,
+              "apply_ns": 430540000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713135,
+              "maximum": 0.9811704035632867,
+              "error": 0.0012867144771127048,
+              "drift": 1.9984014443252818e-14
+            }
+          },
+          "gap": 9.547918011776346e-15
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 5,
+      "shift": [
+        185,
+        109
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "e2d707e54db5982ee35b8127e1424e78ad381225e988f2e49a4ff1027e16eec7",
+        "d8946a02b0bd3a11d19ef66d80f144c00d0abf8716684e227bb6b6dac7851c66"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 457099000,
+              "setup_ns": null,
+              "apply_ns": 457099000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652662,
+              "maximum": 0.981105644272356,
+              "error": 0.0012873991335572432,
+              "drift": 2.042810365310288e-14
+            },
+            "ck": {
+              "ns": 428751000,
+              "setup_ns": null,
+              "apply_ns": 428751000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652492,
+              "maximum": 0.9811056442723476,
+              "error": 0.0012873991335523582,
+              "drift": 1.2212453270876722e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 440976000,
+              "setup_ns": 292000,
+              "apply_ns": 440680000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652492,
+              "maximum": 0.9811056442723476,
+              "error": 0.0012873991335523582,
+              "drift": 1.2212453270876722e-14
+            },
+            "lanyon": {
+              "ns": 434704000,
+              "setup_ns": 317000,
+              "apply_ns": 434383000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652662,
+              "maximum": 0.981105644272356,
+              "error": 0.0012873991335572432,
+              "drift": 2.042810365310288e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 15,
+      "shift": [
+        43,
+        71
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "7785a84bb17b173b4934a5cf14d1f2a20f5e8b1f875a7bb8434e81bd251b6be6",
+        "6fab354c9890e032569abdfe9a89bb2535b7e736f5f7590c6e4806a826cce94e"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 448485000,
+              "setup_ns": 348000,
+              "apply_ns": 448133000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01927220963616902,
+              "maximum": 0.9807277903638408,
+              "error": 0.001288123363177518,
+              "drift": 1.5987211554602254e-14
+            },
+            "ck": {
+              "ns": 440274000,
+              "setup_ns": 298000,
+              "apply_ns": 439973000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168866,
+              "maximum": 0.9807277903638312,
+              "error": 0.001288123363172744,
+              "drift": 1.4876988529977098e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 452903000,
+              "setup_ns": null,
+              "apply_ns": 452903000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168866,
+              "maximum": 0.9807277903638312,
+              "error": 0.001288123363172744,
+              "drift": 1.4876988529977098e-14
+            },
+            "lanyon": {
+              "ns": 432992000,
+              "setup_ns": null,
+              "apply_ns": 432992000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01927220963616902,
+              "maximum": 0.9807277903638408,
+              "error": 0.001288123363177518,
+              "drift": 1.5987211554602254e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 4,
+      "shift": [
+        148,
+        36
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "c02f103dc625148f2e5354cc822faf20f774e38b5120fc8d0ca6504fee50ed8a",
+        "a7666ca18c3acc6e115631ad4ced45e1c1f11f47ecfb6e846bda07f957bdfa58"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 450002000,
+              "setup_ns": 297000,
+              "apply_ns": 449701000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019396483524342895,
+              "maximum": 0.9806035164756572,
+              "error": 0.0012874655678187796,
+              "drift": 1.7208456881689926e-14
+            },
+            "lanyon": {
+              "ns": 436306000,
+              "setup_ns": 360000,
+              "apply_ns": 435943000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019396483524343065,
+              "maximum": 0.9806035164756646,
+              "error": 0.0012874655678239977,
+              "drift": 1.754152378907747e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 423024000,
+              "setup_ns": null,
+              "apply_ns": 423024000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019396483524343065,
+              "maximum": 0.9806035164756646,
+              "error": 0.0012874655678239977,
+              "drift": 1.754152378907747e-14
+            },
+            "ck": {
+              "ns": 416424000,
+              "setup_ns": null,
+              "apply_ns": 416424000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019396483524342895,
+              "maximum": 0.9806035164756572,
+              "error": 0.0012874655678187796,
+              "drift": 1.7208456881689926e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 33,
+      "shift": [
+        197,
+        105
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "799d9aa2a8e61fa41d0056345bbfd5622b87c22deafcbc9981ff7dead1d84e76",
+        "24fb06189e9656964c00c7e6674bbb2d18abf27fc0d46a6c524e11cdf003c9b2"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 425173000,
+              "setup_ns": null,
+              "apply_ns": 425173000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018773483072480265,
+              "maximum": 0.9812265169275199,
+              "error": 0.001283495178300731,
+              "drift": 1.5432100042289676e-14
+            },
+            "lanyon": {
+              "ns": 417442000,
+              "setup_ns": null,
+              "apply_ns": 417442000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018773483072480453,
+              "maximum": 0.9812265169275278,
+              "error": 0.001283495178305949,
+              "drift": 2.042810365310288e-14
+            }
+          },
+          "gap": 9.43689570931383e-15
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 404521000,
+              "setup_ns": 299000,
+              "apply_ns": 404215000,
+              "disposal_ns": 7000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018773483072480265,
+              "maximum": 0.9812265169275199,
+              "error": 0.001283495178300731,
+              "drift": 1.5432100042289676e-14
+            },
+            "lanyon": {
+              "ns": 410456000,
+              "setup_ns": 333000,
+              "apply_ns": 410120000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018773483072480453,
+              "maximum": 0.9812265169275278,
+              "error": 0.001283495178305949,
+              "drift": 2.042810365310288e-14
+            }
+          },
+          "gap": 9.43689570931383e-15
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 7,
+      "shift": [
+        3,
+        255
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "087a424d20942c0d54d9e92f4b99f062d2fc4929b62d936d55aa1deb5c8f76a6",
+        "5954488a56ce79682c2f38b7511ecc60294bf2d759e03fd366858daf1108847a"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 431783000,
+              "setup_ns": null,
+              "apply_ns": 431783000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356605,
+              "maximum": 0.9813084493726434,
+              "error": 0.001286318440368861,
+              "drift": 1.3433698597964391e-14
+            },
+            "lanyon": {
+              "ns": 415616000,
+              "setup_ns": null,
+              "apply_ns": 415616000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356786,
+              "maximum": 0.9813084493726513,
+              "error": 0.0012863184403745231,
+              "drift": 1.6875389974302383e-14
+            }
+          },
+          "gap": 1.021405182655144e-14
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 410642000,
+              "setup_ns": 350000,
+              "apply_ns": 410288000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356786,
+              "maximum": 0.9813084493726513,
+              "error": 0.0012863184403745231,
+              "drift": 1.6875389974302383e-14
+            },
+            "ck": {
+              "ns": 411491000,
+              "setup_ns": 313000,
+              "apply_ns": 411175000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356605,
+              "maximum": 0.9813084493726434,
+              "error": 0.001286318440368861,
+              "drift": 1.3433698597964391e-14
+            }
+          },
+          "gap": 1.021405182655144e-14
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 34,
+      "shift": [
+        234,
+        178
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "b305a990b0e06f2927b1ecbf0012d06fec5f5b73b094e4b561b44d6a6370c831",
+        "51a1409fa26c038fc4dfb99d68c272ee90d79d1328075b5dfc20300be0dbace1"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 418117000,
+              "setup_ns": 350000,
+              "apply_ns": 417763000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01916180897094563,
+              "maximum": 0.9808381910290628,
+              "error": 0.0012845338622334834,
+              "drift": 2.353672812205332e-14
+            },
+            "ck": {
+              "ns": 407562000,
+              "setup_ns": 305000,
+              "apply_ns": 407252000,
+              "disposal_ns": 5000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945448,
+              "maximum": 0.9808381910290548,
+              "error": 0.0012845338622276548,
+              "drift": 1.9539925233402755e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 407841000,
+              "setup_ns": null,
+              "apply_ns": 407841000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01916180897094563,
+              "maximum": 0.9808381910290628,
+              "error": 0.0012845338622334834,
+              "drift": 2.353672812205332e-14
+            },
+            "ck": {
+              "ns": 406527000,
+              "setup_ns": null,
+              "apply_ns": 406527000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019161808970945448,
+              "maximum": 0.9808381910290548,
+              "error": 0.0012845338622276548,
+              "drift": 1.9539925233402755e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        }
+      }
+    },
+    {
+      "process": 2,
+      "index": 10,
+      "shift": [
+        114,
+        218
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "730aa5cfa21c97a39431cbef34042bc7bae556c0190a649b24b0f488b516c201",
+        "117758f46f732bf9a0ad256960161d3506aa13508a2d6011af9348ad2403ac3a"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 412779000,
+              "setup_ns": null,
+              "apply_ns": 412779000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01968233672641382,
+              "maximum": 0.980317663273594,
+              "error": 0.0012865262333672245,
+              "drift": 2.1760371282653068e-14
+            },
+            "ck": {
+              "ns": 409937000,
+              "setup_ns": null,
+              "apply_ns": 409937000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01968233672641368,
+              "maximum": 0.9803176632735863,
+              "error": 0.0012865262333614513,
+              "drift": 1.687538997430238e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 414554000,
+              "setup_ns": 356000,
+              "apply_ns": 414195000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01968233672641382,
+              "maximum": 0.980317663273594,
+              "error": 0.0012865262333672245,
+              "drift": 2.1760371282653068e-14
+            },
+            "ck": {
+              "ns": 409774000,
+              "setup_ns": 283000,
+              "apply_ns": 409488000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01968233672641368,
+              "maximum": 0.9803176632735863,
+              "error": 0.0012865262333614513,
+              "drift": 1.687538997430238e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 16,
+      "shift": [
+        80,
+        144
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "62890c071b49402278551932380cbe6b8c303c8ac9e588c3a8ace5bac2c6809c",
+        "972b077a535370a5779f789b1d881c2b2d1e483b7b4f49dec1b1f05bcd255f4f"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 447745000,
+              "setup_ns": null,
+              "apply_ns": 447745000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.020009159500829463,
+              "maximum": 0.979990840499171,
+              "error": 0.0012867347964470865,
+              "drift": 1.5210055437364645e-14
+            },
+            "lanyon": {
+              "ns": 418225000,
+              "setup_ns": null,
+              "apply_ns": 418225000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.02000915950082961,
+              "maximum": 0.9799908404991795,
+              "error": 0.001286734796452027,
+              "drift": 1.7319479184152442e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 421246000,
+              "setup_ns": 294000,
+              "apply_ns": 420949000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.020009159500829463,
+              "maximum": 0.979990840499171,
+              "error": 0.0012867347964470865,
+              "drift": 1.5210055437364645e-14
+            },
+            "lanyon": {
+              "ns": 427644000,
+              "setup_ns": 321000,
+              "apply_ns": 427320000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.02000915950082961,
+              "maximum": 0.9799908404991795,
+              "error": 0.001286734796452027,
+              "drift": 1.7319479184152442e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 43,
+      "shift": [
+        55,
+        67
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "c3999adf595f75b33ba42257f7714dc0c301a82bfab65ed73c9431e382f3e087",
+        "2d7c08509424c4bf718924d6f8a589215ce22083f5b3df2b51e3d7055956a008"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 421556000,
+              "setup_ns": 289000,
+              "apply_ns": 421264000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515697,
+              "maximum": 0.9809340696724844,
+              "error": 0.0012854416392122925,
+              "drift": 1.9761969838327786e-14
+            },
+            "lanyon": {
+              "ns": 408996000,
+              "setup_ns": 360000,
+              "apply_ns": 408631000,
+              "disposal_ns": 5000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515853,
+              "maximum": 0.9809340696724931,
+              "error": 0.0012854416392177326,
+              "drift": 2.7977620220553945e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 409533000,
+              "setup_ns": null,
+              "apply_ns": 409533000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515697,
+              "maximum": 0.9809340696724844,
+              "error": 0.0012854416392122925,
+              "drift": 1.9761969838327786e-14
+            },
+            "lanyon": {
+              "ns": 430298000,
+              "setup_ns": null,
+              "apply_ns": 430298000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515853,
+              "maximum": 0.9809340696724931,
+              "error": 0.0012854416392177326,
+              "drift": 2.7977620220553945e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 41,
+      "shift": [
+        237,
+        177
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "eaa0ee45beb33e10d23317522f96eaa900fc59a357fe8ee39dfaf586d480d657",
+        "6fa782d81e059968bde97ea5550488fbfbffc35c83f6b172cf938325f1f13687"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 426679000,
+              "setup_ns": 318000,
+              "apply_ns": 426357000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125687,
+              "maximum": 0.9804660031818742,
+              "error": 0.0012873905260728513,
+              "drift": 1.5765166949677223e-14
+            },
+            "lanyon": {
+              "ns": 408893000,
+              "setup_ns": 340000,
+              "apply_ns": 408550000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125867,
+              "maximum": 0.9804660031818819,
+              "error": 0.0012873905260780694,
+              "drift": 2.353672812205332e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 423489000,
+              "setup_ns": null,
+              "apply_ns": 423489000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125867,
+              "maximum": 0.9804660031818819,
+              "error": 0.0012873905260780694,
+              "drift": 2.353672812205332e-14
+            },
+            "ck": {
+              "ns": 429615000,
+              "setup_ns": null,
+              "apply_ns": 429615000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125687,
+              "maximum": 0.9804660031818742,
+              "error": 0.0012873905260728513,
+              "drift": 1.5765166949677223e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 31,
+      "shift": [
+        123,
+        215
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "a9daaa8c82cbb62630d619d67c137fcf2fd0a0baf2c6d3db64a49207e4c9bfa3",
+        "ccf7a8016d2714ebfac8c1c6b3c1f548762ecb1aa1bdeb9a5a46ae894d5d2dd7"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 427394000,
+              "setup_ns": 368000,
+              "apply_ns": 427022000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01877348307248041,
+              "maximum": 0.9812265169275283,
+              "error": 0.001283495178306504,
+              "drift": 2.1094237467877974e-14
+            },
+            "ck": {
+              "ns": 419283000,
+              "setup_ns": 290000,
+              "apply_ns": 418989000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01877348307248026,
+              "maximum": 0.9812265169275199,
+              "error": 0.001283495178300842,
+              "drift": 1.4988010832439613e-14
+            }
+          },
+          "gap": 1.0658141036401503e-14
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 427161000,
+              "setup_ns": null,
+              "apply_ns": 427161000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01877348307248041,
+              "maximum": 0.9812265169275283,
+              "error": 0.001283495178306504,
+              "drift": 2.1094237467877974e-14
+            },
+            "ck": {
+              "ns": 419909000,
+              "setup_ns": null,
+              "apply_ns": 419909000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01877348307248026,
+              "maximum": 0.9812265169275199,
+              "error": 0.001283495178300842,
+              "drift": 1.4988010832439613e-14
+            }
+          },
+          "gap": 1.0658141036401503e-14
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 20,
+      "shift": [
+        228,
+        180
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "daa4730451afc2fb7d3569c2f680338aa69ec92daef2c3d0e1144f170c071dfd",
+        "6822b6585290626e66fa097babd1595d4f9967662e6b53925ca0c1aaa72587fc"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 439361000,
+              "setup_ns": null,
+              "apply_ns": 439361000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980288,
+              "maximum": 0.9812758910520197,
+              "error": 0.0012860412653131759,
+              "drift": 2.042810365310288e-14
+            },
+            "lanyon": {
+              "ns": 411363000,
+              "setup_ns": null,
+              "apply_ns": 411363000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980482,
+              "maximum": 0.9812758910520277,
+              "error": 0.001286041265318616,
+              "drift": 2.2648549702353193e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 409059000,
+              "setup_ns": 331000,
+              "apply_ns": 408724000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980482,
+              "maximum": 0.9812758910520277,
+              "error": 0.001286041265318616,
+              "drift": 2.2648549702353193e-14
+            },
+            "ck": {
+              "ns": 424998000,
+              "setup_ns": 276000,
+              "apply_ns": 424718000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018724108947980288,
+              "maximum": 0.9812758910520197,
+              "error": 0.0012860412653131759,
+              "drift": 2.042810365310288e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 8,
+      "shift": [
+        40,
+        72
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "32ebc98e6c02a4fd8e41676672683715abd62d16aa81ffc6773a62d70ad12653",
+        "0d6f2fd30e5d7d684dfc8c9e79a2da65c40f736b207249be38ca1c238272323d"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 404667000,
+              "setup_ns": 323000,
+              "apply_ns": 404341000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290862,
+              "maximum": 0.981025186742719,
+              "error": 0.0012872421765034447,
+              "drift": 2.90878432451791e-14
+            },
+            "ck": {
+              "ns": 486810000,
+              "setup_ns": 298000,
+              "apply_ns": 486508000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290703,
+              "maximum": 0.9810251867427093,
+              "error": 0.0012872421764977826,
+              "drift": 2.1316282072803006e-14
+            }
+          },
+          "gap": 1.0880185641326534e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 418667000,
+              "setup_ns": null,
+              "apply_ns": 418667000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290703,
+              "maximum": 0.9810251867427093,
+              "error": 0.0012872421764977826,
+              "drift": 2.1316282072803006e-14
+            },
+            "lanyon": {
+              "ns": 414718000,
+              "setup_ns": null,
+              "apply_ns": 414718000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290862,
+              "maximum": 0.981025186742719,
+              "error": 0.0012872421765034447,
+              "drift": 2.90878432451791e-14
+            }
+          },
+          "gap": 1.0880185641326534e-14
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 48,
+      "shift": [
+        240,
+        176
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "6c0b1b162c3481395c04897b88da56012ffb22e9408ff75cf2159ae5a8ee77f0",
+        "6386b5f35ee19be430cdf84ab28f2b9e133bc7357448b75650d46839342be84b"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 409562000,
+              "setup_ns": null,
+              "apply_ns": 409562000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.02000915950082962,
+              "maximum": 0.979990840499178,
+              "error": 0.001286734796452249,
+              "drift": 2.1538326677728037e-14
+            },
+            "ck": {
+              "ns": 406775000,
+              "setup_ns": null,
+              "apply_ns": 406775000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.020009159500829467,
+              "maximum": 0.9799908404991705,
+              "error": 0.001286734796447142,
+              "drift": 1.4876988529977098e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 428621000,
+              "setup_ns": 340000,
+              "apply_ns": 428267000,
+              "disposal_ns": 14000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.02000915950082962,
+              "maximum": 0.979990840499178,
+              "error": 0.001286734796452249,
+              "drift": 2.1538326677728037e-14
+            },
+            "ck": {
+              "ns": 437325000,
+              "setup_ns": 277000,
+              "apply_ns": 437044000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.020009159500829467,
+              "maximum": 0.9799908404991705,
+              "error": 0.001286734796447142,
+              "drift": 1.4876988529977098e-14
+            }
+          },
+          "gap": 9.992007221626409e-15
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 9,
+      "shift": [
+        77,
+        145
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "c4703b9dc7171195d98a34c11eee998e1999c1c95d79cb2c30c6134e12d256be",
+        "ad437a8c5e087e8d748eda663aadcbaa0871c9d1fb83c7c1b5f748a3dcd317a3"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 425728000,
+              "setup_ns": 285000,
+              "apply_ns": 425439000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01953399681812567,
+              "maximum": 0.9804660031818744,
+              "error": 0.0012873905260726293,
+              "drift": 1.2434497875801753e-14
+            },
+            "lanyon": {
+              "ns": 422050000,
+              "setup_ns": 341000,
+              "apply_ns": 421705000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125825,
+              "maximum": 0.9804660031818836,
+              "error": 0.0012873905260779583,
+              "drift": 1.7319479184152442e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 413558000,
+              "setup_ns": null,
+              "apply_ns": 413558000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019533996818125825,
+              "maximum": 0.9804660031818836,
+              "error": 0.0012873905260779583,
+              "drift": 1.7319479184152442e-14
+            },
+            "ck": {
+              "ns": 411596000,
+              "setup_ns": null,
+              "apply_ns": 411596000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01953399681812567,
+              "maximum": 0.9804660031818744,
+              "error": 0.0012873905260726293,
+              "drift": 1.2434497875801753e-14
+            }
+          },
+          "gap": 1.0547118733938987e-14
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 38,
+      "shift": [
+        126,
+        214
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "1a6fbfd271ec9e41648b142e599ce6a1da80e8be53f540433fce59900bf68684",
+        "a0f8f3d2e64a5409d4b5b2a302e2aa5243a4c4a27b86a94ae5b9cdb1e56349c9"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 425109000,
+              "setup_ns": null,
+              "apply_ns": 425109000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799467,
+              "maximum": 0.9813356812252007,
+              "error": 0.0012880052411790022,
+              "drift": 1.7430501486614958e-14
+            },
+            "lanyon": {
+              "ns": 412469000,
+              "setup_ns": null,
+              "apply_ns": 412469000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799613,
+              "maximum": 0.9813356812252093,
+              "error": 0.0012880052411839982,
+              "drift": 2.0650148258027912e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 407852000,
+              "setup_ns": 339000,
+              "apply_ns": 407510000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799613,
+              "maximum": 0.9813356812252093,
+              "error": 0.0012880052411839982,
+              "drift": 2.0650148258027912e-14
+            },
+            "ck": {
+              "ns": 417667000,
+              "setup_ns": 285000,
+              "apply_ns": 417377000,
+              "disposal_ns": 5000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799467,
+              "maximum": 0.9813356812252007,
+              "error": 0.0012880052411790022,
+              "drift": 1.7430501486614958e-14
+            }
+          },
+          "gap": 1.0769163338864018e-14
+        }
+      }
+    },
+    {
+      "process": 3,
+      "index": 27,
+      "shift": [
+        231,
+        179
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "463fc8a82c96521c8ec0ba6117c64ee640c959a71689fa10a9e9329c45f3ebbb",
+        "0b4389d116fccb0d483736896eb01778e09b7060dab629287d30ab7dc671a291"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 416143000,
+              "setup_ns": null,
+              "apply_ns": 416143000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652686,
+              "maximum": 0.9811056442723556,
+              "error": 0.0012873991335573542,
+              "drift": 2.6201263381153694e-14
+            },
+            "ck": {
+              "ns": 400396000,
+              "setup_ns": null,
+              "apply_ns": 400396000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652506,
+              "maximum": 0.9811056442723476,
+              "error": 0.0012873991335523027,
+              "drift": 1.709743457922741e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 434264000,
+              "setup_ns": 281000,
+              "apply_ns": 433979000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652506,
+              "maximum": 0.9811056442723476,
+              "error": 0.0012873991335523027,
+              "drift": 1.709743457922741e-14
+            },
+            "lanyon": {
+              "ns": 416822000,
+              "setup_ns": 306000,
+              "apply_ns": 416512000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018894355727652686,
+              "maximum": 0.9811056442723556,
+              "error": 0.0012873991335573542,
+              "drift": 2.6201263381153694e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 11,
+      "shift": [
+        151,
+        35
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "6e1219496d9997d6e1e3ec0cebb27c775f51bfaefaefb16a28e15f1f4f4d4c3d",
+        "18d4162e4cf52cbe159cb6deeb37f8cff8660fcfb35f74d41160886df4fe7a6f"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 414013000,
+              "setup_ns": null,
+              "apply_ns": 414013000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515707,
+              "maximum": 0.9809340696724844,
+              "error": 0.0012854416392122925,
+              "drift": 2.0650148258027912e-14
+            },
+            "lanyon": {
+              "ns": 400519000,
+              "setup_ns": null,
+              "apply_ns": 400519000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515877,
+              "maximum": 0.9809340696724924,
+              "error": 0.0012854416392177326,
+              "drift": 2.2870594307278225e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 409498000,
+              "setup_ns": 330000,
+              "apply_ns": 409165000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515877,
+              "maximum": 0.9809340696724924,
+              "error": 0.0012854416392177326,
+              "drift": 2.2870594307278225e-14
+            },
+            "ck": {
+              "ns": 398879000,
+              "setup_ns": 287000,
+              "apply_ns": 398588000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019065930327515707,
+              "maximum": 0.9809340696724844,
+              "error": 0.0012854416392122925,
+              "drift": 2.0650148258027912e-14
+            }
+          },
+          "gap": 1.0325074129013956e-14
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 42,
+      "shift": [
+        18,
+        250
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "a52961ea96a078ea08da958af205010ef565b888cf218608a9dc0246a4e271e6",
+        "b652d2ec395d3b35829d92fcac9fbc3e7d196af22967f56ab485f473d3df8900"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 418629000,
+              "setup_ns": 318000,
+              "apply_ns": 418307000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019682336726413688,
+              "maximum": 0.9803176632735863,
+              "error": 0.0012865262333614513,
+              "drift": 1.021405182655144e-14
+            },
+            "lanyon": {
+              "ns": 426717000,
+              "setup_ns": 317000,
+              "apply_ns": 426396000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01968233672641382,
+              "maximum": 0.980317663273594,
+              "error": 0.0012865262333672245,
+              "drift": 1.709743457922741e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 403932000,
+              "setup_ns": null,
+              "apply_ns": 403932000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01968233672641382,
+              "maximum": 0.980317663273594,
+              "error": 0.0012865262333672245,
+              "drift": 1.709743457922741e-14
+            },
+            "ck": {
+              "ns": 400264000,
+              "setup_ns": null,
+              "apply_ns": 400264000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019682336726413688,
+              "maximum": 0.9803176632735863,
+              "error": 0.0012865262333614513,
+              "drift": 1.021405182655144e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 47,
+      "shift": [
+        203,
+        103
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "84e33e3ea805ff79ce0af1472449f8a80cf65f1e386384eb9c176f5558e2c877",
+        "c7f22530f4d38da4019d5a9df748d0a3bfdbc8b7d1707dc7d6fa751e1c38fd87"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 429899000,
+              "setup_ns": 309000,
+              "apply_ns": 429586000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636169043,
+              "maximum": 0.9807277903638392,
+              "error": 0.001288123363177962,
+              "drift": 2.4868995751603507e-14
+            },
+            "ck": {
+              "ns": 408829000,
+              "setup_ns": 303000,
+              "apply_ns": 408522000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168863,
+              "maximum": 0.9807277903638311,
+              "error": 0.001288123363172966,
+              "drift": 1.4876988529977098e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 400480000,
+              "setup_ns": null,
+              "apply_ns": 400480000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636168863,
+              "maximum": 0.9807277903638311,
+              "error": 0.001288123363172966,
+              "drift": 1.4876988529977098e-14
+            },
+            "lanyon": {
+              "ns": 403393000,
+              "setup_ns": null,
+              "apply_ns": 403393000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019272209636169043,
+              "maximum": 0.9807277903638392,
+              "error": 0.001288123363177962,
+              "drift": 2.4868995751603507e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 39,
+      "shift": [
+        163,
+        31
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "128b9cc4f6b4f6cf28678c6a2b7d36ec588e42020d70013714804f2f6afabd62",
+        "d4de2f987913cbcab0788b4667abadef40ab0a4e30a479bc5c084b24a50ffb0e"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 394354000,
+              "setup_ns": null,
+              "apply_ns": 394354000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01869155062735679,
+              "maximum": 0.9813084493726513,
+              "error": 0.0012863184403744121,
+              "drift": 1.620925615952723e-14
+            },
+            "ck": {
+              "ns": 396206000,
+              "setup_ns": null,
+              "apply_ns": 396206000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356605,
+              "maximum": 0.9813084493726434,
+              "error": 0.001286318440368861,
+              "drift": 1.1879386363489178e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 401053000,
+              "setup_ns": 294000,
+              "apply_ns": 400756000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018691550627356605,
+              "maximum": 0.9813084493726434,
+              "error": 0.001286318440368861,
+              "drift": 1.1879386363489178e-14
+            },
+            "lanyon": {
+              "ns": 396917000,
+              "setup_ns": 319000,
+              "apply_ns": 396594000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01869155062735679,
+              "maximum": 0.9813084493726513,
+              "error": 0.0012863184403744121,
+              "drift": 1.620925615952723e-14
+            }
+          },
+          "gap": 9.658940314238862e-15
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 24,
+      "shift": [
+        120,
+        216
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "c7b23310bf4a2116bad1f96b040d2698fb804cdab309d45d0e869bfb6404fb1d",
+        "6bdf1a0ddfb5d04e4f9b66357559262af3bf9dc50575b6d85705bb07499fedb0"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 392838000,
+              "setup_ns": 292000,
+              "apply_ns": 392541000,
+              "disposal_ns": 5000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290703,
+              "maximum": 0.9810251867427093,
+              "error": 0.001287242176497616,
+              "drift": 1.4321877017664523e-14
+            },
+            "lanyon": {
+              "ns": 400543000,
+              "setup_ns": 312000,
+              "apply_ns": 400228000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01897481325729086,
+              "maximum": 0.9810251867427182,
+              "error": 0.0012872421765032227,
+              "drift": 2.2870594307278225e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 409666000,
+              "setup_ns": null,
+              "apply_ns": 409666000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290703,
+              "maximum": 0.9810251867427093,
+              "error": 0.001287242176497616,
+              "drift": 1.4321877017664523e-14
+            },
+            "lanyon": {
+              "ns": 400221000,
+              "setup_ns": null,
+              "apply_ns": 400221000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01897481325729086,
+              "maximum": 0.9810251867427182,
+              "error": 0.0012872421765032227,
+              "drift": 2.2870594307278225e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 22,
+      "shift": [
+        46,
+        70
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "0a0d2600fdef0cb08ced3b867259d26ccd5cf4f702f146d84ff13b8dc06221a0",
+        "5cdab11e68177088ee6e2b7371c64651b2023f732d8ae3d9c1bf1395cca5dc65"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 421734000,
+              "setup_ns": null,
+              "apply_ns": 421734000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019682336726413834,
+              "maximum": 0.9803176632735953,
+              "error": 0.0012865262333670024,
+              "drift": 2.8199664825478976e-14
+            },
+            "ck": {
+              "ns": 400145000,
+              "setup_ns": null,
+              "apply_ns": 400145000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019682336726413688,
+              "maximum": 0.9803176632735865,
+              "error": 0.0012865262333615624,
+              "drift": 2.1760371282653068e-14
+            }
+          },
+          "gap": 1.0658141036401503e-14
+        },
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 402178000,
+              "setup_ns": 295000,
+              "apply_ns": 401878000,
+              "disposal_ns": 5000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019682336726413688,
+              "maximum": 0.9803176632735865,
+              "error": 0.0012865262333615624,
+              "drift": 2.1760371282653068e-14
+            },
+            "lanyon": {
+              "ns": 406274000,
+              "setup_ns": 314000,
+              "apply_ns": 405956000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.019682336726413834,
+              "maximum": 0.9803176632735953,
+              "error": 0.0012865262333670024,
+              "drift": 2.8199664825478976e-14
+            }
+          },
+          "gap": 1.0658141036401503e-14
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 29,
+      "shift": [
+        49,
+        69
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "ck",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "c25b12b9806a3c4ec5a8d64a7886d28b7d4ea0059ce6f6f4d41fd45a3af2849d",
+        "64a488abb80287230fe571394b44c83366064b0c7a6c62a8270daaef61b9d9f4"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "ck": {
+              "ns": 396250000,
+              "setup_ns": 280000,
+              "apply_ns": 395965000,
+              "disposal_ns": 5000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01983882711751486,
+              "maximum": 0.9801611728824853,
+              "error": 0.0012868759637217342,
+              "drift": 1.4876988529977098e-14
+            },
+            "lanyon": {
+              "ns": 421487000,
+              "setup_ns": 329000,
+              "apply_ns": 421154000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01983882711751499,
+              "maximum": 0.9801611728824928,
+              "error": 0.0012868759637264526,
+              "drift": 2.2648549702353193e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        },
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 398211000,
+              "setup_ns": null,
+              "apply_ns": 398211000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01983882711751499,
+              "maximum": 0.9801611728824928,
+              "error": 0.0012868759637264526,
+              "drift": 2.2648549702353193e-14
+            },
+            "ck": {
+              "ns": 409271000,
+              "setup_ns": null,
+              "apply_ns": 409271000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.01983882711751486,
+              "maximum": 0.9801611728824853,
+              "error": 0.0012868759637217342,
+              "drift": 1.4876988529977098e-14
+            }
+          },
+          "gap": 1.0436096431476471e-14
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 6,
+      "shift": [
+        222,
+        182
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "lanyon"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "6ef7d70e69c29d7ea8f478e1c93a812d0938e5fc064f25ba1d0fcbac99f01465",
+        "7894f2fabdde6fd717083bf873b4d76d530782d6bc2148ff4ae415b14a33fcab"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "lanyon": {
+              "ns": 420515000,
+              "setup_ns": null,
+              "apply_ns": 420515000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799644,
+              "maximum": 0.9813356812252085,
+              "error": 0.001288005241183554,
+              "drift": 2.0539125955565396e-14
+            },
+            "ck": {
+              "ns": 409893000,
+              "setup_ns": null,
+              "apply_ns": 409893000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799484,
+              "maximum": 0.9813356812252004,
+              "error": 0.0012880052411790022,
+              "drift": 2.7200464103316335e-14
+            }
+          },
+          "gap": 9.880984919163893e-15
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 418367000,
+              "setup_ns": 330000,
+              "apply_ns": 418034000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799644,
+              "maximum": 0.9813356812252085,
+              "error": 0.001288005241183554,
+              "drift": 2.0539125955565396e-14
+            },
+            "ck": {
+              "ns": 413740000,
+              "setup_ns": 296000,
+              "apply_ns": 413441000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018664318774799484,
+              "maximum": 0.9813356812252004,
+              "error": 0.0012880052411790022,
+              "drift": 2.7200464103316335e-14
+            }
+          },
+          "gap": 9.880984919163893e-15
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 14,
+      "shift": [
+        6,
+        254
+      ],
+      "cases": [
+        "fresh",
+        "reused"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "25f499cd602feb72d59169f504fd036522fb7509ac2c68c156c3c9044a887fcb",
+        "50dc60db6c5846db359b78c7a7d71a8210f1368ed38db7f84183ce3b3b6075dd"
+      ],
+      "measurements": {
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 412707000,
+              "setup_ns": 345000,
+              "apply_ns": 412359000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713326,
+              "maximum": 0.981170403563295,
+              "error": 0.0012867144771171457,
+              "drift": 2.4424906541753444e-14
+            },
+            "ck": {
+              "ns": 423817000,
+              "setup_ns": 288000,
+              "apply_ns": 423525000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713135,
+              "maximum": 0.9811704035632867,
+              "error": 0.0012867144771122607,
+              "drift": 1.7985612998927536e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        },
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 425522000,
+              "setup_ns": null,
+              "apply_ns": 425522000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713135,
+              "maximum": 0.9811704035632867,
+              "error": 0.0012867144771122607,
+              "drift": 1.7985612998927536e-14
+            },
+            "lanyon": {
+              "ns": 419907000,
+              "setup_ns": null,
+              "apply_ns": 419907000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018829596436713326,
+              "maximum": 0.981170403563295,
+              "error": 0.0012867144771171457,
+              "drift": 2.4424906541753444e-14
+            }
+          },
+          "gap": 1.0103029524088925e-14
+        }
+      }
+    },
+    {
+      "process": 4,
+      "index": 40,
+      "shift": [
+        200,
+        104
+      ],
+      "cases": [
+        "reused",
+        "fresh"
+      ],
+      "first": {
+        "fresh": "lanyon",
+        "reused": "ck"
+      },
+      "inputs": [
+        "cc882e761a875d22143a2863a525731ed14df74e030deee086d5aaac4e29d2e4",
+        "b78a433ef7af87830bc58f7c764a1e33fe649424322c7ba31d8d979cf73f9296",
+        "69ec00bfd6aa7603ea15341b3c288fc7c68eb31a7cf233f68657e08f411d0550",
+        "7a48c283f821c508f91217428692fd11357a5a4eaedaea102ff27627fc537db7"
+      ],
+      "measurements": {
+        "reused": {
+          "pair": {
+            "ck": {
+              "ns": 421280000,
+              "setup_ns": null,
+              "apply_ns": 421280000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290703,
+              "maximum": 0.9810251867427094,
+              "error": 0.0012872421764978936,
+              "drift": 1.4654943925052066e-14
+            },
+            "lanyon": {
+              "ns": 414775000,
+              "setup_ns": null,
+              "apply_ns": 414775000,
+              "disposal_ns": null,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290883,
+              "maximum": 0.9810251867427175,
+              "error": 0.0012872421765035558,
+              "drift": 2.1760371282653068e-14
+            }
+          },
+          "gap": 9.547918011776346e-15
+        },
+        "fresh": {
+          "pair": {
+            "lanyon": {
+              "ns": 429893000,
+              "setup_ns": 330000,
+              "apply_ns": 429559000,
+              "disposal_ns": 4000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290883,
+              "maximum": 0.9810251867427175,
+              "error": 0.0012872421765035558,
+              "drift": 2.1760371282653068e-14
+            },
+            "ck": {
+              "ns": 417694000,
+              "setup_ns": 280000,
+              "apply_ns": 417411000,
+              "disposal_ns": 3000,
+              "steps": 583,
+              "dt": 0.0017152658662092624,
+              "max_peclet": 0.31081829024732377,
+              "max_abs_divergence": 6.675215935558754e-15,
+              "minimum": 0.018974813257290703,
+              "maximum": 0.9810251867427094,
+              "error": 0.0012872421764978936,
+              "drift": 1.4654943925052066e-14
+            }
+          },
+          "gap": 9.547918011776346e-15
+        }
+      }
+    }
+  ]
+}
