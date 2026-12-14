@@ -1,3 +1,4 @@
+import CourantKernel.Spectral
 import CourantKernel.CenteredAD2
 import CourantKernel.Transport
 import CourantKernel.Trace
@@ -55,7 +56,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 228 :
+audit_axioms 234 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -284,5 +285,11 @@ audit_axioms 228 :
   CourantKernel.CenteredAD2.stream_zero
   CourantKernel.CenteredAD2.run_mass
   CourantKernel.CenteredAD2.run_stable
+  CourantKernel.Spectral.reconstruct
+  CourantKernel.Spectral.diagonal
+  CourantKernel.Spectral.centered
+  CourantKernel.Spectral.binaryPower_eq
+  CourantKernel.Spectral.synthesize_eq
+  CourantKernel.Spectral.synthesize_mass
 
 end CourantKernel

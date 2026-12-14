@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 228 public theorems. The 13 statement bundles and their
-extensions cover 225. The worked example adds three. The contract checker
+The inventory covers 234 public theorems. The 14 statement bundles and their
+extensions cover 231. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -359,3 +359,12 @@ face and time-step limits to local convexity. `flux_form`, `mass` and
 bounds. `Tests/R12Signatures.lean` and `Tests/R12AxiomAudit.lean` check
 types and axioms. The axiom allowlist remains propext, Classical.choice
 and Quot.sound. The native loop and continuum error require separate evidence.
+
+## R13 · Fourier synthesis
+
+[The contract](../specs/R13-STATEMENTS-v1.txt) covers reconstruction,
+diagonalization, the rational-to-complex cast, exponentiation by squaring,
+the complete powered update and its mass identity. The proof uses complex
+characters of a finite additive commutative group. The FFT and rounding
+errors remain outside this result. The SHA-256 digest is
+`037f84bcd02c8b0c3ee91738fb253cec24e67ab01b2ca3a1b2b48af00c26d7be`.
