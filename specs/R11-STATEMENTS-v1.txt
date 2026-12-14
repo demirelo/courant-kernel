@@ -1,0 +1,203 @@
+namespace CourantKernel.Stencil
+
+theorem step_order {I : Type*} [Add I] {s : List (ℚ × I)}
+    (hweights : ∀ t ∈ s, 0 ≤ t.1) {u v : I → ℚ}
+    (huv : ∀ j, u j ≤ v j) (i : I) : step s u i ≤ step s v i
+
+theorem step_const {I : Type*} [Add I] {s : List (ℚ × I)} (hs : Valid s) (c : ℚ) (i : I) :
+    step s (fun _ => c) i = c
+
+theorem step_range {I : Type*} [Add I] {s : List (ℚ × I)} (hs : Valid s)
+    {u : I → ℚ} {lo hi : ℚ}
+    (hlo : ∀ j, lo ≤ u j) (hhi : ∀ j, u j ≤ hi) (i : I) :
+    lo ≤ step s u i ∧ step s u i ≤ hi
+
+theorem step_nonneg {I : Type*} [Add I] {s : List (ℚ × I)} (hs : Valid s)
+    {u : I → ℚ} (hu : ∀ j, 0 ≤ u j) (i : I) : 0 ≤ step s u i
+
+theorem step_mass {I : Type*} [AddGroup I] [Fintype I] {s : List (ℚ × I)}
+    (hs : Valid s) (u : I → ℚ) :
+    (∑ i, step s u i) = ∑ i, u i
+
+theorem step_sup_diff {I : Type*} [Add I] {s : List (ℚ × I)} (hs : Valid s)
+    {u v : I → ℚ} {bound : ℚ} (h : ∀ j, |u j - v j| ≤ bound) (i : I) :
+    |step s u i - step s v i| ≤ bound
+
+theorem step_cast {I : Type*} [Add I] (s : List (ℚ × I)) (u : I → ℚ) (i : I) :
+    (step s u i : ℝ) = stepReal s (fun j => (u j : ℝ)) i
+
+theorem stepVector_get {I : Type*} [Add I] {n : ℕ} (index : I ≃ Fin n)
+    (s : List (ℚ × I)) (values : Vector ℚ n) (i : I) :
+    (stepVector index s values).get (index i) =
+      step s (fun j => values.get (index j)) i
+
+theorem run_get {I : Type*} [Add I] {n : ℕ} (index : I ≃ Fin n) (s : List (ℚ × I))
+    (steps : ℕ) (values : Vector ℚ n) (i : I) :
+    (run index s steps values).get (index i) =
+      ((step s)^[steps] (fun j => values.get (index j))) i
+
+theorem signedUpwindTaps_cast {G : PeriodicGrid} (a dt dx : ℚ)
+    (hstep : SignedUpwind.StepAdmissible (dt : ℝ) (dx : ℝ))
+    (u : G.Cell → ℚ) (i : G.Cell) :
+    (step (signedUpwindTaps (G := G) a dt dx) u i : ℝ) =
+      SignedUpwind.update (a : ℝ) (dt : ℝ) (dx : ℝ) (fun j => (u j : ℝ)) i
+
+end CourantKernel.Stencil
+
+namespace CourantKernel.Surrogate
+
+theorem evaluate_get {I : Type*} [Add I] {n : ℕ} (layout : I ≃ Fin n) (net : List (Layer I))
+    (x : Vector ℚ n) (i : I) :
+    (evaluate layout net x).get (layout i) = predict net (fun j => x.get (layout j)) i
+
+theorem predict_stable {I : Type*} [Add I] {net : List (Layer I)} (h : Valid net)
+    {u v : I → ℚ} {ε : ℚ} (huv : ∀ j, |u j - v j| ≤ ε) (i : I) :
+    |predict net u i - predict net v i| ≤ ε
+
+theorem predict_range {I : Type*} [Add I] {net : List (Layer I)} (h : Valid net)
+    {u : I → ℚ} {lo hi : ℚ} (hz : 0 ≤ hi)
+    (hl : ∀ j, lo ≤ u j) (hh : ∀ j, u j ≤ hi) (i : I) :
+    lo ≤ predict net u i ∧ predict net u i ≤ hi
+
+theorem predict_range_linear {I : Type*} [Add I] {net : List (Layer I)} (h : Valid net)
+    (linear : ∀ l ∈ net, l.relu = false) {u : I → ℚ} {lo hi : ℚ}
+    (hl : ∀ j, lo ≤ u j) (hh : ∀ j, u j ≤ hi) (i : I) :
+    lo ≤ predict net u i ∧ predict net u i ≤ hi
+
+theorem predict_mass {I : Type*} [AddGroup I] [Fintype I] {net : List (Layer I)} (h : Valid net)
+    (linear : ∀ l ∈ net, l.relu = false) (u : I → ℚ) :
+    (∑ i, predict net u i) = ∑ i, u i
+
+theorem predict_mass_nonneg {I : Type*} [AddGroup I] [Fintype I] {net : List (Layer I)} (h : Valid net)
+    {u : I → ℚ} (hu : ∀ i, 0 ≤ u i) : (∑ i, predict net u i) = ∑ i, u i
+
+theorem rollout_error {I : Type*} [Add I] {net : List (Layer I)} (h : Valid net)
+    (v : I → ℚ) (w : ℕ → I → ℚ) (ε δ : ℚ)
+    (hi : ∀ j, |v j - w 0 j| ≤ ε)
+    (hd : ∀ k j, |predict net (w k) j - w (k+1) j| ≤ δ)
+    (n : ℕ) (i : I) : |(predict net)^[n] v i - w n i| ≤ ε + n * δ
+
+end CourantKernel.Surrogate
+
+namespace CourantKernel.Transport
+
+open Stencil
+
+theorem upwind2D_valid_iff (nx ny : ℕ) [NeZero nx] [NeZero ny] (νx νy : ℚ) :
+    Valid (upwind2D nx ny νx νy) ↔ |νx| + |νy| ≤ 1
+
+theorem upwind3D_valid_iff (nx ny nz : ℕ) [NeZero nx] [NeZero ny] [NeZero nz] (νx νy νz : ℚ) :
+    Valid (upwind3D nx ny nz νx νy νz) ↔ |νx| + |νy| + |νz| ≤ 1
+
+theorem upwind2D_physical_valid_iff (nx ny : ℕ) [NeZero nx] [NeZero ny]
+    (ax ay dt dx dy : ℚ) (hdt : 0 ≤ dt) (hdx : 0 < dx) (hdy : 0 < dy) :
+    Valid (upwind2D nx ny (ax * dt / dx) (ay * dt / dy)) ↔
+      dt * (|ax| / dx + |ay| / dy) ≤ 1
+
+theorem upwind3D_physical_valid_iff (nx ny nz : ℕ) [NeZero nx] [NeZero ny] [NeZero nz]
+    (ax ay az dt dx dy dz : ℚ) (hdt : 0 ≤ dt) (hdx : 0 < dx) (hdy : 0 < dy) (hdz : 0 < dz) :
+    Valid (upwind3D nx ny nz (ax * dt / dx) (ay * dt / dy) (az * dt / dz)) ↔
+      dt * (|ax| / dx + |ay| / dy + |az| / dz) ≤ 1
+
+theorem upwind2D_formula (nx ny : ℕ) [NeZero nx] [NeZero ny]
+    (νx νy : ℚ) (u : Fin nx × Fin ny → ℚ) (i : Fin nx × Fin ny) :
+    step (upwind2D nx ny νx νy) u i =
+      u i -
+        (upwindFlux νx (u i) (u (i.1 + 1, i.2)) - upwindFlux νx (u (i.1 - 1, i.2)) (u i)) -
+        (upwindFlux νy (u i) (u (i.1, i.2 + 1)) - upwindFlux νy (u (i.1, i.2 - 1)) (u i))
+
+theorem upwind3D_formula (nx ny nz : ℕ) [NeZero nx] [NeZero ny] [NeZero nz]
+    (νx νy νz : ℚ) (u : Fin nx × Fin ny × Fin nz → ℚ) (i : Fin nx × Fin ny × Fin nz) :
+    step (upwind3D nx ny nz νx νy νz) u i =
+      u i -
+        (upwindFlux νx (u i) (u (i.1 + 1, i.2.1, i.2.2)) -
+          upwindFlux νx (u (i.1 - 1, i.2.1, i.2.2)) (u i)) -
+        (upwindFlux νy (u i) (u (i.1, i.2.1 + 1, i.2.2)) -
+          upwindFlux νy (u (i.1, i.2.1 - 1, i.2.2)) (u i)) -
+        (upwindFlux νz (u i) (u (i.1, i.2.1, i.2.2 + 1)) -
+          upwindFlux νz (u (i.1, i.2.1, i.2.2 - 1)) (u i))
+
+theorem upwind2D_mass (nx ny : ℕ) [NeZero nx] [NeZero ny]
+    (νx νy : ℚ) (hCFL : |νx| + |νy| ≤ 1) (u : Fin nx × Fin ny → ℚ) :
+    (∑ i, step (upwind2D nx ny νx νy) u i) = ∑ i, u i
+
+theorem upwind3D_mass (nx ny nz : ℕ) [NeZero nx] [NeZero ny] [NeZero nz]
+    (νx νy νz : ℚ) (hCFL : |νx| + |νy| + |νz| ≤ 1) (u : Fin nx × Fin ny × Fin nz → ℚ) :
+    (∑ i, step (upwind3D nx ny nz νx νy νz) u i) = ∑ i, u i
+
+theorem upwind2D_range (nx ny : ℕ) [NeZero nx] [NeZero ny]
+    (νx νy : ℚ) (hCFL : |νx| + |νy| ≤ 1) (u : Fin nx × Fin ny → ℚ)
+    (lo hi : ℚ) (hlo : ∀ i, lo ≤ u i) (hhi : ∀ i, u i ≤ hi) (i : Fin nx × Fin ny) :
+    lo ≤ step (upwind2D nx ny νx νy) u i ∧ step (upwind2D nx ny νx νy) u i ≤ hi
+
+theorem upwind3D_range (nx ny nz : ℕ) [NeZero nx] [NeZero ny] [NeZero nz]
+    (νx νy νz : ℚ) (hCFL : |νx| + |νy| + |νz| ≤ 1) (u : Fin nx × Fin ny × Fin nz → ℚ)
+    (lo hi : ℚ) (hlo : ∀ i, lo ≤ u i) (hhi : ∀ i, u i ≤ hi) (i : Fin nx × Fin ny × Fin nz) :
+    lo ≤ step (upwind3D nx ny nz νx νy νz) u i ∧ step (upwind3D nx ny nz νx νy νz) u i ≤ hi
+
+theorem upwind2D_sup_diff (nx ny : ℕ) [NeZero nx] [NeZero ny]
+    (νx νy : ℚ) (hCFL : |νx| + |νy| ≤ 1) (u v : Fin nx × Fin ny → ℚ)
+    (bound : ℚ) (h : ∀ i, |u i - v i| ≤ bound) (i : Fin nx × Fin ny) :
+    |step (upwind2D nx ny νx νy) u i - step (upwind2D nx ny νx νy) v i| ≤ bound
+
+theorem upwind3D_sup_diff (nx ny nz : ℕ) [NeZero nx] [NeZero ny] [NeZero nz]
+    (νx νy νz : ℚ) (hCFL : |νx| + |νy| + |νz| ≤ 1) (u v : Fin nx × Fin ny × Fin nz → ℚ)
+    (bound : ℚ) (h : ∀ i, |u i - v i| ≤ bound) (i : Fin nx × Fin ny × Fin nz) :
+    |step (upwind3D nx ny nz νx νy νz) u i - step (upwind3D nx ny nz νx νy νz) v i| ≤ bound
+
+end CourantKernel.Transport
+
+namespace CourantKernel.Binary64
+
+theorem result_finite (rs : List Term) (acc : ℕ) (h : check acc rs = true) :
+    finite (result acc rs) = true
+
+theorem dot_error_le (rs : List Term) (acc : ℕ) :
+    |units (result acc rs) * scale - (units acc * scale + exactDot rs)| ≤ budget acc rs
+
+theorem magnitude_strictMono : StrictMono magnitude
+
+theorem magnitude_nonneg (m : ℕ) : 0 ≤ magnitude m
+
+theorem rounds_finite {x : ℤ} {negZero : Bool} {b : ℕ}
+    (h : rounds x negZero b = true) : finite b = true
+
+theorem rounds_sign {x : ℤ} {negZero : Bool} {b : ℕ}
+    (h : rounds x negZero b = true) :
+    signBit ≤ b ↔ x < 0 ∨ (x = 0 ∧ negZero = true)
+
+theorem rounds_even_at_upper_midpoint {x : ℤ} {negZero : Bool} {b : ℕ}
+    (h : rounds x negZero b = true)
+    (hmid : (magnitude (b % signBit) + magnitude (b % signBit + 1)) * scale = 2 * |x|) :
+    b % signBit % 2 = 0
+
+theorem rounds_even_at_lower_midpoint {x : ℤ} {negZero : Bool} {b : ℕ}
+    (h : rounds x negZero b = true) (hnonzero : b % signBit ≠ 0)
+    (hmid : (magnitude (b % signBit - 1) + magnitude (b % signBit)) * scale = 2 * |x|) :
+    b % signBit % 2 = 0
+
+theorem rounds_midpoints {x : ℤ} {negZero : Bool} {b : ℕ}
+    (h : rounds x negZero b = true) :
+    let m := b % signBit
+    (magnitude (m - 1) + magnitude m) * scale ≤ 2 * |x| ∧
+      2 * |x| ≤ (magnitude m + magnitude (m + 1)) * scale
+
+theorem rounds_local_error {x : ℤ} {negZero : Bool} {b : ℕ}
+    (h : rounds x negZero b = true) :
+    let m := b % signBit
+    let err := magnitude m * scale - |x|
+    (-((magnitude (m + 1) - magnitude m) * scale) ≤ 2 * err) ∧
+      2 * err ≤ (magnitude m - magnitude (m - 1)) * scale
+
+theorem rounds_nearest {x : ℤ} {negZero : Bool} {b : ℕ}
+    (h : rounds x negZero b = true) (c : ℕ) :
+    |units b * scale - x| ≤ |units c * scale - x|
+
+theorem check_nearest (acc : ℕ) (rs : List Term) (h : check acc rs = true) :
+    NearestTrace acc rs
+
+theorem trace_error_le {I : Type*} [Add I] (s : List (ℚ × I)) (u : I → ℚ) (i : I)
+    (rs : List Term) (h : operands rs = samples s u i) :
+    |decode (result 0 rs) - Stencil.step s u i| ≤ (budget 0 rs : ℚ) / (scale : ℚ)^2
+
+end CourantKernel.Binary64

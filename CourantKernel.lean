@@ -1,3 +1,6 @@
+import CourantKernel.Transport
+import CourantKernel.Trace
+import CourantKernel.Surrogate
 import CourantKernel.Prelude
 import CourantKernel.Lanyon.LinearAdvection1D
 import CourantKernel.Grid

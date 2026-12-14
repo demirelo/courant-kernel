@@ -9,6 +9,21 @@
 | smooth reproductions | Python binary64 plus `sin`/`exp` | finite deterministic smoke tests, analytic-reference errors, and tolerance-bounded mass/TV observations | IEEE-754 error bounds, bitwise portability across all platforms, or a refinement proof from Lean to Python/C |
 | R8–R10 rounding model | Real arithmetic under an assumed relative rounding contract | Lean checks one step, accumulated rounding and total error against the sampled solution for positive velocity | hardware or generated code correspondence, negative velocity, exceptional values, fixed-precision convergence |
 
+## R11 checks concrete floating-point traces
+
+The [trace checker](../CourantKernel/Trace.lean) uses integer multiples of
+2⁻¹⁰⁷⁴ for finite binary64 values and 2⁻²¹⁴⁸ for exact products. It checks
+the two adjacent midpoints, the parity of ties, the sign of zero and the
+finite range. At the largest finite magnitude the next power of two supplies
+the upper midpoint. The nearest-value theorem covers every finite candidate.
+
+Each generated binary64 certificate binds the taps and shifted input values
+to the recorded operands. It checks separate multiplication and addition,
+the handoff between layers and the exact maximum error against the final
+rational output. A bound on a particular trace does not establish exact
+mass conservation in floating point or a general hardware guarantee.
+See the [replay instructions](FRAMEWORK.md).
+
 ## What Lean proves
 
 The R1--R5 certificates quantify over real-valued grid states. Under their explicit hypotheses they

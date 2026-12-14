@@ -47,3 +47,5 @@ jobs:
           python3 -m unittest -v tools/test_methodology_events.py
           python3 experiments/reproduce.py --check
           python3 -m unittest -v experiments/test_reproductions.py
+      - name: Verify scientific certificates and C traces
+        run: python3 -m unittest -v tools/test_certify.py

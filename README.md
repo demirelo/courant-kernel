@@ -1,47 +1,52 @@
 # Courant Kernel
 
-Courant Kernel is a collection of mathematical proofs — checked line by line by a computer and
-found airtight — about a simple, classic recipe from physics simulation: the **upwind scheme**,
-one of the oldest building blocks for modelling something carried along by a flow (dye spreading
-down a river, heat blown by wind).
+Courant Kernel is a Lean 4 verification framework for periodic numerical
+updates. It checks rational stencils, signed transport in two and three
+dimensions, and frozen convolutional models. It can also check the rounding
+of each product and sum from a C execution on supplied data.
 
-The key idea is **machine-checked**. Ordinary software is trusted because it passes tests: it
-behaves on the cases you tried. These certificates are different — a proof assistant (Lean 4)
-verifies that each statement holds for *every* input, the way a theorem is true rather than the
-way a test passes. Lean refuses the proof unless it is genuinely complete.
+## Try a certificate
 
-Concretely, it proves — with that rigor — that the upwind scheme and a few relatives:
+From the repository root, run the following commands with the pinned Lean
+toolchain, Python 3.10 or later and a C11 compiler.
 
-- **stay stable** — the simulation won't blow up into garbage, provided the time-step obeys the
-  usual CFL limit;
-- **conserve mass** — the total amount of "stuff" is neither created nor destroyed;
-- **don't invent wiggles** — no fake oscillations appear (the total-variation-diminishing property);
-- **converge under grid refinement** — for smooth periodic data, the largest grid-point
-  error tends to zero as the grid spacing tends to zero. The time steps must satisfy
-  the CFL limit and the elapsed times must stay bounded. The proof covers both
-  directions of flow and zero velocity.
-- **bound the effect of rounding** — for positive velocity, an assumed relative rounding
-  model gives a bound on the distance from the sampled advection solution. It includes
-  the effects of initialization, rounding and discretization. It does not establish
-  convergence at fixed precision or verify hardware arithmetic.
+```sh
+lake exe cache get
+python3 tools/certify.py examples/transport.json --binary64 --out .lake/transport
+python3 tools/certify.py --verify .lake/transport
+```
 
-Every result is stated with an explicit **claim boundary**: it says exactly what it does and does
-not guarantee (see below). The proofs use exact real arithmetic on finite periodic grids; the
-conditional floating-point results are a first, deliberately narrow step across the gap toward real
-machine arithmetic. This is a Lean 4 library — package and namespace `CourantKernel`.
+The example moves a field across a 4 × 5 grid. Open `.lake/transport/report.json`
+for the exact output and maximum rounding error. Open `Certificate.lean` in the
+same directory for the proofs. Each new run needs a fresh output directory.
+
+| Goal | Starting point |
+|---|---|
+| Check a 3D transport step and its CFL condition | [Signed Courant numbers](examples/transport3d.json) |
+| Check a custom weighted update | [Seven-tap diffusion stencil](examples/diffusion.json) |
+| Check a learned model | [Fit a small model](examples/fit.py) or [load its weights](examples/learned.json) |
+| Integrate your own operator | [Lean API](docs/API.md) |
+
+The [framework guide](docs/FRAMEWORK.md) covers the JSON format, proof replay
+and limits. The exact proofs apply to every rational input under their stated
+hypotheses. The binary64 evidence covers the submitted execution only.
 
 ## What is proved
 
 | Layer | Main result |
 |---|---|
+| Executable kernels | Stored rational updates agree with the cellwise stencil. Rational signed upwind agrees with the 1D real update. |
+| 2D and 3D transport | The unsplit stencil equals the conservative flux formula. The weights are convex exactly when the absolute directional Courant numbers sum to at most one. |
+| Frozen convolutions | Nonexpansiveness through identity or ReLU layers, mass preservation for linear stacks or nonnegative inputs, and a conditional rollout error bound |
+| Binary64 traces | Finite operands, nearest rounding with even ties, signed zeros and exact final error for the recorded execution |
 | Convex updates | Range, positivity, monotonicity, sup-norm, and conservation contracts |
 | Signed upwind | Stability and mass preservation when `∣ν∣ ≤ 1` (the usual CFL condition) |
 | Advection–diffusion | Stability when `∣ν∣ + 2μ ≤ 1` |
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
-| Exact upwind | For periodic C² data and exact initial samples, the sup error is at most `(M/2)(1−ν) ∣a∣ (n Δt) Δx`. This gives zero error at ν = 1. |
-| Grid refinement | The actual sup error tends to zero for any sequence of admissible grids with Δx → 0 and bounded elapsed times. |
-| Modeled rounding | For `a > 0`, add the initial sup error and `((1+γ₂(u))ⁿ−1) ‖v₀‖∞` to the exact bound. This assumes relative rounding, `2u < 1` and exact weights. |
+| 1D exact upwind | For periodic C² data and exact initial samples, the sup error is at most `(M/2)(1−ν) ∣a∣ (n Δt) Δx`. This gives zero error at ν = 1. |
+| 1D grid refinement | The actual sup error tends to zero for any sequence of admissible grids with Δx → 0 and bounded elapsed times. |
+| 1D modeled rounding | For `a > 0`, add the initial sup error and `((1+γ₂(u))ⁿ−1) ‖v₀‖∞` to the exact bound. This assumes relative rounding, `2u < 1` and exact weights. |
 
 The Courant number is `ν = ∣a∣ Δt / Δx` for either flow direction. The diffusion
 number is `μ = D Δt / Δx²`. The curvature bound M satisfies `∣u₀″∣ ≤ M`.
@@ -60,8 +65,7 @@ git = "https://github.com/demirelo/courant-kernel.git"
 rev = "v0.6.0"
 ```
 
-The tag above provides R0–R9. To use R10 before release, pin the commit that
-contains it. Import additional Mathlib modules directly if you use them.
+The tag above provides R0–R9. For the framework, use a checkout that contains R11. Import additional Mathlib modules directly if you use them.
 
 In your Lean file:
 
@@ -103,6 +107,7 @@ python3 -m unittest -v experiments/test_reproductions.py
 python3 -m unittest -v tools/test_check_repo_contracts.py
 python3 -m unittest -v tools/test_check_axiom_manifest.py
 python3 -m unittest -v tools/test_methodology_events.py
+python3 -m unittest -v tools/test_certify.py
 ```
 
 Lake builds the library and all test modules together. It schedules independent
@@ -121,10 +126,12 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 - `docs/API.md` — public API surface and layer map
 - `docs/REAL-VS-FLOAT.md` — exact-real and floating-point boundary
 - `experiments/` — independent numerical reproductions
+- `examples/` — input specifications and a small training example
+- `tools/certify.py` — certificate generation and replay
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R10Signatures.lean` mechanically pin the public bundle
+`Tests/R0Signatures.lean` through `Tests/R11Signatures.lean` mechanically pin the public bundle
 types and definition bodies; the signed text bundles and their SHA-256 identities remain the
 statement-level source of truth.
 
@@ -144,16 +151,11 @@ For positive velocity, R10 combines this estimate with the R9 rounding bound.
 The rounding term can grow with the step count. See the
 [arithmetic assumptions](docs/REAL-VS-FLOAT.md).
 
-The project does not claim:
-
-- equivalence to a complete generated solver;
-- correspondence with generated C or IEEE-754 execution, or that any concrete float type satisfies
-  the `(1+δ)` model R8 through R10 assume;
-- unconditional rounding bounds, negative-speed rounding bounds, or coverage of
-  overflow, underflow, subnormal numbers or NaNs by the rounding model;
-- accuracy beyond first order, a sharp global constant or convergence for
-  schemes other than signed upwind; or
-- new numerical-analysis mathematics.
+R11 checks finite binary64 traces independently of the R8–R10 relative
+rounding model. It does not prove that a compiler, hardware platform or
+arbitrary solver implements the mathematical scheme. It rejects nonfinite
+results. The 1D convergence proof does not extend automatically to higher
+dimensions, learned models or fixed-precision refinement.
 
 See the [theorem inventory](docs/THEOREM-INVENTORY.md), [source map](specs/SOURCE-MAP.md),
 [scheme specifications](specs/), and [real-vs-float boundary](docs/REAL-VS-FLOAT.md) for details.

@@ -1,0 +1,47 @@
+{
+  "shape": [
+    4
+  ],
+  "layers": [
+    {
+      "activation": "relu",
+      "taps": [
+        {
+          "offset": [
+            0
+          ],
+          "weight": "13/16"
+        },
+        {
+          "offset": [
+            -1
+          ],
+          "weight": "3/16"
+        }
+      ]
+    },
+    {
+      "activation": "identity",
+      "taps": [
+        {
+          "offset": [
+            0
+          ],
+          "weight": "1/2"
+        },
+        {
+          "offset": [
+            -1
+          ],
+          "weight": "1/2"
+        }
+      ]
+    }
+  ],
+  "input": [
+    -2,
+    3,
+    0,
+    5
+  ]
+}

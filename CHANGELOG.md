@@ -6,6 +6,12 @@ bytes is recorded below as an amendment with old→new digests.
 
 ## [Unreleased]
 
+- Add the R11 verification framework with 42 theorems covering executable
+  stencils, signed 2D and 3D transport, frozen convolutional layers and
+  binary64 trace checking.
+- Generate and replay Lean certificates from JSON with `tools/certify.py`.
+  See [the framework guide](docs/FRAMEWORK.md) for examples and limits.
+
 - Add seven R10 theorems on error propagation, signed-upwind interpolation,
   convergence under grid refinement and conditional total error.
 - Build library and acceptance modules together with `lake build --wfail CourantKernel Tests`.

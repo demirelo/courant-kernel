@@ -6,6 +6,21 @@ Everything below lives in the `CourantKernel` namespace. Cross-references point 
 [`docs/THEOREM-INVENTORY.md`](THEOREM-INVENTORY.md), which is the statement-level source of
 truth for hypotheses, signed bundles, and claim boundaries.
 
+## R11 framework entry points
+
+Import `CourantKernel` or the indicated modules. Use the
+[framework guide](FRAMEWORK.md) for executable inputs and the
+[statement bundle](../specs/R11-STATEMENTS-v1.txt) for all 42 signatures.
+
+| Module | Entry points | Check |
+|---|---|---|
+| `Stencil` | `step`, `stepVector`, `run`, `rowMajor2D`, `rowMajor3D` | `run_get` connects stored values to iterated steps. `signedUpwindTaps_cast` connects to 1D real transport. |
+| `Transport` | `upwind2D`, `upwind3D` | `*_formula` gives flux balance. `*_valid_iff` and `*_physical_valid_iff` state the CFL conditions. |
+| `Surrogate` | `Layer`, `predict`, `evaluate` | `evaluate_get`, `predict_stable`, range and mass theorems, `rollout_error` |
+| `Binary64` | `units`, `rounds`, `check` | Finite encoding and rounding checks for recorded terms |
+| `Binary64Bounds` | `rounds_nearest`, `rounds_local_error` in `Binary64` | Optimality among finite candidates, sign and even ties |
+| `Trace` | `check_nearest`, `trace_error_le` in `Binary64` | Operation-by-operation correctness and a bound against the rational stencil |
+
 ## Layer diagram
 
 `CourantKernel/Grid.lean` is the spine every other module builds on. The scheme layers sit on

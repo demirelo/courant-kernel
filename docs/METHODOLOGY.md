@@ -21,6 +21,9 @@ assume a relative rounding model for their arithmetic results. The proofs do
 not establish generated-solver equivalence, C or IEEE-754 correspondence,
 higher-order accuracy, a sharp global constant or new numerical-analysis results.
 
+R11 adds executable rational kernels and a separate finite binary64 trace
+checker. See the [framework guide](FRAMEWORK.md) for its evidence boundary.
+
 ## Six controlled gate categories
 
 Every release claim records the following six gates. A gate is complete only when its evidence is
@@ -45,7 +48,7 @@ present and its relevant command has passed on the frozen tree.
    pass; the release tree contains no credentials, private paths, provider transcripts, or internal
    planning logs.
 
-CI checks the digests of all 11 bundles from R0 through R10. Lean checks
+CI checks the digests of all 12 bundles from R0 through R11. Lean checks
 the public signatures. The manifest checker compares the theorem names in
 the source with the names in the axiom audit.
 
