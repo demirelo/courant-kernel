@@ -1,0 +1,44 @@
+namespace CourantKernel.Residual
+open Stencil
+
+theorem row_error {I : Type*} [Add I] (s : List (ℚ × I)) (u v : I → ℚ) (i : I) (e : ℚ)
+    (hn : ∀ t ∈ s, 0 ≤ t.1) (h : ∀ j, |u j - v j| ≤ e) :
+    |step s u i - step s v i| ≤ weightSum s * e
+
+theorem trajectory {I : Type*} [Add I] (s : I → List (ℚ × I)) (ρ e : ℚ) (d : ℕ → ℚ)
+    (u : I → ℚ) (v : ℕ → I → ℚ) (n : ℕ)
+    (hn : ∀ i, ∀ t ∈ s i, 0 ≤ t.1) (hρ : ∀ i, weightSum (s i) ≤ ρ)
+    (h0 : ∀ i, |u i - v 0 i| ≤ e)
+    (hd : ∀ k < n, ∀ i, |applyRows s (v k) i - v (k+1) i| ≤ d k) (i : I) :
+    |(applyRows s)^[n] u i - v n i| ≤ budget ρ e d n
+
+theorem verified_output {I : Type*} [Add I] (s : I → List (ℚ × I)) (ρ e r : ℚ) (d : ℕ → ℚ)
+    (u out : I → ℚ) (v : ℕ → I → ℚ) (n : ℕ)
+    (hn : ∀ i, ∀ t ∈ s i, 0 ≤ t.1) (hρ : ∀ i, weightSum (s i) ≤ ρ)
+    (h0 : ∀ i, |u i - v 0 i| ≤ e)
+    (hd : ∀ k < n, ∀ i, |applyRows s (v k) i - v (k+1) i| ≤ d k)
+    (hr : ∀ i, |v n i - out i| ≤ r) (i : I) :
+    |(applyRows s)^[n] u i - out i| ≤ budget ρ e d n + r
+
+end CourantKernel.Residual
+
+namespace CourantKernel.WaveFV
+open PeriodicGrid
+
+theorem split_jump (a l r : ℝ) : positive a l r + negative a l r = a * (r-l)
+
+theorem flux_change (a prev l r next : ℝ) :
+    positive a prev l + negative a r next + a*(r-l) =
+    SignedUpwind.numericalFlux a r next - SignedUpwind.numericalFlux a prev l
+
+theorem pure_stage {G : PeriodicGrid} (a dt dx : ℝ) (u : State G) :
+    euler a 0 dt dx u = Minmod.update a dt dx u
+
+theorem tv_average {G : PeriodicGrid} (u v : State G) :
+    totalVariation (G := G) (fun i => (u i+v i)/2) ≤
+      (totalVariation u + totalVariation v)/2
+
+theorem pure_tvd {G : PeriodicGrid} (a dt dx : ℝ) (hc : Minmod.CFL a dt dx) :
+    Harten.TVD (advance (G := G) a 0 dt dx)
+
+end CourantKernel.WaveFV

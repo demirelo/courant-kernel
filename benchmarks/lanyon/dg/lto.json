@@ -1,0 +1,727 @@
+{
+  "scope": "native CK and pinned Lanyon DG components in a shared periodic SSPRK(3,3) driver",
+  "upstream_pin": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+  "upstream_sha256_by_degree": {
+    "1": "687dfb4b9e4714e272ef33f5c29a5892c1e4e6554b1117f2004a43b44dac04ec",
+    "2": "2ed811104e8d255f4d96cdc493a531c72ff8613850aadb8f27f566b559f4bde3"
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu": "Apple M4 Max",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "compiler_flags": [
+    "-std=c11",
+    "-O3",
+    "-fPIC",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "numpy": "2.5.5",
+  "domain": [
+    0.0,
+    1.0
+  ],
+  "gaussian_center": 0.25,
+  "gaussian_sigma_plot_estimate": 0.06,
+  "speed": 1.0,
+  "target_courant": 0.1,
+  "pairs_per_case": 20,
+  "measured_solves_per_block": 100,
+  "seed": 641983,
+  "cases": [
+    {
+      "degree": 1,
+      "cells": 32,
+      "dt": 0.003125,
+      "steps": 640,
+      "snapshots": [
+        {
+          "time": 0.0,
+          "steps_from_previous": 0,
+          "ck": {
+            "relative_l2": 0.008670998497466763,
+            "sampled_linf": 0.020838082935517477,
+            "relative_mass_drift": 0.0,
+            "sampled_peak": 1.0208380829355175,
+            "sampled_min": -3.652158866982976e-06
+          },
+          "lanyon_components": {
+            "relative_l2": 0.008670998497466763,
+            "sampled_linf": 0.020838082935517477,
+            "relative_mass_drift": 0.0,
+            "sampled_peak": 1.0208380829355175,
+            "sampled_min": -3.652158866982976e-06
+          },
+          "modal_max_pair_difference": 0.0
+        },
+        {
+          "time": 0.5,
+          "steps_from_previous": 160,
+          "ck": {
+            "relative_l2": 0.03591473906645748,
+            "sampled_linf": 0.04878806281140047,
+            "relative_mass_drift": 1.0334681121289838e-14,
+            "sampled_peak": 0.9968683299622305,
+            "sampled_min": -0.004163460611443268
+          },
+          "lanyon_components": {
+            "relative_l2": 0.035914739066457604,
+            "sampled_linf": 0.04878806281140047,
+            "relative_mass_drift": 9.965585366958058e-15,
+            "sampled_peak": 0.9968683299622305,
+            "sampled_min": -0.004163460611443265
+          },
+          "modal_max_pair_difference": 8.326672684688674e-16
+        },
+        {
+          "time": 1.0,
+          "steps_from_previous": 160,
+          "ck": {
+            "relative_l2": 0.06151680668863794,
+            "sampled_linf": 0.07506228402432402,
+            "relative_mass_drift": 2.0115718611082004e-14,
+            "sampled_peak": 0.9656214781554222,
+            "sampled_min": -0.008433278107869624
+          },
+          "lanyon_components": {
+            "relative_l2": 0.06151680668863782,
+            "sampled_linf": 0.07506228402432347,
+            "relative_mass_drift": 1.9746622856750224e-14,
+            "sampled_peak": 0.9656214781554227,
+            "sampled_min": -0.008433278107869655
+          },
+          "modal_max_pair_difference": 9.992007221626409e-16
+        },
+        {
+          "time": 2.0,
+          "steps_from_previous": 320,
+          "ck": {
+            "relative_l2": 0.10224051821917508,
+            "sampled_linf": 0.11442378251026275,
+            "relative_mass_drift": 3.9677793590666344e-14,
+            "sampled_peak": 0.9195127733119268,
+            "sampled_min": -0.016019939218783436
+          },
+          "lanyon_components": {
+            "relative_l2": 0.10224051821917436,
+            "sampled_linf": 0.1144237825102612,
+            "relative_mass_drift": 3.8939602082002784e-14,
+            "sampled_peak": 0.9195127733119289,
+            "sampled_min": -0.016019939218783526
+          },
+          "modal_max_pair_difference": 1.4432899320127035e-15
+        }
+      ],
+      "timing": {
+        "ck_us": 42.580000000000005,
+        "lanyon_components_us": 57.215,
+        "median_paired_ratio": 1.3444974475769462,
+        "pair_ratio_range": [
+          1.316251154201293,
+          1.390536723163842
+        ],
+        "paired_ratio_by_first": {
+          "ck": 1.3415897614871088,
+          "lanyon_components": 1.3489646244752502
+        }
+      },
+      "raw_pairs": [
+        {
+          "first": "ck",
+          "ck_s": 4.2970000000000004e-05,
+          "lanyon_components_s": 5.745e-05,
+          "lanyon_over_ck": 1.3369792878752618
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.861000000000001e-05,
+          "ck_s": 4.2970000000000004e-05,
+          "lanyon_over_ck": 1.3639748661857112
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.318e-05,
+          "lanyon_components_s": 5.7350000000000005e-05,
+          "lanyon_over_ck": 1.3281611857341362
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.338e-05,
+          "lanyon_components_s": 5.733e-05,
+          "lanyon_over_ck": 1.3215767634854771
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.699e-05,
+          "ck_s": 4.206000000000001e-05,
+          "lanyon_over_ck": 1.3549690917736565
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.72e-05,
+          "ck_s": 4.2040000000000004e-05,
+          "lanyon_over_ck": 1.3606089438629876
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.2550000000000004e-05,
+          "lanyon_components_s": 5.677000000000001e-05,
+          "lanyon_over_ck": 1.3341950646298473
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.7600000000000004e-05,
+          "ck_s": 4.2850000000000005e-05,
+          "lanyon_over_ck": 1.3442240373395566
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.767e-05,
+          "ck_s": 4.258e-05,
+          "lanyon_over_ck": 1.3543917332080788
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.7140000000000005e-05,
+          "ck_s": 4.234e-05,
+          "lanyon_over_ck": 1.3495512517713748
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.2430000000000005e-05,
+          "lanyon_components_s": 5.712e-05,
+          "lanyon_over_ck": 1.346217299080839
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.721e-05,
+          "ck_s": 4.258e-05,
+          "lanyon_over_ck": 1.3435885392202913
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.258e-05,
+          "lanyon_components_s": 5.717000000000001e-05,
+          "lanyon_over_ck": 1.3426491310474402
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.716000000000001e-05,
+          "ck_s": 4.2669999999999996e-05,
+          "lanyon_over_ck": 1.3395828450902276
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.2550000000000004e-05,
+          "lanyon_components_s": 5.7220000000000004e-05,
+          "lanyon_over_ck": 1.344770857814336
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.261e-05,
+          "lanyon_components_s": 5.712e-05,
+          "lanyon_over_ck": 1.3405303919267777
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.7360000000000006e-05,
+          "ck_s": 4.254e-05,
+          "lanyon_over_ck": 1.3483779971791257
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.262e-05,
+          "lanyon_components_s": 5.7860000000000005e-05,
+          "lanyon_over_ck": 1.3575786015954951
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 5.7020000000000006e-05,
+          "ck_s": 4.332e-05,
+          "lanyon_over_ck": 1.316251154201293
+        },
+        {
+          "first": "ck",
+          "ck_s": 4.248e-05,
+          "lanyon_components_s": 5.907000000000001e-05,
+          "lanyon_over_ck": 1.390536723163842
+        }
+      ]
+    },
+    {
+      "degree": 2,
+      "cells": 32,
+      "dt": 0.003125,
+      "steps": 640,
+      "snapshots": [
+        {
+          "time": 0.0,
+          "steps_from_previous": 0,
+          "ck": {
+            "relative_l2": 0.0006025186945661495,
+            "sampled_linf": 0.001598313991659106,
+            "relative_mass_drift": 0.0,
+            "sampled_peak": 1.0007406611876242,
+            "sampled_min": 9.158693427023092e-16
+          },
+          "lanyon_components": {
+            "relative_l2": 0.0006025186945661495,
+            "sampled_linf": 0.001598313991659106,
+            "relative_mass_drift": 0.0,
+            "sampled_peak": 1.0007406611876242,
+            "sampled_min": 9.158693427023092e-16
+          },
+          "modal_max_pair_difference": 0.0
+        },
+        {
+          "time": 0.5,
+          "steps_from_previous": 160,
+          "ck": {
+            "relative_l2": 0.0011286314020786503,
+            "sampled_linf": 0.003098233684614926,
+            "relative_mass_drift": 9.042845981128608e-15,
+            "sampled_peak": 1.001218914370759,
+            "sampled_min": -1.883973063803436e-10
+          },
+          "lanyon_components": {
+            "relative_l2": 0.0011286314020785655,
+            "sampled_linf": 0.003098233684615037,
+            "relative_mass_drift": 9.411941735460388e-15,
+            "sampled_peak": 1.00121891437076,
+            "sampled_min": -1.8839730638102097e-10
+          },
+          "modal_max_pair_difference": 1.6653345369377348e-15
+        },
+        {
+          "time": 1.0,
+          "steps_from_previous": 160,
+          "ck": {
+            "relative_l2": 0.0015647219184702628,
+            "sampled_linf": 0.003000375848588255,
+            "relative_mass_drift": 1.8454787716588996e-14,
+            "sampled_peak": 1.0004746730189704,
+            "sampled_min": -2.9683117315844696e-12
+          },
+          "lanyon_components": {
+            "relative_l2": 0.0015647219184704473,
+            "sampled_linf": 0.003000375848589476,
+            "relative_mass_drift": 1.9008431348086664e-14,
+            "sampled_peak": 1.0004746730189695,
+            "sampled_min": -2.96831172996001e-12
+          },
+          "modal_max_pair_difference": 1.887379141862766e-15
+        },
+        {
+          "time": 1.5,
+          "steps_from_previous": 160,
+          "ck": {
+            "relative_l2": 0.0020907860739979916,
+            "sampled_linf": 0.0030414139628819337,
+            "relative_mass_drift": 2.7866729452049384e-14,
+            "sampled_peak": 0.999745672851252,
+            "sampled_min": 2.9205725849500047e-12
+          },
+          "lanyon_components": {
+            "relative_l2": 0.0020907860739980836,
+            "sampled_linf": 0.003041413962882822,
+            "relative_mass_drift": 2.7866729452049384e-14,
+            "sampled_peak": 0.9997456728512526,
+            "sampled_min": 2.92057258212858e-12
+          },
+          "modal_max_pair_difference": 1.7763568394002505e-15
+        },
+        {
+          "time": 2.0,
+          "steps_from_previous": 160,
+          "ck": {
+            "relative_l2": 0.0026481660129089833,
+            "sampled_linf": 0.0035308451222269,
+            "relative_mass_drift": 3.7463219064675664e-14,
+            "sampled_peak": 0.9990309413305876,
+            "sampled_min": 3.0335848464492073e-12
+          },
+          "lanyon_components": {
+            "relative_l2": 0.002648166012908733,
+            "sampled_linf": 0.003530845122226567,
+            "relative_mass_drift": 3.8201410573339224e-14,
+            "sampled_peak": 0.9990309413305886,
+            "sampled_min": 3.0335848508581507e-12
+          },
+          "modal_max_pair_difference": 2.6645352591003757e-15
+        }
+      ],
+      "timing": {
+        "ck_us": 69.43500000000002,
+        "lanyon_components_us": 99.935,
+        "median_paired_ratio": 1.441748937950633,
+        "pair_ratio_range": [
+          1.4209474885844746,
+          1.4679179397642952
+        ],
+        "paired_ratio_by_first": {
+          "ck": 1.4416129221268954,
+          "lanyon_components": 1.441748937950633
+        }
+      },
+      "raw_pairs": [
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 0.00010268000000000001,
+          "ck_s": 7.169e-05,
+          "lanyon_over_ck": 1.432277863021342
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 9.988e-05,
+          "ck_s": 6.937000000000001e-05,
+          "lanyon_over_ck": 1.439815482196915
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.903000000000001e-05,
+          "lanyon_components_s": 9.96e-05,
+          "lanyon_over_ck": 1.4428509343763578
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 9.983999999999999e-05,
+          "ck_s": 6.950000000000001e-05,
+          "lanyon_over_ck": 1.4365467625899278
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.935e-05,
+          "lanyon_components_s": 9.989000000000001e-05,
+          "lanyon_over_ck": 1.4403749098774332
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.935e-05,
+          "lanyon_components_s": 0.00010056000000000001,
+          "lanyon_over_ck": 1.4500360490266764
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 9.983000000000001e-05,
+          "ck_s": 6.955e-05,
+          "lanyon_over_ck": 1.4353702372393964
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 0.00010122000000000001,
+          "ck_s": 7.013000000000001e-05,
+          "lanyon_over_ck": 1.4433195494082418
+        },
+        {
+          "first": "ck",
+          "ck_s": 7.008e-05,
+          "lanyon_components_s": 9.957999999999999e-05,
+          "lanyon_over_ck": 1.4209474885844746
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 0.00010089,
+          "ck_s": 6.984000000000001e-05,
+          "lanyon_over_ck": 1.4445876288659794
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 0.00010089,
+          "ck_s": 6.997000000000001e-05,
+          "lanyon_over_ck": 1.4419036730027153
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.994e-05,
+          "lanyon_components_s": 0.0001004,
+          "lanyon_over_ck": 1.435516156705748
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 9.973000000000001e-05,
+          "ck_s": 6.900000000000001e-05,
+          "lanyon_over_ck": 1.4453623188405795
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 9.947000000000001e-05,
+          "ck_s": 6.900000000000001e-05,
+          "lanyon_over_ck": 1.4415942028985507
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.908e-05,
+          "lanyon_components_s": 9.918000000000001e-05,
+          "lanyon_over_ck": 1.4357266936884774
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.873e-05,
+          "lanyon_components_s": 9.949000000000001e-05,
+          "lanyon_over_ck": 1.4475483777098794
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.873e-05,
+          "lanyon_components_s": 0.00010089,
+          "lanyon_over_ck": 1.4679179397642952
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.975e-05,
+          "lanyon_components_s": 0.00010126000000000002,
+          "lanyon_over_ck": 1.451756272401434
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 0.00010063,
+          "ck_s": 6.921e-05,
+          "lanyon_over_ck": 1.4539806386360354
+        },
+        {
+          "first": "ck",
+          "ck_s": 6.968e-05,
+          "lanyon_components_s": 9.998e-05,
+          "lanyon_over_ck": 1.4348450057405282
+        }
+      ]
+    },
+    {
+      "degree": 2,
+      "cells": 12,
+      "dt": 0.008333333333333333,
+      "steps": 240,
+      "snapshots": [
+        {
+          "time": 0.0,
+          "steps_from_previous": 0,
+          "ck": {
+            "relative_l2": 0.013336941825127811,
+            "sampled_linf": 0.02734049208770839,
+            "relative_mass_drift": 0.0,
+            "sampled_peak": 1.025899204569702,
+            "sampled_min": -3.0212081802044523e-05
+          },
+          "lanyon_components": {
+            "relative_l2": 0.013336941825127811,
+            "sampled_linf": 0.02734049208770839,
+            "relative_mass_drift": 0.0,
+            "sampled_peak": 1.025899204569702,
+            "sampled_min": -3.0212081802044523e-05
+          },
+          "modal_max_pair_difference": 0.0
+        },
+        {
+          "time": 0.5,
+          "steps_from_previous": 60,
+          "ck": {
+            "relative_l2": 0.04018764521561556,
+            "sampled_linf": 0.04730738964737424,
+            "relative_mass_drift": 3.5064096661519095e-15,
+            "sampled_peak": 1.0034439013288468,
+            "sampled_min": -0.005388068230612951
+          },
+          "lanyon_components": {
+            "relative_l2": 0.040187645215615644,
+            "sampled_linf": 0.04730738964737424,
+            "relative_mass_drift": 3.690957543317799e-15,
+            "sampled_peak": 1.0034439013288465,
+            "sampled_min": -0.005388068230612911
+          },
+          "modal_max_pair_difference": 3.885780586188048e-16
+        },
+        {
+          "time": 1.0,
+          "steps_from_previous": 60,
+          "ck": {
+            "relative_l2": 0.06342169610198574,
+            "sampled_linf": 0.06893462786778959,
+            "relative_mass_drift": 7.381915086635598e-15,
+            "sampled_peak": 0.972648233964859,
+            "sampled_min": -0.01174118845570788
+          },
+          "lanyon_components": {
+            "relative_l2": 0.06342169610198524,
+            "sampled_linf": 0.06893462786778826,
+            "relative_mass_drift": 6.643723577972039e-15,
+            "sampled_peak": 0.9726482339648602,
+            "sampled_min": -0.011741188455708006
+          },
+          "modal_max_pair_difference": 8.881784197001252e-16
+        },
+        {
+          "time": 1.5,
+          "steps_from_previous": 60,
+          "ck": {
+            "relative_l2": 0.08190212052474105,
+            "sampled_linf": 0.08551071452510806,
+            "relative_mass_drift": 1.1441968384285178e-14,
+            "sampled_peak": 0.9502941085664439,
+            "sampled_min": -0.01983759781918443
+          },
+          "lanyon_components": {
+            "relative_l2": 0.08190212052474093,
+            "sampled_linf": 0.08551071452510728,
+            "relative_mass_drift": 1.0703776875621618e-14,
+            "sampled_peak": 0.9502941085664446,
+            "sampled_min": -0.019837597819184594
+          },
+          "modal_max_pair_difference": 9.992007221626409e-16
+        },
+        {
+          "time": 2.0,
+          "steps_from_previous": 60,
+          "ck": {
+            "relative_l2": 0.09718930565110966,
+            "sampled_linf": 0.09909879396531285,
+            "relative_mass_drift": 1.4948378050437088e-14,
+            "sampled_peak": 0.9326366621063715,
+            "sampled_min": -0.024394891733577694
+          },
+          "lanyon_components": {
+            "relative_l2": 0.09718930565110932,
+            "sampled_linf": 0.09909879396531174,
+            "relative_mass_drift": 1.3841090787441748e-14,
+            "sampled_peak": 0.9326366621063731,
+            "sampled_min": -0.02439489173357801
+          },
+          "modal_max_pair_difference": 1.7763568394002505e-15
+        }
+      ],
+      "timing": {
+        "ck_us": 12.500000000000002,
+        "lanyon_components_us": 18.025000000000002,
+        "median_paired_ratio": 1.4367181791169257,
+        "pair_ratio_range": [
+          1.3856707317073174,
+          1.4732214228617104
+        ],
+        "paired_ratio_by_first": {
+          "ck": 1.4402324448555608,
+          "lanyon_components": 1.4325250801301648
+        }
+      },
+      "raw_pairs": [
+        {
+          "first": "ck",
+          "ck_s": 1.231e-05,
+          "lanyon_components_s": 1.768e-05,
+          "lanyon_over_ck": 1.4362307067424858
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.771e-05,
+          "ck_s": 1.237e-05,
+          "lanyon_over_ck": 1.4316895715440583
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.753e-05,
+          "ck_s": 1.2230000000000001e-05,
+          "lanyon_over_ck": 1.4333605887162713
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.2299999999999999e-05,
+          "lanyon_components_s": 1.7820000000000002e-05,
+          "lanyon_over_ck": 1.4487804878048782
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.2360000000000002e-05,
+          "lanyon_components_s": 1.778e-05,
+          "lanyon_over_ck": 1.4385113268608412
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.758e-05,
+          "ck_s": 1.2390000000000002e-05,
+          "lanyon_over_ck": 1.4188861985472154
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.804e-05,
+          "ck_s": 1.2920000000000002e-05,
+          "lanyon_over_ck": 1.3962848297213621
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.283e-05,
+          "lanyon_components_s": 1.877e-05,
+          "lanyon_over_ck": 1.4629773967264226
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.2590000000000001e-05,
+          "lanyon_components_s": 1.8059999999999742e-05,
+          "lanyon_over_ck": 1.434471803018248
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.271e-05,
+          "lanyon_components_s": 1.857e-05,
+          "lanyon_over_ck": 1.4610542879622344
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.8180000000000002e-05,
+          "ck_s": 1.312e-05,
+          "lanyon_over_ck": 1.3856707317073174
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.8310000000000003e-05,
+          "ck_s": 1.2740000000000002e-05,
+          "lanyon_over_ck": 1.4372056514913658
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.8710000000000002e-05,
+          "ck_s": 1.285e-05,
+          "lanyon_over_ck": 1.4560311284046694
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.815e-05,
+          "ck_s": 1.2380000000000002e-05,
+          "lanyon_over_ck": 1.4660743134087235
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.843e-05,
+          "ck_s": 1.2510000000000002e-05,
+          "lanyon_over_ck": 1.4732214228617104
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.2540000000000002e-05,
+          "lanyon_components_s": 1.798e-05,
+          "lanyon_over_ck": 1.4338118022328548
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.252e-05,
+          "lanyon_components_s": 1.8180000000000002e-05,
+          "lanyon_over_ck": 1.452076677316294
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.249e-05,
+          "lanyon_components_s": 1.8010000000000002e-05,
+          "lanyon_over_ck": 1.4419535628502802
+        },
+        {
+          "first": "ck",
+          "ck_s": 1.242e-05,
+          "lanyon_components_s": 1.756e-05,
+          "lanyon_over_ck": 1.4138486312399356
+        },
+        {
+          "first": "lanyon_components",
+          "lanyon_components_s": 1.76e-05,
+          "ck_s": 1.2390000000000002e-05,
+          "lanyon_over_ck": 1.420500403551251
+        }
+      ]
+    }
+  ]
+}

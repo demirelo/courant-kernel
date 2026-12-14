@@ -51,8 +51,9 @@ ck_krylov_tracer_info ck_krylov_plan_tracer_info(const ck_krylov_plan *plan, siz
 /*
  * Fields have n*n*batch binary64 values in [y,x,tracer] order. Input and
  * output may alias. No output is written on failure. The numerical estimate
- * compares the Arnoldi result with the exact recurrence on stored weights,
- * with an added allowance for rounding in the repeated binary64 update.
+ * compares the mean-centered Arnoldi result with the exact recurrence on
+ * stored weights. It includes the constant-mode defect, centering and
+ * reconstruction roundoff, and rounding in the repeated binary64 update.
  * This estimate is not a floating-point certificate. Tracers outside the
  * tolerance or with unsafe arithmetic use the ordinary AD2 update.
  */

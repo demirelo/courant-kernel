@@ -1,3 +1,5 @@
+import CourantKernel.Residual
+import CourantKernel.WaveFV
 import CourantKernel.Spectral
 import CourantKernel.CenteredAD2
 import CourantKernel.Transport
@@ -56,7 +58,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 234 :
+audit_axioms 242 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -291,5 +293,13 @@ audit_axioms 234 :
   CourantKernel.Spectral.binaryPower_eq
   CourantKernel.Spectral.synthesize_eq
   CourantKernel.Spectral.synthesize_mass
+  CourantKernel.Residual.row_error
+  CourantKernel.Residual.trajectory
+  CourantKernel.Residual.verified_output
+  CourantKernel.WaveFV.split_jump
+  CourantKernel.WaveFV.flux_change
+  CourantKernel.WaveFV.pure_stage
+  CourantKernel.WaveFV.tv_average
+  CourantKernel.WaveFV.pure_tvd
 
 end CourantKernel

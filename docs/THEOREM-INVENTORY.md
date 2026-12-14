@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 234 public theorems. The 14 statement bundles and their
-extensions cover 231. The worked example adds three. The contract checker
+The inventory covers 242 public theorems. The 15 statement bundles and their
+extensions cover 239. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -368,3 +368,11 @@ the complete powered update and its mass identity. The proof uses complex
 characters of a finite additive commutative group. The FFT and rounding
 errors remain outside this result. The SHA-256 digest is
 `037f84bcd02c8b0c3ee91738fb253cec24e67ab01b2ca3a1b2b48af00c26d7be`.
+
+## R14 · Residual bounds and scalar wave propagation
+
+The [R14 statements](../specs/R14-STATEMENTS-v1.txt) include a rational
+trajectory defect bound and a real-arithmetic proof of total variation
+diminution for the scalar two-stage pure-advection scheme. These results
+do not certify floating-point instruction execution.
+SHA-256 `7ab9c7e377632ad380998f58cc28934302ae7038e0dbc91ce1bb7104207595ed`.

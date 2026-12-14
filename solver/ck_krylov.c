@@ -10,6 +10,7 @@ struct ck_krylov_plan {
     ck_ad2_plan *ad2;
     ck_krylov_info info;
     ck_krylov_options options;
+    double constant_defect;
     size_t cells;
     ck_krylov_tracer_info *tracers;
     double *basis;
@@ -28,22 +29,25 @@ static double krylov_roundoff(double magnitude, double operation_count)
     return operation_count * (DBL_EPSILON * magnitude + DBL_TRUE_MIN);
 }
 
-static double krylov_rho(const ck_ad2_plan *base, size_t cells)
+static void krylov_row_bounds(ck_krylov_plan *plan)
 {
     double rho = 0.0;
-    for (size_t i = 0; i < cells; ++i) {
-        const struct cell_weights w = base->weights[i];
+    double constant_defect = 0.0;
+    for (size_t i = 0; i < plan->cells; ++i) {
+        const struct cell_weights w = plan->ad2->weights[i];
         const double row = (((w.center + w.east) + w.west) + w.north) + w.south;
-        if (!isfinite(row)) {
-            return DBL_MAX;
+        const double defect = fabs(row - 1.0) + krylov_roundoff(row + 1.0, 10.0);
+        if (!isfinite(row) || !isfinite(defect)) {
+            plan->info.rho = DBL_MAX;
+            plan->constant_defect = DBL_MAX;
+            return;
         }
         rho = fmax(rho, row);
+        constant_defect = fmax(constant_defect, defect);
     }
-    if (rho == 0.0) {
-        return 0.0;
-    }
-    const double bound = nextafter(rho + krylov_roundoff(rho, 8.0), INFINITY);
-    return isfinite(bound) ? bound : DBL_MAX;
+    const double bound = rho == 0.0 ? 0.0 : nextafter(rho + krylov_roundoff(rho, 8.0), INFINITY);
+    plan->info.rho = isfinite(bound) ? bound : DBL_MAX;
+    plan->constant_defect = constant_defect;
 }
 
 static double krylov_max_abs(const double *x, size_t cells)
@@ -71,6 +75,34 @@ static double krylov_norm(const double *x, size_t cells, double scale)
     return scale * sqrt(squared);
 }
 
+static double krylov_mean(const double *x, size_t cells, double max_abs)
+{
+    /* Scale only when the ordinary sum could overflow. */
+    const double scale = max_abs > DBL_MAX / (2.0 * (double)cells) ? max_abs : 1.0;
+    double sum = 0.0;
+    double correction = 0.0;
+    for (size_t i = 0; i < cells; ++i) {
+        const double value = (scale == 1.0 ? x[i] : x[i] / scale) - correction;
+        const double next = sum + value;
+        correction = (next - sum) - value;
+        sum = next;
+    }
+    return (sum / (double)cells) * scale;
+}
+
+static double krylov_center(double *x, size_t cells)
+{
+    const double largest = krylov_max_abs(x, cells);
+    if (largest == 0.0 || !isfinite(largest)) {
+        return largest;
+    }
+    const double mean = krylov_mean(x, cells, largest);
+    for (size_t i = 0; i < cells; ++i) {
+        x[i] -= mean;
+    }
+    return krylov_max_abs(x, cells);
+}
+
 static double krylov_dot(const double *x, const double *y, size_t cells)
 {
     double sum = 0.0;
@@ -87,15 +119,17 @@ static void krylov_axpy(double *restrict x, const double *restrict y, size_t cel
     }
 }
 
-static double krylov_initial_error(ck_krylov_plan *plan, double beta, double max_sample)
+static double krylov_initial_error(ck_krylov_plan *plan, double beta, double mean, double max_sample)
 {
     double largest = 0.0;
     for (size_t i = 0; i < plan->cells; ++i) {
-        plan->basis[i] = plan->sample[i] / beta;
-        largest = fmax(largest, fabs(plan->sample[i] - beta * plan->basis[i]));
+        plan->basis[i] = plan->residual[i] / beta;
+        const double gap = (plan->sample[i] - mean) - beta * plan->basis[i];
+        largest = fmax(largest, fabs(gap));
     }
     plan->basis_max[0] = krylov_max_abs(plan->basis, plan->cells);
-    return largest + krylov_roundoff(max_sample + beta * plan->basis_max[0], 6.0);
+    const double magnitude = max_sample + fabs(mean) + beta * plan->basis_max[0];
+    return largest + krylov_roundoff(magnitude, 8.0);
 }
 
 /* Complete one Arnoldi column. Measure its defect against the actual stored
@@ -136,13 +170,19 @@ static bool krylov_column(ck_krylov_plan *plan, const ck_ad2_plan *scalar, size_
     if (!isfinite(*trailing)) {
         return false;
     }
+    if (col + 1 == plan->options.max_degree) {
+        *has_next = false;
+        return true;
+    }
 
-    const double max_work = krylov_max_abs(plan->work, cells);
+    /* Keep the new basis vector in the mean-zero subspace. The measured
+     * defect below includes any mean removed from A applied to the basis. */
+    const double max_work = krylov_center(plan->work, cells);
     const double norm = krylov_norm(plan->work, cells, max_work);
     if (!isfinite(norm)) {
         return false;
     }
-    *has_next = col + 1 < plan->options.max_degree && norm > 0.0;
+    *has_next = norm > 0.0;
     if (!*has_next) {
         return true;
     }
@@ -180,10 +220,11 @@ static double krylov_repeat_allowance(const ck_krylov_plan *plan, double max_sam
 }
 
 static double krylov_project(const ck_krylov_plan *plan, size_t m, double beta,
-                             double trailing, double initial_error, double repeat_error,
-                             double *coordinates)
+                             double mean, double trailing, double initial_error,
+                             double repeat_error, double *coordinates)
 {
     double error = initial_error;
+    const double constant_error = fabs(mean) * plan->constant_defect;
     coordinates[0] = beta;
     for (size_t i = 1; i < m; ++i) {
         coordinates[i] = 0.0;
@@ -209,19 +250,20 @@ static double krylov_project(const ck_krylov_plan *plan, size_t m, double beta,
                                  krylov_roundoff(absolute[row], 2.0 * (double)m + 8.0);
             coordinates[row] = next[row];
         }
-        const double sum = plan->info.rho * error + defect_error + coefficient_error;
+        const double sum = plan->info.rho * error + constant_error +
+                           defect_error + coefficient_error;
         error = sum + krylov_roundoff(sum, 4.0 * (double)m + 16.0);
         if (!isfinite(error)) {
             return INFINITY;
         }
     }
 
-    double reconstruction_magnitude = 0.0;
+    double reconstruction_magnitude = fabs(mean);
     for (size_t i = 0; i < m; ++i) {
         reconstruction_magnitude += fabs(coordinates[i]) * plan->basis_max[i];
     }
     return error + repeat_error +
-           krylov_roundoff(reconstruction_magnitude, 2.0 * (double)m + 8.0);
+           krylov_roundoff(reconstruction_magnitude, 2.0 * (double)m + 10.0);
 }
 
 static bool krylov_approximate(ck_krylov_plan *plan, const ck_ad2_plan *scalar,
@@ -237,12 +279,41 @@ static bool krylov_approximate(ck_krylov_plan *plan, const ck_ad2_plan *scalar,
     if (plan->info.rho == DBL_MAX) {
         return false;
     }
-    const double beta = krylov_norm(plan->sample, cells, max_sample);
+    const double mean = krylov_mean(plan->sample, cells, max_sample);
+    for (size_t i = 0; i < cells; ++i) {
+        plan->residual[i] = plan->sample[i] - mean;
+    }
+    const double max_centered = krylov_center(plan->residual, cells);
+    const double beta = krylov_norm(plan->residual, cells, max_centered);
     const double repeat_error = krylov_repeat_allowance(plan, max_sample);
-    if (!isfinite(beta) || beta == 0.0 || !isfinite(repeat_error)) {
+    if (!isfinite(beta) || !isfinite(repeat_error)) {
         return false;
     }
-    const double initial_error = krylov_initial_error(plan, beta, max_sample);
+    if (beta == 0.0) {
+        double gap = 0.0;
+        for (size_t i = 0; i < cells; ++i) {
+            gap = fmax(gap, fabs(plan->sample[i] - mean));
+        }
+        double error = gap + krylov_roundoff(max_sample, 4.0);
+        const double local_error = fabs(mean) * plan->constant_defect;
+        for (size_t k = 0; k < plan->info.ad2.steps; ++k) {
+            const double next = plan->info.rho * error + local_error;
+            error = next + krylov_roundoff(next, 8.0);
+        }
+        error += repeat_error;
+        if (!isfinite(error) || error == DBL_MAX) {
+            return false;
+        }
+        report->estimated_error = error;
+        if (error > plan->options.tolerance) {
+            return false;
+        }
+        for (size_t i = 0; i < cells; ++i) {
+            plan->residual[i] = mean;
+        }
+        return true;
+    }
+    const double initial_error = krylov_initial_error(plan, beta, mean, max_sample);
     for (size_t col = 0; col < plan->options.max_degree; ++col) {
         bool has_next;
         double trailing;
@@ -256,7 +327,7 @@ static bool krylov_approximate(ck_krylov_plan *plan, const ck_ad2_plan *scalar,
             continue;
         }
         double coordinates[KRYLOV_LIMIT];
-        const double estimate = krylov_project(plan, degree, beta, trailing, initial_error,
+        const double estimate = krylov_project(plan, degree, beta, mean, trailing, initial_error,
                                                repeat_error, coordinates);
         if (!isfinite(estimate) || estimate == DBL_MAX) {
             report->estimated_error = DBL_MAX;
@@ -267,6 +338,9 @@ static bool krylov_approximate(ck_krylov_plan *plan, const ck_ad2_plan *scalar,
             memset(plan->residual, 0, cells * sizeof(double));
             for (size_t i = 0; i < degree; ++i) {
                 krylov_axpy(plan->residual, plan->basis + i * cells, cells, coordinates[i]);
+            }
+            for (size_t i = 0; i < cells; ++i) {
+                plan->residual[i] += mean;
             }
             if (!all_finite(plan->residual, cells)) {
                 report->estimated_error = DBL_MAX;
@@ -329,7 +403,7 @@ static ck_ad2_status ck_krylov_create_with_builder(const ck_ad2_config *config,
     plan->work = plan->applied + cells;
     plan->residual = plan->work + cells;
     plan->info.ad2 = ck_ad2_plan_info(ad2);
-    plan->info.rho = krylov_rho(ad2, cells);
+    krylov_row_bounds(plan);
     plan->info.estimated_error = DBL_MAX;
     for (size_t b = 0; b < ad2->batch; ++b) {
         plan->tracers[b] = (ck_krylov_tracer_info){DBL_MAX, 0, CK_KRYLOV_NOT_RUN};

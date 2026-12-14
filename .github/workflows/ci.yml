@@ -83,3 +83,24 @@ jobs:
           .lake/ad2-env/bin/python -m unittest -v tools/test_synthesis.py
           .lake/ad2-env/bin/python benchmarks/synthesis/audit_trial.py
           .lake/ad2-env/bin/python benchmarks/synthesis/check.py
+      - name: Check the variable-flow solver and exact residuals
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_krylov.c solver/test_krylov.c -o .lake/test_krylov -lm
+          .lake/test_krylov
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -fno-fast-math -ffp-contract=off solver/ck_krylov.c solver/test_krylov.c \
+            -o .lake/test_krylov_asan -lm
+          .lake/test_krylov_asan
+          .lake/ad2-env/bin/python -m unittest -v tools/test_krylov.py
+          .lake/ad2-env/bin/python benchmarks/krylov/check.py
+          for source in ck lanyon; do
+            .lake/ad2-env/bin/python benchmarks/krylov/certify.py --provider "$source" \
+              --out ".lake/$source.npz"
+            .lake/ad2-env/bin/python tools/verify_krylov.py ".lake/$source.npz" --tolerance .001
+          done
+      - name: Check 1D finite volume, Lean Float and discontinuous Galerkin
+        run: |
+          python3 benchmarks/lanyon/fv/run.py --rounds 2 --pairs 1 --out .lake/fv.json
+          python3 benchmarks/lanyon/check_wave.py
+          .lake/ad2-env/bin/python benchmarks/lanyon/dg/run.py --check-only
