@@ -4,6 +4,9 @@ Use this solver to move many scalar fields through the same steady flow while
 they diffuse. Each field contains cell averages on the unit square. Opposite
 edges connect. The solver returns all final cell averages.
 
+For final-time output, [automatic plan selection](SYNTHESIS.md) can
+accelerate uniform flows. It accepts the same arrays.
+
 ## Run a case
 
 Use a C11 compiler with Clang or GCC options, Python 3.10 or later and NumPy.

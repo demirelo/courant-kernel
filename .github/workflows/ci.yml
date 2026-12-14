@@ -71,3 +71,15 @@ jobs:
           cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-fast-math -ffp-contract=off \
             solver/ck_ad2.c solver/test_ad2.c -o .lake/test_ad2_asan -lm
           .lake/test_ad2_asan
+      - name: Verify synthesized algorithms and matched evidence
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_synth.c solver/test_synth.c -o .lake/test_synth -lm
+          .lake/test_synth
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -fno-fast-math -ffp-contract=off solver/ck_synth.c solver/test_synth.c \
+            -o .lake/test_synth_asan -lm
+          .lake/test_synth_asan
+          .lake/ad2-env/bin/python -m unittest -v tools/test_synthesis.py
+          .lake/ad2-env/bin/python benchmarks/synthesis/audit_trial.py
+          .lake/ad2-env/bin/python benchmarks/synthesis/check.py

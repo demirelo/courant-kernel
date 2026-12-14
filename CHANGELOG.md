@@ -6,6 +6,10 @@ bytes is recorded below as an amendment with old→new digests.
 
 ## [Unreleased]
 
+- Add R13 synthesis for uniform periodic AD2 operators. Six Lean theorems
+  establish exact equality with repeated updates. See [the guide](docs/SYNTHESIS.md)
+  for the numerical limits and a reproducible comparison.
+
 - Add the R12 centered 2D advection–diffusion solver, 12 exact rational
   theorems and a reproducible Lanyon component comparison. See
   [the solver guide](docs/AD2.md) for the supported domain.

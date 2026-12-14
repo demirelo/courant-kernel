@@ -28,6 +28,10 @@ R12 adds an [exact rational centered update](AD2.md). The native solver
 has separate tests and [timing measurements](../benchmarks/ad2/README.md).
 The measurements compare implementations of a specific periodic scheme.
 
+R13 proves an exact change of algorithm. The [native implementation](SYNTHESIS.md)
+has separate numerical checks. The [matched trial](../benchmarks/synthesis/README.md)
+uses the same two algorithms with each source of coefficients.
+
 ## Six controlled gate categories
 
 Every release claim records the following six gates. A gate is complete only when its evidence is

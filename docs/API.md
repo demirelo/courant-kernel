@@ -316,3 +316,12 @@ Use `CourantKernel.CenteredAD2` for the [exact model](../CourantKernel/CenteredA
 The axes are increments in a finite additive commutative group. For a
 periodic grid in (x,y) order use `Fin nx × Fin ny`, x = (1,0) and y = (0,1).
 The C arrays store y first. The [guide](AD2.md) specifies the mapping and limits.
+
+## R13 uniform centered synthesis
+
+Use [the C11 plan interface](../solver/ck_synth.h) or
+[the Python interface](../tools/synthesize.py) for fixed final-time solves.
+The Lean namespace is `CourantKernel.Spectral`.
+`synthesize_eq` compares the exact complex reconstruction with the cast
+of the rational centered update iterated K times. `synthesize_mass` transfers
+mass conservation. See [the guide](SYNTHESIS.md) for implementation limits.

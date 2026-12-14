@@ -5,6 +5,14 @@ updates. It checks rational stencils, signed transport in two and three
 dimensions, and frozen convolutional models. It can also check the rounding
 of each product and sum from a C execution on supplied data.
 
+## Synthesize a final-time solver
+
+[Generate a plan](docs/SYNTHESIS.md) for a periodic 2D advection–diffusion
+problem. CK derives an equivalent Fourier operation for eligible uniform
+flows and uses ordinary steps for variable flows. Lean proves the exact
+discrete identity. See [the matched algorithm comparison](benchmarks/synthesis/README.md)
+for the numerical checks and timings.
+
 ## Solve a 2D advection–diffusion problem
 
 The [native solver](docs/AD2.md) advances a batch of tracer fields through
@@ -43,6 +51,7 @@ hypotheses. The binary64 evidence covers the submitted execution only.
 
 | Layer | Main result |
 |---|---|
+| Fourier synthesis | A powered frequency multiplier reproduces every exact uniform centered step sequence. |
 | Centered advection–diffusion | Shared faces conserve mass. Admissible, divergence-free updates preserve range and bound input differences. |
 | Executable kernels | Stored rational updates agree with the cellwise stencil. Rational signed upwind agrees with the 1D real update. |
 | 2D and 3D transport | The unsplit stencil equals the conservative flux formula. The weights are convex exactly when the absolute directional Courant numbers sum to at most one. |

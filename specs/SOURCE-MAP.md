@@ -273,3 +273,16 @@ supplies face averages, gradients, physical and diffusive fluxes and the
 separate limiter example. The [comparison driver](../benchmarks/ad2/adapter.c)
 belongs to CK. The Lean theorems make no claim about the external source,
 the C compiler or the minmod comparison.
+
+## R13 · Fourier synthesis
+
+The [exact transform](../CourantKernel/Spectral.lean) uses Mathlib's
+`AddChar.sum_apply_eq_ite` in `Analysis.Fourier.FiniteAbelian.PontryaginDuality`
+and the R12 centered flux identity. The [native transform](../solver/ck_synth.c)
+and the [selection rule](../docs/SYNTH-PRD.md) belong to CK.
+[The comparison](../benchmarks/synthesis/compare.c) uses the R12 pinned
+Lanyon functions through the matched builder. The powered algorithm is
+available to both coefficient sources. The proof covers the exact centered
+operator and makes no claim about Lanyon software conformance.
+The [statement digest](R13-STATEMENTS-v1.txt) is
+`037f84bcd02c8b0c3ee91738fb253cec24e67ab01b2ca3a1b2b48af00c26d7be`.
