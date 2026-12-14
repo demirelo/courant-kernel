@@ -135,7 +135,7 @@ class CertificateTests(unittest.TestCase):
                     if name != "diffusion":
                         args.append("--binary64")
                     subprocess.run(args, check=True, cwd=c.ROOT)
-                    if name == "transport":
+                    if name in ("transport", "learned"):
                         c.verify(folder)
 
 

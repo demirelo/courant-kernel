@@ -28,3 +28,6 @@ example : check 0 [⟨0x3ff0000000000000, signBit, 0, 0⟩] = false := by decide
 example : check 0x3ff0000000000000
     [⟨0x3ff0000000000000, 0xbff0000000000000, 0xbff0000000000000, 0⟩] = true :=
   by decide +kernel
+-- Reject a nonfinite weight or sample even when the other operand is zero.
+example : check 0 [⟨infinity, 0, 0, 0⟩] = false := by decide +kernel
+example : check 0 [⟨0, 0x7ff8000000000000, 0, 0⟩] = false := by decide +kernel
