@@ -3,6 +3,8 @@
 import argparse
 import ctypes as ct
 import json
+import math
+import sys
 import subprocess
 import tempfile
 from pathlib import Path
@@ -41,7 +43,7 @@ def build(folder, adapter=None):
     return ct.CDLL(str(target.resolve()))
 
 
-def solve(lib, initial, east, north, diffusivity, final_time, tol=1e-11, mode=None):
+def solve(lib, initial, east, north, diffusivity, final_time, tol=sys.float_info.max, mode=None):
     """Read [y,x,batch] fields. Modes other than None are benchmark-only."""
     if any(np.asarray(v).dtype.kind not in "iuf" for v in (initial, east, north)):
         raise ValueError("use real numeric arrays")
@@ -75,7 +77,13 @@ def solve(lib, initial, east, north, diffusivity, final_time, tol=1e-11, mode=No
         rc = lib.compare_solve(mode, ct.byref(cfg), ptr(field), ptr(out), ct.byref(info))
     if rc:
         raise ValueError(ERRORS[rc])
-    return out, {key: getattr(info, key) for key, _ in Info._fields_}
+    metrics = {key: getattr(info, key) for key, _ in Info._fields_}
+    # Display the exact-model formula evaluated at the observed residual.
+    # Keep the small increment separately when 1+increment rounds to one.
+    increment = info.dt * info.max_abs_divergence
+    metrics["sup_growth_increment"] = increment
+    metrics["sup_growth_factor_estimate"] = math.nextafter(1.0 + increment, math.inf) if increment else 1.0
+    return out, metrics
 
 
 def demo(n):

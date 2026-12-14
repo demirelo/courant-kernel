@@ -67,7 +67,7 @@ def measure(lib, inputs, basis, shear, index):
         mode = (index+j) % 5
         name = PATHS[mode]
         start = time.perf_counter_ns()
-        out, info = ad2.solve(lib, inputs, east, north, ref.D, ref.T, mode=mode)
+        out, info = ad2.solve(lib, inputs, east, north, ref.D, ref.T, tol=1e-11, mode=mode)
         elapsed = time.perf_counter_ns() - start
         if (info["steps"] != 583 or info["max_abs_divergence"] > 1e-11
                 or info["max_peclet"] > 2 or not np.isfinite(out).all()):

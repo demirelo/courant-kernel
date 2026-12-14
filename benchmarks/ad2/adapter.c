@@ -1,6 +1,7 @@
 /* Local experiment only. The upstream file contains no time driver.
  * Build against the independently downloaded, digest-checked file. */
 #include <math.h>
+#include <float.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -74,10 +75,10 @@ static inline __attribute__((always_inline)) double component(int y, double a, d
 
 /* Common direct stencil. The compiler can eliminate the unused transverse
  * gradients for isotropic diffusion. Each oriented face is evaluated once. */
-static inline __attribute__((always_inline)) void face(int mode,int y,size_t n,size_t b,size_t i,const double *restrict q,
+static inline __attribute__((always_inline)) void face(int mode,int y,size_t n,size_t b,size_t x,size_t row,const double *restrict q,
                         double a,double D,double h,double *restrict result)
 {
-    const size_t x=i%n, row=i/n;
+    const size_t i=row*n+x;
     const size_t w=x?i-1:i+n-1, e=x+1<n?i+1:i+1-n;
     const size_t s=row?i-n:i+n*(n-1), u=row+1<n?i+n:x;
     const size_t r=y?u:e, lm=y?w:s, lp=y?e:u;
@@ -100,19 +101,19 @@ static inline __attribute__((always_inline)) void flux_step(int mode,size_t n,si
     double *wrap=tmp, *below=tmp+len, *above=tmp+2*len, *right=tmp+3*len;
     for(size_t x=0;x<n;++x) {
         size_t i=n*(n-1)+x;
-        face(mode,1,n,b,i,q,north[i],D,h,wrap+x*b);
+        face(mode,1,n,b,x,n-1,q,north[i],D,h,wrap+x*b);
     }
     for(size_t j=0;j<n;++j) {
         for(size_t x=0;x<n;++x) {
             size_t i=j*n+x;
-            face(mode,0,n,b,i,q,east[i],D,h,right+x*b);
-            if(j+1<n) face(mode,1,n,b,i,q,north[i],D,h,above+x*b);
+            face(mode,0,n,b,x,j,q,east[i],D,h,right+x*b);
+            if(j+1<n) face(mode,1,n,b,x,j,q,north[i],D,h,above+x*b);
         }
         const double *up=j+1<n?above:wrap, *down=j?below:wrap;
-        for(size_t k=0;k<len;++k) {
-            size_t prev=k<b?k+len-b:k-b;
-            out[j*len+k]=q[j*len+k]-(dt*n)*((right[k]-right[prev])+(up[k]-down[k]));
-        }
+        for(size_t k=0;k<b;++k)
+            out[j*len+k]=q[j*len+k]-(dt*n)*((right[k]-right[len-b+k])+(up[k]-down[k]));
+        for(size_t k=b;k<len;++k)
+            out[j*len+k]=q[j*len+k]-(dt*n)*((right[k]-right[k-b])+(up[k]-down[k]));
         double *swap=below; below=above; above=swap;
     }
 }
@@ -144,6 +145,8 @@ static void gather(size_t n,size_t b,const Weights *p,const double *restrict q,
 int compare_solve(int mode,const ck_ad2_config *cfg,const double *initial,double *out,
                   ck_ad2_info *info)
 {
+    if (!cfg || !initial || !out || !info || !cfg->east || !cfg->north ||
+        !isfinite(cfg->divergence_tol) || cfg->divergence_tol<0) return 1;
     if (mode==0) {
         ck_ad2_plan *plan=NULL;
         int code=ck_ad2_plan_create(cfg,&plan);
@@ -162,6 +165,7 @@ int compare_solve(int mode,const ck_ad2_config *cfg,const double *initial,double
     double steps=fmax(1,ceil(4*D*T*n*n/0.9));
     if(!isfinite(steps) || steps>=(double)SIZE_MAX) return 1;
     double dt=T/steps, scale=dt*n, mu=(D*n)*n*dt, speed=0, div=0;
+    if (!isfinite(dt) || dt<=0 || !isfinite(scale) || !isfinite(mu) || mu<=0) return 1;
     const int weighted=(mode==HAND_WEIGHTS || mode==LANYON_WEIGHTS);
     Weights *coef=weighted?malloc(cells*sizeof(*coef)):NULL;
     double *flux=weighted?NULL:malloc(4*n*b*sizeof(double));
@@ -172,11 +176,23 @@ int compare_solve(int mode,const ck_ad2_config *cfg,const double *initial,double
         if(!isfinite(e[i]) || !isfinite(v[i])) goto cleanup;
         speed=fmax(speed,fmax(fabs(e[i]),fabs(v[i])));
     }
-    if(speed>2*D*n) goto cleanup;
+    if(!isfinite(2*D*n) || speed>2*D*n) goto cleanup;
+    /* The separate minmod test requires an extra advective restriction.
+     * At most 1.5 times each upwind cell value reaches an outgoing face.
+     * Allow for four outgoing faces. No TVD or error guarantee is claimed. */
+    if (mode==LIMITED) {
+        steps=fmax(1,ceil((4*D*n*n+6*speed*n)*T/0.9));
+        if(!isfinite(steps) || steps>=(double)SIZE_MAX) goto cleanup;
+        dt=T/steps;
+        scale=dt*n;
+        if(!isfinite(dt) || dt<=0 || !isfinite(scale)) goto cleanup;
+    }
     for(size_t i=0;i<cells;++i) {
         size_t w=i%n?i-1:i+n-1, s=i>=n?i-n:i+cells-n;
         double d=n*((e[i]-e[w])+(v[i]-v[s]));
-        if(!isfinite(d) || fabs(d)>cfg->divergence_tol) goto cleanup;
+        double local=fmax(fmax(fabs(e[i]),fabs(e[w])),fmax(fabs(v[i]),fabs(v[s])));
+        double tolerance=fmin(cfg->divergence_tol,64*DBL_EPSILON*n*local);
+        if(!isfinite(d) || fabs(d)>tolerance) goto cleanup;
         div=fmax(div,fabs(d));
         if(mode==HAND_WEIGHTS) {
             double E=.5*e[i]*n*dt,W=.5*e[w]*n*dt,U=.5*v[i]*n*dt,S=.5*v[s]*n*dt;
@@ -188,6 +204,12 @@ int compare_solve(int mode,const ck_ad2_config *cfg,const double *initial,double
             coef[i]=(Weights){1-scale*dc, -scale*basis(0,e[i],D,h,0,1),
                 scale*basis(0,e[w],D,h,1,0), -scale*basis(1,v[i],D,h,0,1),
                 scale*basis(1,v[s],D,h,1,0)};
+        }
+        if(weighted) {
+            Weights a=coef[i];
+            if(!isfinite(a.c) || !isfinite(a.e) || !isfinite(a.w) ||
+               !isfinite(a.n) || !isfinite(a.s) ||
+               a.c<0 || a.e<0 || a.w<0 || a.n<0 || a.s<0) goto cleanup;
         }
     }
     *info=(ck_ad2_info){(size_t)steps,dt,speed/(D*n),div};

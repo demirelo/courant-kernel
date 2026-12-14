@@ -50,13 +50,12 @@ static bool all_finite(const double *values, size_t count)
     return true;
 }
 
-static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *config,
-                                     double diffusion_per_width, double max_speed)
+static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *config, double mu)
 {
     const size_t n = plan->n;
     const double inverse_width = (double)n;
     const double dt = plan->info.dt;
-    const double mu = diffusion_per_width * inverse_width * dt;
+    const double divergence_scale = 64.0 * DBL_EPSILON * inverse_width;
     for (size_t y = 0; y < n; ++y) {
         const size_t south_y = y == 0 ? n - 1 : y - 1;
         for (size_t x = 0; x < n; ++x) {
@@ -67,11 +66,14 @@ static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *con
             const double north = config->north[cell];
             const double south = config->north[south_y * n + x];
             const double divergence = inverse_width * ((east - west) + (north - south));
-            if (!isfinite(divergence)) {
+            const double face_speed = fmax(fmax(fabs(east), fabs(west)),
+                                           fmax(fabs(north), fabs(south)));
+            const double rounding_limit = divergence_scale * face_speed;
+            if (!isfinite(divergence) || !isfinite(rounding_limit)) {
                 return CK_AD2_NONFINITE;
             }
             const double abs_divergence = fabs(divergence);
-            if (abs_divergence > config->divergence_tol) {
+            if (abs_divergence > fmin(config->divergence_tol, rounding_limit)) {
                 return CK_AD2_DIVERGENCE;
             }
             if (abs_divergence > plan->info.max_abs_divergence) {
@@ -102,7 +104,6 @@ static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *con
             plan->weights[cell] = w;
         }
     }
-    plan->info.max_peclet = max_speed / diffusion_per_width;
     return CK_AD2_OK;
 }
 
@@ -152,6 +153,13 @@ ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out)
     if (!isfinite(dt) || dt <= 0.0) {
         return CK_AD2_INVALID;
     }
+    const double mu = diffusion_rate * dt;
+    if (!isfinite(mu)) {
+        return CK_AD2_NONFINITE;
+    }
+    if (mu == 0.0) {
+        return CK_AD2_INVALID;
+    }
 
     double max_speed = 0.0;
     for (size_t i = 0; i < cells; ++i) {
@@ -165,13 +173,13 @@ ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out)
     if (max_speed > speed_limit) {
         return CK_AD2_PE;
     }
-
     ck_ad2_plan *plan = calloc(1, sizeof(*plan));
     if (plan == NULL) {
         return CK_AD2_ALLOC;
     }
     plan->info.steps = (size_t)steps;
     plan->info.dt = dt;
+    plan->info.max_peclet = max_speed / diffusion_per_width;
     plan->n = n;
     plan->batch = config->batch;
     plan->row_values = row_values;
@@ -181,7 +189,7 @@ ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out)
         ck_ad2_plan_destroy(plan);
         return CK_AD2_ALLOC;
     }
-    const ck_ad2_status status = prepare_weights(plan, config, diffusion_per_width, max_speed);
+    const ck_ad2_status status = prepare_weights(plan, config, mu);
     if (status != CK_AD2_OK) {
         ck_ad2_plan_destroy(plan);
         return status;

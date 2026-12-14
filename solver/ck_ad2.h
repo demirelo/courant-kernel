@@ -35,7 +35,9 @@ typedef struct {
  * The grid has n >= 3 cells on each axis of the periodic unit square.
  * East and north each contain n*n physical velocities at positive-oriented
  * faces, indexed by y*n + x. The north face points in the positive y direction.
- * Divergence tolerance is an absolute bound on the computed residual in 1/s.
+ * The computed divergence in 1/s must be within divergence_tol and within
+ * 64 * DBL_EPSILON * n times the maximum absolute speed on the cell's four faces.
+ * A zero limit requires a zero residual.
  * The caller can release the face arrays after plan creation.
  */
 ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out);
