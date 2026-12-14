@@ -50,7 +50,33 @@ static bool all_finite(const double *values, size_t count)
     return true;
 }
 
-static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *config, double mu)
+/* Private injection point for comparing coefficient formulas under the
+ * same allocation, validation and execution code. The public API always
+ * selects centered_weights. */
+typedef struct cell_weights (*weight_builder)(double, double, double, double,
+                                               double, double, double, double);
+
+static struct cell_weights centered_weights(double D, double inverse_width, double dt,
+                                             double mu, double east, double west,
+                                             double north, double south)
+{
+    (void)D;
+    const double c_east = (0.5 * east) * inverse_width * dt;
+    const double c_west = (0.5 * west) * inverse_width * dt;
+    const double c_north = (0.5 * north) * inverse_width * dt;
+    const double c_south = (0.5 * south) * inverse_width * dt;
+    struct cell_weights w = {
+        .center = (1.0 - 4.0 * mu) - ((c_east - c_west) + (c_north - c_south)),
+        .east = mu - c_east,
+        .west = mu + c_west,
+        .north = mu - c_north,
+        .south = mu + c_south
+    };
+    return w;
+}
+
+static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *config,
+                                     double mu, weight_builder build)
 {
     const size_t n = plan->n;
     const double inverse_width = (double)n;
@@ -80,17 +106,8 @@ static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *con
                 plan->info.max_abs_divergence = abs_divergence;
             }
 
-            const double c_east = (0.5 * east) * inverse_width * dt;
-            const double c_west = (0.5 * west) * inverse_width * dt;
-            const double c_north = (0.5 * north) * inverse_width * dt;
-            const double c_south = (0.5 * south) * inverse_width * dt;
-            struct cell_weights w = {
-                .center = (1.0 - 4.0 * mu) - ((c_east - c_west) + (c_north - c_south)),
-                .east = mu - c_east,
-                .west = mu + c_west,
-                .north = mu - c_north,
-                .south = mu + c_south
-            };
+            struct cell_weights w = build(config->diffusivity, inverse_width, dt, mu,
+                                          east, west, north, south);
             if (!isfinite(w.center) || !isfinite(w.east) || !isfinite(w.west) ||
                 !isfinite(w.north) || !isfinite(w.south)) {
                 return CK_AD2_NONFINITE;
@@ -107,7 +124,8 @@ static ck_ad2_status prepare_weights(ck_ad2_plan *plan, const ck_ad2_config *con
     return CK_AD2_OK;
 }
 
-ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out)
+static ck_ad2_status create_plan(const ck_ad2_config *config, ck_ad2_plan **out,
+                                 weight_builder build)
 {
     if (out == NULL) {
         return CK_AD2_INVALID;
@@ -189,7 +207,7 @@ ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out)
         ck_ad2_plan_destroy(plan);
         return CK_AD2_ALLOC;
     }
-    const ck_ad2_status status = prepare_weights(plan, config, mu);
+    const ck_ad2_status status = prepare_weights(plan, config, mu, build);
     if (status != CK_AD2_OK) {
         ck_ad2_plan_destroy(plan);
         return status;
@@ -203,6 +221,11 @@ ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out)
     }
     *out = plan;
     return CK_AD2_OK;
+}
+
+ck_ad2_status ck_ad2_plan_create(const ck_ad2_config *config, ck_ad2_plan **out)
+{
+    return create_plan(config, out, centered_weights);
 }
 
 ck_ad2_info ck_ad2_plan_info(const ck_ad2_plan *plan)

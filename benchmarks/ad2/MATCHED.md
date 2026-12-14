@@ -29,15 +29,14 @@ This test cannot rank two products.
 - Use the 50 original vortex translations in shuffled order. Use ten
   consecutive blocks of five pairs. Alternate 3/2 and 2/3 first positions
   per block, shuffled independently for each condition. Balance which
-  condition runs first the same way. Seed 822073. Run one full unmeasured
-  warm-up for both implementations and conditions. Test shear separately.
+  condition runs first the same way. Seed 822073. Use five successive processes,
+  each with two blocks and its own unmeasured warm-up for both methods
+  and conditions. Test shear separately in the last process.
 - Report both paired medians of Lanyon-derived time divided by CK time,
   all individual measurements, min and max, and descriptive 95% percentile
   intervals from 10,000 resampled blocks of five pairs (seed 714209).
-  Report medians by first position. Claim a practically meaningful advantage
-  only if the entire interval exceeds 1.05 or falls below 1/1.05 and both
-  order strata agree on direction. Treat all other results as inconclusive
-  for a material speed advantage. No pooling across conditions.
+  Report medians by first position. Use 5% as a practical scale for discussion only. No statistical pass/fail
+  decision or pooling across conditions.
 - Use Apple M4 Max with the original flags. Record hashes, compiler, operating
   system and settings. The OS controls frequency and core placement. This
   repeated workload cannot characterize other grid sizes or flow families.

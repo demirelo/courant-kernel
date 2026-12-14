@@ -15,7 +15,7 @@ typedef AD(coordinates) Point;
 typedef AD(parameters) Params;
 typedef AD(state) State;
 typedef struct { double c, e, w, n, s; } Weights;
-enum { DIRECT=1, HAND_FLUX, HAND_WEIGHTS, LANYON_WEIGHTS, LIMITED };
+enum { DIRECT=1, HAND_FLUX, HAND_WEIGHTS, LANYON_WEIGHTS, LIMITED, MULTIPLY };
 
 /* A face is oriented from l to r. Normal coordinates are locally unwrapped
  * even at the periodic seam. Tangential stencils have their true widths.
@@ -87,6 +87,7 @@ static inline __attribute__((always_inline)) void face(int mode,int y,size_t n,s
     for (size_t k=0; k<b; ++k) {
         double l=q[i*b+k], z=q[r*b+k];
         if (mode==HAND_FLUX) result[k]=a*(0.5*(l+z))-D*((z-l)/h);
+        else if (mode==MULTIPLY) result[k]=a*(0.5*(l+z))-(D*n)*(z-l);
         else result[k]=component(y,a,D,h,l,z,q[lm*b+k],q[lp*b+k],q[rm*b+k],
                                  q[rp*b+k],mode==LIMITED,q[ll*b+k],q[rr*b+k]);
     }
@@ -159,7 +160,7 @@ int compare_solve(int mode,const ck_ad2_config *cfg,const double *initial,double
     const size_t n=cfg->n,b=cfg->batch;
     const double D=cfg->diffusivity,T=cfg->final_time,h=1.0/n;
     if(n<3 || n>65536 || !b || b>65536 || !(D>0) || !(T>0) ||
-       !isfinite(D) || !isfinite(T) || mode<1 || mode>LIMITED) return 1;
+       !isfinite(D) || !isfinite(T) || mode<1 || mode>MULTIPLY) return 1;
     const size_t cells=n*n, count=cells*b;
     const double *e=cfg->east,*v=cfg->north;
     double steps=fmax(1,ceil(4*D*T*n*n/0.9));
@@ -194,6 +195,7 @@ int compare_solve(int mode,const ck_ad2_config *cfg,const double *initial,double
         double tolerance=fmin(cfg->divergence_tol,64*DBL_EPSILON*n*local);
         if(!isfinite(d) || fabs(d)>tolerance) goto cleanup;
         div=fmax(div,fabs(d));
+        if(!weighted && mode!=LIMITED && 1-4*mu-0.5*dt*d < 0) goto cleanup;
         if(mode==HAND_WEIGHTS) {
             double E=.5*e[i]*n*dt,W=.5*e[w]*n*dt,U=.5*v[i]*n*dt,S=.5*v[s]*n*dt;
             coef[i]=(Weights){1-4*mu-((E-W)+(U-S)),mu-E,mu+W,mu-U,mu+S};
@@ -219,6 +221,7 @@ int compare_solve(int mode,const ck_ad2_config *cfg,const double *initial,double
         if(weighted) gather(n,b,coef,current,next);
         else if(mode==DIRECT) flux_step(DIRECT,n,b,D,dt,e,v,current,next,flux);
         else if(mode==HAND_FLUX) flux_step(HAND_FLUX,n,b,D,dt,e,v,current,next,flux);
+        else if(mode==MULTIPLY) flux_step(MULTIPLY,n,b,D,dt,e,v,current,next,flux);
         else flux_step(LIMITED,n,b,D,dt,e,v,current,next,flux);
         current=next; next=next==q?second:q;
     }
