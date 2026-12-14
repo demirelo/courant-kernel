@@ -78,11 +78,15 @@ def solve(lib, initial, east, north, diffusivity, final_time, tol=sys.float_info
     if rc:
         raise ValueError(ERRORS[rc])
     metrics = {key: getattr(info, key) for key, _ in Info._fields_}
-    # Display the exact-model formula evaluated at the observed residual.
-    # Keep the small increment separately when 1+increment rounds to one.
-    increment = info.dt * info.max_abs_divergence
-    metrics["sup_growth_increment"] = increment
-    metrics["sup_growth_factor_estimate"] = math.nextafter(1.0 + increment, math.inf) if increment else 1.0
+    # Evaluate the exact-model formulas at the measured divergence. These
+    # diagnostics do not include floating-point errors in the stencil.
+    per_step = info.dt * info.max_abs_divergence
+    # Avoid rounding away a tiny increment before raising to the step count.
+    full_run = math.expm1(info.steps * math.log1p(per_step))
+    for span, increment in (("per_step", per_step), ("full_run", full_run)):
+        metrics[f"sup_growth_increment_{span}"] = increment
+        metrics[f"sup_growth_factor_estimate_{span}"] = (
+            math.nextafter(1.0 + increment, math.inf) if increment else 1.0)
     return out, metrics
 
 

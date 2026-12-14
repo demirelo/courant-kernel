@@ -55,6 +55,8 @@ def main():
         print("negative control",146, "min",bad.min())
         for method in (0, 1, 5):
             out,info = ad2.solve(lib,q,east,north,d,t,mode=method)
+            if info["steps"] != (253 if method == 5 else 146):
+                raise RuntimeError("unexpected manufactured solution step count")
             err = np.max(abs(out[:,:,0]-exact))
             print(["ck","lanyon_flux","limited"][min(2,method)], info["steps"],
                   "error", err, "min", out.min())

@@ -62,7 +62,26 @@ class SolverTests(unittest.TestCase):
         big = tuple(1e6*x for x in ref.faces(64))
         actual,info = ad2.solve(self.lib,np.ones((64,64,1)),*big,1e6,1e-9)
         np.testing.assert_allclose(actual,1,rtol=0,atol=1e-13)
-        self.assertGreaterEqual(info["sup_growth_factor_estimate"],1)
+        self.assertGreaterEqual(info["sup_growth_factor_estimate_per_step"],1)
+
+    def test_growth_over_multiple_steps(self):
+        q, e, v = ad2.demo(64)
+        e[0, 0] += 1e-15
+        _, info = ad2.solve(self.lib, q, e, v, .002, 1)
+        step = info["sup_growth_increment_per_step"]
+        total = info["sup_growth_increment_full_run"]
+        self.assertGreater(step, 0)
+        self.assertGreater(total, step)
+        self.assertGreater(info["sup_growth_factor_estimate_full_run"],
+                           info["sup_growth_factor_estimate_per_step"])
+        from decimal import Decimal, localcontext
+        with localcontext() as ctx:
+            ctx.prec = 60
+            expected = (1 + Decimal.from_float(step))**info["steps"] - 1
+            self.assertAlmostEqual(total / float(expected), 1, places=14)
+        _, zero = ad2.solve(self.lib, *ad2.demo(64), .002, 1)
+        self.assertEqual(zero["sup_growth_factor_estimate_full_run"], 1)
+        self.assertEqual(zero["sup_growth_increment_full_run"], 0)
 
     def test_cli(self):
         q, e, v = ad2.demo(32)
