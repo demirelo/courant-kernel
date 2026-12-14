@@ -36,10 +36,15 @@ jobs:
             echo 'No Lean acceptance modules found under Tests/' >&2
             exit 1
           fi
+          library=()
           while IFS= read -r -d '' module; do
-            modules+=("$module")
+            library+=("$module")
           done < <(find CourantKernel -type f -name '*.lean' -print0)
-          lake build --wfail --no-build CourantKernel.lean "${modules[@]}"
+          if [[ "${#library[@]}" -eq 0 ]]; then
+            echo 'No Lean library modules found under CourantKernel/' >&2
+            exit 1
+          fi
+          lake build --wfail --no-build CourantKernel.lean "${modules[@]}" "${library[@]}"
       - name: Check numerical reproductions
         run: |
           python3 -m unittest -v tools/test_check_repo_contracts.py

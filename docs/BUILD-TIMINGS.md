@@ -1,6 +1,7 @@
 # Local Lean build timings
 
-These measurements compare commit `3c21401` with the R10 changes on one Mac.
+These measurements compare commit `3c21401` with R10 commit `1470985` on one Mac.
+They predate the R11 framework and its seven additional acceptance modules.
 Both builds used Lean 4.31.0 and the same pinned, precompiled dependencies.
 Times exclude installation, downloads, Python checks and GitHub Actions setup.
 

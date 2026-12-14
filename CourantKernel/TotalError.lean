@@ -9,7 +9,7 @@ variable {G : PeriodicGrid}
 
 /-- Compare the modeled computed run directly with the sampled advection solution.
 The three terms cover arithmetic, initialization and discretization. This uses the
-R9 rounding contract and its exact stencil weights. -/
+R9 rounding contract, exact stencil weights and positive velocity. -/
 theorem flUpdate_solution_error_le (R : RoundingModel) (v : PeriodicGrid.State G)
     (f : ℝ → ℝ) (a dt dx M : ℝ) (ha : 0 < a) (h : CFL a dt dx)
     (hsmall : 2 * R.unitRoundoff < 1)

@@ -10,13 +10,14 @@ def Nearest (x : ℤ) (negZero : Bool) (b : ℕ) : Prop :=
   finite b = true ∧
   (signBit ≤ b ↔ x < 0 ∨ (x = 0 ∧ negZero = true)) ∧
   (∀ c : ℕ, finite c = true → |units b * scale - x| ≤ |units c * scale - x|) ∧
+  2 * |x| ≤ (magnitude m + magnitude (m + 1)) * scale ∧
   (m ≠ 0 → (magnitude (m - 1) + magnitude m) * scale = 2 * |x| → m % 2 = 0) ∧
   ((magnitude m + magnitude (m + 1)) * scale = 2 * |x| → m % 2 = 0)
 
 private theorem nearest_of_rounds {x : ℤ} {z : Bool} {b : ℕ} (h : rounds x z b = true) :
     Nearest x z b :=
   ⟨rounds_finite h, rounds_sign h, fun c _ => rounds_nearest h c,
-    rounds_even_at_lower_midpoint h, rounds_even_at_upper_midpoint h⟩
+    (rounds_midpoints h).2, rounds_even_at_lower_midpoint h, rounds_even_at_upper_midpoint h⟩
 
 /-- Every recorded product and addition is nearest to its exact input.
 The addition consumes the rounded product and preceding rounded accumulator. -/
@@ -60,7 +61,8 @@ private theorem exact_operands (rs : List Term) :
     rfl
 
 /-- The recorded arithmetic is compared with the mathematical stencil, with
-no relative rounding hypothesis. The bound uses the actual local defects. -/
+no relative rounding hypothesis. The bound uses the actual local defects.
+Use `check_nearest` separately to establish finiteness and rounding. -/
 theorem trace_error_le {I : Type*} [Add I] (s : List (ℚ × I)) (u : I → ℚ) (i : I)
     (rs : List Term) (h : operands rs = samples s u i) :
     |decode (result 0 rs) - Stencil.step s u i| ≤ (budget 0 rs : ℚ) / (scale : ℚ)^2 := by
