@@ -201,6 +201,25 @@ is a *conditional* bound under the assumed `(1+δ)` model (needs `2u<1`) — see
 `docs/REAL-VS-FLOAT.md`; it is computed-vs-exact-scheme (not computed-vs-true-PDE) and is not an
 IEEE-754, generated-C, or Lean-`Float` correspondence theorem.
 
+### R10 error estimates and grid refinement
+
+Import `CourantKernel.Refinement` for exact-real bounds or
+`CourantKernel.TotalError` for all seven declarations. The five upwind results
+use the namespace `CourantKernel.Upwind1DConvergence`.
+
+| Declaration | Result |
+|---|---|
+| `GridOperator.iterate_error_le` | Initial error plus n times the maximum local defect for any nonexpansive map |
+| `interpolation_error_le` | Scalar interpolation bound for either sign of the displacement |
+| `truncation_interpolation_le` | One-step defect at most (M/2)ν(1−ν)Δx² |
+| `upwind_error_le_of_initial` | Global bound for arbitrary initial grid values |
+| `upwind_error_le` | Global bound for exact initial samples at any velocity |
+| `upwind_refinement` | Sup error tends to zero for bounded elapsed times as Δx tends to zero |
+| `FloatBridge.flUpdate_solution_error_le` | Conditional total error against the sampled solution for positive velocity |
+
+See [R10](../specs/R10-refinement.md) for the hypotheses. The rounding estimate
+can grow with the number of steps at fixed precision.
+
 ### `Examples.lean` — worked downstream-reuse example
 
 | Declaration | Role |

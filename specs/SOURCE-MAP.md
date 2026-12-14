@@ -245,3 +245,11 @@ model remains **assumed**, not reconstructed from any published component and no
 concrete float type; the bound is **conditional** and computed-vs-exact-scheme (not
 computed-vs-true-PDE). No correspondence with the frozen Lanyon C components, IEEE-754, or Lean's
 native `Float` is asserted. See `docs/REAL-VS-FLOAT.md`.
+
+## R10 · Error propagation and grid refinement
+
+This project extension uses R2 stability, R6/R7 periodic sampling and R9
+rounding. It adds no upstream components or driver equivalence claims.
+[The specification](R10-refinement.md) describes the proof and its limits.
+The SHA-256 digest of [the statement bundle](R10-STATEMENTS-v1.txt) is
+`5c60c374b31ba34dd8ef2d389539b6a85cf4103dc6b1bb99c54e4e1ac860026a`.

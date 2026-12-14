@@ -1,0 +1,14 @@
+import CourantKernel.AxiomAudit
+
+namespace CourantKernel.R10ProtectedAudit
+
+audit_protected_axioms
+  CourantKernel.GridOperator.iterate_error_le
+  CourantKernel.Upwind1DConvergence.interpolation_error_le
+  CourantKernel.Upwind1DConvergence.truncation_interpolation_le
+  CourantKernel.Upwind1DConvergence.upwind_error_le_of_initial
+  CourantKernel.Upwind1DConvergence.upwind_error_le
+  CourantKernel.Upwind1DConvergence.upwind_refinement
+  CourantKernel.FloatBridge.flUpdate_solution_error_le
+
+end CourantKernel.R10ProtectedAudit

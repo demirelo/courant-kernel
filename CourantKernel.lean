@@ -1,6 +1,7 @@
 import CourantKernel.Prelude
 import CourantKernel.Lanyon.LinearAdvection1D
 import CourantKernel.Grid
+import CourantKernel.ErrorPropagation
 import CourantKernel.ConvexUpdate
 import CourantKernel.Upwind
 import CourantKernel.AdvectionDiffusion
@@ -9,6 +10,8 @@ import CourantKernel.Minmod
 import CourantKernel.Examples
 import CourantKernel.Convergence
 import CourantKernel.ConvergenceSigned
+import CourantKernel.Refinement
 import CourantKernel.FloatBridge
 import CourantKernel.FloatBridgeMultiStep
+import CourantKernel.TotalError
 import CourantKernel.AxiomAudit

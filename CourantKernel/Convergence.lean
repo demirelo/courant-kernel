@@ -1,5 +1,8 @@
 import CourantKernel.Upwind
-import Mathlib
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Algebra.Ring.Periodic
 
 /-!
 # R6 — first-order convergence of signed upwind (exact reals)

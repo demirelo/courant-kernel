@@ -15,13 +15,11 @@ scheme is therefore described as **reconstructed from published components** whe
 project choices are assembled explicitly. The source map is the authoritative conformance matrix:
 [`specs/SOURCE-MAP.md`](../specs/SOURCE-MAP.md).
 
-The public artifact claims exact-real theorems for the named declarations under their stated
-hypotheses. As of R6–R7 it does claim a first-order **per-grid** convergence error bound for signed
-upwind (`‖computed − exact‖ ≤ C·Δx`, `C` grid-independent, `C²` periodic data), and as of R8 a
-**conditional** one-step floating-point rounding-error bound under an assumed `(1+δ)` model. It does
-not claim generated-solver equivalence, C/IEEE-754 correspondence, a formalized refinement-limit
-convergence theorem, accuracy order beyond first order, a sharp constant, or new numerical-analysis
-mathematics.
+R6 and R7 give per-grid estimates for signed upwind. R10 proves convergence
+of the exact-real sup error along admissible grid sequences. R8 through R10
+assume a relative rounding model for their arithmetic results. The proofs do
+not establish generated-solver equivalence, C or IEEE-754 correspondence,
+higher-order accuracy, a sharp global constant or new numerical-analysis results.
 
 ## Six controlled gate categories
 
@@ -34,8 +32,8 @@ present and its relevant command has passed on the frozen tree.
 2. **Source conformance** — each reused component points to a commit-pinned upstream path or is
    marked as a project reconstruction/extension in the source map. Empty upstream drivers are
    recorded as unavailable rather than silently inferred.
-3. **Lean elaboration** — `lake build --wfail` and every `Tests/**/*.lean` acceptance module
-   elaborate with the pinned Lean toolchain and manifest.
+3. **Lean elaboration** — `lake build --wfail CourantKernel Tests` checks all library and
+   acceptance modules with the pinned toolchain and manifest.
 4. **Axiom and placeholder audit** — the public declarations are checked against the allowed axiom
    set; `sorryAx` and unexpected axioms fail the audit. The audit manifest has an explicit count
    guard, and `tools/check_axiom_manifest.py` compares it with anchored source-level theorem
@@ -47,12 +45,9 @@ present and its relevant command has passed on the frozen tree.
    pass; the release tree contains no credentials, private paths, provider transcripts, or internal
    planning logs.
 
-The nine signed bundles are all CI-attested: R0's component-level calibration is frozen in
-`specs/R0-STATEMENTS-v2.txt`, while R1--R8 use their versioned declaration bundles (R6/R7 add the
-convergence error bounds, R8 the conditional floating-point rounding bound). The Lean
-signature modules under `Tests/` bind those public definitions and theorem types to the accepted
-implementation, and the source-level manifest checker binds the public theorem surface to the
-axiom audit.
+CI checks the digests of all 11 bundles from R0 through R10. Lean checks
+the public signatures. The manifest checker compares the theorem names in
+the source with the names in the axiom audit.
 
 ## Evidence and status vocabulary
 
