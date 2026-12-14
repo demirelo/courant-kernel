@@ -1,10 +1,8 @@
 # Theorem inventory
 
-This inventory lists the 167 public theorem identities, their hypotheses, source boundaries, and
-acceptance modules: 164 covered by the ten signed statement bundles and their disclosed
-extensions, plus the three worked-example theorems of the `EXAMPLES-EXTENSION` group below. The
-ten signed statement bundles are digest-attested by `tools/check_repo_contracts.py`; the Lean
-signature modules pin their public types and bodies.
+The inventory covers 216 public theorems. The 12 statement bundles and their
+extensions cover 213. The worked example adds three. The contract checker
+verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
 includes the degenerate one-cell grid, on which the periodic total variation of every state is
@@ -294,12 +292,40 @@ at two cells, and the minmod sharpness family uses a four-cell grid.
   (`propext`, `Classical.choice`, `Quot.sound` only)
 - **Claim boundary:** a CONDITIONAL multi-step forward rounding-error bound for the iterated
   signed-upwind trajectory under the assumed binary64 `(1+δ)` model —
-  `‖(flUpdate)^[n] v₀ − (update)^[n] v₀‖∞ ≤ ((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`. This is
-  computed-vs-exact-scheme, NOT computed-vs-true-PDE (composing with R6/R7 would give
-  computed-vs-true-solution, but only under the model, and R9 does not sign that); scope `a > 0`.
-  It establishes NO IEEE-754/generated-C/Lean-`Float` correspondence and no overflow/underflow
-  claim; the `(1+δ)` model is assumed, not proved of any concrete float type. See
-  `docs/REAL-VS-FLOAT.md`
+  `‖(flUpdate)^[n] v₀ − (update)^[n] v₀‖∞ ≤ ((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`.
+  R9 compares the computed and exact schemes for `a > 0`. R10 compares the
+  computed scheme with the sampled solution.
+
+## R10-REFINEMENT v1
+
+- **Statements** in [R10-STATEMENTS-v1.txt](../specs/R10-STATEMENTS-v1.txt)
+  have SHA-256 `5c60c374b31ba34dd8ef2d389539b6a85cf4103dc6b1bb99c54e4e1ac860026a`.
+- **Propagation** uses `GridOperator.iterate_error_le` for any nonexpansive map.
+- **Exact upwind** uses `interpolation_error_le`, `truncation_interpolation_le`,
+  `upwind_error_le_of_initial`, `upwind_error_le` and `upwind_refinement` in
+  `Upwind1DConvergence`. See the [hypotheses and proof](../specs/R10-refinement.md).
+- **Modeled arithmetic** uses `FloatBridge.flUpdate_solution_error_le` for positive
+  velocity, exact weights and the R9 model. The error estimate includes initial error.
+- **Checks** include `Tests/R10Signatures.lean`, `Tests/R10Refinement.lean`,
+  `Tests/R10AxiomAudit.lean` and the public axiom manifest.
+
+## R11 framework v1
+
+The [R11 bundle](../specs/R11-STATEMENTS-v1.txt) adds 42 public theorems.
+Its SHA-256 digest is `a7c257bf0e56b6bd3cede6873583c9a5bc948ccfbfdcf335369c5a27acfcd1d8`.
+The [API](API.md) maps the namespaces to the [framework guide](FRAMEWORK.md).
+
+| Group | Theorems | Acceptance tests |
+|---|---:|---|
+| Executable stencils | 10 | `Tests/Stencil.lean` |
+| Multidimensional transport | 12 | `Tests/Transport.lean` |
+| Frozen models | 7 | `Tests/Surrogate.lean` |
+| Binary64 and trace bounds | 13 | `Tests/Binary64.lean`, `Tests/Binary64Bounds.lean`, `tools/test_certify.py` |
+
+`Tests/R11Signatures.lean` pins all 42 types. `Tests/R11AxiomAudit.lean`
+checks their dependencies. Generated certificates also check their own
+theorems against the project allowlist. Their input-specific declarations
+do not enter the library count.
 
 ## EXAMPLES-EXTENSION (project extension, outside the signed bundles)
 

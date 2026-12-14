@@ -23,7 +23,7 @@ CI_WORKFLOW = REPOSITORY_ROOT / ".github" / "workflows" / "ci.yml"
 class ContractAttestationTests(unittest.TestCase):
     def test_current_repository_matches_every_frozen_bundle(self) -> None:
         self.assertEqual(verify_contracts(REPOSITORY_ROOT), [])
-        self.assertEqual(len(FROZEN_BUNDLES), 10)
+        self.assertEqual(len(FROZEN_BUNDLES), 12)
 
     def test_changed_bundle_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -58,6 +58,10 @@ class ContractAttestationTests(unittest.TestCase):
             "find Tests -type f -name '*.lean' -print0 | sort -z",
             workflow,
         )
+        self.assertIn('modules+=("$test_file")', workflow)
+        self.assertIn('if [[ "${#modules[@]}" -eq 0 ]]', workflow)
+        self.assertIn('build-args: "--wfail CourantKernel Tests"', workflow)
+        self.assertIn('lake build --wfail --no-build CourantKernel.lean "${modules[@]}"', workflow)
         self.assertNotRegex(
             workflow,
             r"lake env lean -E warning Tests/\S+\.lean",

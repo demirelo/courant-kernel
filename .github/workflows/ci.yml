@@ -24,21 +24,27 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9 # v1.5.0
         with:
           build: true
-          build-args: "--wfail"
+          build-args: "--wfail CourantKernel Tests"
           test: false
-      - name: Build Lean library
-        run: lake build --wfail
-      - name: Elaborate acceptance modules
+      - name: Verify library and acceptance module coverage
         run: |
-          test_count=0
+          modules=()
           while IFS= read -r -d '' test_file; do
-            test_count=$((test_count + 1))
-            lake env lean -E warning "$test_file"
+            modules+=("$test_file")
           done < <(find Tests -type f -name '*.lean' -print0 | sort -z)
-          if [[ "$test_count" -eq 0 ]]; then
+          if [[ "${#modules[@]}" -eq 0 ]]; then
             echo 'No Lean acceptance modules found under Tests/' >&2
             exit 1
           fi
+          library=()
+          while IFS= read -r -d '' module; do
+            library+=("$module")
+          done < <(find CourantKernel -type f -name '*.lean' -print0)
+          if [[ "${#library[@]}" -eq 0 ]]; then
+            echo 'No Lean library modules found under CourantKernel/' >&2
+            exit 1
+          fi
+          lake build --wfail --no-build CourantKernel.lean "${modules[@]}" "${library[@]}"
       - name: Check numerical reproductions
         run: |
           python3 -m unittest -v tools/test_check_repo_contracts.py
@@ -46,3 +52,5 @@ jobs:
           python3 -m unittest -v tools/test_methodology_events.py
           python3 experiments/reproduce.py --check
           python3 -m unittest -v experiments/test_reproductions.py
+      - name: Verify scientific certificates and C traces
+        run: python3 -m unittest -v tools/test_certify.py

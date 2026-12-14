@@ -6,6 +6,21 @@ Everything below lives in the `CourantKernel` namespace. Cross-references point 
 [`docs/THEOREM-INVENTORY.md`](THEOREM-INVENTORY.md), which is the statement-level source of
 truth for hypotheses, signed bundles, and claim boundaries.
 
+## R11 framework entry points
+
+Import `CourantKernel` or the indicated modules. Use the
+[framework guide](FRAMEWORK.md) for executable inputs and the
+[statement bundle](../specs/R11-STATEMENTS-v1.txt) for all 42 signatures.
+
+| Module | Entry points | Check |
+|---|---|---|
+| `Stencil` | `step`, `stepVector`, `run`, `rowMajor2D`, `rowMajor3D` | `run_get` connects stored values to iterated steps. `signedUpwindTaps_cast` connects to 1D real transport. |
+| `Transport` | `upwind2D`, `upwind3D` | `*_formula` gives flux balance. `*_valid_iff` and `*_physical_valid_iff` state the CFL conditions. |
+| `Surrogate` | `Layer`, `predict`, `evaluate` | `evaluate_get`, `predict_stable`, range and mass theorems, `rollout_error` |
+| `Binary64` | `units`, `rounds`, `check` | Finite encoding and rounding checks for recorded terms |
+| `Binary64Bounds` | `rounds_nearest`, `rounds_local_error` in `Binary64` | Optimality among finite candidates, sign and even ties |
+| `Trace` | `check_nearest`, `trace_error_le` in `Binary64` | Operation-by-operation correctness and a bound against the rational stencil |
+
 ## Layer diagram
 
 `CourantKernel/Grid.lean` is the spine every other module builds on. The scheme layers sit on
@@ -200,6 +215,25 @@ stability to accumulate over `n` steps, adding no new numerical-analysis mathema
 is a *conditional* bound under the assumed `(1+δ)` model (needs `2u<1`) — see
 `docs/REAL-VS-FLOAT.md`; it is computed-vs-exact-scheme (not computed-vs-true-PDE) and is not an
 IEEE-754, generated-C, or Lean-`Float` correspondence theorem.
+
+### R10 error estimates and grid refinement
+
+Import `CourantKernel.Refinement` for exact-real bounds or
+`CourantKernel.TotalError` for all seven declarations. The five upwind results
+use the namespace `CourantKernel.Upwind1DConvergence`.
+
+| Declaration | Result |
+|---|---|
+| `GridOperator.iterate_error_le` | Initial error plus n times the maximum local defect for any nonexpansive map |
+| `interpolation_error_le` | Scalar interpolation bound for either sign of the displacement |
+| `truncation_interpolation_le` | One-step defect at most (M/2)ν(1−ν)Δx² |
+| `upwind_error_le_of_initial` | Global bound for arbitrary initial grid values |
+| `upwind_error_le` | Global bound for exact initial samples at any velocity |
+| `upwind_refinement` | Sup error tends to zero for bounded elapsed times as Δx tends to zero |
+| `FloatBridge.flUpdate_solution_error_le` | Conditional total error against the sampled solution for positive velocity |
+
+See [R10](../specs/R10-refinement.md) for the hypotheses. The rounding estimate
+can grow with the number of steps at fixed precision.
 
 ### `Examples.lean` — worked downstream-reuse example
 

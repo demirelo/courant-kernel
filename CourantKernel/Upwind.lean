@@ -1,3 +1,4 @@
+import Mathlib.Tactic.DeriveFintype
 import CourantKernel.ConvexUpdate
 import CourantKernel.Lanyon.LinearAdvection1D
 

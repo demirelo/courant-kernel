@@ -1,3 +1,5 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import CourantKernel.Convergence
 
 open CourantKernel

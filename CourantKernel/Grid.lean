@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Analysis.Normed.Group.Constructions
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 
 /-!
 # Periodic-grid operators — the reusable spine

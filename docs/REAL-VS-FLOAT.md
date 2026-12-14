@@ -1,19 +1,28 @@
 # Real arithmetic, executable reproductions, and the floating-point boundary
 
-## Three different artifacts
-
-Courant Kernel contains three layers that must not be conflated.
+## Evidence by layer
 
 | Layer | Semantics | What is checked | What is not established |
 |---|---|---|---|
 | Lean certificates | exact `Real` arithmetic on finite periodic grids | theorem statements elaborate; proofs use the audited Lean/mathlib axioms; protected examples match the frozen definitions | executable code generation, roundoff, overflow, compiler behavior, or upstream driver equivalence |
 | exact reproductions | Python `fractions.Fraction` | the independently transcribed rational recurrence preserves/checks stated invariants exactly on named finite scenarios | correspondence to Lean definitions by extraction or proof; performance; C behavior |
 | smooth reproductions | Python binary64 plus `sin`/`exp` | finite deterministic smoke tests, analytic-reference errors, and tolerance-bounded mass/TV observations | IEEE-754 error bounds, bitwise portability across all platforms, or a refinement proof from Lean to Python/C |
-| R8/R9 float bridge | exact `Real` arithmetic under an **assumed** `(1+δ)` rounding model | *conditional* forward rounding-error bounds — one step (R8) and `n` iterated steps (R9, `((1+γ₂(u))ⁿ − 1)·‖v₀‖∞`) — elaborate and are axiom-audited | that Lean `Float`/IEEE-754/generated C satisfies the model; that the model holds against the true PDE solution; `a ≤ 0`; overflow/underflow/NaN |
+| R8–R10 rounding model | Real arithmetic under an assumed relative rounding contract | Lean checks one step, accumulated rounding and total error against the sampled solution for positive velocity | hardware or generated code correspondence, negative velocity, exceptional values, fixed-precision convergence |
 
-The machine-checked mathematical claims are the first row and the *conditional* R8/R9 bounds
-(described below); the two reproduction rows are evidence, not proof. The float-bridge row is the
-only one that mentions floating point, and it does so only under an explicitly assumed model.
+## R11 checks concrete floating-point traces
+
+The [trace checker](../CourantKernel/Trace.lean) uses integer multiples of
+2⁻¹⁰⁷⁴ for finite binary64 values and 2⁻²¹⁴⁸ for exact products. It checks
+the two adjacent midpoints, the parity of ties, the sign of zero and the
+finite range. At the largest finite magnitude the next power of two supplies
+the upper midpoint. The nearest-value theorem covers every finite candidate.
+
+Each generated binary64 certificate binds the taps and shifted input values
+to the recorded operands. It checks separate multiplication and addition,
+the handoff between layers and the exact maximum error against the final
+rational output. A bound on a particular trace does not establish exact
+mass conservation in floating point or a general hardware guarantee.
+See the [replay instructions](FRAMEWORK.md).
 
 ## What Lean proves
 
@@ -72,13 +81,19 @@ the exact-real trajectory `(update a Δt Δx)^[n] v₀` by at most
 `‖(flUpdate R ν)^[n] v₀ − (update a Δt Δx)^[n] v₀‖∞ ≤ ((1 + γ₂(u))ⁿ − 1)·‖v₀‖∞ ≈ n·γ₂(u)·‖v₀‖∞`,
 
 so accumulated roundoff grows linearly in `n` to first order (`(1+γ₂)ⁿ − 1 ≈ nγ₂` while `nγ₂ ≪ 1`;
-the exact envelope is geometric, not linear, for unrestricted `n`). The claim boundary is unchanged
-from R8 in kind: it is **conditional** on the model (not a `Float`/IEEE-754 theorem), it is
-**computed-vs-exact-scheme** (not computed-vs-true-PDE — composing with the R6/R7 convergence result
-would give computed-vs-true-solution, but only under the model, and R9 does not sign that
-composition), and it is scoped to `a > 0`. It is axiom-clean and carries an identity-oracle
-non-vacuity witness. What R9 does *not* add: any discharge of the model, overflow/underflow/NaN
-handling, or rounding of `ν` itself.
+the exact envelope is geometric, not linear, for unrestricted `n`). R9 compares the modeled run with the exact-real scheme for positive velocity.
+
+## R10 compares the modeled run with the sampled solution
+
+`FloatBridge.flUpdate_solution_error_le` adds the R9 term, the initial sup error
+and the exact discretization error bound. It assumes positive velocity,
+exact stencil weights and the same relative rounding model with `2u < 1`.
+The R10 test uses an oracle that multiplies each input by `1 + 2⁻⁵³`.
+This witnesses the hypotheses. It does not model a particular processor.
+
+At fixed precision the R9 term can grow as the grid gets finer and the number
+of steps increases. Only the [exact-real theorem](../specs/R10-refinement.md)
+proves convergence.
 
 ## What the rational executor adds
 
@@ -134,11 +149,9 @@ scenarios is not a substitute.
 Use:
 
 > Lean proves exact-real properties of a finite periodic mathematical update reconstructed from
-> published components, plus (R8/R9) conditional forward rounding-error bounds for one upwind step
-> and for `n` iterated steps — for `a > 0`, computed-vs-exact-scheme (not vs the true PDE solution) —
-> under the standard `(1+δ)` binary64 rounding model, an assumption, not a theorem about any concrete
-> float type. Independent rational and binary64 experiments reproduce selected behaviors; no
-> generated-C or IEEE-754 correspondence theorem is claimed.
+> published components. For positive velocity, Lean also bounds the error
+> against the sampled advection solution under an assumed relative rounding
+> model. The model gives no guarantee for any particular hardware or compiler.
 
 Do not shorten this to “the generated solver is verified,” “the C implementation is TVD,” or “the
 floating-point simulation inherits the Lean proof.” For R8 specifically, do not drop the
