@@ -54,6 +54,6 @@ done:
     stamp[3] = now_ns();
     if (rc) return rc;
     for (int i=0; i<3; ++i)
-        if (!stamp[i] || stamp[i] >= stamp[i+1]) return CK_AD2_INVALID;
-    return CK_AD2_OK;
+        if (!stamp[i] || stamp[i] > stamp[i+1]) return CK_AD2_INVALID;
+    return stamp[2] > stamp[1] ? CK_AD2_OK : CK_AD2_INVALID;
 }
