@@ -100,8 +100,11 @@ exact arithmetic. The cast theorem connects the rational AD2 update to the
 complex row. The final identity holds for all rational fields and all
 natural step counts, including zero. It transfers the AD2 mass identity.
 
-The proof does not certify the native FFT, compiler, binary64 roundoff,
-the coefficient builder, or the error relative to the continuous equation.
+The proof covers the rational centered row with parameters μ, a and b.
+It does not verify the stored binary64 rows, the Lanyon-derived coefficients,
+or the mapping from abstract characters to the native table of roots.
+The native FFT, compiler, floating-point errors and error relative to
+the continuous equation are also outside the proof.
 Even when the exact stencil preserves nonnegativity, small negative values
 can occur in the transformed result. CK reports the range without clipping.
 Check mass drift and compare representative inputs with repeated steps.

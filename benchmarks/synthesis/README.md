@@ -79,7 +79,10 @@ These gains apply to uniform flows with final-time output. The original
 vortex and shear tests selected ordinary steps and reproduced the forced
 repeated results exactly. They do not contribute to these ratios.
 The [Lean results](../../CourantKernel/Spectral.lean) establish exact
-mathematical equivalence. The numerical measurements test the implementation.
+mathematical equivalence for the rational centered row. They do not
+verify either stored binary64 row, the Lanyon builder, or the mapping
+from complex characters to the FFT root table. The numerical measurements
+test the implementation.
 
 ## Reproduce
 
