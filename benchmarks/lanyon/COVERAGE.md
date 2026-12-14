@@ -1,6 +1,6 @@
 # Public component coverage
 
-Local numerical work touches 12 of 72 component pairs.
+Local numerical work touches 13 of 72 component pairs.
 
 A linked experiment uses part of a public C implementation in a local driver.
 Each row has a C syntax check and a Lean source check. Lean source presence
@@ -72,7 +72,7 @@ The [comparison index](README.md) explains outstanding differences.
 | IdealMHD | [`hyperbolic_ideal_mhd_1d`](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations/hyperbolic_ideal_mhd_1d.c) | Accepted | [Present](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/proofs/hyperbolic_ideal_mhd_1d.lean) | No run |
 | IdealMHD | [`hyperbolic_ideal_mhd_2d`](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations/hyperbolic_ideal_mhd_2d.c) | Accepted | [Present](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/proofs/hyperbolic_ideal_mhd_2d.lean) | No run |
 | IdealMHD | [`hyperbolic_ideal_mhd_3d`](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations/hyperbolic_ideal_mhd_3d.c) | Accepted | [Present](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/proofs/hyperbolic_ideal_mhd_3d.lean) | No run |
-| IdealMHD | [`ideal_mhd_1d`](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations/ideal_mhd_1d.c) | Accepted | [Present](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/proofs/ideal_mhd_1d.lean) | No run |
+| IdealMHD | [`ideal_mhd_1d`](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations/ideal_mhd_1d.c) | Accepted | [Present](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/proofs/ideal_mhd_1d.lean) | [Brio–Wu, wave speed probe failed](mhd1/README.md) |
 | IdealMHD | [`ideal_mhd_2d`](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations/ideal_mhd_2d.c) | Accepted | [Present](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/proofs/ideal_mhd_2d.lean) | No run |
 | IdealMHD | [`ideal_mhd_3d`](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations/ideal_mhd_3d.c) | Accepted | [Present](https://github.com/lanyonai/IdealMHD/blob/beeff1a31d5b738edb877b08d8a32ce390509cb2/proofs/ideal_mhd_3d.lean) | No run |
 | MaxwellEquations | [`hyperbolic_maxwell_1d`](https://github.com/lanyonai/MaxwellEquations/blob/801558f7f5e5f47398f9be0b6365c0193dcb2691/implementations/hyperbolic_maxwell_1d.c) | Accepted | [Present](https://github.com/lanyonai/MaxwellEquations/blob/801558f7f5e5f47398f9be0b6365c0193dcb2691/proofs/hyperbolic_maxwell_1d.lean) | No run |
