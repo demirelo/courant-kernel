@@ -54,3 +54,11 @@ jobs:
           python3 -m unittest -v experiments/test_reproductions.py
       - name: Verify scientific certificates and C traces
         run: python3 -m unittest -v tools/test_certify.py
+      - name: Test the native 2D advection-diffusion solver
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_ad2.c solver/test_ad2.c -o .lake/test_ad2 -lm
+          .lake/test_ad2
+          python3 -m venv .lake/ad2-env
+          .lake/ad2-env/bin/python -m pip install 'numpy>=1.26,<3'
+          .lake/ad2-env/bin/python -m unittest -v tools/test_ad2.py

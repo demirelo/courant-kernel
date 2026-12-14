@@ -308,3 +308,11 @@ module's conservation theorem (`SignedUpwind.update_massPreserving`,
 or re-derives it directly from the periodic flux-difference form of the update — no CFL upper
 bound is required for any of these conservation results, only the physical step domain
 (`dt ≥ 0`, `dx > 0`).
+
+## R12 centered finite volumes
+
+Use [the C11 header](../solver/ck_ad2.h) for batched binary64 execution.
+Use `CourantKernel.CenteredAD2` for the [exact model](../CourantKernel/CenteredAD2.lean).
+The axes are increments in a finite additive commutative group. For a
+periodic grid in (x,y) order use `Fin nx × Fin ny`, x = (1,0) and y = (0,1).
+The C arrays store y first. The [guide](AD2.md) specifies the mapping and limits.

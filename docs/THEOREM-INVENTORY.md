@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 216 public theorems. The 12 statement bundles and their
-extensions cover 213. The worked example adds three. The contract checker
+The inventory covers 228 public theorems. The 13 statement bundles and their
+extensions cover 225. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -347,3 +347,15 @@ do not enter the library count.
 - **Axiom audit:** `CourantKernel/AxiomAudit.lean` (manifest count includes all three)
 - **Claim boundary:** a documentation-grade reuse demonstration; no scheme, stability, or
   novelty claim beyond the composition of already-signed library results
+
+## R12 centered 2D advection–diffusion v1
+
+The [R12 bundle](../specs/R12-STATEMENTS-v1.txt) adds 12 exact rational
+theorems. `face_bounds`, `row_sum`, `row_nonneg` and `row_valid` connect the
+face and time-step limits to local convexity. `flux_form`, `mass` and
+`run_mass` connect the five weights to shared fluxes and total mass.
+`stream_zero` gives exact cancellation from a corner potential.
+`range_preserved`, `stable`, `run_stable` and `growth` state the resulting
+bounds. `Tests/R12Signatures.lean` and `Tests/R12AxiomAudit.lean` check
+types and axioms. The axiom allowlist remains propext, Classical.choice
+and Quot.sound. The native loop and continuum error require separate evidence.

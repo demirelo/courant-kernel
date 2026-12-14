@@ -1,3 +1,4 @@
+import CourantKernel.CenteredAD2
 import CourantKernel.Transport
 import CourantKernel.Trace
 import CourantKernel.Surrogate
@@ -54,7 +55,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 216 :
+audit_axioms 228 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -271,5 +272,17 @@ audit_axioms 216 :
   CourantKernel.Binary64.rounds_nearest
   CourantKernel.Binary64.check_nearest
   CourantKernel.Binary64.trace_error_le
+  CourantKernel.CenteredAD2.face_bounds
+  CourantKernel.CenteredAD2.row_sum
+  CourantKernel.CenteredAD2.row_nonneg
+  CourantKernel.CenteredAD2.row_valid
+  CourantKernel.CenteredAD2.flux_form
+  CourantKernel.CenteredAD2.mass
+  CourantKernel.CenteredAD2.range_preserved
+  CourantKernel.CenteredAD2.stable
+  CourantKernel.CenteredAD2.growth
+  CourantKernel.CenteredAD2.stream_zero
+  CourantKernel.CenteredAD2.run_mass
+  CourantKernel.CenteredAD2.run_stable
 
 end CourantKernel

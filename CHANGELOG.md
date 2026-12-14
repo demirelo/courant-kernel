@@ -6,6 +6,10 @@ bytes is recorded below as an amendment with old→new digests.
 
 ## [Unreleased]
 
+- Add the R12 centered 2D advection–diffusion solver, 12 exact rational
+  theorems and a reproducible Lanyon component comparison. See
+  [the solver guide](docs/AD2.md) for the supported domain.
+
 - Add the R11 verification framework with 42 theorems covering executable
   stencils, signed 2D and 3D transport, frozen convolutional layers and
   binary64 trace checking.

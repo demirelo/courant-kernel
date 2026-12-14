@@ -70,6 +70,7 @@ class SolverTests(unittest.TestCase):
         _, info = ad2.solve(self.lib, q, e, v, .002, 1)
         step = info["sup_growth_increment_per_step"]
         total = info["sup_growth_increment_full_run"]
+        self.assertGreater(info["steps"], 1)
         self.assertGreater(step, 0)
         self.assertGreater(total, step)
         self.assertGreater(info["sup_growth_factor_estimate_full_run"],

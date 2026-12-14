@@ -5,6 +5,13 @@ updates. It checks rational stencils, signed transport in two and three
 dimensions, and frozen convolutional models. It can also check the rounding
 of each product and sum from a C execution on supplied data.
 
+## Solve a 2D advection–diffusion problem
+
+The [native solver](docs/AD2.md) advances a batch of tracer fields through
+one steady flow on a periodic square. It checks the face velocities and
+precomputes the centered update. The [Lanyon comparison](benchmarks/ad2/README.md)
+reports direct face evaluations and precomputed alternatives separately.
+
 ## Try a certificate
 
 From the repository root, run the following commands with the pinned Lean
@@ -35,6 +42,7 @@ hypotheses. The binary64 evidence covers the submitted execution only.
 
 | Layer | Main result |
 |---|---|
+| Centered advection–diffusion | Shared faces conserve mass. Admissible, divergence-free updates preserve range and bound input differences. |
 | Executable kernels | Stored rational updates agree with the cellwise stencil. Rational signed upwind agrees with the 1D real update. |
 | 2D and 3D transport | The unsplit stencil equals the conservative flux formula. The weights are convex exactly when the absolute directional Courant numbers sum to at most one. |
 | Frozen convolutions | Nonexpansiveness through identity or ReLU layers, mass preservation for linear stacks or nonnegative inputs, and a conditional rollout error bound |
@@ -131,7 +139,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R11Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R12Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 
