@@ -104,3 +104,25 @@ jobs:
           python3 benchmarks/lanyon/fv/run.py --rounds 2 --pairs 1 --out .lake/fv.json
           python3 benchmarks/lanyon/check_wave.py
           .lake/ad2-env/bin/python benchmarks/lanyon/dg/run.py --check-only
+      - name: Test polynomial recurrence, fallback and exact replay
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/test_cheb.c -o .lake/test_cheb -lm
+          .lake/test_cheb
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -fno-fast-math -ffp-contract=off solver/test_cheb.c -o .lake/test_cheb_asan -lm
+          .lake/test_cheb_asan
+          py=.lake/ad2-env/bin/python
+          "$py" -m unittest -v tools/test_chebyshev.py
+          "$py" benchmarks/chebyshev/check.py
+          "$py" benchmarks/chebyshev/check.py benchmarks/chebyshev/replication.json
+          "$py" benchmarks/chebyshev/certify.py --out .lake/cheb.npz
+          "$py" tools/chebyshev.py --demo --verify --out .lake/field.npy
+      - name: Check matched wave and nonlinear components
+        run: |
+          py=.lake/ad2-env/bin/python
+          "$py" benchmarks/lanyon/wave1/run.py --rounds 2 --pairs 1 --out .lake/wave1.json
+          "$py" benchmarks/lanyon/fv2/run.py --verify-only --out .lake/fv2.json
+          "$py" benchmarks/lanyon/dg2/run.py --check-only
+          "$py" benchmarks/lanyon/burgers/run.py --verify-only --out .lake/burgers.json
+          CC=clang "$py" benchmarks/lanyon/maxwell/run.py --check-only --output .lake/maxwell.json

@@ -1,3 +1,6 @@
+import CourantKernel.WaveSystems
+import CourantKernel.LimitedWave
+import CourantKernel.Chebyshev
 import CourantKernel.Residual
 import CourantKernel.WaveFV
 import CourantKernel.Spectral
@@ -58,7 +61,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 242 :
+audit_axioms 258 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -301,5 +304,21 @@ audit_axioms 242 :
   CourantKernel.WaveFV.pure_stage
   CourantKernel.WaveFV.tv_average
   CourantKernel.WaveFV.pure_tvd
+  CourantKernel.LimitedWave.plan_cfl
+  CourantKernel.LimitedWave.realizes
+  CourantKernel.LimitedWave.admissible
+  CourantKernel.LimitedWave.tvd
+  CourantKernel.LimitedWave.mass
+  CourantKernel.Chebyshev.defect
+  CourantKernel.WaveSystems.wave_plan_cfl
+  CourantKernel.WaveSystems.interface
+  CourantKernel.WaveSystems.cell_change
+  CourantKernel.WaveSystems.periodic_sum
+  CourantKernel.WaveSystems.rk_balance
+  CourantKernel.WaveSystems.burgers_shock
+  CourantKernel.WaveSystems.burgers_speed
+  CourantKernel.WaveSystems.invert
+  CourantKernel.WaveSystems.eigen
+  CourantKernel.WaveSystems.maxwell_split
 
 end CourantKernel

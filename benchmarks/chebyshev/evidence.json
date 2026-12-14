@@ -1,0 +1,17 @@
+{
+  "analysis": {
+    "benchmarks/chebyshev/check.py": "55306e16b548aab4276b086264bda513142fa2d4fbdb640727bec8e3fbf620ce",
+    "benchmarks/chebyshev/certify.py": "8dff82b832be7bf281ff9f91ee9ed36f7e69dd290204dc40f6c3b608e733fc03",
+    "benchmarks/chebyshev/audit.py": "3a7c031f3af3d9158bd94dfd0f0354ec65060674dad2d72b99e6bed8078803ad",
+    "benchmarks/chebyshev/results.json": "c551ad6f4160ac7b2f619b1116b97baf0a0c4b056112d71de747fc16a0f79112",
+    "benchmarks/chebyshev/replication.json": "49d9eaabaed9aede26a38a5f91669ebb004dd9739c0d560711f52deb68e1a197",
+    "tools/verify_chebyshev.py": "3ab4973e1f5f2562c4a977f3e0ee576ccbc8e4167911d05c9e305ed88198bfff",
+    "tools/verify_krylov.py": "32ab02ec878d217f317b64809334facf6ecf05ac81f9ee90c51d81821b988ac9"
+  },
+  "examples": {
+    "chebyshev-ck-shear.npz": "cb89debd795f9774246962f7baa1c6c7be0d54c31981400534051b131026413d",
+    "chebyshev-ck-vortex.npz": "826b942ed7ba71c6a0b9d490a6f43117c70311a23e4faf65bc4cba0fb96519fc",
+    "chebyshev-lanyon-shear.npz": "c0ed99fa926928687f78e9cbb37516e32a30fecbff4e4d3d7d782c3b9a7a515b",
+    "chebyshev-lanyon-vortex.npz": "398f1c3dd9cb1e54935f638d20b746d01e611790ef0ac2cff29834994e111a4f"
+  }
+}

@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 242 public theorems. The 15 statement bundles and their
-extensions cover 239. The worked example adds three. The contract checker
+The inventory covers 258 public theorems. The 17 statement bundles and their
+extensions cover 255. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -376,3 +376,21 @@ trajectory defect bound and a real-arithmetic proof of total variation
 diminution for the scalar two-stage pure-advection scheme. These results
 do not certify floating-point instruction execution.
 SHA-256 `7ab9c7e377632ad380998f58cc28934302ae7038e0dbc91ce1bb7104207595ed`.
+
+## R15 · Limited wave propagation and polynomial defects
+
+The [R15 statements](../specs/R15-STATEMENTS-v1.txt) cover mass conservation
+and total variation for one fully discrete wave update at Courant
+numbers up to one. They also give the exact one-step residual of
+a truncated Chebyshev expansion with arbitrary stored vectors. These
+results concern real and rational operations.
+SHA-256 `bb417060ee804ef519492ae7429faa3bae630cdfb7103f1ade21bfb5f524f00c`.
+
+## R16 · Conservative waves and transverse modes
+
+The [R16 statements](../specs/R16-STATEMENTS-v1.txt) include the real CFL
+condition for the single-stage wave plan, the component flux identity,
+periodic telescoping, two-stage balance, Burgers shock speed and the
+two Maxwell characteristic pairs per axis. They exclude the numerical
+boundary and positivity checks, and floating-point execution.
+SHA-256 `85ad06543aef55f540bad00bee2e7de2a5daa84912e6c5314b019a4222e79bca`.

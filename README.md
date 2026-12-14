@@ -5,6 +5,15 @@ updates. It checks rational stencils, signed transport in two and three
 dimensions, and frozen convolutional models. It can also check the rounding
 of each product and sum from a C execution on supplied data.
 
+## Check the solver comparisons
+
+The [benchmark index](benchmarks/lanyon/README.md) separates analytic
+checks, local comparisons with public C components and unresolved cases.
+Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the
+[Maxwell wave](benchmarks/lanyon/maxwell/README.md) or the
+[Euler shock interaction](benchmarks/lanyon/euler/README.md). The
+benchmark results do not establish parity with the hosted Lanyon service.
+
 ## Synthesize a final-time solver
 
 [Generate a plan](docs/SYNTHESIS.md) for a periodic 2D advection–diffusion
@@ -12,6 +21,17 @@ problem. CK derives an equivalent Fourier operation for eligible uniform
 flows and uses ordinary steps for variable flows. Lean proves the exact
 discrete identity. See [the matched algorithm comparison](benchmarks/synthesis/README.md)
 for the numerical checks and timings.
+
+For steady variable flow, the optional [Chebyshev solver](benchmarks/chebyshev/README.md)
+can reduce the number of grid updates. On two test flows, its paired
+median speed relative to repetition was 1.36–1.42× across two runs.
+The earlier [Arnoldi trial](benchmarks/krylov/README.md) took longer than
+repetition. To check a new result against the stored discrete operator,
+run the offline example with Python, NumPy and a C11 compiler.
+
+```sh
+python3 tools/chebyshev.py --demo --verify --out shear.npy
+```
 
 ## Solve a 2D advection–diffusion problem
 
@@ -149,7 +169,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R14Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R16Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 
