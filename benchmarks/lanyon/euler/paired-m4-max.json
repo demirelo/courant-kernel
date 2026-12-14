@@ -1,0 +1,500 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-flto",
+    "-fPIC",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "upstream_pin": "a736aa5f8b17efd225c4692404e2442361d06729",
+  "upstream_sha256": "57c04f1aedeb877363c1814a1d79aa792cd6423fc3e95b9393b179c0333393a6",
+  "numpy": "2.5.5",
+  "public_component_probes": {
+    "cases_per_axis": 128,
+    "flux_max_abs_diff": 1.7763568394002505e-15,
+    "fluctuations_max_abs_diff": 3.552713678800501e-15,
+    "minmod_max_abs_diff": 0.0,
+    "speed_pair_max_abs_diff": 4.440892098500626e-16,
+    "native_flux_fluctuation_identity_max_abs_diff": 1.0658141036401503e-14,
+    "all_match_threshold": true
+  },
+  "geometric_checks": {
+    "uniform_linf": 0.0,
+    "uniform_steps": 27,
+    "rotation_linf": 0.0
+  },
+  "thin_grid_riemann": {
+    "sonic_sod": {
+      "star_pressure_velocity": [
+        0.4662935668398557,
+        1.3609055190925576
+      ],
+      "axes": {
+        "x": [
+          {
+            "steps": 136,
+            "retries": 0,
+            "flattened": 0,
+            "workers": 1,
+            "min_density": 0.125,
+            "min_pressure": 0.1,
+            "max_stage_cfl": 0.4454381935695188,
+            "boundary_change": [
+              0.15000000005916164,
+              0.2924999999743702,
+              9.134357406739356e-17,
+              0.5671875001712045
+            ],
+            "balance_residual": [
+              -8.326672684688674e-17,
+              1.1102230246251565e-16,
+              -9.134357406739356e-17,
+              0.0
+            ],
+            "seconds_native_call": 0.00044054194586351514,
+            "density_l1": 0.011701322809979743,
+            "pressure_l1": 0.009073525990706764,
+            "nx": 100,
+            "ny": 1
+          },
+          {
+            "steps": 274,
+            "retries": 0,
+            "flattened": 0,
+            "workers": 1,
+            "min_density": 0.125,
+            "min_pressure": 0.1,
+            "max_stage_cfl": 0.44562747852484585,
+            "boundary_change": [
+              0.14999999999999986,
+              0.29249999999999976,
+              -4.486556716299469e-16,
+              0.5671874999999997
+            ],
+            "balance_residual": [
+              5.551115123125783e-17,
+              1.1102230246251565e-16,
+              4.486556716299469e-16,
+              1.1102230246251565e-16
+            ],
+            "seconds_native_call": 0.001737707993015647,
+            "density_l1": 0.006307537898963802,
+            "pressure_l1": 0.004341009671680625,
+            "nx": 200,
+            "ny": 1
+          },
+          {
+            "steps": 548,
+            "retries": 0,
+            "flattened": 0,
+            "workers": 1,
+            "min_density": 0.125,
+            "min_pressure": 0.1,
+            "max_stage_cfl": 0.44572228027403415,
+            "boundary_change": [
+              0.15000000000000002,
+              0.29250000000000004,
+              -5.182107710261097e-16,
+              0.5671875000000003
+            ],
+            "balance_residual": [
+              -2.7755575615628914e-17,
+              -5.551115123125783e-17,
+              5.182107710261097e-16,
+              3.3306690738754696e-16
+            ],
+            "seconds_native_call": 0.0068963749799877405,
+            "density_l1": 0.003838849976888674,
+            "pressure_l1": 0.002089311743768691,
+            "nx": 400,
+            "ny": 1
+          }
+        ],
+        "y": [
+          {
+            "steps": 136,
+            "retries": 0,
+            "flattened": 0,
+            "workers": 1,
+            "min_density": 0.125,
+            "min_pressure": 0.1,
+            "max_stage_cfl": 0.4454381935695188,
+            "boundary_change": [
+              0.15000000005916164,
+              0.0,
+              0.2924999999743702,
+              0.5671875001712045
+            ],
+            "balance_residual": [
+              -8.326672684688674e-17,
+              0.0,
+              1.1102230246251565e-16,
+              0.0
+            ],
+            "seconds_native_call": 0.0004254590021446347,
+            "density_l1": 0.011701322809979743,
+            "pressure_l1": 0.009073525990706764,
+            "ny": 100,
+            "nx": 1
+          },
+          {
+            "steps": 274,
+            "retries": 0,
+            "flattened": 0,
+            "workers": 1,
+            "min_density": 0.125,
+            "min_pressure": 0.1,
+            "max_stage_cfl": 0.44562747852484585,
+            "boundary_change": [
+              0.14999999999999986,
+              0.0,
+              0.29249999999999976,
+              0.5671874999999997
+            ],
+            "balance_residual": [
+              5.551115123125783e-17,
+              0.0,
+              1.1102230246251565e-16,
+              1.1102230246251565e-16
+            ],
+            "seconds_native_call": 0.0015924170147627592,
+            "density_l1": 0.006307537898963802,
+            "pressure_l1": 0.004341009671680625,
+            "ny": 200,
+            "nx": 1
+          },
+          {
+            "steps": 548,
+            "retries": 0,
+            "flattened": 0,
+            "workers": 1,
+            "min_density": 0.125,
+            "min_pressure": 0.1,
+            "max_stage_cfl": 0.44572228027403415,
+            "boundary_change": [
+              0.15000000000000002,
+              0.0,
+              0.29250000000000004,
+              0.5671875000000003
+            ],
+            "balance_residual": [
+              -2.7755575615628914e-17,
+              0.0,
+              -5.551115123125783e-17,
+              3.3306690738754696e-16
+            ],
+            "seconds_native_call": 0.0063209159998223186,
+            "density_l1": 0.003838849976888674,
+            "pressure_l1": 0.002089311743768691,
+            "ny": 400,
+            "nx": 1
+          }
+        ]
+      }
+    },
+    "double_rarefaction": {
+      "star_pressure_velocity": [
+        0.0018938734200547622,
+        0.0
+      ],
+      "axes": {
+        "x": [
+          {
+            "steps": 104,
+            "retries": 0,
+            "flattened": 4,
+            "workers": 1,
+            "min_density": 0.010477953419834126,
+            "min_pressure": 0.0031580223159277687,
+            "max_stage_cfl": 0.40019979954371426,
+            "boundary_change": [
+              -0.5999791534323319,
+              0.0,
+              2.8707474716252934e-19,
+              -2.0398979660608396
+            ],
+            "balance_residual": [
+              2.220446049250313e-16,
+              -1.3322676295501878e-17,
+              -2.8707474716252934e-19,
+              -4.440892098500626e-16
+            ],
+            "seconds_native_call": 0.00032699998700991273,
+            "density_l1": 0.022627637159534926,
+            "pressure_l1": 0.009532637336746221,
+            "nx": 100,
+            "ny": 1
+          },
+          {
+            "steps": 207,
+            "retries": 0,
+            "flattened": 4,
+            "workers": 1,
+            "min_density": 0.010160518278380364,
+            "min_pressure": 0.003011866963407321,
+            "max_stage_cfl": 0.40010019176080647,
+            "boundary_change": [
+              -0.5999998743803003,
+              0.0,
+              1.15222254154429e-19,
+              -2.039999384885977
+            ],
+            "balance_residual": [
+              7.771561172376096e-16,
+              -9.769962616701378e-17,
+              -1.15222254154429e-19,
+              1.7763568394002505e-15
+            ],
+            "seconds_native_call": 0.001291541033424437,
+            "density_l1": 0.013344554964718149,
+            "pressure_l1": 0.005026981445053156,
+            "nx": 200,
+            "ny": 1
+          },
+          {
+            "steps": 413,
+            "retries": 0,
+            "flattened": 4,
+            "workers": 1,
+            "min_density": 0.010161164701389253,
+            "min_pressure": 0.002890423328227625,
+            "max_stage_cfl": 0.4000501691170281,
+            "boundary_change": [
+              -0.5999999999878026,
+              0.0,
+              -1.4442381955989003e-18,
+              -2.03999999994025
+            ],
+            "balance_residual": [
+              6.106226635438361e-15,
+              9.992007221626408e-18,
+              1.4442381955989003e-18,
+              -3.552713678800501e-15
+            ],
+            "seconds_native_call": 0.005108833021949977,
+            "density_l1": 0.007320276918532085,
+            "pressure_l1": 0.0025936422081236743,
+            "nx": 400,
+            "ny": 1
+          }
+        ],
+        "y": [
+          {
+            "steps": 104,
+            "retries": 0,
+            "flattened": 4,
+            "workers": 1,
+            "min_density": 0.010477953419834126,
+            "min_pressure": 0.0031580223159277687,
+            "max_stage_cfl": 0.40019979954371426,
+            "boundary_change": [
+              -0.5999791534323319,
+              0.0,
+              0.0,
+              -2.0398979660608396
+            ],
+            "balance_residual": [
+              2.220446049250313e-16,
+              0.0,
+              -1.3322676295501878e-17,
+              -4.440892098500626e-16
+            ],
+            "seconds_native_call": 0.0003297500079497695,
+            "density_l1": 0.022627637159534926,
+            "pressure_l1": 0.009532637336746221,
+            "ny": 100,
+            "nx": 1
+          },
+          {
+            "steps": 207,
+            "retries": 0,
+            "flattened": 4,
+            "workers": 1,
+            "min_density": 0.010160518278380364,
+            "min_pressure": 0.003011866963407321,
+            "max_stage_cfl": 0.40010019176080647,
+            "boundary_change": [
+              -0.5999998743803003,
+              0.0,
+              0.0,
+              -2.039999384885977
+            ],
+            "balance_residual": [
+              7.771561172376096e-16,
+              0.0,
+              -9.769962616701378e-17,
+              1.7763568394002505e-15
+            ],
+            "seconds_native_call": 0.001205291016958654,
+            "density_l1": 0.013344554964718149,
+            "pressure_l1": 0.005026981445053156,
+            "ny": 200,
+            "nx": 1
+          },
+          {
+            "steps": 413,
+            "retries": 0,
+            "flattened": 4,
+            "workers": 1,
+            "min_density": 0.010161164701389253,
+            "min_pressure": 0.002890423328227625,
+            "max_stage_cfl": 0.4000501691170281,
+            "boundary_change": [
+              -0.5999999999878026,
+              0.0,
+              0.0,
+              -2.03999999994025
+            ],
+            "balance_residual": [
+              6.106226635438361e-15,
+              0.0,
+              9.992007221626408e-18,
+              -3.552713678800501e-15
+            ],
+            "seconds_native_call": 0.004887250019237399,
+            "density_l1": 0.007320276918532085,
+            "pressure_l1": 0.0025936422081236743,
+            "ny": 400,
+            "nx": 1
+          }
+        ]
+      }
+    }
+  },
+  "paired_comparison": {
+    "side": 800,
+    "pairs": [
+      {
+        "first": "ck_euler_solve",
+        "ck_euler_solve": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.4003180899320513,
+          "boundary_change": [
+            0.5759969481382314,
+            -0.13698913909270824,
+            -0.13698913909270832,
+            1.491569573683464
+          ],
+          "balance_residual": [
+            -9.381384558082573e-14,
+            4.929390229335695e-14,
+            -4.718447854656915e-14,
+            -5.306866057708248e-14
+          ],
+          "seconds_native_call": 42.77748500002781
+        },
+        "lanyon_euler_solve": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.4003180899320511,
+          "boundary_change": [
+            0.575996948138223,
+            -0.13698913909270619,
+            -0.13698913909270624,
+            1.4915695736834498
+          ],
+          "balance_residual": [
+            -9.336975637097567e-14,
+            4.979350265443827e-14,
+            -4.7434278727109813e-14,
+            -5.81756864903582e-14
+          ],
+          "seconds_native_call": 33.49538520898204
+        },
+        "equal_step_policy_counts": true,
+        "mean_conserved_diff": [
+          2.2287880005120164e-14,
+          2.1389394820072376e-14,
+          2.1389394820072376e-14,
+          6.266600259541289e-14
+        ],
+        "max_conserved_diff": [
+          5.7265303610165574e-12,
+          8.66628990792151e-12,
+          8.66628990792151e-12,
+          1.4158008099229846e-11
+        ],
+        "mean_pressure_diff": 2.1842492549904724e-14,
+        "max_pressure_diff": 4.062972180918223e-12,
+        "final_fields_within_gate": true,
+        "pinned_over_ck": 0.7830143639571207
+      },
+      {
+        "first": "lanyon_euler_solve",
+        "lanyon_euler_solve": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.4003180899320511,
+          "boundary_change": [
+            0.575996948138223,
+            -0.13698913909270619,
+            -0.13698913909270624,
+            1.4915695736834498
+          ],
+          "balance_residual": [
+            -9.336975637097567e-14,
+            4.979350265443827e-14,
+            -4.7434278727109813e-14,
+            -5.81756864903582e-14
+          ],
+          "seconds_native_call": 33.52380520803854
+        },
+        "ck_euler_solve": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.4003180899320513,
+          "boundary_change": [
+            0.5759969481382314,
+            -0.13698913909270824,
+            -0.13698913909270832,
+            1.491569573683464
+          ],
+          "balance_residual": [
+            -9.381384558082573e-14,
+            4.929390229335695e-14,
+            -4.718447854656915e-14,
+            -5.306866057708248e-14
+          ],
+          "seconds_native_call": 46.80801750003593
+        },
+        "equal_step_policy_counts": true,
+        "mean_conserved_diff": [
+          2.2287880005120164e-14,
+          2.1389394820072376e-14,
+          2.1389394820072376e-14,
+          6.266600259541289e-14
+        ],
+        "max_conserved_diff": [
+          5.7265303610165574e-12,
+          8.66628990792151e-12,
+          8.66628990792151e-12,
+          1.4158008099229846e-11
+        ],
+        "mean_pressure_diff": 2.1842492549904724e-14,
+        "max_pressure_diff": 4.062972180918223e-12,
+        "final_fields_within_gate": true,
+        "pinned_over_ck": 0.7161979292973218
+      }
+    ]
+  }
+}
