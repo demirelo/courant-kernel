@@ -1,3 +1,5 @@
+import CourantKernel.Walk
+import CourantKernel.Fluid
 import CourantKernel.WaveSystems
 import CourantKernel.LimitedWave
 import CourantKernel.Chebyshev
@@ -61,7 +63,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 258 :
+audit_axioms 267 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -320,5 +322,14 @@ audit_axioms 258 :
   CourantKernel.WaveSystems.invert
   CourantKernel.WaveSystems.eigen
   CourantKernel.WaveSystems.maxwell_split
+  CourantKernel.Walk.step_mix
+  CourantKernel.Walk.walk_bound
+  CourantKernel.Fluid.clamp_eq
+  CourantKernel.Fluid.kinetic
+  CourantKernel.Fluid.pressure_average
+  CourantKernel.Fluid.magnetic_average
+  CourantKernel.Fluid.discriminant
+  CourantKernel.Fluid.fast_root
+  CourantKernel.Fluid.fast_bounds
 
 end CourantKernel

@@ -15,7 +15,7 @@ CK replaces public numerical components in the same driver?
 | [1D pulse](wave1/README.md) | Two circuits, 64 cells. Peak 0.998959. Mean absolute error 0.048223. | The hosted driver and raw field are missing. |
 | [2D Maxwell](maxwell/README.md) | Diagonal wave, 100². Mean absolute electric field error 0.013718. Refinement and both polarizations. | Characteristic limiting changes the method. We tested the original componentwise path separately. |
 | [Burgers](burgers/README.md) | Sine shock and open pulse. Mean absolute errors below 0.0075 at 128 cells. | We chose the grid, step rule and output times for these finite-volume tests. |
-| [Euler](euler/README.md) | Four quadrants, 800² at t=0.8. Positive density and pressure. Two additional 1D Riemann problems. | The 2D error estimate uses refinement. The first pair of runs favored the public components. |
+| [Euler](euler/README.md) | Four quadrants, 800² at t=0.8. Positive density and pressure. Two additional 1D Riemann problems. | The 2D check uses refinement. The initial CK solver lost both comparisons. The branch-free solver won both with the original CK output bits. |
 
 Every timed path starts from the prescribed initial state and computes the
 requested field. Each report specifies the plan and cache conditions,
@@ -31,6 +31,7 @@ does not measure the original algorithm.
 | [1D discontinuous Galerkin](dg/README.md) | Periodic Gaussian on 12 and 32 cells | Degree 1 and 2. We inferred the Gaussian width. |
 | [2D finite volume](fv2/README.md) | Rotating hump and Y-only Gaussian diffusion | The public validator rejects exactly zero X diffusion. The Y test compares arithmetic only. |
 | [2D discontinuous Galerkin](dg2/README.md) | Rotating hump on 16², 32² and 64² grids | Eight volume rows differed from the weak-form checks. The timed paths share CK volume terms and compare face components only. |
+| [Maxwell cavity](pec/README.md) | Gaussian reflected by conducting walls with eight fields | The 50² to 100² post-reflection order of 1.454 missed the preset 1.5 threshold. The timing gate remains closed. |
 | [Steady variable flow](../chebyshev/README.md) | Vortex and shear with two sources of coefficients | CK-designed algorithm test. [Arnoldi trial](../krylov/README.md) retained separately. |
 
 ## Mathematical checks
@@ -48,6 +49,7 @@ scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.p
 
 ## Source inventory and outstanding work
 
+The [component table](COVERAGE.md) links each pair to available numerical evidence.
 The [corpus report](CORPUS.md) records 72 C and Lean pairs in seven
 repositories. The [pinned index](upstream.json) identifies both files
 in each pair. Compilation and file presence do not imply numerical

@@ -126,3 +126,6 @@ jobs:
           "$py" benchmarks/lanyon/dg2/run.py --check-only
           "$py" benchmarks/lanyon/burgers/run.py --verify-only --out .lake/burgers.json
           CC=clang "$py" benchmarks/lanyon/maxwell/run.py --check-only --output .lake/maxwell.json
+          "$py" benchmarks/lanyon/euler/run.py --checks-only
+          "$py" benchmarks/lanyon/euler/audit.py
+          "$py" benchmarks/lanyon/coverage.py

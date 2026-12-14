@@ -67,13 +67,8 @@ static inline face_state physical(ck_euler_state s, bool y_axis, double p)
 
 static inline double minmod(double lo, double hi)
 {
-    if (lo > 0.0 && hi > 0.0) {
-        return lo < hi ? lo : hi;
-    }
-    if (lo < 0.0 && hi < 0.0) {
-        return lo > hi ? lo : hi;
-    }
-    return 0.0;
+    /* The positive and negative parts vectorize across conserved variables. */
+    return fmax(0.0, fmin(lo, hi)) + fmin(0.0, fmax(lo, hi));
 }
 
 static inline void raw_traces(const ck_euler_state *left, const ck_euler_state *center,

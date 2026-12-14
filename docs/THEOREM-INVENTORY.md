@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 258 public theorems. The 17 statement bundles and their
-extensions cover 255. The worked example adds three. The contract checker
+The inventory covers 267 public theorems. The 18 statement bundles and their
+extensions cover 264. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -394,3 +394,12 @@ periodic telescoping, two-stage balance, Burgers shock speed and the
 two Maxwell characteristic pairs per axis. They exclude the numerical
 boundary and positivity checks, and floating-point execution.
 SHA-256 `85ad06543aef55f540bad00bee2e7de2a5daa84912e6c5314b019a4222e79bca`.
+
+## R17 · Polynomial trajectories and fluid states
+
+The [R17 statements](../specs/R17-STATEMENTS-v1.txt) link the exact coefficient
+walk to the row-wise error estimate. The fluid results cover limiter
+equivalence, kinetic and magnetic convexity, positive pressure under
+averaging, and the fast magnetosonic root. They require admissible
+states. They do not prove that a numerical stage always produces one.
+SHA-256 `94584214562c88b9fa7a0f6a8883d7804513acd49a012fb071a3eedfb5b975b4`.

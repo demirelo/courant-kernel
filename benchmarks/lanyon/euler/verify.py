@@ -100,7 +100,27 @@ def check_geometry(lib, advance, quadrant, config_type, report_type):
     status = lib.ck_euler_solve(config_type(16, 13, 0.2, 1), pointer(bad), pointer(out_bad), c.byref(diagnostic))
     if status != 3 or not np.all(out_bad == -17.0):
         raise AssertionError("Inadmissible input was accepted or mutated output")
-    return {"uniform_linf": uniform_diff, "uniform_steps": info["steps"], "rotation_linf": rotation_diff}
+
+    y, x = np.mgrid[:13, :16]
+    odd_grid = conserved(0.7 + 0.01 * x, 0.03 * y, 0.02 * x, 0.4 + 0.01 * y)
+    rough = np.random.default_rng(6734).random((4, 4, 3, 4))[-1]
+    rho, u, v, p = rough
+    retry_grid = conserved(np.exp(4 * rho - 3), 24 * u - 12, 24 * v - 12, np.exp(8 * p - 8))
+    checks = {}
+    for fixture, data, final_time in (("odd_grid", odd_grid, 0.2), ("quadrant", initial, 0.42),
+                                       ("retry_and_flatten", retry_grid, 0.05)):
+        serial, serial_info = advance(lib, data, final_time, 1)
+        parallel, parallel_info = advance(lib, data, final_time, 8)
+        np.testing.assert_array_equal(serial.view(np.uint64), parallel.view(np.uint64))
+        counts = {key: serial_info[key] for key in ("steps", "retries", "flattened")}
+        if any(counts[key] != parallel_info[key] for key in counts):
+            raise AssertionError(f"Worker counts changed the policy for {fixture}")
+        checks[fixture] = {"bitwise_field_equal": True, "parallel_partitions": parallel_info["workers"], **counts}
+    guards = checks["retry_and_flatten"]
+    if guards["retries"] == 0 or guards["flattened"] == 0:
+        raise AssertionError("The low-pressure guard fixture did not exercise both guards")
+    return {"uniform_linf": uniform_diff, "uniform_steps": info["steps"], "rotation_linf": rotation_diff,
+            "partition_checks": checks}
 
 
 def test_riemann(lib, advance):

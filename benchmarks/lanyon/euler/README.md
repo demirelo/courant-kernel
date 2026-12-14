@@ -87,7 +87,7 @@ allocation and the final copy and excludes plotting and file I/O. The
 published Lanyon simulation driver and its final fields remain unavailable
 in the pinned C source. [Pinned components in shared driver](euler_pinned.inc)
 
-## Matched 800 × 800 local comparison
+## Initial matched 800 × 800 comparison
 
 The build with pinned components took less time in both run orders. Every
 solve took 7,591 steps with no retries or slope flattening. The largest
@@ -106,6 +106,35 @@ work array sizes, and output checks. Each solve allocates its own buffers.
 These two pairs cover the local component implementations and the shared
 driver. They leave product timing unresolved. [Paired measurements](paired-m4-max.json) · [Timed source digests](SOURCES.sha256)
 
+## Branch-free minmod in the native path
+
+The initial native build called a branching reconstruction function for
+each interior cell and direction. The optimized build computes the positive
+and negative parts of the same minmod slope with `fmin` and `fmax`. Under
+the same compiler flags, Clang inlines the native reconstruction in both
+sweeps and emits two-lane vector min and max instructions. The pinned path,
+precision, time step rule, positivity guards, and flux assembly use the
+same code as in the initial experiment. The initial sources are archived
+in commit `b0e4f70`.
+
+| First method | Optimized CK, s | Pinned components, s | Pinned / CK |
+|---|---:|---:|---:|
+| CK | 24.52 | 28.76 | 1.173 |
+| Pinned components | 28.07 | 29.83 | 1.063 |
+
+Optimized CK took less time in both 800 × 800 pairs on this Apple M4 Max.
+Both optimized runs match the archived native field bit for bit, so the
+figures also represent the optimized solver. Each variant again took
+7,591 steps. The JSON records UTC run times, initial and archived-field
+checksums, source hashes, and the end-field comparison for each pair.
+[Optimized paired measurements](optimized-paired-m4-max.json)
+
+The additional partition checks compare one and eight work partitions.
+The fields agree bit for bit on the 16 × 13 smooth case, the 40 × 40
+quadrant case, and the 4 × 3 low-pressure case. The last case exercises one
+rejected step and 18 slope flattenings under either partition count.
+[Optimized verification and refinement](optimized-refinement-m4-max.json)
+
 ## Reproduce
 
 Run from the repository root with a C11 compiler with LTO, Python, and
@@ -120,5 +149,13 @@ python benchmarks/lanyon/euler/run.py --workers 8 \
   --raw /tmp/ck-euler-800.npy --figure-dir /tmp/ck-euler-figures \
   --output /tmp/ck-euler-results.json
 python benchmarks/lanyon/euler/run.py --compare --grid 800 --workers 8 \
-  --output /tmp/ck-euler-paired.json
+  --baseline-field /tmp/ck-euler-800.npy --output /tmp/ck-euler-paired.json
 ```
+
+The [limiter identity](../../../CourantKernel/Fluid.lean) proves that
+the new expression agrees with the original branches over the reals.
+The pressure lemma requires positive input states for the final average.
+Use `python3 benchmarks/lanyon/euler/audit.py` to check the optimized
+pairs against the current timed source files. The original digest list
+applies to commit `b0e4f70` only. Use `--field PATH` to check the raw
+native archive against its recorded digest as well.

@@ -3,6 +3,7 @@
 
 import argparse
 import ctypes as c
+from datetime import UTC, datetime
 import hashlib
 import json
 import os
@@ -83,15 +84,19 @@ def advance(library, initial, end_time, workers, method="ck_euler_solve"):
     report = Report()
     entry = getattr(library, method)
     args = config, pointer(initial), pointer(out), c.byref(report)
+    start_utc = datetime.now(UTC).isoformat()
     before = time.perf_counter()
     status = entry(*args)
     duration = time.perf_counter() - before
+    end_utc = datetime.now(UTC).isoformat()
     if status != 0 or not np.isfinite(out).all() or min(report.min_density, report.min_pressure) <= 0:
         raise RuntimeError(f"Numerical solve failed for {nx} x {ny}, status {status}")
     stats = {key: getattr(report, key) for key, _ in Report._fields_ if key != "boundary_change"}
     stats["boundary_change"] = list(report.boundary_change)
     stats["balance_residual"] = ((out - initial).mean(axis=(0, 1)) - stats["boundary_change"]).tolist()
     stats["seconds_native_call"] = duration
+    stats["start_utc"] = start_utc
+    stats["end_utc"] = end_utc
     if np.max(np.abs(stats["balance_residual"])) > 1e-9:
         raise AssertionError(f"Conserved state violates boundary-flux balance: {stats}")
     return out, stats
@@ -160,7 +165,7 @@ def save_figures(folder, out):
         plt.close(fig)
 
 
-def compare(library, side, workers):
+def compare(library, side, workers, baseline=None):
     names = ["ck_euler_solve", "lanyon_euler_solve"]
     warmup = quadrant(40)
     for method in names:
@@ -176,6 +181,8 @@ def compare(library, side, workers):
         policy_keys = ("steps", "retries", "flattened", "workers")
         pair["equal_step_policy_counts"] = all(pair[names[0]][key] == pair[names[1]][key] for key in policy_keys)
         lhs, rhs = (output[method] for method in names)
+        if baseline is not None:
+            pair["matches_frozen_native"] = bool(np.array_equal(lhs.view(np.uint64), baseline.view(np.uint64)))
         err = np.abs(lhs - rhs)
         pe = np.abs(pressure(lhs) - pressure(rhs))
         pair["mean_conserved_diff"] = err.mean(axis=(0, 1)).tolist()
@@ -186,10 +193,12 @@ def compare(library, side, workers):
         records.append(pair)
         print(f"Paired endpoint max differences, conserved {max(pair['max_conserved_diff']):.3g}, "
               f"pressure {pair['max_pressure_diff']:.3g}", flush=True)
-        if not pair["equal_step_policy_counts"] or not pair["final_fields_within_gate"]:
+        if (not pair["equal_step_policy_counts"] or not pair["final_fields_within_gate"] or
+                not pair.get("matches_frozen_native", True)):
             break
         pair["pinned_over_ck"] = pair[names[1]]["seconds_native_call"] / pair[names[0]]["seconds_native_call"]
-    return {"side": side, "pairs": records}
+    return {"side": side, "workers_requested": workers, "end_time": 0.8,
+            "initial_conserved_sha256": hashlib.sha256(initial.view(np.uint8)).hexdigest(), "pairs": records}
 
 
 def main():
@@ -200,6 +209,7 @@ def main():
     parser.add_argument("--quadrant-only", action="store_true")
     parser.add_argument("--checks-only", action="store_true")
     parser.add_argument("--compare", action="store_true", help="Run both paired orders on only the selected grid")
+    parser.add_argument("--baseline-field", type=Path, help="Check CK against this frozen field on a paired run")
     parser.add_argument("--raw", type=Path, help="Write the largest field as a NumPy .npy file")
     parser.add_argument("--figure-dir", type=Path)
     parser.add_argument("--output", type=Path)
@@ -208,18 +218,32 @@ def main():
         parser.error("Choose 1–64 workers and one optional run mode")
     if args.figure_dir and args.grid != 800:
         parser.error("The figures require the full 800 × 800 grid")
+    if args.baseline_field and not args.compare:
+        parser.error("Use --baseline-field with --compare")
+    baseline = None if args.baseline_field is None else np.load(args.baseline_field, mmap_mode="r", allow_pickle=False)
+    if baseline is not None and baseline.shape != (args.grid, args.grid, 4):
+        parser.error("The baseline shape must match the selected grid")
 
     with tempfile.TemporaryDirectory(prefix="ck-lanyon-euler-") as temp:
         lib, compiler = build(Path(temp), args.source, include_probe=not args.quadrant_only)
         data = {"compiler": compiler, "flags": FLAGS, "platform": platform.platform(),
                 "upstream_pin": PIN, "upstream_sha256": DIGEST, "numpy": np.__version__}
+        if platform.system() == "Darwin":
+            data["cpu"] = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
+        data["source_sha256"] = {
+            file.name: hashlib.sha256(file.read_bytes()).hexdigest()
+            for file in (SOLVER / "euler.c", SOLVER / "euler.h", HERE / "probe.c", HERE / "euler_pinned.inc", Path(__file__))
+        }
+        if args.baseline_field:
+            with args.baseline_field.open("rb") as handle:
+                data["frozen_native_raw_sha256"] = hashlib.file_digest(handle, "sha256").hexdigest()
         if not args.quadrant_only:
             from verify import checks
             data.update(checks(lib, advance, quadrant, Config, Report))
         if args.compare:
             if not data["public_component_probes"]["all_match_threshold"]:
                 raise RuntimeError("The pinned component equivalence gate failed")
-            data["paired_comparison"] = compare(lib, args.grid, args.workers)
+            data["paired_comparison"] = compare(lib, args.grid, args.workers, baseline)
         elif not args.checks_only:
             sizes = [n for n in (100, 200, 400, 800) if n <= args.grid]
             data["quadrant"], field = quadrant_series(lib, sizes, args.workers)

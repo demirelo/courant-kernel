@@ -17,7 +17,7 @@ ratio against the hosted Lanyon solver.
 | Shear | CK | Reused | 2.755 / 1.960 | 1.410× | 2.128 / 1.509 | 1.408× |
 | Shear | Adapted | Reused | 2.752 / 1.961 | 1.407× | 2.120 / 1.506 | 1.403× |
 
-Each row contains 24 pairs. Ratios use the median of the paired time
+The two runs used one fixed schedule. Each row contains 24 pairs per run. Ratios use the median of the paired time
 ratios. Absolute times moved between trials. All output hashes agreed.
 Use ratios within each run. Both runs used an Apple M4 Max, one CPU thread
 and the same compiler settings for all methods. Each flow used two modes
@@ -96,6 +96,7 @@ the runner and certificate generator for offline use. The last command
 checks the two archived trials against all four original NPZ files.
 The verifier checks new records independently. A compiler or library
 change can affect the bits of a new run. The [Lean identity](../../CourantKernel/Chebyshev.lean)
-covers one step with arbitrary basis residuals. The [trajectory theorem](../../CourantKernel/Residual.lean)
-takes local defects as hypotheses. The Python driver, coefficient walk,
+covers one step with arbitrary basis residuals. The [walk theorem](../../CourantKernel/Walk.lean) identifies the exact
+coefficient recurrence and applies the trajectory bound to every step.
+It assumes bounds for the individual residuals. The Python driver, rounded coefficients,
 C compiler and floating-point instructions remain outside those proofs.
