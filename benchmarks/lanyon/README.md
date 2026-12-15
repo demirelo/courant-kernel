@@ -82,6 +82,11 @@ functions took 1.28 times as long on 64² and 1.32 to 1.35 times as long
 on 128², by median paired ratio. The zero exterior of the square patch
 requires a guard in the public functions.
 
+The [square and cube study](viscous_grids/README.md) covers scalar
+viscosity in two and three dimensions. For signed diagonal waves,
+the public functions took 1.17 to 1.27 times as long as CK by
+median paired ratio. All 384 pairs produced identical output bits.
+
 The [viscous line study](viscous_line/README.md) compared two public
 Burgers implementations on four physical cases. Both public versions
 took about 1.36 times as long as CK. All 384 pairs returned identical

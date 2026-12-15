@@ -1,5 +1,45 @@
 # Viscous Burgers flow on periodic squares and cubes
 
+CK finished faster in all 384 measured pairs on one Apple M4 Max.
+Both methods returned identical output bits in every pair. On 64³
+cells the median solve took **202–204 ms for CK** and **239–240 ms
+with the public components**. These runs used strictly positive
+or strictly negative diagonal waves and scalar viscosity.
+
+Each entry gives the median of 24 paired ratios of public time
+to CK time. Parentheses give the 95% bootstrap interval.
+
+| Grid | Background | Steps | Process 1 | Process 2 |
+|---|---:|---:|---:|---:|
+| 64² | +½ | 38 | 1.2222 (1.2141–1.2544) | 1.2563 (1.2431–1.2786) |
+| 64² | −½ | 38 | 1.2469 (1.2251–1.2593) | 1.2657 (1.2486–1.2714) |
+| 128² | +½ | 112 | 1.2054 (1.1925–1.2108) | 1.1948 (1.1926–1.1976) |
+| 128² | −½ | 112 | 1.2051 (1.1950–1.2127) | 1.1984 (1.1914–1.2054) |
+| 32³ | +½ | 22 | 1.2297 (1.2239–1.2353) | 1.2298 (1.2288–1.2360) |
+| 32³ | −½ | 22 | 1.2216 (1.2173–1.2312) | 1.2294 (1.2240–1.2352) |
+| 64³ | +½ | 57 | 1.1796 (1.1701–1.1867) | 1.1780 (1.1754–1.1802) |
+| 64³ | −½ | 57 | 1.1879 (1.1778–1.1932) | 1.1720 (1.1680–1.1815) |
+
+All eight comparisons cleared the 2% margin in both processes and
+both execution orders. The harness retained all 768 measured solves.
+The system selected the CPU core and controlled the hardware caches.
+The results apply to this build and host.
+
+Across 63 analytic cases, the last refinement orders ranged from
+1.814 to 1.986. On the finest signed diagonal grids, the mean absolute
+errors against the continuous reference were 2.81 × 10⁻⁵ in 2D and
+1.34 × 10⁻⁴ in 3D. The maximum stage difference from an independent
+calculation of the same discrete method was 4.45 × 10⁻¹⁶ or less.
+
+The [first process](m4-max/run-1.json) and [second process](m4-max/run-2.json)
+record every pair. The [paired estimates](m4-max/paired.json) use 10,000
+bootstrap resamples per condition and process, stratified by order.
+We ran both solvers through 69,100 observed fields across 200 shifted
+comparisons before timing. The smallest signed cell magnitude exceeded
+0.3866. The first untimed manifest became stale when the synthesis
+report added assumptions and source hashes. We rebuilt it and repeated
+all checks before collecting any timings.
+
 ## Problem and scope
 
 On the unit square or cube, CK solves the scalar equation
