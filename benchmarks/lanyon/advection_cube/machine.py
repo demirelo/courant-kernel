@@ -16,6 +16,11 @@ PREFIX = "_ck_advection_cube_"
 METHODS = ("generated", "public_raw", "public_guarded")
 
 
+# The first untimed build established the exact audited dispatch and loop bodies.
+# Any change to those instructions requires a fresh manual code-generation audit.
+AUDITED_LISTING = "5dc019fd538dbc813ada94c616caabec677754723a989aeadeb4ddd5d812e02e"
+
+
 def dispatch(blocks):
     # Validate the arm64 calling sequence seen in the pre-timing audit.
     # The shared driver takes the stage address in x7. Its two Euler calls
@@ -82,7 +87,9 @@ def inspect_text(text, *, include_driver=True):
                 # Only the excluded guarded routine may use a bulk fill.
                 if method != "public_guarded":
                     require(
-                        not re.search(r"\bfmov\s+[wx][0-9]+,", body), "review integer test on floating bits"
+                        not re.search(r"\b(?:fmov|[us]mov|mov(?:\.[a-z0-9]+)?)\s+[wx][0-9]+,\s*[vdsqh]", body)
+                        and not any(op.startswith(("fcmp", "fccmp", "fcm", "fcvt")) for op in ops),
+                        "review integer test on floating bits",
                     )
                 pcs = {int(line[0], 16) for line in lines}
                 for r in jumps + branches:
@@ -127,6 +134,10 @@ def inspect_text(text, *, include_driver=True):
     if include_driver:
         listing, proof["dispatch"] = dispatch(blocks)
         selected.extend(listing)
+        require(
+            hashlib.sha256("".join(selected).encode()).hexdigest() == AUDITED_LISTING,
+            "instructions differ from the reviewed untimed build",
+        )
     return "".join(selected), proof
 
 

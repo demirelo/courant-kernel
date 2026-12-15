@@ -4,6 +4,7 @@ import unittest
 
 import analysis
 import machine
+import traversal
 
 
 def example():
@@ -48,6 +49,13 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(len(analysis.WITHHELD), 4)
         self.assertTrue(all(x["velocity"] == "partial" for x in analysis.WITHHELD))
         self.assertTrue(all(x[-1] == "raw" for x in analysis.CONDITIONS))
+
+    def test_primary_branch_gates(self):
+        for op in ("fcmp d0, d1", "fccmp d0, d1, #0, eq", "mov.d x0, v0[1]", "umov x8, v2.d[1]"):
+            with self.subTest(op=op), self.assertRaisesRegex(ValueError, "floating bits"):
+                machine.inspect_text(example().replace("nop", op, 1), include_driver=False)
+        with self.assertRaisesRegex(ValueError, "loop structures"):
+            traversal.check_loops({"loop_back_edges": 9}, {"loop_back_edges": 8})
 
     def test_balanced_order_and_distinct_seeds(self):
         seen = set(analysis.SEEDS)

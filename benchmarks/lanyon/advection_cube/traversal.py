@@ -37,6 +37,10 @@ def check_counts(counts, build, speeds):
     require(not expected, "missing counts")
 
 
+def check_loops(ck, raw):
+    require(ck["loop_back_edges"] == raw["loop_back_edges"] > 0, "different loop structures")
+
+
 def check_machine(manifest, folder, speeds, sha):
     require(manifest["counts_sha256"] == sha(folder / "counts.json"), "changed counts")
     counts = json.loads((folder / "counts.json").read_bytes())
@@ -49,7 +53,7 @@ def check_machine(manifest, folder, speeds, sha):
     for axis in "xyz":
         ck, raw, guarded = [asm[f"ck_advection_cube_{m}_{axis}_sweep"] for m in machine.METHODS]
         require(guarded["bulk_zero_calls"] == 2, "reevaluate guarded exclusion")
-        require(ck["loop_back_edges"] == raw["loop_back_edges"] > 0, "different loop structures")
+        check_loops(ck, raw)
         for info in (ck, raw):
             require(
                 info["two_lane_fp_ops"] > 0
