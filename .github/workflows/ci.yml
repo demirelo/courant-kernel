@@ -388,3 +388,8 @@ jobs:
           "$py" -B "$line/ew_verify.py" --source "$dir/$file" --check-report "$line/verification.json"
           PYTHONPATH="$line" "$py" -B -m unittest -v test_ew_synthesis test_ew_full
           "$py" -B "$line/ew_full.py" .lake/ew-small --source "$dir/$file"
+      - name: Replay the four local wave comparisons
+        run: |
+          py=.lake/ad2-env/bin/python
+          "$py" -B tools/check_wave_benchmarks.py --output .lake/wave-report
+          "$py" -B -m unittest -v tools/test_wave_benchmarks.py

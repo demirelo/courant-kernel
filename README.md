@@ -10,6 +10,17 @@ tracer solution, check the pinned sources or inspect the timing data.
 
 ## Check the solver comparisons
 
+To check all four local studies, use Python 3.12 and NumPy from the
+repository root. Choose a new output directory.
+
+```sh
+python3 -B tools/check_wave_benchmarks.py --output wave-report
+```
+
+Open `wave-report/README.md` for the nine comparisons or use
+`wave-report/results.json` for analysis. This command checks archived
+records. See the [reproduction guide](docs/REPLAY.md) for live builds.
+
 The [benchmark index](benchmarks/lanyon/README.md) separates analytic
 checks, local comparisons with public C components and unresolved cases.
 Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the

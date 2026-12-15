@@ -6,6 +6,24 @@ and NumPy. The first build needs the pinned Lean toolchain and Mathlib.
 The source inventory needs network access on the first run. Use a new
 output directory each time to keep earlier results.
 
+## Replay the four archived wave studies
+
+This check needs Python 3.12 and NumPy. It reads the local evidence
+and recomputes timing decisions. It does not build Lean, compile C,
+solve the equations or start a timing run.
+
+```sh
+python3 -B tools/check_wave_benchmarks.py --output wave-report
+```
+
+The [replay plan](WAVE-BENCHMARK-REPLAY.md) describes output files and
+exit codes. Each study has separate instructions for live checks.
+
+* [Periodic advection](../benchmarks/lanyon/pulse/README.md)
+* [Maxwell waves](../benchmarks/lanyon/mx_generated/README.md)
+* [Inviscid Burgers](../benchmarks/lanyon/bw_generated/README.md)
+* [Two-dimensional Euler](../benchmarks/lanyon/ew_generated/README.md)
+
 ## Check the proofs and generated expressions
 
 ```sh
