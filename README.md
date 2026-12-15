@@ -49,6 +49,15 @@ The [Maxwell guide](docs/MAXWELL.md) follows both propagation directions
 from physical fluxes to the limited scalar waves. It also shows why a
 one-dimensional variation bound does not extend to arbitrary 2D fields.
 
+## Check viscous Burgers flow
+
+The [viscous line study](benchmarks/lanyon/viscous_line/README.md)
+connects a [proved analytic solution](CourantKernel/ColeHopf.lean)
+with the initial cell averages used by the
+[stability proof](CourantKernel/ViscousLine.lean). It compares the
+generated update against two public viscosity implementations and
+checks every stage before timing.
+
 ## Verify Burgers flow through a shock
 
 The [periodic cube](benchmarks/lanyon/burgers_cube/README.md)
@@ -272,7 +281,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R31Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R32Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 

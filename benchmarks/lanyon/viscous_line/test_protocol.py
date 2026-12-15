@@ -70,17 +70,17 @@ class Protocol(unittest.TestCase):
 
     def test_assembly(self):
         text = (FOLDER / "stages.s").read_text()
-        for a, b in [
-            ("fdiv.2d", "fmul.2d"),
-            ("fmul.2d", "fmla.2d"),
-            ("fmul.2d", "fcmeq.2d"),
-            ("blr\tx24", "blr\tx23"),
-            ("clock_gettime", "clock_other"),
-            ("add\tx7, x7, #0x3c8", "add\tx7, x7, #0x3cc"),
+        for a, b, reason in [
+            ("fdiv.2d", "fmul.2d", "division count"),
+            ("fmul.2d", "fmla.2d", "fused arithmetic"),
+            ("fmul.2d", "fcmeq.2d", "inner call or guard"),
+            ("blr\tx24", "blr\tx23", "timer must bracket"),
+            ("clock_gettime", "clock_other", "timer must bracket"),
+            ("add\tx7, x7, #0x3c8", "add\tx7, x7, #0x3cc", "wrong stage address"),
         ]:
-            wrong = text.replace(a, b, 1)
+            wrong = b.join(text.rsplit(a, 1)) if a.startswith("blr") else text.replace(a, b, 1)
             self.assertNotEqual(text, wrong)
-            with self.subTest(op=a), self.assertRaises(ValueError):
+            with self.subTest(op=a), self.assertRaisesRegex(ValueError, reason):
                 machine.inspect_text(wrong)
 
     def test_accuracy(self):

@@ -77,6 +77,13 @@ cmp "$out/transport-symbolic.json" "$suite/advection_cube/synthesis.json"
 python3 "$suite/advection_cube/verify.py" --source "$advection" --output "$out/advection-cube.json"
 python3 -B -m unittest discover -s "$suite/advection_cube"
 python3 tools/test_advection_cube_records.py
+python3 -m pip install 'python-flint==0.9.0'
+python3 tools/generate_viscous_line.py --check
+python3 tools/synthesize_viscous_line.py --source-dir "$burgers" --output "$out/viscous-symbolic.json"
+cmp "$out/viscous-symbolic.json" "$suite/viscous_line/synthesis.json"
+python3 "$suite/viscous_line/verify.py" --source "$burgers" --output "$out/viscous-line.json" --preflight "$out/viscous-shifts.json"
+python3 -B -m unittest discover -s "$suite/viscous_line"
+python3 tools/test_viscous_line_records.py
 python3 tools/generate_burgers_plane.py --check
 python3 tools/synthesize_burgers_plane.py --pin "$burgers/inviscid_burgers_2d.c" --output "$out/plane-symbolic.json"
 cmp "$out/plane-symbolic.json" "$suite/burgers_plane/synthesis.json"

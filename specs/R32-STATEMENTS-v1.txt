@@ -1,0 +1,56 @@
+namespace CourantKernel.ColeHopf
+
+theorem phi_half_le (ν b t x : ℝ) (hν : 0 < ν) (ht : 0 ≤ t) : 1 / 2 ≤ phi ν b t x
+
+theorem hasDerivAt_phi_space (ν b t x : ℝ) : HasDerivAt (phi ν b t) (phiX ν b t x) x
+
+theorem hasDerivAt_phiX_space (ν b t x : ℝ) : HasDerivAt (phiX ν b t) (phiXX ν b t x) x
+
+theorem hasDerivAt_phiXX_space (ν b t x : ℝ) : HasDerivAt (phiXX ν b t) (phiXXX ν b t x) x
+
+theorem hasDerivAt_phi_time (ν b t x : ℝ) :
+    HasDerivAt (fun s => phi ν b s x) (ν * phiXX ν b t x - b * phiX ν b t x) t
+
+theorem hasDerivAt_phiX_time (ν b t x : ℝ) :
+    HasDerivAt (fun s => phiX ν b s x) (ν * phiXXX ν b t x - b * phiXX ν b t x) t
+
+theorem phi_spatialDerivative_bound (ν b t x : ℝ) (hν : 0 < ν) (ht : 0 ≤ t) :
+    |deriv (phi ν b t) x| ≤ Real.pi
+
+theorem phi_periodic (ν b t : ℝ) : Function.Periodic (phi ν b t) 1
+
+theorem u_eq_phi_deriv (ν b t x : ℝ) :
+    u ν b t x = b - 2 * ν * (deriv (phi ν b t) x / phi ν b t x)
+
+theorem u_periodic (ν b t : ℝ) : Function.Periodic (u ν b t) 1
+
+theorem hasDerivAt_u_space (ν b t x : ℝ) (hν : 0 < ν) (ht : 0 ≤ t) :
+    HasDerivAt (u ν b t) (-2 * ν * ratioX ν b t x) x
+
+theorem hasDerivAt_deriv_u_space (ν b t x : ℝ) (hν : 0 < ν) (ht : 0 ≤ t) :
+    HasDerivAt (deriv (u ν b t)) (-2 * ν * ratioXX ν b t x) x
+
+theorem hasDerivAt_u_time (ν b t x : ℝ) (hν : 0 < ν) (ht : 0 ≤ t) :
+    HasDerivAt (fun s => u ν b s x) (-2 * ν * ratioT ν b t x) t
+
+theorem viscous_burgers (ν b t x : ℝ) (hν : 0 < ν) (ht : 0 ≤ t) :
+    deriv (fun s => u ν b s x) t + u ν b t x * deriv (u ν b t) x =
+      ν * deriv (deriv (u ν b t)) x
+
+theorem cellAverage_eq_log_difference (ν b t left right : ℝ) (hν : 0 < ν) (ht : 0 ≤ t)
+    (hcell : left < right) :
+    cellAverage ν b t left right =
+      b - 2 * ν * (Real.log (phi ν b t right) - Real.log (phi ν b t left)) / (right - left)
+
+theorem field_speed_deviation (b t x : ℝ) (ht : 0 ≤ t) :
+    |u (1 / 64) b t x - b| ≤ Real.pi / 16
+
+theorem pi_div_sixteen_lt_quarter : Real.pi / 16 < 1 / 4
+
+theorem cell_average_speed_deviation (b t left right : ℝ) (ht : 0 ≤ t) (hcell : left < right) :
+    |cellAverage (1 / 64) b t left right - b| ≤ Real.pi / 16
+
+theorem initial_speed_bound (G : PeriodicGrid) (b : ℝ) :
+    BurgersLine.bounded (|b| + 1 / 4) (initialCellAverages G b)
+
+end CourantKernel.ColeHopf

@@ -284,3 +284,22 @@ jobs:
           "$py" -B -m unittest discover -s "$cube" -v
           "$py" -B "$cube/verify.py" --source "$pin" --output .lake/advection-cube.json
           "$py" -B tools/test_advection_cube_records.py
+      - name: Verify viscous Burgers formulas, analytic cases and paired measurements
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/viscous_line
+          pins="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations"
+          "$py" -B tools/generate_viscous_line.py --check
+          CK_VISCOUS_LINE_SOURCE_DIR="$pins" "$py" -B tools/test_synthesize_viscous_line.py
+          "$py" -B tools/synthesize_viscous_line.py --source-dir "$pins" --output .lake/viscous-symbolic.json
+          cmp .lake/viscous-symbolic.json "$line/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$line" -DCK_VISCOUS_LINE_ISO_PIN="\"$pins/viscous_burgers_isotropic_1d.c\"" \
+            -DCK_VISCOUS_LINE_FULL_PIN="\"$pins/viscous_burgers_full_1d.c\"" solver/viscous_line.c \
+            "$line/adapter_iso.c" "$line/adapter_full.c" "$line/clock.c" "$line/test_native.c" \
+            -lm -o .lake/viscous-test
+          .lake/viscous-test
+          "$py" -B -m unittest discover -s "$line" -v
+          "$py" -B "$line/verify.py" --source "$pins" --output .lake/viscous-line.json --preflight .lake/viscous-shifts.json
+          "$py" -B tools/test_viscous_line_records.py

@@ -1,3 +1,4 @@
+import CourantKernel.ColeHopf
 import CourantKernel.ViscousLine
 import CourantKernel.AdvectionCube
 import CourantKernel.BurgersCube
@@ -77,7 +78,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 450 :
+audit_axioms 469 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -528,5 +529,24 @@ audit_axioms 450 :
   CourantKernel.ViscousLine.iterate_inRange
   CourantKernel.ViscousLine.iterate_tvd
   CourantKernel.ViscousLine.iterate_periodic_mass
+  CourantKernel.ColeHopf.phi_half_le
+  CourantKernel.ColeHopf.hasDerivAt_phi_space
+  CourantKernel.ColeHopf.hasDerivAt_phiX_space
+  CourantKernel.ColeHopf.hasDerivAt_phiXX_space
+  CourantKernel.ColeHopf.hasDerivAt_phi_time
+  CourantKernel.ColeHopf.hasDerivAt_phiX_time
+  CourantKernel.ColeHopf.phi_spatialDerivative_bound
+  CourantKernel.ColeHopf.phi_periodic
+  CourantKernel.ColeHopf.u_eq_phi_deriv
+  CourantKernel.ColeHopf.u_periodic
+  CourantKernel.ColeHopf.hasDerivAt_u_space
+  CourantKernel.ColeHopf.hasDerivAt_deriv_u_space
+  CourantKernel.ColeHopf.hasDerivAt_u_time
+  CourantKernel.ColeHopf.viscous_burgers
+  CourantKernel.ColeHopf.cellAverage_eq_log_difference
+  CourantKernel.ColeHopf.field_speed_deviation
+  CourantKernel.ColeHopf.pi_div_sixteen_lt_quarter
+  CourantKernel.ColeHopf.cell_average_speed_deviation
+  CourantKernel.ColeHopf.initial_speed_bound
 
 end CourantKernel

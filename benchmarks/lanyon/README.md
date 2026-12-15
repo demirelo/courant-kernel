@@ -82,6 +82,12 @@ functions took 1.28 times as long on 64² and 1.32 to 1.35 times as long
 on 128², by median paired ratio. The zero exterior of the square patch
 requires a guard in the public functions.
 
+The [viscous line study](viscous_line/README.md) compared two public
+Burgers implementations on four physical cases. Both public versions
+took about 1.36 times as long as CK. All 384 pairs returned identical
+bits. The analytic reference and the discrete stability bound have
+separate Lean proofs.
+
 The [3D linear transport study](advection_cube/README.md) tested a
 velocity with three nonzero components and its reverse. The original
 public functions took 1.22–1.24 times as long as CK at 32³ and
@@ -159,7 +165,7 @@ scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.p
 ## Source inventory and outstanding work
 
 The [component table](COVERAGE.md) separates formula checks from
-the additional numerical studies for 29 components. The independent
+the additional numerical studies for 31 components. The independent
 [flux audit](flux_audit/README.md) covers 144 directions across 72
 pinned C files. The 132 nonrelativistic directions matched the stated
 convective formulas. The 12 relativistic directions matched a local

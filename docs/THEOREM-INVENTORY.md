@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 450 public theorems. The repository includes 32 statement bundles.
+The inventory covers 469 public theorems. The repository includes 33 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -601,3 +601,15 @@ stays constant through Euler stages and repeated SSPRK2 steps.
 The grid may have only one or two cells.
 
 SHA-256 `22ffac65cef0ac4e4678ea540ba75b2da4f88629ce8d8220169f2d88e65428e3`.
+
+## R32 · The Cole–Hopf reference
+
+The [statements](../specs/R32-STATEMENTS-v1.txt) cover the smooth
+[reference field](../CourantKernel/ColeHopf.lean) for viscous Burgers
+flow. Lean proves the differential equation, spatial periodicity and
+the exact cell averages for ν > 0 and t ≥ 0. At ν = 1/64, each average
+differs from the background b by at most π/16. The initial averages
+therefore satisfy the bound |b| + 1/4 required by the R31 tests.
+The proof gives no error rate for the discrete scheme.
+
+SHA-256 `73d50c1961eb2d61e18baf367809dd302566919034a65f742ab9122475d59a49`.

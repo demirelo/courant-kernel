@@ -31,6 +31,8 @@ CASES = {
        for p in (1,2)},
     "inviscid_burgers_2d": ("burgers_plane", "Unsplit finite volume with periodic and copied endpoints"),
     "inviscid_burgers_3d": ("burgers_cube", "Periodic cube with line, wave and rational checks"),
+    "viscous_burgers_isotropic_1d": ("viscous_line", "Periodic line with constant scalar viscosity"),
+    "viscous_burgers_full_1d": ("viscous_line", "Same four problems with the full viscosity file"),
     "inviscid_burgers_1d": ("burgers", "Sine shock and open pulse"),
     "hyperbolic_ideal_mhd_2d": ("mhd2", "Orszag–Tang, symmetry and wave speed failures"),
     "ideal_mhd_1d": ("mhd1", "Brio–Wu, wave speed probe failed"),
