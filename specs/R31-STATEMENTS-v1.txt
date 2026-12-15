@@ -1,0 +1,105 @@
+namespace CourantKernel.ViscousLine
+
+open PeriodicGrid
+open BurgersLine (bounded)
+open BurgersEvolution (inRange mass)
+open scoped BigOperators
+
+theorem lf_split_general (left right α M : ℝ) (hα : 0 < α)
+    (hz : |(left + right) / 2| ≤ α) (hM : α ≤ M) :
+    let z := (left + right) / 2
+    let jump := right - left
+    let fluxJump := BurgersLine.physicalFlux right - BurgersLine.physicalFlux left
+    (-α) * ((jump - fluxJump / α) / 2) = (z - α) / 2 * jump ∧
+    α * ((jump + fluxJump / α) / 2) = (z + α) / 2 * jump ∧
+    0 ≤ (α - z) / 2 ∧ (α - z) / 2 ≤ M ∧ 0 ≤ (α + z) / 2 ∧ (α + z) / 2 ≤ M
+
+theorem pinned_speed_bounds {G : PeriodicGrid} {M : ℝ} {u : State G}
+    (hu : bounded M u) (j : Cell G) :
+    |BurgersLine.secant .periodic u j| ≤ BurgersLine.speed .periodic u j ∧
+    BurgersLine.speed .periodic u j ≤ M
+
+theorem zero_pair_denominator (left right : ℝ) :
+    BurgersLine.localSpeed left right = 0 ↔ left = 0 ∧ right = 0
+
+theorem zero_pair_fluctuations :
+    BurgersLine.nativeMinus 0 0 = 0 ∧ BurgersLine.nativePlus 0 0 = 0
+
+theorem guarded_public_waves_eq_native (left right : ℝ) :
+    BurgersLine.guardedPublicMinus left right = BurgersLine.nativeMinus left right ∧
+    BurgersLine.guardedPublicPlus left right = BurgersLine.nativePlus left right
+
+theorem pinned_reconstructed_split {G : PeriodicGrid} (u : State G) (j : Cell G) :
+    let jump := BurgersLine.leftTrace .periodic u (j + 1) - BurgersLine.rightTrace .periodic u j
+    let z := BurgersLine.secant .periodic u j
+    let α := BurgersLine.speed .periodic u j
+    BurgersLine.fluctuationMinus .periodic u j = (z - α) / 2 * jump ∧
+    BurgersLine.fluctuationPlus .periodic u j = (z + α) / 2 * jump
+
+theorem centered_flux_eq_gradient (ν dx x left right : ℝ) :
+    ν * ((right - left) / ((x + dx) - x)) = (ν / dx) * (right - left)
+
+theorem euler_eq_flux_difference {G : PeriodicGrid} (ν dt dx : ℝ) (u : State G) (j : Cell G) :
+    euler ν dt dx u j = u j - (dt / dx) * (numericalFlux ν dx u j - numericalFlux ν dx u (j - 1))
+
+theorem euler_eq_add_average {G : PeriodicGrid} (ν dt dx : ℝ) (u : State G) (j : Cell G)
+    (hdx : 0 < dx) :
+    euler ν dt dx u j = BurgersLine.euler .periodic (dt / dx) u j +
+      diffusionWeight ν dt dx * (neighborAverage u j - u j)
+
+theorem euler_eq_blend {G : PeriodicGrid} (ν dt dx : ℝ) (u : State G)
+    (hdx : 0 < dx) (hw : diffusionWeight ν dt dx < 1) :
+    euler ν dt dx u = blend (diffusionWeight ν dt dx)
+      (BurgersLine.euler .periodic ((dt / dx) / (1 - diffusionWeight ν dt dx)) u) (neighborAverage u)
+
+theorem euler_zero_diffusion_weight {G : PeriodicGrid} (ν dt dx : ℝ) (u : State G)
+    (hdx : 0 < dx) (hw : diffusionWeight ν dt dx = 0) :
+    euler ν dt dx u = BurgersLine.euler .periodic (dt / dx) u
+
+theorem diffusionWeight_bounds {G : PeriodicGrid} {ν dt dx M : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) :
+    0 ≤ diffusionWeight ν dt dx ∧ diffusionWeight ν dt dx ≤ 1
+
+theorem inviscid_blend_cfl {ν dt dx M : ℝ} (h : Admissible ν dt dx M)
+    (hw : diffusionWeight ν dt dx < 1) :
+    0 ≤ (dt / dx) / (1 - diffusionWeight ν dt dx) ∧
+    ((dt / dx) / (1 - diffusionWeight ν dt dx)) * M ≤ 1 / 3
+
+theorem euler_pure_averaging {G : PeriodicGrid} {ν dt dx M : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) (hw : diffusionWeight ν dt dx = 1) :
+    M = 0 ∧ euler ν dt dx u = neighborAverage u
+
+theorem euler_inRange {G : PeriodicGrid} {ν dt dx M lower upper : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) (hrange : inRange lower upper u) :
+    inRange lower upper (euler ν dt dx u)
+
+theorem euler_tvd {G : PeriodicGrid} {ν dt dx M : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) :
+    totalVariation (euler ν dt dx u) ≤ totalVariation u
+
+theorem euler_periodic_mass {G : PeriodicGrid} (ν dt dx : ℝ) (u : State G) :
+    mass dx (euler ν dt dx u) = mass dx u
+
+theorem ssprk2_inRange {G : PeriodicGrid} {ν dt dx M lower upper : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) (hrange : inRange lower upper u) :
+    inRange lower upper (ssprk2 ν dt dx u)
+
+theorem ssprk2_tvd {G : PeriodicGrid} {ν dt dx M : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) :
+    totalVariation (ssprk2 ν dt dx u) ≤ totalVariation u
+
+theorem ssprk2_periodic_mass {G : PeriodicGrid} (ν dt dx : ℝ) (u : State G) :
+    mass dx (ssprk2 ν dt dx u) = mass dx u
+
+theorem iterate_inRange {G : PeriodicGrid} {ν dt dx M lower upper : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) (hrange : inRange lower upper u) (steps : ℕ) :
+    inRange lower upper (iterate ν dt dx steps u)
+
+theorem iterate_tvd {G : PeriodicGrid} {ν dt dx M : ℝ} {u : State G}
+    (h : Admissible ν dt dx M) (hu : bounded M u) (steps : ℕ) :
+    totalVariation (iterate ν dt dx steps u) ≤ totalVariation u
+
+theorem iterate_periodic_mass {G : PeriodicGrid} (ν dt dx : ℝ) (u : State G) (steps : ℕ) :
+    mass dx (iterate ν dt dx steps u) = mass dx u
+
+end CourantKernel.ViscousLine

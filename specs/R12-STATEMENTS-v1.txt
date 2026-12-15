@@ -1,0 +1,56 @@
+namespace CourantKernel.CenteredAD2
+open Stencil
+
+theorem face_bounds (D dt invH a : ℚ) (ht : 0 ≤ dt) (hh : 0 ≤ invH)
+    (hp : |a| ≤ 2 * D * invH) :
+    |a / 2 * invH * dt| ≤ D * invH * invH * dt
+
+theorem row_sum {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y : I → ℚ) (i : I) :
+    weightSum (row x y μ X Y i) = 1 - 2 * defect x y X Y i
+
+theorem row_nonneg {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y : I → ℚ) (i : I)
+    (hx : ∀ j, |X j| ≤ μ) (hy : ∀ j, |Y j| ≤ μ)
+    (hc : 4*μ + defect x y X Y i ≤ 1) :
+    ∀ t ∈ row x y μ X Y i, 0 ≤ t.1
+
+theorem row_valid {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y : I → ℚ)
+    (hx : ∀ j, |X j| ≤ μ) (hy : ∀ j, |Y j| ≤ μ)
+    (ht : 4*μ ≤ 1) (hd : ∀ j, defect x y X Y j = 0) (i : I) :
+    Valid (row x y μ X Y i)
+
+theorem flux_form {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y u : I → ℚ) (i : I) :
+    update x y μ X Y u i = u i -
+      (flux μ (X i) (u i) (u (i+x)) - flux μ (X (i-x)) (u (i-x)) (u i) +
+       (flux μ (Y i) (u i) (u (i+y)) - flux μ (Y (i-y)) (u (i-y)) (u i)))
+
+theorem mass {I : Type*} [AddCommGroup I] [Fintype I] (x y : I) (μ : ℚ) (X Y u : I → ℚ) :
+    (∑ i, update x y μ X Y u i) = ∑ i, u i
+
+theorem range_preserved {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y u : I → ℚ)
+    (hv : ∀ i, Valid (row x y μ X Y i)) (lo hi : ℚ)
+    (hl : ∀ j, lo ≤ u j) (hh : ∀ j, u j ≤ hi) (i : I) :
+    lo ≤ update x y μ X Y u i ∧ update x y μ X Y u i ≤ hi
+
+theorem stable {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y u v : I → ℚ)
+    (hv : ∀ i, Valid (row x y μ X Y i)) (ε : ℚ)
+    (h : ∀ j, |u j - v j| ≤ ε) (i : I) :
+    |update x y μ X Y u i - update x y μ X Y v i| ≤ ε
+
+theorem growth {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y u : I → ℚ) (i : I)
+    (hw : ∀ t ∈ row x y μ X Y i, 0 ≤ t.1)
+    (M δ : ℚ) (hm : 0 ≤ M) (hu : ∀ j, |u j| ≤ M)
+    (hd : |2 * defect x y X Y i| ≤ δ) :
+    |update x y μ X Y u i| ≤ (1 + δ) * M
+
+theorem stream_zero {I : Type*} [AddCommGroup I] (x y : I) (ψ : I → ℚ) (i : I) :
+    defect x y (fun j => ψ j - ψ (j-y)) (fun j => ψ (j-x) - ψ j) i = 0
+
+theorem run_mass {I : Type*} [AddCommGroup I] [Fintype I] (x y : I) (μ : ℚ) (X Y u : I → ℚ) (k : ℕ) :
+    (∑ i, (update x y μ X Y)^[k] u i) = ∑ i, u i
+
+theorem run_stable {I : Type*} [AddCommGroup I] (x y : I) (μ : ℚ) (X Y u v : I → ℚ)
+    (hv : ∀ i, Valid (row x y μ X Y i)) (ε : ℚ)
+    (h : ∀ j, |u j - v j| ≤ ε) (k : ℕ) (i : I) :
+    |(update x y μ X Y)^[k] u i - (update x y μ X Y)^[k] v i| ≤ ε
+
+end CourantKernel.CenteredAD2

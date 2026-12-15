@@ -1,0 +1,609 @@
+{
+  "scope": "Courant Kernel only. Public component and paired timing gates do not apply.",
+  "fields": [
+    "Ex",
+    "Ey",
+    "Ez",
+    "Bx",
+    "By",
+    "Bz",
+    "phi",
+    "psi"
+  ],
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "numpy": "2.5.5",
+  "cpu": "Apple M4 Max",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "cfl_limit": 0.4,
+  "cleaning_floor": 1e-12,
+  "baseline": "benchmarks/lanyon/pec/results-m4-max.json",
+  "baseline_sha256": "bd11727323535721153537cf68a6d7fba1bbdd0289aa165a90ea87bb189956ab",
+  "source_hashes": {
+    "benchmarks/lanyon/cavity3/PLAN.md": "158b6e1c0774ed54faf05bc0eb317a33f1b4b3af3700c2438ccc01c4244fcee3",
+    "benchmarks/lanyon/cavity3/verify.py": "262e6ed5ceaaf2838cef85c8b243e19c1696062cc18ab2b534a5cb7564a63620",
+    "benchmarks/lanyon/pec/reference.py": "8f101b138efad63760f09aacf8638d8658de35dbc04f26cd4f8db6d9acd3fc4a",
+    "benchmarks/lanyon/pec/run.py": "120457fd5070dc19d4406568ed9c5e25450f704ba992cd7f0ba775ad8b08e040",
+    "solver/cavity3.c": "00c66b4f47c17de474cb48dfaf87ab24a44f9e0b2a48aebe4b23b989aa9e3ee0",
+    "solver/cavity3.h": "24da36db79aa744ad2b7737ef11bc87a9a66e24614374671da4527cb3ab7edfa",
+    "solver/cavity3_test.c": "c743b58f6f8249f733887940e050a4ec0da5f1103fa306a2d451bf72cf62b414",
+    "solver/pec.h": "cf9ff500eab0466804cbe4ed71f33e1a15b48acfcc7626c08efddb5e3ba5bbed",
+    "solver/pec_internal.h": "754bb12d815f27ba24631cfd65bf9268e8528090ecf40276b810896dd7ba70eb"
+  },
+  "gaussian": [
+    {
+      "time": 0.4,
+      "ez_l1_orders": [
+        2.897233616386425,
+        2.9865676135858212
+      ],
+      "cleaning": {
+        "psi_l1": [
+          {
+            "coarse_n": 50,
+            "fine_n": 100,
+            "both_under_floor": true,
+            "strict_decrease": false
+          },
+          {
+            "coarse_n": 100,
+            "fine_n": 200,
+            "both_under_floor": true,
+            "strict_decrease": false
+          }
+        ],
+        "magnetic_div_l1": [
+          {
+            "coarse_n": 50,
+            "fine_n": 100,
+            "both_under_floor": false,
+            "strict_decrease": true
+          },
+          {
+            "coarse_n": 100,
+            "fine_n": 200,
+            "both_under_floor": false,
+            "strict_decrease": true
+          }
+        ]
+      },
+      "grids": [
+        {
+          "n": 50,
+          "ez_l1": 0.0009668867385270014,
+          "original_ez_l1": 0.004876290088279816,
+          "original_over_cavity3_ez_l1": 5.043289864238468,
+          "component_l1": [
+            0.0,
+            0.0,
+            0.0009668867385270012,
+            0.0005882939740131062,
+            0.0005882939740131039,
+            0.0,
+            0.0,
+            4.188011618431931e-18
+          ],
+          "component_linf": [
+            0.0,
+            0.0,
+            0.004794548898577344,
+            0.004617463576731928,
+            0.004617463576731706,
+            0.0,
+            0.0,
+            5.617896881234728e-17
+          ],
+          "inactive_max": 0.0,
+          "symmetry_max": 1.942890293094024e-16,
+          "electric_div_l1": 0.0,
+          "magnetic_div_l1": 0.0018308350057451403,
+          "magnetic_div_linf": 0.01220361093254399,
+          "magnetic_div_error_l1": 0.0002899655443594718,
+          "psi_l1": 4.188011618431926e-18,
+          "psi_linf": 5.617896881234728e-17,
+          "modal_initial_max": 8.221440570241838e-13,
+          "modal_refine_max": 2.434302759368734e-13,
+          "steps": 50,
+          "dt": 0.008,
+          "cfl": 0.4,
+          "initial_field_sha256": "d7081e5aebc902e2b3a02de5b8ca7c6212c7a81eaf47bad87744665c2eb3fc6a",
+          "final_field_sha256": "9b9fb9d1101bea3d2a79eae5553c66e23d7fe736b8823f6a51947cdf9cff62e7",
+          "initial_energy": 0.031207668089800984,
+          "final_energy": 0.030748990586008437,
+          "relative_energy_loss": 0.014697589786993663,
+          "maximum_relative_energy_increase": 0.0
+        },
+        {
+          "n": 100,
+          "ez_l1": 0.0001297840673853054,
+          "original_ez_l1": 0.0015487290736196815,
+          "original_over_cavity3_ez_l1": 11.933121721495947,
+          "component_l1": [
+            0.0,
+            0.0,
+            0.0001297840673853049,
+            7.877026972269542e-05,
+            7.8770269722698e-05,
+            0.0,
+            0.0,
+            5.592987478970514e-18
+          ],
+          "component_linf": [
+            0.0,
+            0.0,
+            0.0006781411631243961,
+            0.0006684885179229494,
+            0.0006684885179229494,
+            0.0,
+            0.0,
+            1.0191260119610395e-16
+          ],
+          "inactive_max": 0.0,
+          "symmetry_max": 6.661338147750939e-16,
+          "electric_div_l1": 0.0,
+          "magnetic_div_l1": 0.000503596686870346,
+          "magnetic_div_linf": 0.0035482698284103886,
+          "magnetic_div_error_l1": 1.477517639756751e-05,
+          "psi_l1": 5.592987478970494e-18,
+          "psi_linf": 1.0191260119610395e-16,
+          "modal_initial_max": 1.4266064225312795e-12,
+          "modal_refine_max": 9.269252032595432e-13,
+          "steps": 100,
+          "dt": 0.004,
+          "cfl": 0.4,
+          "initial_field_sha256": "2452c614f6396640bb13cd9262d3c2497456a22401b2534239e7c90b41716e48",
+          "final_field_sha256": "4e76b273b4cf0be9bf947240fdcd9a21a0242c74e2732fc8fd46ac66e164b480",
+          "initial_energy": 0.031363640744545236,
+          "final_energy": 0.03130168974038187,
+          "relative_energy_loss": 0.0019752491322023303,
+          "maximum_relative_energy_increase": 0.0
+        },
+        {
+          "n": 200,
+          "ez_l1": 1.6374760057068342e-05,
+          "original_ez_l1": 0.0004730501413554217,
+          "original_over_cavity3_ez_l1": 28.88898156105955,
+          "component_l1": [
+            0.0,
+            0.0,
+            1.6374760057068145e-05,
+            9.949238572001261e-06,
+            9.949238571999794e-06,
+            0.0,
+            0.0,
+            6.246603290949093e-18
+          ],
+          "component_linf": [
+            0.0,
+            0.0,
+            8.640208825139162e-05,
+            8.484922866119904e-05,
+            8.484922866136557e-05,
+            0.0,
+            0.0,
+            1.1661613388322043e-16
+          ],
+          "inactive_max": 0.0,
+          "symmetry_max": 1.0824674490095276e-15,
+          "electric_div_l1": 0.0,
+          "magnetic_div_l1": 0.00012853657780569994,
+          "magnetic_div_linf": 0.0009161688043810012,
+          "magnetic_div_error_l1": 7.442289231350992e-07,
+          "psi_l1": 6.246603290949071e-18,
+          "psi_linf": 1.1661613388322043e-16,
+          "modal_initial_max": 4.4231330087204596e-12,
+          "modal_refine_max": 1.5337731085196538e-12,
+          "steps": 200,
+          "dt": 0.002,
+          "cfl": 0.4,
+          "initial_field_sha256": "0081b87dc961f426d6da416824723b814d2e7dcaba0daca80021a9475c3fa2bd",
+          "final_field_sha256": "fe346c8de9855116d52173fcc84584b52dd7579120cb3641545f9780c626aca9",
+          "initial_energy": 0.031402841201126956,
+          "final_energy": 0.03139497773129266,
+          "relative_energy_loss": 0.0002504063178210485,
+          "maximum_relative_energy_increase": 0.0
+        }
+      ]
+    },
+    {
+      "time": 1.5,
+      "ez_l1_orders": [
+        2.741090682017385,
+        2.9546441690871763
+      ],
+      "cleaning": {
+        "psi_l1": [
+          {
+            "coarse_n": 50,
+            "fine_n": 100,
+            "both_under_floor": true,
+            "strict_decrease": false
+          },
+          {
+            "coarse_n": 100,
+            "fine_n": 200,
+            "both_under_floor": true,
+            "strict_decrease": false
+          }
+        ],
+        "magnetic_div_l1": [
+          {
+            "coarse_n": 50,
+            "fine_n": 100,
+            "both_under_floor": false,
+            "strict_decrease": true
+          },
+          {
+            "coarse_n": 100,
+            "fine_n": 200,
+            "both_under_floor": false,
+            "strict_decrease": true
+          }
+        ]
+      },
+      "grids": [
+        {
+          "n": 50,
+          "ez_l1": 0.00401246955953747,
+          "original_ez_l1": 0.01768583680855759,
+          "original_over_cavity3_ez_l1": 4.407718624685664,
+          "component_l1": [
+            0.0,
+            0.0,
+            0.0040124695595374635,
+            0.002947505964991026,
+            0.0029475059649910255,
+            0.0,
+            0.0,
+            1.0542264439144029e-17
+          ],
+          "component_linf": [
+            0.0,
+            0.0,
+            0.014938307954061397,
+            0.01106195988778741,
+            0.011061959887787354,
+            0.0,
+            0.0,
+            6.04918626772691e-17
+          ],
+          "inactive_max": 0.0,
+          "symmetry_max": 1.3877787807814457e-16,
+          "electric_div_l1": 0.0,
+          "magnetic_div_l1": 0.0020494236455970666,
+          "magnetic_div_linf": 0.009012808027484678,
+          "magnetic_div_error_l1": 0.0007190801550149055,
+          "psi_l1": 1.0542264439144021e-17,
+          "psi_linf": 6.04918626772691e-17,
+          "modal_initial_max": 8.221440570241838e-13,
+          "modal_refine_max": 1.633762569674957e-13,
+          "steps": 188,
+          "dt": 0.007978723404255319,
+          "cfl": 0.39893617021276595,
+          "initial_field_sha256": "d7081e5aebc902e2b3a02de5b8ca7c6212c7a81eaf47bad87744665c2eb3fc6a",
+          "final_field_sha256": "a4ba98dcd05319c85bf0bbd99a698ea1691636b665ac000c3fc979eef7c787de",
+          "initial_energy": 0.031207668089800984,
+          "final_energy": 0.029656895533490036,
+          "relative_energy_loss": 0.04969203568329918,
+          "maximum_relative_energy_increase": 0.0,
+          "even_wall_ez_l1": 0.1354248402680651,
+          "even_wall_error_ratio": 33.75099505643999
+        },
+        {
+          "n": 100,
+          "ez_l1": 0.0006001519679734234,
+          "original_ez_l1": 0.0064573423300979425,
+          "original_over_cavity3_ez_l1": 10.75951204809495,
+          "component_l1": [
+            0.0,
+            0.0,
+            0.0006001519679734241,
+            0.0004341127046465377,
+            0.00043411270464654484,
+            0.0,
+            0.0,
+            1.1499289967829846e-17
+          ],
+          "component_linf": [
+            0.0,
+            0.0,
+            0.0023532067146008473,
+            0.0016099175401868004,
+            0.001609917540186745,
+            0.0,
+            0.0,
+            9.775438814153903e-17
+          ],
+          "inactive_max": 0.0,
+          "symmetry_max": 2.914335439641036e-16,
+          "electric_div_l1": 0.0,
+          "magnetic_div_l1": 0.0006149269769519855,
+          "magnetic_div_linf": 0.0031040353368777807,
+          "magnetic_div_error_l1": 3.784438684922558e-05,
+          "psi_l1": 1.1499289967829834e-17,
+          "psi_linf": 9.775438814153903e-17,
+          "modal_initial_max": 1.4266064225312795e-12,
+          "modal_refine_max": 8.952144581186872e-13,
+          "steps": 375,
+          "dt": 0.004,
+          "cfl": 0.4,
+          "initial_field_sha256": "2452c614f6396640bb13cd9262d3c2497456a22401b2534239e7c90b41716e48",
+          "final_field_sha256": "f594f72021850b4a3f8b86d6aa694b8ffa06cd42fe30dcd0ee63a58cb40a8996",
+          "initial_energy": 0.031363640744545236,
+          "final_energy": 0.031135127533241245,
+          "relative_energy_loss": 0.007285927458652398,
+          "maximum_relative_energy_increase": 0.0,
+          "even_wall_ez_l1": 0.1361423479142012,
+          "even_wall_error_ratio": 226.84645752962027
+        },
+        {
+          "n": 200,
+          "ez_l1": 7.741492780841263e-05,
+          "original_ez_l1": 0.0022088794051990193,
+          "original_over_cavity3_ez_l1": 28.532990570831245,
+          "component_l1": [
+            0.0,
+            0.0,
+            7.74149278084122e-05,
+            5.587913966029603e-05,
+            5.58791396602942e-05,
+            0.0,
+            0.0,
+            1.3498929661195281e-17
+          ],
+          "component_linf": [
+            0.0,
+            0.0,
+            0.00030673300010178317,
+            0.00021291608122675498,
+            0.00021291608122678274,
+            0.0,
+            0.0,
+            1.137260832037724e-16
+          ],
+          "inactive_max": 0.0,
+          "symmetry_max": 6.38378239159465e-16,
+          "electric_div_l1": 0.0,
+          "magnetic_div_l1": 0.00015943245986876672,
+          "magnetic_div_linf": 0.0008246526818313782,
+          "magnetic_div_error_l1": 1.5860098137020294e-06,
+          "psi_l1": 1.3498929661195104e-17,
+          "psi_linf": 1.137260832037724e-16,
+          "modal_initial_max": 4.4231330087204596e-12,
+          "modal_refine_max": 1.5905471384414227e-12,
+          "steps": 750,
+          "dt": 0.002,
+          "cfl": 0.4,
+          "initial_field_sha256": "0081b87dc961f426d6da416824723b814d2e7dcaba0daca80021a9475c3fa2bd",
+          "final_field_sha256": "98d5ea6a858be523d5bf85fb1e545f8f8d51285df17b03eb4ca351db1fe84604",
+          "initial_energy": 0.031402841201126956,
+          "final_energy": 0.03137341694534063,
+          "relative_energy_loss": 0.0009369934267370318,
+          "maximum_relative_energy_increase": 0.0,
+          "even_wall_ez_l1": 0.1362801841659086,
+          "even_wall_error_ratio": 1760.3863753923065
+        }
+      ]
+    }
+  ],
+  "manufactured": {
+    "time": 0.47,
+    "grids": [
+      {
+        "n": 64,
+        "component_l1": [
+          1.595864715101888e-05,
+          2.5651012753154332e-05,
+          3.4180665831340044e-06,
+          3.613572784965393e-05,
+          9.04746646615902e-05,
+          2.8478999505685945e-06,
+          2.6938223458644457e-05,
+          5.40367355547644e-05
+        ],
+        "component_max_abs": [
+          0.3236699831873369,
+          0.5947679596021932,
+          0.04786549893104469,
+          0.6604834335680011,
+          0.6197823551110974,
+          0.03988763554539404,
+          0.2769416005321783,
+          0.20086389044304392
+        ],
+        "initial_div_l1": [
+          0.24502573346408196,
+          0.2666244291529706
+        ],
+        "final_div_l1": [
+          0.38242234352126936,
+          0.8064276466552547
+        ],
+        "div_error_l1": [
+          8.640137963390344e-05,
+          0.00046864477543128173
+        ],
+        "steps": 76,
+        "dt": 0.0061842105263157894,
+        "cfl": 0.3957894736842105,
+        "initial_field_sha256": "4538de3e7a130c3590cb49c063288a8de4da67b6b4e5b2045f371e7fee38f84b",
+        "final_field_sha256": "dd3bc87dcb2724c1fbf7744acbfc2ee4f42f45e2b573e9b1946b576ac229d71a",
+        "initial_energy": 0.46689245965365056,
+        "final_energy": 0.4666674640666655,
+        "relative_energy_loss": 0.00048190023705241064,
+        "maximum_relative_energy_increase": 0.0
+      },
+      {
+        "n": 100,
+        "component_l1": [
+          4.23887107665725e-06,
+          6.746894568295366e-06,
+          8.021963591276379e-07,
+          9.586042491356146e-06,
+          2.400944520278012e-05,
+          6.683644484006152e-07,
+          7.0176603528233464e-06,
+          1.369972173273908e-05
+        ],
+        "component_max_abs": [
+          0.32411431996892137,
+          0.5956464406808514,
+          0.0479284660717183,
+          0.661520038189575,
+          0.621240577373184,
+          0.0399403423447928,
+          0.2775167318054963,
+          0.20115407747079328
+        ],
+        "initial_div_l1": [
+          0.24525833330226696,
+          0.26727048116106217
+        ],
+        "final_div_l1": [
+          0.3828488542912751,
+          0.8087267595325544
+        ],
+        "div_error_l1": [
+          2.300133645049777e-05,
+          0.00012470521460735662
+        ],
+        "steps": 118,
+        "dt": 0.003983050847457627,
+        "cfl": 0.39830508474576265,
+        "initial_field_sha256": "3b64cf8683ce8b826685eba930ed8de4068dddb9aa030cc123ab03da1e82a810",
+        "final_field_sha256": "a44c10e3c96b676e0fded6ee0e249ec14595dc9571cbcfd5c9161ec6f690ab6d",
+        "initial_energy": 0.46725106093974145,
+        "final_energy": 0.46719190838711677,
+        "relative_energy_loss": 0.00012659693592927669,
+        "maximum_relative_energy_increase": 0.0
+      },
+      {
+        "n": 200,
+        "component_l1": [
+          5.356980626172703e-07,
+          8.455860621372082e-07,
+          8.979009093938829e-08,
+          1.20982316219659e-06,
+          3.0303572862515193e-06,
+          7.481873600686422e-08,
+          8.719366517945415e-07,
+          1.6586760092862372e-06
+        ],
+        "component_max_abs": [
+          0.3243093935428514,
+          0.5960903141080703,
+          0.04795974916502483,
+          0.6620389545565907,
+          0.6214969076096039,
+          0.03996645481824304,
+          0.27780596913711797,
+          0.20128309066186406
+        ],
+        "initial_div_l1": [
+          0.2453794132301883,
+          0.2676071056236442
+        ],
+        "final_div_l1": [
+          0.38305796095594735,
+          0.809854438185407
+        ],
+        "div_error_l1": [
+          2.9120888760351217e-06,
+          1.5766784941311996e-05
+        ],
+        "steps": 235,
+        "dt": 0.002,
+        "cfl": 0.4,
+        "initial_field_sha256": "305bc9f657bf7a63458ba5bafbc70918c1428faaba5d471e821567359fe82c0c",
+        "final_field_sha256": "00dbda0d586c9a35d46db9658ef284f559e7400608543d4d663214f5af205412",
+        "initial_energy": 0.467437753454007,
+        "final_energy": 0.46743034854087484,
+        "relative_energy_loss": 1.5841495637553846e-05,
+        "maximum_relative_energy_increase": 0.0
+      }
+    ],
+    "orders_from_n100_to_n200": [
+      2.9841881045540632,
+      2.99620011547758,
+      3.1593272724766353,
+      2.986139148282436,
+      2.986042260962382,
+      3.1591634974838843,
+      3.00869489574344,
+      3.0460425736452024
+    ]
+  },
+  "gates": {
+    "C11 operator, complete-step, and API tests": true,
+    "Gaussian t=0.4, n=50 modal convergence": true,
+    "Gaussian t=0.4, n=50 identical time schedule": true,
+    "Gaussian t=0.4, n=50 inactive fields": true,
+    "Gaussian t=0.4, n=50 symmetry": true,
+    "Gaussian t=0.4, n=50 energy": true,
+    "Gaussian t=0.4, n=50 lower Ez error than original": true,
+    "Gaussian t=0.4, n=100 modal convergence": true,
+    "Gaussian t=0.4, n=100 identical time schedule": true,
+    "Gaussian t=0.4, n=100 inactive fields": true,
+    "Gaussian t=0.4, n=100 symmetry": true,
+    "Gaussian t=0.4, n=100 energy": true,
+    "Gaussian t=0.4, n=100 lower Ez error than original": true,
+    "Gaussian t=0.4, n=200 modal convergence": true,
+    "Gaussian t=0.4, n=200 identical time schedule": true,
+    "Gaussian t=0.4, n=200 inactive fields": true,
+    "Gaussian t=0.4, n=200 symmetry": true,
+    "Gaussian t=0.4, n=200 energy": true,
+    "Gaussian t=0.4, n=200 lower Ez error than original": true,
+    "Gaussian t=0.4, 50 to 100 psi_l1 decreases or meets floor": true,
+    "Gaussian t=0.4, 100 to 200 psi_l1 decreases or meets floor": true,
+    "Gaussian t=0.4, 50 to 100 magnetic_div_l1 decreases or meets floor": true,
+    "Gaussian t=0.4, 100 to 200 magnetic_div_l1 decreases or meets floor": true,
+    "Gaussian t=0.4 both Ez orders above 1.5": true,
+    "Gaussian t=1.5, n=50 modal convergence": true,
+    "Gaussian t=1.5, n=50 identical time schedule": true,
+    "Gaussian t=1.5, n=50 inactive fields": true,
+    "Gaussian t=1.5, n=50 symmetry": true,
+    "Gaussian t=1.5, n=50 energy": true,
+    "Gaussian t=1.5, n=50 lower Ez error than original": true,
+    "Gaussian t=1.5, n=100 modal convergence": true,
+    "Gaussian t=1.5, n=100 identical time schedule": true,
+    "Gaussian t=1.5, n=100 inactive fields": true,
+    "Gaussian t=1.5, n=100 symmetry": true,
+    "Gaussian t=1.5, n=100 energy": true,
+    "Gaussian t=1.5, n=100 lower Ez error than original": true,
+    "Gaussian t=1.5, n=100 rejects even-wall reference": true,
+    "Gaussian t=1.5, n=200 modal convergence": true,
+    "Gaussian t=1.5, n=200 identical time schedule": true,
+    "Gaussian t=1.5, n=200 inactive fields": true,
+    "Gaussian t=1.5, n=200 symmetry": true,
+    "Gaussian t=1.5, n=200 energy": true,
+    "Gaussian t=1.5, n=200 lower Ez error than original": true,
+    "Gaussian t=1.5, n=200 rejects even-wall reference": true,
+    "Gaussian t=1.5, 50 to 100 psi_l1 decreases or meets floor": true,
+    "Gaussian t=1.5, 100 to 200 psi_l1 decreases or meets floor": true,
+    "Gaussian t=1.5, 50 to 100 magnetic_div_l1 decreases or meets floor": true,
+    "Gaussian t=1.5, 100 to 200 magnetic_div_l1 decreases or meets floor": true,
+    "Gaussian t=1.5 both Ez orders above 1.5": true,
+    "Manufactured t=0.47, n=64 activation of all fields": true,
+    "Manufactured t=0.47, n=64 activation of both divergence waves": true,
+    "Manufactured t=0.47, n=64 error limits": true,
+    "Manufactured t=0.47, n=64 energy": true,
+    "Manufactured t=0.47, n=100 activation of all fields": true,
+    "Manufactured t=0.47, n=100 activation of both divergence waves": true,
+    "Manufactured t=0.47, n=100 error limits": true,
+    "Manufactured t=0.47, n=100 energy": true,
+    "Manufactured t=0.47, n=200 activation of all fields": true,
+    "Manufactured t=0.47, n=200 activation of both divergence waves": true,
+    "Manufactured t=0.47, n=200 error limits": true,
+    "Manufactured t=0.47, n=200 energy": true,
+    "Manufactured 100 to 200 all eight L1 orders above 2.5": true
+  }
+}

@@ -54,3 +54,342 @@ jobs:
           python3 -m unittest -v experiments/test_reproductions.py
       - name: Verify scientific certificates and C traces
         run: python3 -m unittest -v tools/test_certify.py
+      - name: Test the native 2D advection-diffusion solver
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_ad2.c solver/test_ad2.c -o .lake/test_ad2 -lm
+          .lake/test_ad2
+          python3 -m venv .lake/ad2-env
+          .lake/ad2-env/bin/python -m pip install 'numpy>=1.26,<3'
+          .lake/ad2-env/bin/python -m unittest -v tools/test_ad2.py
+      - name: Verify matched measurements and test pinned upstream components
+        run: |
+          .lake/ad2-env/bin/python benchmarks/ad2/audit.py
+          .lake/ad2-env/bin/python benchmarks/ad2/verify.py
+          .lake/ad2-env/bin/python benchmarks/ad2/check.py
+          .lake/ad2-env/bin/python -m unittest -v tools/test_matched.py
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-fast-math -ffp-contract=off \
+            solver/ck_ad2.c solver/test_ad2.c -o .lake/test_ad2_asan -lm
+          .lake/test_ad2_asan
+      - name: Verify synthesized algorithms and matched evidence
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_synth.c solver/test_synth.c -o .lake/test_synth -lm
+          .lake/test_synth
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -fno-fast-math -ffp-contract=off solver/ck_synth.c solver/test_synth.c \
+            -o .lake/test_synth_asan -lm
+          .lake/test_synth_asan
+          .lake/ad2-env/bin/python -m unittest -v tools/test_synthesis.py
+          .lake/ad2-env/bin/python benchmarks/synthesis/audit_trial.py
+          .lake/ad2-env/bin/python benchmarks/synthesis/check.py
+      - name: Check the variable-flow solver and exact residuals
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_krylov.c solver/test_krylov.c -o .lake/test_krylov -lm
+          .lake/test_krylov
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -fno-fast-math -ffp-contract=off solver/ck_krylov.c solver/test_krylov.c \
+            -o .lake/test_krylov_asan -lm
+          .lake/test_krylov_asan
+          .lake/ad2-env/bin/python -m unittest -v tools/test_krylov.py
+          .lake/ad2-env/bin/python benchmarks/krylov/check.py
+          for source in ck lanyon; do
+            .lake/ad2-env/bin/python benchmarks/krylov/certify.py --provider "$source" \
+              --out ".lake/$source.npz"
+            .lake/ad2-env/bin/python tools/verify_krylov.py ".lake/$source.npz" --tolerance .001
+          done
+      - name: Check 1D finite volume, Lean Float and discontinuous Galerkin
+        run: |
+          python3 benchmarks/lanyon/fv/run.py --rounds 2 --pairs 1 --out .lake/fv.json
+          python3 benchmarks/lanyon/check_wave.py
+          .lake/ad2-env/bin/python benchmarks/lanyon/dg/run.py --check-only
+      - name: Test polynomial recurrence, fallback and exact replay
+        run: |
+          cc -std=c11 -O3 -Wall -Wextra -Werror -fno-fast-math -ffp-contract=off \
+            solver/test_cheb.c -o .lake/test_cheb -lm
+          .lake/test_cheb
+          cc -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -fno-fast-math -ffp-contract=off solver/test_cheb.c -o .lake/test_cheb_asan -lm
+          .lake/test_cheb_asan
+          py=.lake/ad2-env/bin/python
+          "$py" -m unittest -v tools/test_chebyshev.py
+          "$py" benchmarks/chebyshev/check.py
+          "$py" benchmarks/chebyshev/check.py benchmarks/chebyshev/replication.json
+          "$py" benchmarks/chebyshev/certify.py --out .lake/cheb.npz
+          "$py" tools/chebyshev.py --demo --verify --out .lake/field.npy
+      - name: Check matched wave and nonlinear components
+        run: |
+          py=.lake/ad2-env/bin/python
+          "$py" benchmarks/lanyon/wave1/run.py --rounds 2 --pairs 1 --out .lake/wave1.json
+          "$py" benchmarks/lanyon/fv2/run.py --verify-only --out .lake/fv2.json
+          "$py" benchmarks/lanyon/dg2/run.py --check-only
+          "$py" benchmarks/lanyon/burgers/run.py --verify-only --out .lake/burgers.json
+          CC=clang "$py" benchmarks/lanyon/maxwell/run.py --check-only --output .lake/maxwell.json
+          "$py" benchmarks/lanyon/euler/run.py --checks-only
+          "$py" benchmarks/lanyon/euler/audit.py
+          "$py" benchmarks/lanyon/coverage.py
+      - name: Verify the third-order cavity and MHD components
+        run: |
+          py=.lake/ad2-env/bin/python
+          CC=clang "$py" benchmarks/lanyon/cavity3/verify.py --output .lake/cavity3-results.json
+          CC=clang "$py" benchmarks/lanyon/mhd1/run.py --quick --output .lake/ck-mhd1-check.json
+          clang -std=c11 -O3 -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            solver/mhd2_test.c -lm -o .lake/ck-mhd2-test
+          .lake/ck-mhd2-test
+      - name: Check generated volume identities, DG shocks and fixed-field kinetic transport
+        run: |
+          py=.lake/ad2-env/bin/python
+          python3 -m unittest -v tools/test_burgers_volume.py
+          CC=clang "$py" benchmarks/lanyon/burgers_dg/verify.py --output .lake/burgers-dg.json
+          CC=clang "$py" benchmarks/lanyon/vlasov/run.py --output .lake/vlasov.json
+          CC=clang "$py" benchmarks/lanyon/vlasov/failure_test.py --output .lake/vlasov-failure.json
+          CC=clang "$py" benchmarks/lanyon/mhd2/audit.py --output .lake/ck-mhd2-audit.json
+          "$py" -m pip install 'python-flint==0.9.0'
+          CC=clang "$py" -B -m unittest discover -s benchmarks/lanyon/mhd_rounding -v
+          CC=clang "$py" benchmarks/lanyon/dg_synthesis/verify.py --output .lake/burgers-generated.json
+          dg=benchmarks/lanyon/dg_synthesis
+          "$py" "$dg/highres/compare.py" "$dg"/timing-m4-max-{1,2}.json \
+            "$dg"/highres/timing-m4-max-{1,2}.json --output .lake/dg-timing-review.json
+          cmp "$dg/highres/four-run-m4-max.json" .lake/dg-timing-review.json
+      - name: Check flux audit controls and ledger coverage
+        run: |
+          python3 benchmarks/lanyon/test_coverage.py
+          python3 -B -m unittest discover -s benchmarks/lanyon/flux_audit -v
+      - name: Replay the complete DG solve decisions
+        run: |
+          python3 tools/test_dg_step_records.py
+          steps=benchmarks/lanyon/dg_steps
+          python3 "$steps/review.py" "$steps/timing-m4-max-1.json" "$steps/timing-m4-max-2.json" \
+            --output .lake/step-comparison.json
+          cmp "$steps/paired-m4-max.json" .lake/step-comparison.json
+      - name: Check 2D Burgers integrals, exact characteristics and public faces
+        run: |
+          py=.lake/ad2-env/bin/python
+          python3 -m unittest -v tools/test_tensor_flux.py
+          python3 -B -m unittest discover -s benchmarks/lanyon/burgers2_probe -v
+          python3 benchmarks/lanyon/inventory.py --cache .lake/public-pde --out .lake/inventory.json
+          python3 benchmarks/lanyon/burgers2_probe/run.py --cache .lake/public-pde --results .lake/burgers2-faces.json
+          python3 -B -m unittest discover -s benchmarks/lanyon/diffusion_audit -v
+          python3 benchmarks/lanyon/diffusion_audit/run.py --cache .lake/public-pde --results .lake/diffusion.json
+          "$py" benchmarks/lanyon/burgers2/verify.py --output .lake/burgers2.json
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=off -Isolver \
+            solver/burgers2.c solver/burgers2_volume.c benchmarks/lanyon/burgers2/test_native.c \
+            -lm -o .lake/burgers2-native
+          .lake/burgers2-native
+          "$py" -m unittest -v tools/test_tensor_records.py
+      - name: Verify 3D advection-diffusion and replay the paired timings
+        run: |
+          py=.lake/ad2-env/bin/python
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_ad3.c solver/ck_ad3_fourier.c solver/test_ad3.c -lm -o .lake/test_ad3
+          .lake/test_ad3
+          "$py" -m unittest -v tools/test_ad3.py tools/test_ad3_impulse.py tools/test_ad3_records.py
+          printf '%s\n' '#!/bin/sh' 'exec clang -fPIC "$@"' > .lake/ad3-clang
+          chmod +x .lake/ad3-clang
+          "$py" benchmarks/lanyon/ad3/verify.py --cc .lake/ad3-clang --cache .lake/public-pde --timing-fixtures --results .lake/ad3.json
+          "$py" tools/fuse_ad3.py --output .lake/ck_ad3_fused.c
+          "$py" tools/fuse_ad3.py --check .lake/ck_ad3_fused.c
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=off -Isolver \
+            .lake/ck_ad3_fused.c solver/ck_ad3_fourier.c solver/test_ad3.c -lm -o .lake/test_ad3_fused
+          .lake/test_ad3_fused
+          "$py" -m unittest -v tools/test_fuse_ad3.py tools/test_select_ad3.py
+      - name: Check Maxwell variation and replay all 13 native cases in Lean
+        run: |
+          python3 -m unittest -v tools/test_maxwell_line.py tools/test_maxwell_records.py
+          .lake/ad2-env/bin/python benchmarks/lanyon/maxwell_trace/run.py --cc clang --output .lake/maxwell-trace.json
+      - name: Check Burgers against exact fractions and replay native steps in Lean
+        run: |
+          py=.lake/ad2-env/bin/python
+          python3 tools/test_burgers_records.py
+          "$py" benchmarks/lanyon/burgers_exact/run.py --cc cc --cache .lake/public-pde --out .lake/burgers-exact.json
+          "$py" benchmarks/lanyon/burgers_trace/run.py --cc clang --output .lake/burgers-trace.json
+      - name: Check raw zero-speed failures and guarded scalar waves
+        run: |
+          export CK_PDE_CACHE=.lake/public-pde
+          python3 -B benchmarks/lanyon/lf_audit/run.py --cache "$CK_PDE_CACHE" --out .lake/scalar-waves
+          python3 -B -m unittest discover -s benchmarks/lanyon/lf_audit -v
+      - name: Check vector waves and exact speed certificates
+        run: |
+          folder=benchmarks/lanyon/vector_lf
+          python3 -B "$folder/vector_run.py" --cache .lake/public-pde --out .lake/vector-waves
+          python3 -B "$folder/replay.py"
+          python3 -B -m unittest discover -s "$folder" -v
+      - name: Check the separate 2D Euler wave interface
+        run: |
+          export CK_PDE_CACHE=.lake/public-pde
+          folder=benchmarks/lanyon/euler_waves
+          python3 -B "$folder/euler_audit.py" --cache "$CK_PDE_CACHE" --out .lake/euler-waves
+          python3 -B "$folder/euler_audit.py"
+          python3 -B -m unittest discover -s "$folder" -v
+      - name: Verify fast speed certificates and replay matched timing records
+        run: |
+          folder=benchmarks/lanyon/vector_fast
+          python3 -B -m unittest discover -s "$folder" -v
+          python3 -B "$folder/verify_fast.py" --out .lake/speed-search.json
+          python3 -B "$folder/audit_times.py"
+      - name: Check planar Burgers algebra, native steps and timing records
+        run: |
+          py=.lake/ad2-env/bin/python
+          plane=benchmarks/lanyon/burgers_plane
+          pin="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_2d.c"
+          CK_BURGERS_PLANE_PIN="$pin" python3 -B tools/test_synthesize_burgers_plane.py
+          python3 tools/generate_burgers_plane.py --check
+          python3 tools/synthesize_burgers_plane.py --pin "$pin" --output .lake/plane-symbolic.json
+          cmp .lake/plane-symbolic.json "$plane/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$plane" -DCK_BURGERS_PLANE_PIN="\"$pin\"" solver/burgers_plane.c \
+            "$plane/adapter.c" solver/burgers_plane_test.c -lm -o .lake/plane-test
+          .lake/plane-test
+          "$py" "$plane/verify.py" --source "$pin" --output .lake/burgers-plane.json
+          python3 tools/test_burgers_plane_records.py
+      - name: Check periodic Burgers cubes and replay paired timing results
+        run: |
+          py=.lake/ad2-env/bin/python
+          cube=benchmarks/lanyon/burgers_cube
+          python3 tools/generate_burgers_cube.py --check
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            solver/burgers_cube.c "$cube/test_native.c" -lm -o .lake/cube-test
+          .lake/cube-test
+          pin="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_3d.c"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$cube" -DCK_BURGERS_CUBE_PIN="\"$pin\"" solver/burgers_cube.c \
+            "$cube/adapter.c" "$cube/test_wrappers.c" -lm -o .lake/cube-wrappers
+          .lake/cube-wrappers
+          "$py" -B -m unittest discover -s "$cube" -v
+          "$py" -B "$cube/verify.py" --output .lake/burgers-cube.json
+          "$py" -B "$cube/supplement.py" --source "$pin" --output .lake/cube-supplement.json
+          python3 tools/test_burgers_cube_records.py
+      - name: Verify the signed transport generator, cube solver and archived timings
+        run: |
+          py=.lake/ad2-env/bin/python
+          cube=benchmarks/lanyon/advection_cube
+          pin="$PWD/.lake/public-pde/AdvectionDiffusion/71d2724e9d5bee03913a5a0fd151255f0478feed/implementations/linear_advection_3d.c"
+          python3 -B tools/generate_transport_cube.py --flux burgers --check
+          python3 -B tools/generate_transport_cube.py --flux advection --check
+          CK_ADVECTION_CUBE_PIN="$pin" "$py" -B tools/test_synthesize_advection_cube.py
+          "$py" -B tools/synthesize_advection_cube.py --pin "$pin" --output .lake/transport-symbolic.json
+          cmp .lake/transport-symbolic.json "$cube/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$cube" -DCK_ADVECTION_CUBE_PIN="\"$pin\"" solver/advection_cube.c \
+            "$cube/adapter.c" "$cube/test_native.c" -lm -o .lake/advection-cube-test
+          .lake/advection-cube-test
+          "$py" -B -m unittest discover -s "$cube" -v
+          "$py" -B "$cube/verify.py" --source "$pin" --output .lake/advection-cube.json
+          "$py" -B tools/test_advection_cube_records.py
+      - name: Verify viscous Burgers formulas, analytic cases and paired measurements
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/viscous_line
+          pins="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations"
+          "$py" -B tools/generate_viscous_line.py --check
+          CK_VISCOUS_LINE_SOURCE_DIR="$pins" "$py" -B tools/test_synthesize_viscous_line.py
+          "$py" -B tools/synthesize_viscous_line.py --source-dir "$pins" --output .lake/viscous-symbolic.json
+          cmp .lake/viscous-symbolic.json "$line/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$line" -DCK_VISCOUS_LINE_ISO_PIN="\"$pins/viscous_burgers_isotropic_1d.c\"" \
+            -DCK_VISCOUS_LINE_FULL_PIN="\"$pins/viscous_burgers_full_1d.c\"" solver/viscous_line.c \
+            "$line/adapter_iso.c" "$line/adapter_full.c" "$line/clock.c" "$line/test_native.c" \
+            -lm -o .lake/viscous-test
+          .lake/viscous-test
+          "$py" -B -m unittest discover -s "$line" -v
+          "$py" -B "$line/verify.py" --source "$pins" --output .lake/viscous-line.json --preflight .lake/viscous-shifts.json
+          "$py" -B tools/test_viscous_line_records.py
+      - name: Verify viscous Burgers flow on periodic squares and cubes
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/viscous_grids
+          pins="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations"
+          "$py" -B tools/generate_viscous_grids.py --check
+          CK_VISCOUS_GRIDS_SOURCE_DIR="$pins" "$py" -B tools/test_synthesize_viscous_grids.py
+          "$py" -B tools/synthesize_viscous_grids.py --source-dir "$pins" --output .lake/grid-symbolic.json
+          cmp .lake/grid-symbolic.json "$line/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$line" -DCK_VISCOUS_GRIDS_2D_PIN="\"$pins/viscous_burgers_isotropic_2d.c\"" \
+            -DCK_VISCOUS_GRIDS_3D_PIN="\"$pins/viscous_burgers_isotropic_3d.c\"" solver/viscous_grids.c \
+            "$line/adapter.c" "$line/adapter_2d.c" "$line/adapter_3d.c" "$line/clock.c" "$line/test_native.c" \
+            -lm -o .lake/grids-test
+          .lake/grids-test
+          "$py" -B -m unittest discover -s "$line" -v
+          "$py" -B "$line/verify.py" --source "$pins" --output .lake/viscous-grids.json --preflight .lake/viscous-grids-shifts.json
+          "$py" -B tools/test_viscous_grids_records.py
+      - name: Generate the periodic pulse solver and verify all archived comparisons
+        run: |
+          py=.lake/ad2-env/bin/python
+          "$py" -B tools/test_pulse_graph.py
+          "$py" -B tools/test_pulse_lean.py
+          "$py" -B tools/test_compile_pulse.py
+          "$py" -B tools/compile_pulse.py suite --output .lake/pulse-suite
+          "$py" -B tools/compile_pulse.py build examples/pulse-short.json --output .lake/pulse
+          .lake/pulse/demo.sh .lake/demo.f64le
+          cmp .lake/demo.f64le .lake/pulse/trace-generated.f64le
+          "$py" -B tools/compile_pulse.py verify .lake/pulse
+          "$py" -B -m unittest discover -s benchmarks/lanyon/pulse -v
+      - name: Check synthesized Maxwell operators and replay both Euler stages
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/mx_generated
+          "$py" -B tools/mx_synthesis.py --check
+          "$py" -B tools/mx_emit_c.py --check
+          "$py" -B tools/mx_emit_lean.py --check
+          "$py" -B tools/test_mx_synthesis.py
+          "$py" -B tools/test_mx_emit_lean.py
+          "$py" -B -m unittest discover -s "$line" -v
+          "$py" -B "$line/verify.py" --cc clang --output .lake/maxwell-operators.json
+      - name: Regenerate the two Burgers schedules and check both stages
+        run: |
+          py=.lake/ad2-env/bin/python
+          for mode in bg bw; do
+            line=benchmarks/lanyon/${mode}_generated
+            "$py" -B tools/${mode}_synthesis.py --check
+            "$py" -B tools/${mode}_emit_c.py --check
+            "$py" -B tools/${mode}_emit_lean.py --check --check-mutation
+            "$py" -B -m unittest discover -s "$line" -v
+          done
+          "$py" -B benchmarks/lanyon/bg_generated/verify.py --cc clang --output .lake/bg-replay.json
+          rev=dd9b081228ea598daa1a097726a84246f94c075d
+          file=inviscid_burgers_1d.c
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lanyonai/BurgersEquation/$rev/implementations/$file" -o ".lake/$file"
+          "$py" -B benchmarks/lanyon/bw_generated/verify.py --cc clang --source ".lake/$file" --output .lake/bw-replay.json
+      - name: Regenerate Euler components and check the frozen full-grid study
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/eu_generated
+          "$py" -B tools/eu_synthesis.py --check
+          "$py" -B tools/eu_emit_c.py --check
+          "$py" -B tools/eu_emit_lean.py --check --check-mutation
+          "$py" -B "$line/test_synthesis.py"
+          PYTHONPATH="$line" "$py" -B -m unittest -v test_full test_eu_audit
+          rev=a736aa5f8b17efd225c4692404e2442361d06729
+          file=compressible_euler_2d.c
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lanyonai/CompressibleEuler/$rev/implementations/$file" -o ".lake/$file"
+          CC=clang "$py" -B "$line/run_full.py" --source ".lake/$file" --output .lake/euler-full.json
+      - name: Regenerate Euler waves and check the full-grid comparison
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/ew_generated
+          rev=a736aa5f8b17efd225c4692404e2442361d06729
+          file=compressible_euler_2d.c
+          dir=.lake/public-pde/CompressibleEuler/$rev/implementations
+          mkdir -p "$dir"
+          cp ".lake/$file" "$dir/$file"
+          "$py" -B tools/ew_synthesis.py --check --pin "$dir/$file"
+          "$py" -B tools/ew_emit_c.py --check
+          "$py" -B tools/ew_emit_lean.py --check --check-mutation
+          "$py" -B tools/replay_euler_archive.py --source "$dir/$file"
+          PYTHONPATH="$line" "$py" -B -m unittest -v test_ew_synthesis test_ew_full
+          "$py" -B tools/build_linux_euler.py .lake/ew-small --source "$dir/$file"
+      - name: Replay the four local wave comparisons
+        run: |
+          py=.lake/ad2-env/bin/python
+          "$py" -B tools/check_wave_benchmarks.py --output .lake/wave-report
+          "$py" -B -m unittest -v tools/test_wave_benchmarks.py

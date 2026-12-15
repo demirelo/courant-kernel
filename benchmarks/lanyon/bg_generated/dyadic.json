@@ -1,0 +1,16 @@
+{
+  "stencils": 6250,
+  "scalars": 37500,
+  "rational_sha256": "19f299659a049aadac8099a0a8eb6c3f3322f30e6cfe2c68e0b9852d41c31356",
+  "source_sha256": "9a5033cbf0e42cee111aa4cff2cfe33f4dbb9243c714cac415374684dce565cc",
+  "driver_sha256": "2cd3908d1179647e6836a239d63e42e7d1df9b158e25a5e8ec5b3d59083b2401",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-shared",
+    "-fPIC",
+    "-Isolver"
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "conditions": [
+    {
+      "velocity": 1,
+      "baseline": "Existing wave1",
+      "decision": "Match",
+      "runs": [
+        {
+          "ck_ns": 3958999.5,
+          "baseline_ns": 3967437.5,
+          "paired_median": 1.002446709385819,
+          "ck_first": 1.0037770447370287,
+          "baseline_first": 1.0020891837030792,
+          "interval_95": [
+            1.0011258088200392,
+            1.0054079731989223
+          ],
+          "max_gap": 0,
+          "interval_seed": 2026122800
+        },
+        {
+          "ck_ns": 3955375.0,
+          "baseline_ns": 3972396.0,
+          "paired_median": 1.0033889620082852,
+          "ck_first": 1.0047208740269324,
+          "baseline_first": 1.0022952861293328,
+          "interval_95": [
+            1.0023475107241175,
+            1.0065121895922233
+          ],
+          "max_gap": 0,
+          "interval_seed": 2026122900
+        }
+      ],
+      "identity": false,
+      "merged": false
+    },
+    {
+      "velocity": 1,
+      "baseline": "CK-adapted public components",
+      "decision": "CK faster",
+      "runs": [
+        {
+          "ck_ns": 3954083.5,
+          "baseline_ns": 11122896.0,
+          "paired_median": 2.8124888904293273,
+          "ck_first": 2.8091938322235936,
+          "baseline_first": 2.814608992783527,
+          "interval_95": [
+            2.8072451393943236,
+            2.815968982116134
+          ],
+          "max_gap": 4.440892098500626e-16,
+          "interval_seed": 2026122801
+        },
+        {
+          "ck_ns": 3953000.0,
+          "baseline_ns": 11119541.5,
+          "paired_median": 2.807683698523244,
+          "ck_first": 2.8099872054799917,
+          "baseline_first": 2.8054535026803817,
+          "interval_95": [
+            2.8055507437537215,
+            2.8098096885445614
+          ],
+          "max_gap": 4.440892098500626e-16,
+          "interval_seed": 2026122901
+        }
+      ],
+      "identity": false,
+      "merged": false
+    },
+    {
+      "velocity": -1,
+      "baseline": "Existing wave1",
+      "decision": "Match",
+      "runs": [
+        {
+          "ck_ns": 3960646.0,
+          "baseline_ns": 3969625.0,
+          "paired_median": 1.0034327213969578,
+          "ck_first": 1.0038262489845515,
+          "baseline_first": 1.002877623141502,
+          "interval_95": [
+            1.0013542628501078,
+            1.0057266420862592
+          ],
+          "max_gap": 0,
+          "interval_seed": 2026122802
+        },
+        {
+          "ck_ns": 3954187.5,
+          "baseline_ns": 3980895.5,
+          "paired_median": 1.005731948502445,
+          "ck_first": 1.005496151636427,
+          "baseline_first": 1.0058806676207974,
+          "interval_95": [
+            1.0035461635813054,
+            1.0072954156258982
+          ],
+          "max_gap": 0,
+          "interval_seed": 2026122902
+        }
+      ],
+      "identity": false,
+      "merged": false
+    },
+    {
+      "velocity": -1,
+      "baseline": "CK-adapted public components",
+      "decision": "CK faster",
+      "runs": [
+        {
+          "ck_ns": 3970313.0,
+          "baseline_ns": 11147396.0,
+          "paired_median": 2.81403035944669,
+          "ck_first": 2.8159950679253205,
+          "baseline_first": 2.8115825544982647,
+          "interval_95": [
+            2.80931425315013,
+            2.830791252135338
+          ],
+          "max_gap": 4.440892098500626e-16,
+          "interval_seed": 2026122803
+        },
+        {
+          "ck_ns": 3949271.0,
+          "baseline_ns": 11092416.5,
+          "paired_median": 2.809257171470909,
+          "ck_first": 2.810413576317175,
+          "baseline_first": 2.8084672493121934,
+          "interval_95": [
+            2.8053129459745247,
+            2.8114789777185925
+          ],
+          "max_gap": 4.440892098500626e-16,
+          "interval_seed": 2026122903
+        }
+      ],
+      "identity": false,
+      "merged": false
+    }
+  ],
+  "batch": 512,
+  "measured_solves": 196608,
+  "ratio": "baseline_ns / ck_ns per batch",
+  "margin": 1.02,
+  "raw_sha256": [
+    "e99736ef3026d20c9ed7cb28a610215a474bc80693c73f8c54aea53355613bf8",
+    "0b2ae1abe5bf9875cffe3970669f61430ae361a0b04ab7ea422d90c07f18e9d6"
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "AdvectionDiffusion": {
+    "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+    "variants": {
+      "advection_diffusion_full_1d": {
+        "C": "944366180cbb5f8cfe615c8a6968f2da60d7d83b",
+        "Lean": "97fecd244dc710a53c2b4ee612693d80c013c5e9"
+      },
+      "advection_diffusion_full_1d_dg_p1": {
+        "C": "def67af0f499939f8725d5790fa6620329f1665e",
+        "Lean": "43eee5f7b709bf98ca49c9268a1bbce84732e96e"
+      },
+      "advection_diffusion_full_1d_dg_p2": {
+        "C": "995de158dabf17fcbdd6c2fe9888a7c2188ccfe1",
+        "Lean": "a8129c671e7e8f5c2c3044300051b1b58e86c328"
+      },
+      "advection_diffusion_full_2d": {
+        "C": "c14762b29fdb9bd6ac1536b1a23f086d2c3076c0",
+        "Lean": "675b0eb6516498b68f4d441926c1a14057793026"
+      },
+      "advection_diffusion_full_2d_dg_p1": {
+        "C": "b8cb2b7ac07e30769c7b611bdfca1703238e4a47",
+        "Lean": "3e8c81a97338b1db4c3cd166ba6c44eda8319eb7"
+      },
+      "advection_diffusion_full_2d_dg_p2": {
+        "C": "db5f3820b8b7ead31df4835e15738ca9a134b13e",
+        "Lean": "975ed637adf42a9bc2d469f7f2ffdf7bb705bbec"
+      },
+      "advection_diffusion_full_3d": {
+        "C": "c002416d35cd80f739e47a0c7742bb5734af6e3b",
+        "Lean": "20b708310055c5a1807d7e1176cee8197215bcc6"
+      },
+      "advection_diffusion_iso_1d": {
+        "C": "b1398dada3e1ce92afac380fd57b7b5c3c709178",
+        "Lean": "fe55235b4bd73ba56d5fb96a8e4d0cc14bb65f2f"
+      },
+      "advection_diffusion_iso_1d_dg_p1": {
+        "C": "ac2d066eebd3c617352dfab8807d8dfc1270c3c3",
+        "Lean": "26e11dbcfdce5a8d2858dda4b8f6424393f5357b"
+      },
+      "advection_diffusion_iso_1d_dg_p2": {
+        "C": "2ee1aee48fea8a3db423b888dd8c65d124f125a6",
+        "Lean": "d73c7d08b034a6739cedb77d38585a42fd9f0966"
+      },
+      "advection_diffusion_iso_2d": {
+        "C": "06f038e43860f8cb48aa0e7b90f5838e5301683f",
+        "Lean": "0209c207e43d892aa23bb3d4a417ef81b3d5b811"
+      },
+      "advection_diffusion_iso_2d_dg_p1": {
+        "C": "a0266a6a0834b18ea80e604308cd28ad393c6e8e",
+        "Lean": "2669e8f64054ed8a57d67646c441182b3f984bf7"
+      },
+      "advection_diffusion_iso_2d_dg_p2": {
+        "C": "ec5e3e003a4e6baf71c6cd26d37798a4e26e2376",
+        "Lean": "f5b867123e74aca7749aa9d6dbab25b2d280d438"
+      },
+      "advection_diffusion_iso_3d": {
+        "C": "cf204859578b2e977497906e2204bc58c6f0ad92",
+        "Lean": "fec067e55a716a47da16d997510f92b2ed3fb168"
+      },
+      "linear_advection_1d": {
+        "C": "597445c4c479a34bc49d1fc0b6ef78fd1f1723b0",
+        "Lean": "df748b9f7f19c5e66d8ea5f7371ca00609af2ad5"
+      },
+      "linear_advection_1d_dg_p1": {
+        "C": "2f4c8c0eb5064fb0308582abb5080b3d5f3f115f",
+        "Lean": "8328a7abfeb89519ba04f71e1ac53b1f8f314913"
+      },
+      "linear_advection_1d_dg_p2": {
+        "C": "e3cfaf49d71208098052a315b988819cb4a0a198",
+        "Lean": "0fbf140b7a5de4a41149128a733f80263b266477"
+      },
+      "linear_advection_2d": {
+        "C": "b714369e58c6f53e1d5915561f5188619b4de9b8",
+        "Lean": "960f4c0da69e9df83edef6a35820dcf6be0244e8"
+      },
+      "linear_advection_2d_dg_p1": {
+        "C": "1487bdad062cfc78012fa256ef1274c87ebdc8fb",
+        "Lean": "163249038406d1e250ace126bc4a335c96c40650"
+      },
+      "linear_advection_2d_dg_p2": {
+        "C": "f3cae069b02f30ee0210018045f880ec49db2516",
+        "Lean": "6689f918f9fc3652839e7fb02cc932393f166ad4"
+      },
+      "linear_advection_3d": {
+        "C": "df5d9b5e72769d1a61a92f2f4cf839d5f808f2a6",
+        "Lean": "56aeeb9f5b38e6fdf68194dc541d97cccf090d90"
+      }
+    }
+  },
+  "BurgersEquation": {
+    "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+    "variants": {
+      "inviscid_burgers_1d": {
+        "C": "65d41a190456f818357605918dd62dd8d69457a4",
+        "Lean": "6f9e847eb36c34553c4d509035586fd03b55baba"
+      },
+      "inviscid_burgers_1d_dg_p1": {
+        "C": "279604850f6d7e444c7b10b743bce3b75002f4a7",
+        "Lean": "aa0117f0120f52806e53e05d48a2e3dad6b1db19"
+      },
+      "inviscid_burgers_1d_dg_p2": {
+        "C": "54e5c3d86c55a4b9cba68797a4b1e1d84ae3c09d",
+        "Lean": "60d49e49f08c873f09766b841b7362df00fabb84"
+      },
+      "inviscid_burgers_2d": {
+        "C": "1ebe139049bf21c8fdde5e97b8593851a4041010",
+        "Lean": "909e09b3f58da4f14b62f38bc17be38f818ac914"
+      },
+      "inviscid_burgers_2d_dg_p1": {
+        "C": "1cecec56777bcfe00ed090afedcb68fe0dfca4ff",
+        "Lean": "6a805f81c817706344eed2cab25a515de4f250ec"
+      },
+      "inviscid_burgers_2d_dg_p2": {
+        "C": "c9149cee33f87da9220f22e69303ad53d54246ec",
+        "Lean": "d6e0b9308b7eeb348e0db0162825b3588d57c87d"
+      },
+      "inviscid_burgers_3d": {
+        "C": "b0efcdc3ce3de533272aefae8542af76d4b6afbb",
+        "Lean": "083c16c9c45fddc0b9636ac8643513b763236a61"
+      },
+      "viscous_burgers_full_1d": {
+        "C": "302d7cf8b26da7784f3816aa4128be20bd036a3f",
+        "Lean": "1ffffd9703db8b7f3ac0397d10418df4c61fd793"
+      },
+      "viscous_burgers_full_1d_dg_p1": {
+        "C": "8f377e5a861ef194646ddc4b518ff286612e9489",
+        "Lean": "fda87f0bc9aa0327f9f71936fd90c177c9bb3d15"
+      },
+      "viscous_burgers_full_1d_dg_p2": {
+        "C": "d5138f546669f8f0e54ca301c08dd9cc35cdd055",
+        "Lean": "d6c7cc660ef6b34e222ac71979e908c16be0a1a9"
+      },
+      "viscous_burgers_full_2d": {
+        "C": "941b0a36a91c26d92056c37d2aa334f517a3e158",
+        "Lean": "3894283475795ffdbe1723ce18d0decd0a1d62a6"
+      },
+      "viscous_burgers_full_2d_dg_p1": {
+        "C": "47b89775696d010af37475dc3ea1f1bd0b447393",
+        "Lean": "0fb530f9de2a9e42e554d3c05e00ffa87aee50b8"
+      },
+      "viscous_burgers_full_2d_dg_p2": {
+        "C": "ef82ce2e4d865db7979bcfd38067cdb0b5b5395b",
+        "Lean": "51abafe84fca2d629b2f757b3f2b3999ef9f5b31"
+      },
+      "viscous_burgers_full_3d": {
+        "C": "c92091a0d1613387d7f676d282150c612a024368",
+        "Lean": "c68376a83a2e41cdaab63912c5442c7ea928d7b9"
+      },
+      "viscous_burgers_isotropic_1d": {
+        "C": "c56d3da4f73da6458ae12b4ccdf2a89c0235f808",
+        "Lean": "f43431f9a14fcf965061976c448858e6b94d617c"
+      },
+      "viscous_burgers_isotropic_1d_dg_p1": {
+        "C": "5b159af0920daa81412759fb2895af05960d55c6",
+        "Lean": "5d5c10e8d4c8e87e8fb7dec6bad6e1539d81787d"
+      },
+      "viscous_burgers_isotropic_1d_dg_p2": {
+        "C": "a5b0bb92adfe9940d87c614856fd463ab1a9104b",
+        "Lean": "e3801622829ae0ddef494d48a791ee1d37a5f5c6"
+      },
+      "viscous_burgers_isotropic_2d": {
+        "C": "7ae54ba56bd80a054202304bb3c9d9350e3ece22",
+        "Lean": "ad3f877743a1908ce9b6680a2c42ce0a79d648fd"
+      },
+      "viscous_burgers_isotropic_2d_dg_p1": {
+        "C": "337b3a7296203a45c8209598c64e84cf1902d080",
+        "Lean": "5bf764dc9c3ff57581d835e03d886206e096d491"
+      },
+      "viscous_burgers_isotropic_2d_dg_p2": {
+        "C": "6ae5e8599daec57ec51891d412a7dc4f741aeb81",
+        "Lean": "976121ce26a375aacb0a2c504d5cd8d267ea982f"
+      },
+      "viscous_burgers_isotropic_3d": {
+        "C": "0940e3ff261436cab1fc4e2819e5a0bad2e15f8d",
+        "Lean": "bed53f834f114bbf97f64c3b753611ff9dbe6fdb"
+      }
+    }
+  },
+  "CompressibleEuler": {
+    "revision": "a736aa5f8b17efd225c4692404e2442361d06729",
+    "variants": {
+      "compressible_euler_1d": {
+        "C": "fbd70a9407d02ce2e49b6d6f37152c70ca679de4",
+        "Lean": "9673e3b5f36c137f9779443b0251009d559fa807"
+      },
+      "compressible_euler_2d": {
+        "C": "0ccb1cf3ad6bdbca3d6a7bcedb54cb122b63814f",
+        "Lean": "4e6379a53f6d67070ed313f7eed627f9c8e800c0"
+      },
+      "compressible_euler_3d": {
+        "C": "3ae5878f747b05f070d79889f228e0742fe25d9f",
+        "Lean": "05eadaa3b3d099cacd45f52d0084e6a3a3810047"
+      },
+      "isothermal_euler_1d": {
+        "C": "e524aacdaa0a7c064f72bbb5d632876e43bc58ae",
+        "Lean": "b453fa59690aac2740c8f0c6c027366d1d59a775"
+      },
+      "isothermal_euler_2d": {
+        "C": "1bde7b44974a12911682d327e564eb2d38dc1c10",
+        "Lean": "d95271dc3a529a7568fe47bb155a29868f52ee49"
+      },
+      "isothermal_euler_3d": {
+        "C": "41aa2b2268e42f1a6aee118a79deb5f18932feb8",
+        "Lean": "97193de6cd0fa0cd76272fbe7a8616fc9c3d4bd1"
+      }
+    }
+  },
+  "ElectrostaticVlasov": {
+    "revision": "f43676e2eb1c39917747ef373b8402aa60867016",
+    "variants": {
+      "es_vlasov_1x1v": {
+        "C": "c0921a5f0e78e83b9e6c7c56c87e79294dbf1229",
+        "Lean": "5849fbb8ad85ad7fa794cc27d84d668774b2254e"
+      },
+      "es_vlasov_1x2v": {
+        "C": "a40772c070c4393a1b7203d2caa1a53d976011f9",
+        "Lean": "7afc802fbfce543503af0a5ba4f487832798f9bb"
+      },
+      "es_vlasov_1x3v": {
+        "C": "95e9b478edbc39963208d277ca6d32fa3fb00ed2",
+        "Lean": "5d0f1430951fee32a4f5c60844e833d98d190fb3"
+      },
+      "es_vlasov_2x2v": {
+        "C": "a962f1b791b9d5dc95d28acda5ec22d553cbe1be",
+        "Lean": "7acf85b765a5ea0990afe252a46a39bc81a1bc5e"
+      },
+      "es_vlasov_2x3v": {
+        "C": "b8a65b256d5e2f3ca2250ece5353af01afd96597",
+        "Lean": "2bb790103d5156c4bbd8ec2c2eb38f3b57dc080c"
+      },
+      "es_vlasov_3x3v": {
+        "C": "515d0df01a3c92bd0de2b8d5b926910035dc069e",
+        "Lean": "9c249313be7d4c079676e0ccb499909453873717"
+      }
+    }
+  },
+  "GeneralRelativisticMaxwell": {
+    "revision": "b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3",
+    "variants": {
+      "gr_hyperbolic_maxwell_1d": {
+        "C": "ee017d77ac159f35c9cb3c41ed9599e6b8c8a96c",
+        "Lean": "c0992b85cabedbf8f747c0c4eabc5367c0de3191"
+      },
+      "gr_hyperbolic_maxwell_2d": {
+        "C": "c8644ace697d00cbfdebb1f460579bfb703634d5",
+        "Lean": "7f15dee78aff5fc11d4901a88c4ece5db59633e9"
+      },
+      "gr_hyperbolic_maxwell_3d": {
+        "C": "71675e8c37cc03d81ad69528a9e8425414b5bc70",
+        "Lean": "761f5ee1caae10e52a6a8d503d4bc121e81655b3"
+      },
+      "gr_maxwell_1d": {
+        "C": "7a1c77bd00f1b159247b1c7284db52e469170a60",
+        "Lean": "01364247ee16bd7630c10122725881a63f035d98"
+      },
+      "gr_maxwell_2d": {
+        "C": "c1b57df3483d8afc69eda34e4fab3a5d2ea37f22",
+        "Lean": "f09a08001ff3201b8cba3885af7be3d979793ec3"
+      },
+      "gr_maxwell_3d": {
+        "C": "bea7804f53faef7010675fd17b28e578e251f1b8",
+        "Lean": "20be6dc0913233047ae5272bb2f5f718d66e6df6"
+      }
+    }
+  },
+  "IdealMHD": {
+    "revision": "beeff1a31d5b738edb877b08d8a32ce390509cb2",
+    "variants": {
+      "hyperbolic_ideal_mhd_1d": {
+        "C": "8622344b3113259910bd7bd6c87e245d69ddc5d8",
+        "Lean": "11208159bee37d4d388a0d8c817a62542a7f361f"
+      },
+      "hyperbolic_ideal_mhd_2d": {
+        "C": "9c9cc09e047ab7eb76e2d157ebf4a3f7ca0f5be0",
+        "Lean": "104458e5829e7d3ad076cb45592904149917652b"
+      },
+      "hyperbolic_ideal_mhd_3d": {
+        "C": "859f7ae66c63f3bfc95250522bd7f9f8bc27be77",
+        "Lean": "86216bab2d1b911546efbe72423d425fb50c1016"
+      },
+      "ideal_mhd_1d": {
+        "C": "76ab98da8e864a5cef2328fe50d89feeaf7d69a4",
+        "Lean": "6db41a0cefbbb67acc6ee48bab58a4b7d2b75116"
+      },
+      "ideal_mhd_2d": {
+        "C": "004da86b06b99983d67ba45c218f96142db0eb82",
+        "Lean": "08a6bd4d1b474398d3f43a1db87870aa0056eb1b"
+      },
+      "ideal_mhd_3d": {
+        "C": "b82840133df947549c887f399b2a317886b59617",
+        "Lean": "58de6ce3b553aa7a512917ebf21db43e298dc279"
+      }
+    }
+  },
+  "MaxwellEquations": {
+    "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+    "variants": {
+      "hyperbolic_maxwell_1d": {
+        "C": "640e8485f552a2c800a1da766d6f7a09a5d8e863",
+        "Lean": "6205fa1804da947d6a65457588868b0c3b79e2df"
+      },
+      "hyperbolic_maxwell_2d": {
+        "C": "f76416b94c328482ead30703e833198f8fb73331",
+        "Lean": "c19029b0df52cae1030e04daec660f68abbb38e5"
+      },
+      "hyperbolic_maxwell_3d": {
+        "C": "5dd8360fe35eaf6a6ec81d48de69a7a3d7ba097d",
+        "Lean": "6be8e8d4d2998fb624f9f5fb64eac33ab58e5ca8"
+      },
+      "maxwell_1d": {
+        "C": "410d0d1127584898c77ea0187fc4934c9892406e",
+        "Lean": "f41ff1bf62c3f2ff962e3b6933e87c5475f52a52"
+      },
+      "maxwell_2d": {
+        "C": "f53dafe468467a26356055b05ae4a1d18e4f885c",
+        "Lean": "9f2f3cb7ec78d6ab6f049f3bc28ac959f6a8b1e2"
+      },
+      "maxwell_3d": {
+        "C": "61b2f2047756d644694632fc8c430b0391ce834e",
+        "Lean": "f435324940040f600b1443f1b559b113a4626861"
+      }
+    }
+  }
+}

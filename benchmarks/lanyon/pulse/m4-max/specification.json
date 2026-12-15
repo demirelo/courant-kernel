@@ -1,0 +1,1 @@
+{"boundary":"periodic","cells":64,"domain":["0","1"],"equation":"linear_advection","final_time":"2","initial":{"height":"1","kind":"square_pulse","left":"1/4","right":"1/2"},"method":"minmod_predictor","target_cfl":"9/10","velocity":"1"}

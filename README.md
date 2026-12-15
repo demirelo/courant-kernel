@@ -1,9 +1,210 @@
 # Courant Kernel
 
-Courant Kernel is a Lean 4 verification framework for periodic numerical
-updates. It checks rational stencils, signed transport in two and three
+Courant Kernel is a Lean 4 verification framework for numerical
+updates with periodic or copied endpoints. It checks rational stencils, signed transport in two and three
 dimensions, and frozen convolutional models. It can also check the rounding
 of each product and sum from a C execution on supplied data.
+
+[Replay the studies](docs/REPLAY.md) to run the proofs, compute a new
+tracer solution, check the pinned sources or inspect the timing data.
+
+## Check the solver comparisons
+
+To check all four local studies, use Python 3.12 and NumPy from the
+repository root. Choose a new output directory.
+
+```sh
+python3 -B tools/check_wave_benchmarks.py --output wave-report
+```
+
+Open `wave-report/README.md` for the nine comparisons or use
+`wave-report/results.json` for analysis. This command checks archived
+records. See the [reproduction guide](docs/REPLAY.md) for live builds.
+
+The [benchmark index](benchmarks/lanyon/README.md) separates analytic
+checks, local comparisons with public C components and unresolved cases.
+Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the
+[Maxwell wave](benchmarks/lanyon/maxwell/README.md) or the
+[Euler shock interaction](benchmarks/lanyon/euler/README.md). The
+benchmark results do not establish parity with the hosted Lanyon service.
+
+The [two-wave Euler solver](benchmarks/lanyon/ew_generated/README.md)
+computes both signed fluctuations and uses each in the cell update.
+It beat adapted Lanyon C in all eight 800 × 800 comparisons. The median
+ratio was 1.739×. The shared-flux study below uses a different adapter.
+
+The [generated Euler components](benchmarks/lanyon/eu_generated/README.md)
+reproduce the original CK solution on an 800 × 800 grid. Lean proves
+the local formulas. All eight local comparisons favored generated CK
+over adapted public C. The median time ratio was 1.082×.
+
+CK can generate two nonlinear Burgers updates. The [shared flux](benchmarks/lanyon/bg_generated/README.md)
+computes each interface once. The [explicit waves](benchmarks/lanyon/bw_generated/README.md)
+preserve the handwritten arithmetic order. Lean proves that the two
+methods give the same evolution over the reals.
+
+The [component inventory](benchmarks/lanyon/COVERAGE.md) separates
+checks of individual formulas from time-dependent experiments. The
+[scalar wave audit](benchmarks/lanyon/lf_audit/README.md) shows why
+a correct physical flux can still give a nonfinite update at zero
+wave speed. The [vector tests](benchmarks/lanyon/vector_lf/README.md)
+check the smallest binary64 speed that bounds both endpoint spectra.
+The [faster search](benchmarks/lanyon/vector_fast/README.md) preserved
+all 4,176 recorded results and certificates.
+See the
+[fixed-field Vlasov study](benchmarks/lanyon/vlasov/README.md) for
+six phase-space configurations, or the [MHD report](benchmarks/lanyon/mhd2/README.md)
+for an example that missed a numerical threshold. The
+[follow-up study](benchmarks/lanyon/mhd_rounding/README.md) tests how
+rounding the initial cell averages affects the symmetry of a vortex.
+[Lean](CourantKernel/MHDPlane.lean) proves half-turn symmetry for
+the real discrete update with a prescribed sequence of step sizes.
+
+## Generate a transport solver
+
+The [pulse compiler](benchmarks/lanyon/pulse/README.md) turns
+[a short specification](examples/pulse-short.json) into runnable C,
+a Lean proof and an executable Lean Float check. After you build the
+Lean library, run the following commands with Clang and Python 3.11 or later.
+
+```sh
+python3 tools/compile_pulse.py build examples/pulse-short.json --output .lake/pulse
+.lake/pulse/demo.sh .lake/result.f64le
+python3 tools/compile_pulse.py verify .lake/pulse
+```
+
+The demo writes an initial field and 143 steps. The verifier rebuilds
+the bundle in a new directory. It checks the stored results against the
+new results. The generator currently supports periodic linear advection
+with one limited wave method.
+
+The [3D transport study](benchmarks/lanyon/advection_cube/README.md)
+uses one generator for Burgers flow and signed linear advection.
+An exact search selects division-free expressions for the two
+directions of travel at a cell face. Lean checks conservation and
+range bounds for the real update. A separate test compares the
+compiled results with translated cell averages.
+
+## Verify a Maxwell wave
+
+The [Maxwell generator](benchmarks/lanyon/mx_generated/README.md)
+derives characteristic waves from two physical flux matrices. It emits
+C and Lean from one graph. Lean proves that the resulting two-stage
+method equals the independent real update. The binary64 tests also
+check the intermediate fields before the final blend.
+
+The [Maxwell guide](docs/MAXWELL.md) follows both propagation directions
+from physical fluxes to the limited scalar waves. It also shows why a
+one-dimensional variation bound does not extend to arbitrary 2D fields.
+
+## Check viscous Burgers flow
+
+The [viscous line study](benchmarks/lanyon/viscous_line/README.md)
+connects a [proved analytic solution](CourantKernel/ColeHopf.lean)
+with the initial cell averages used by the
+[stability proof](CourantKernel/ViscousLine.lean). It compares the
+generated update against two public viscosity implementations and
+checks every stage before timing.
+
+On [periodic squares and cubes](benchmarks/lanyon/viscous_grids/README.md),
+the solver adds changes from all directions before each stage.
+[Lean proves](CourantKernel/ViscousGrids.lean) mass conservation and
+range preservation under the step condition. The test suite checks
+63 analytic cases and 36 small grids against separate calculations.
+
+## Verify Burgers flow through a shock
+
+The [periodic cube](benchmarks/lanyon/burgers_cube/README.md)
+extends the line update to three dimensions. Lean proves mass and
+range results. The tests compare complete solves with pinned
+public functions on 32³ and 64³ grids.
+
+The [line proof](CourantKernel/BurgersEvolution.lean) covers repeated
+steps with periodic or open boundaries. The [small-grid tests](benchmarks/lanyon/burgers_exact/README.md)
+compare both implementations with exact fractions. The [floating-point
+replay](benchmarks/lanyon/burgers_trace/README.md) compares every completed
+step on 25 cases. These checks apply to the discrete method. They do
+not establish convergence to the entropy solution.
+
+The [planar solver](benchmarks/lanyon/burgers_plane/README.md) uses the
+same line method on both axes. CK preserved the input range on the test
+cases and finished faster than the public component paths in all six
+local comparisons. See the [real proofs](CourantKernel/BurgersPlane.lean)
+for the time step condition, mass balance and reduction to a line.
+
+## Generate and verify Burgers DG terms
+
+The [volume generator](tools/synthesize_burgers.py) integrates polynomial
+products exactly and emits C for Legendre degrees one and two. The
+[Lean proof](CourantKernel/ModalFlux.lean) evaluates the integrals. A
+test reads the emitted C expressions and checks their rational forms in
+Lean. It also tests a changed constant and a misplaced product. The
+[numerical report](benchmarks/lanyon/dg_synthesis/README.md) checks the
+floating-point outputs and measures the cost of these terms alone.
+The separate [complete-solve study](benchmarks/lanyon/dg_steps/README.md)
+checks the same generated terms inside an adaptive DG solver. A proposed
+step change reduced retries but missed its accuracy requirement.
+
+```sh
+lake build CourantKernel.ModalFlux
+python3 tools/synthesize_burgers.py --check
+python3 -m unittest -v tools/test_burgers_volume.py
+```
+
+The [two-dimensional solver](benchmarks/lanyon/burgers2/README.md) advances smooth periodic
+waves before shock formation. Its [generator](tools/synthesize_burgers2.py)
+uses the tensor product of exact moments. The [proof](CourantKernel/TensorFlux.lean)
+reduces the real integral to those moments. A separate test checks all
+890 coefficient positions against the generated C source. The
+[public component checks](benchmarks/lanyon/burgers2_probe/README.md)
+explain why the [complete-solve timings](benchmarks/lanyon/burgers2_time/README.md)
+use only the adapted faces from the public implementation.
+
+```sh
+lake build CourantKernel.TensorFlux
+python3 -m unittest -v tools/test_tensor_flux.py
+```
+
+## Synthesize a final-time solver
+
+[Generate a plan](docs/SYNTHESIS.md) for a periodic 2D advection–diffusion
+problem. CK derives an equivalent Fourier operation for eligible uniform
+flows and uses ordinary steps for variable flows. Lean proves the exact
+discrete identity. See [the matched algorithm comparison](benchmarks/synthesis/README.md)
+for the numerical checks and timings.
+
+For steady variable flow, the optional [Chebyshev solver](benchmarks/chebyshev/README.md)
+can reduce the number of grid updates. On two test flows, its paired
+median speed relative to repetition was 1.36–1.42× across two runs.
+The earlier [Arnoldi trial](benchmarks/krylov/README.md) took longer than
+repetition. To check a new result against the stored discrete operator,
+run the offline example with Python, NumPy and a C11 compiler.
+
+```sh
+python3 tools/chebyshev.py --demo --verify --out shear.npy
+```
+
+## Solve a 3D advection–diffusion problem
+
+Use the [3D solver](docs/AD3.md) for periodic tracer transport with constant
+velocity and a constant diffusion tensor. It can combine many time steps
+into one forward and one inverse Fourier transform. The Lean proof covers
+the discrete update in exact arithmetic. The [numerical checks](benchmarks/lanyon/ad3/README.md)
+also test convergence to an exact continuous solution.
+The [matched timing study](benchmarks/lanyon/ad3_fused_time/README.md)
+reports where Fourier won and where direct stepping was faster.
+
+```sh
+python3 tools/ad3.py --demo 32 --steps 64 --verify --out field.npy
+```
+
+## Solve a 2D advection–diffusion problem
+
+The [native solver](docs/AD2.md) advances a batch of tracer fields through
+one steady flow on a periodic square. It checks the face velocities and
+precomputes the centered update. The [Lanyon comparison](benchmarks/ad2/README.md)
+uses the same solver loop and gives both coefficient sources equal reuse.
+Neither source showed a consistent timing advantage.
 
 ## Try a certificate
 
@@ -35,6 +236,8 @@ hypotheses. The binary64 evidence covers the submitted execution only.
 
 | Layer | Main result |
 |---|---|
+| Fourier synthesis | A powered frequency multiplier reproduces every exact uniform centered step sequence. |
+| Centered advection–diffusion | Shared faces conserve mass. Admissible, divergence-free updates preserve range and bound input differences. |
 | Executable kernels | Stored rational updates agree with the cellwise stencil. Rational signed upwind agrees with the 1D real update. |
 | 2D and 3D transport | The unsplit stencil equals the conservative flux formula. The weights are convex exactly when the absolute directional Courant numbers sum to at most one. |
 | Frozen convolutions | Nonexpansiveness through identity or ReLU layers, mass preservation for linear stacks or nonnegative inputs, and a conditional rollout error bound |
@@ -42,6 +245,7 @@ hypotheses. The binary64 evidence covers the submitted execution only.
 | Convex updates | Range, positivity, monotonicity, sup-norm, and conservation contracts |
 | Signed upwind | Stability and mass preservation when `∣ν∣ ≤ 1` (the usual CFL condition) |
 | Advection–diffusion | Stability when `∣ν∣ + 2μ ≤ 1` |
+| [1D Burgers](docs/BURGERS-VERIFY-PRD.md) | Each real finite-volume step preserves the range and cannot increase total variation under M Δt/Δx ≤ 1/3 with initial speed bound M. Mass changes by the net boundary transfer. |
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
 | 1D exact upwind | For periodic C² data and exact initial samples, the sup error is at most `(M/2)(1−ν) ∣a∣ (n Δt) Δx`. This gives zero error at ν = 1. |
@@ -131,7 +335,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R11Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R38Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 

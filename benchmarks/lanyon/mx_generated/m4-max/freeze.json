@@ -1,0 +1,138 @@
+{
+  "sources": {
+    "benchmarks/lanyon/mx_generated/mx_live.py": "12cdf8fc18fa3d6dbe0e2841929b3a8b50e58af03fb69414493175f6c29219b9",
+    "benchmarks/lanyon/mx_generated/test_mx_protocol.py": "145adf5db5df35e5c5fc0f17da5142fc2f5a83ba7f386ecd7f0514650e6732bb",
+    "benchmarks/lanyon/mx_generated/test_verify.py": "94345f6c31cca93e9842ee02c88c565ef89bebd281ffc0fcef77b27c5a45481d",
+    "benchmarks/lanyon/mx_generated/test_dyadic.py": "757544afdad91d94f9d2996f04388b6140d5946807640dbba6923f5d8817dad7",
+    "benchmarks/lanyon/mx_generated/mx_protocol.py": "6f8e8d180ee078b0c5a7d7fd10723944b3c10e35f34a8e320cfc1351dc252998",
+    "benchmarks/lanyon/mx_generated/mx_audit.py": "9e9e1c56d9bd53887ffc2368aa3a8137348bf4b7bc37d3fb7e8f81eba3b65d69",
+    "benchmarks/lanyon/mx_generated/measure.py": "f7f6448c054f761c2c089c022bea5918b0fb1ba0e37f5cad269029c2e0f92a6e",
+    "benchmarks/lanyon/mx_generated/timing.c": "f4d3be53da04d6a52eab52fef1e3a2f5a84c1ba71f3173972c6ec362a85e30fd",
+    "benchmarks/lanyon/mx_generated/generated.c": "16c29083414435037d961458553d6f0f21ffbdb4c7ce02cb0cecabd51db4293e",
+    "benchmarks/lanyon/mx_generated/dyadic.py": "5cfc79d90e517067980e839873f8fbb35568b738f0a26411e65f23ffcccc25c5",
+    "benchmarks/lanyon/mx_generated/probe.c": "1aae06acf03e057e956d67090111a0b79f337d02cd50bd9dd3d98c935a94d4ea",
+    "benchmarks/lanyon/mx_generated/verify.py": "bc8284b4c2dc7f5f390e2c5a68f89dc9ee8cce3e729436ae59929c3393f08ebd",
+    "benchmarks/lanyon/mx_generated/capture.c": "ace9f0cf4984998e6966595a5c74646bd5d46d3ccccda040fa936851269cd89c",
+    "benchmarks/lanyon/mx_generated/synthesis.json": "9ad71ff483007ed14c7d3ba045fab3a760eda088039b4973ff498574ba8b628d",
+    "benchmarks/lanyon/mx_generated/dyadic.json": "80853013a9db105c29d696bcb57a6e7809685e926cab365168f753710f01f89f",
+    "benchmarks/lanyon/mx_generated/verification.json": "62359e3b093fe42a5cd0acfce0bbc2fcde9568332458f90ea6db1ffcccbc220c",
+    "solver/mx2.c": "55ee3e723b79ace1fbcbaaf1d270faaf7fac179d1671e3d69f276a40abe506a9",
+    "benchmarks/lanyon/maxwell/adapter.c": "3d7763abe5d5c165dc8a84e74f17be871aabb1aeef7452dfaef2b12ec497778a",
+    "docs/MAXWELL-SYNTHESIS-PRD.md": "ff9790533808c7c6fb11269a43c250ffc8230f577d8b09982120270f2e537e15",
+    "docs/MAXWELL-GENERATED-TIMING.md": "35f136966e9b954e0bfba7539955c88a8793d8ab9e0663cd6f4f5577d8a1131c",
+    "docs/BURGERS-PLANE-PRD.md": "71cb66639084d4ae1cf5812e031ec7e9b8236fe130f9c9dbf7188ef8188934ea",
+    "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+    "benchmarks/lanyon/maxwell/run.py": "ac2e42174c640c4dce1ac194c088b6c88bb7276fd0104b3354a8bf3d3a40335a",
+    "solver/mx_generated.h": "90546578c4397b370d9a7de8d0ec586eef3c75ee7af1f043d31cee1c8aa19594",
+    "solver/mx2.h": "eef1800cf04c0cf1ee45727061a9c2b30abc20db9bb990b07d59216941e1047c",
+    "solver/mx2_internal.h": "f44cde25fc750dc591eb1d08871ecc6e0a4ec0e3ca9b5917fc4f86570cfe44ea",
+    "solver/mx2_spatial.h": "e79388ee1f3e8840285aebc837ff4184245d95d8d762c09f633661379ce4ce75",
+    "tools/mx_synthesis.py": "8961dbdf94add48a40e98ee6e971e001ef90bd7378b46a4bde16ef576b310f77",
+    "tools/mx_emit_c.py": "8ec6f434a391c3d0dac287cdd3902ff16361ddee1e729c85ad894f53150fee6e",
+    "tools/mx_emit_lean.py": "3124c09fa029658cd296d3da4ba94efbbeba8ccac8164f3171cdb06909836653",
+    "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+    "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+    "CourantKernel/GeneratedMaxwell.lean": "e6e77dfc848ea46f3e25a15ecbb17af137dc950f55a60d6af4c74de34b839aea",
+    "Tests/MaxwellDeployment.lean": "af31371dc5978830d0a9287917b4290b162be5ae58e3c668d0edb5a19a9a762e",
+    "Tests/R35Signatures.lean": "ac566caf0070aa7e6b3a74f18a40f53aa2a77d40f28cc94419971a8db0f709f0",
+    "specs/R35-STATEMENTS-v1.txt": "dd584fe9801ee18ab2ebb337b3f3816bfca951e0036688aae763b4f4878587d4",
+    "benchmarks/lanyon/burgers_plane/analysis.py": "98d69c25c08c35920caa82ee29d2663254252dd85ca7be73a2e94dbd60cf01eb"
+  },
+  "build": {
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Wl,-install_name,@rpath/field.dylib",
+      "-Isolver",
+      "-isystem",
+      "$BUILD/public",
+      "solver/mx2.c",
+      "benchmarks/lanyon/maxwell/adapter.c",
+      "benchmarks/lanyon/mx_generated/generated.c",
+      "benchmarks/lanyon/mx_generated/timing.c",
+      "-lm",
+      "-o",
+      "$BUILD/field.dylib"
+    ],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "library_sha256": "25a2d74fa4a1fa27a4c16c2e59773399f715e25184bf320b5cd096c20111a6f2",
+    "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+    "git_blob": "f53dafe468467a26356055b05ae4a1d18e4f885c",
+    "source_sha256": "573049d0ac0edfeb0ac248bce071beda87d65b9b81643123fbbd1de593429f97"
+  },
+  "assembly": {
+    "addresses": {
+      "generated": 19820,
+      "native": 1120,
+      "projected": 9680
+    },
+    "kernels": {
+      "generated": {
+        "instructions": 958,
+        "backedges": 23,
+        "vector_sites": 167,
+        "normalized_sha256": "b88f4e337f48139b9d8e3c2e3e1dfbad3afd1811daec413af3b68ace33f7dd79"
+      },
+      "native": {
+        "instructions": 1326,
+        "backedges": 17,
+        "vector_sites": 64,
+        "normalized_sha256": "b8c906aaa7eed0fe9c1259140011d7c1533ba4e0dc09ac796701799a34869132"
+      },
+      "projected": {
+        "instructions": 1266,
+        "backedges": 15,
+        "vector_sites": 109,
+        "normalized_sha256": "b99a2139739fb4d7a23163aa892bf92700ff0361bc4232d0135ef31061839aef"
+      }
+    },
+    "identity": {
+      "native": false,
+      "projected": false
+    },
+    "merged": {
+      "native": false,
+      "projected": false
+    }
+  },
+  "gaps": {
+    "100": 0.0,
+    "64": 0.0
+  },
+  "control": {
+    "calls_rejected": true,
+    "assembly_rejected": true,
+    "source_sha256": "5d9681921878e22b999dc197d50abd2c14414a902477d51fa5e4f0e47be1cb92",
+    "assembly_sha256": "7bfc8b75dc605899a5c7067b3d2b23ad6c8f9ed23327da5726e6f451d0bce912"
+  },
+  "host": {
+    "cpu": "Apple M4 Max",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "threads": 1,
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "numpy": "2.5.5",
+    "python": "3.12.12"
+  },
+  "records": {
+    "field.s": "b54f55a935fd89855deff99a054f5dda37e6c39203a35385c0ea688d6e65d927",
+    "generated-100.f64": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+    "generated-64.f64": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9",
+    "initial-100.f64": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7",
+    "initial-64.f64": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9",
+    "native-100.f64": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+    "native-64.f64": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9",
+    "preflight.json": "d67acb58432ce54cd70f50418e0888378f3357a1810671337c3f35ecd3d98198",
+    "projected-100.f64": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+    "projected-64.f64": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9"
+  }
+}

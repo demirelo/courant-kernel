@@ -1,3 +1,4 @@
+import CourantKernel.CenteredAD2
 import CourantKernel.Transport
 import CourantKernel.Trace
 import CourantKernel.Surrogate
@@ -17,4 +18,5 @@ import CourantKernel.Refinement
 import CourantKernel.FloatBridge
 import CourantKernel.FloatBridgeMultiStep
 import CourantKernel.TotalError
+import CourantKernel.GeneratedEulerWaves
 import CourantKernel.AxiomAudit

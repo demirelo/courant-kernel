@@ -1,0 +1,54 @@
+benchmarks/ad2/adapter.c:175:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+  175 |     for(size_t i=0;i<cells;++i) {
+      |     ^
+benchmarks/ad2/adapter.c:190:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+  190 |     for(size_t i=0;i<cells;++i) {
+      |     ^
+benchmarks/ad2/adapter.c:216:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+  216 |     for(size_t i=0;i<count;++i) if(!isfinite(initial[i])) goto cleanup;
+      |     ^
+benchmarks/ad2/adapter.c:115:9: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+  115 |         for(size_t k=b;k<len;++k)
+      |         ^
+benchmarks/ad2/adapter.c:113:9: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+  113 |         for(size_t k=0;k<b;++k)
+      |         ^
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+   87 |     for (size_t k=0; k<b; ++k) {
+      |     ^
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 1) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 1) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 1) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:115:9: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+  115 |         for(size_t k=b;k<len;++k)
+      |         ^
+benchmarks/ad2/adapter.c:113:9: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+  113 |         for(size_t k=0;k<b;++k)
+      |         ^
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+   87 |     for (size_t k=0; k<b; ++k) {
+      |     ^
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:115:9: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+  115 |         for(size_t k=b;k<len;++k)
+      |         ^
+benchmarks/ad2/adapter.c:113:9: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+  113 |         for(size_t k=0;k<b;++k)
+      |         ^
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+   87 |     for (size_t k=0; k<b; ++k) {
+      |     ^
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:87:5: remark: vectorized loop (vectorization width: 2, interleaved count: 4) [-Rpass=loop-vectorize]
+benchmarks/ad2/adapter.c:218:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+  218 |     for(size_t j=0;j<info->steps;++j) {
+      |     ^
+benchmarks/ad2/adapter.c:225:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+  225 |     for(size_t i=0;i<count;++i) if(!isfinite(current[i])) goto cleanup;
+      |     ^
+benchmarks/ad2/adapter.c:134:13: remark: vectorized loop (vectorization width: 2, interleaved count: 1) [-Rpass=loop-vectorize]
+  134 |             for(size_t k=0;k<b;++k)
+      |             ^

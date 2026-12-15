@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 482" role="img" aria-labelledby="title desc">
+<title id="title">Time per batch of 32 fields on one Apple M4 Max thread</title>
+<desc id="desc">Each dot is one solve. Blue marks CK, teal marks the two paths with precomputed weights, and brown marks the two direct flux paths. Vertical lines mark medians.</desc>
+<rect width="1060" height="482" rx="18" fill="#f7f9fa"/>
+<g font-family="system-ui,sans-serif" fill="#172d42">
+<text x="30" y="43" font-weight="700" font-size="27" text-anchor="start" fill="#172d42">Time per batch of 32 tracers</text>
+<text x="30" y="74" font-weight="500" font-size="16" text-anchor="start" fill="#172d42">Apple M4 Max   /   1 CPU thread   /   256 × 256 cells   /   583 steps</text>
+<text x="1027" y="74" font-weight="600" font-size="16" text-anchor="end" fill="#172d42">Median</text>
+<path d="M253.0 91V386" stroke="#d9e1e7"/>
+<text x="253" y="413" font-weight="400" font-size="14" text-anchor="middle" fill="#172d42">0</text>
+<path d="M361.3 91V386" stroke="#d9e1e7"/>
+<text x="361" y="413" font-weight="400" font-size="14" text-anchor="middle" fill="#172d42">250</text>
+<path d="M469.7 91V386" stroke="#d9e1e7"/>
+<text x="470" y="413" font-weight="400" font-size="14" text-anchor="middle" fill="#172d42">500</text>
+<path d="M578.0 91V386" stroke="#d9e1e7"/>
+<text x="578" y="413" font-weight="400" font-size="14" text-anchor="middle" fill="#172d42">750</text>
+<path d="M686.3 91V386" stroke="#d9e1e7"/>
+<text x="686" y="413" font-weight="400" font-size="14" text-anchor="middle" fill="#172d42">1000</text>
+<path d="M794.7 91V386" stroke="#d9e1e7"/>
+<text x="795" y="413" font-weight="400" font-size="14" text-anchor="middle" fill="#172d42">1250</text>
+<path d="M903.0 91V386" stroke="#d9e1e7"/>
+<text x="903" y="413" font-weight="400" font-size="14" text-anchor="middle" fill="#172d42">1500</text>
+<text x="30" y="126" font-weight="600" font-size="16" text-anchor="start" fill="#164bb6">CK</text>
+<text x="1027" y="126" font-weight="650" font-size="17" text-anchor="end" fill="#164bb6">420.3 ms</text>
+<circle cx="434.72" cy="106.4" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 1 · 419.36 ms</title></circle>
+<circle cx="437.32" cy="128.5" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 2 · 425.35 ms</title></circle>
+<circle cx="448.14" cy="121.7" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 3 · 450.32 ms</title></circle>
+<circle cx="448.03" cy="114.9" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 4 · 450.07 ms</title></circle>
+<circle cx="465.61" cy="108.1" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 5 · 490.65 ms</title></circle>
+<circle cx="479.26" cy="130.2" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 6 · 522.14 ms</title></circle>
+<circle cx="440.73" cy="123.4" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 7 · 433.22 ms</title></circle>
+<circle cx="455.61" cy="116.6" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 8 · 467.55 ms</title></circle>
+<circle cx="439.34" cy="109.8" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 9 · 430.02 ms</title></circle>
+<circle cx="438.20" cy="131.9" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 10 · 427.37 ms</title></circle>
+<circle cx="432.91" cy="125.1" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 11 · 415.17 ms</title></circle>
+<circle cx="442.85" cy="118.3" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 12 · 438.11 ms</title></circle>
+<circle cx="436.27" cy="111.5" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 13 · 422.94 ms</title></circle>
+<circle cx="444.35" cy="133.6" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 14 · 441.59 ms</title></circle>
+<circle cx="514.88" cy="126.8" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 15 · 604.35 ms</title></circle>
+<circle cx="443.71" cy="120.0" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 16 · 440.09 ms</title></circle>
+<circle cx="451.00" cy="113.2" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 17 · 456.92 ms</title></circle>
+<circle cx="447.65" cy="106.4" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 18 · 449.19 ms</title></circle>
+<circle cx="438.09" cy="128.5" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 19 · 427.14 ms</title></circle>
+<circle cx="436.70" cy="121.7" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 20 · 423.92 ms</title></circle>
+<circle cx="434.90" cy="114.9" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 21 · 419.78 ms</title></circle>
+<circle cx="431.47" cy="108.1" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 22 · 411.85 ms</title></circle>
+<circle cx="433.65" cy="130.2" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 23 · 416.89 ms</title></circle>
+<circle cx="454.50" cy="123.4" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 24 · 464.99 ms</title></circle>
+<circle cx="452.65" cy="116.6" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 25 · 460.73 ms</title></circle>
+<circle cx="446.22" cy="109.8" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 26 · 445.89 ms</title></circle>
+<circle cx="433.86" cy="131.9" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 27 · 417.37 ms</title></circle>
+<circle cx="433.65" cy="125.1" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 28 · 416.89 ms</title></circle>
+<circle cx="429.97" cy="118.3" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 29 · 408.40 ms</title></circle>
+<circle cx="442.13" cy="111.5" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 30 · 436.45 ms</title></circle>
+<circle cx="434.86" cy="133.6" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 31 · 419.67 ms</title></circle>
+<circle cx="433.05" cy="126.8" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 32 · 415.50 ms</title></circle>
+<circle cx="430.31" cy="120.0" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 33 · 409.17 ms</title></circle>
+<circle cx="430.03" cy="113.2" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 34 · 408.54 ms</title></circle>
+<circle cx="435.36" cy="106.4" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 35 · 420.84 ms</title></circle>
+<circle cx="432.12" cy="128.5" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 36 · 413.36 ms</title></circle>
+<circle cx="433.45" cy="121.7" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 37 · 416.42 ms</title></circle>
+<circle cx="432.93" cy="114.9" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 38 · 415.22 ms</title></circle>
+<circle cx="430.49" cy="108.1" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 39 · 409.60 ms</title></circle>
+<circle cx="431.57" cy="130.2" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 40 · 412.09 ms</title></circle>
+<circle cx="436.82" cy="123.4" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 41 · 424.21 ms</title></circle>
+<circle cx="429.52" cy="116.6" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 42 · 407.35 ms</title></circle>
+<circle cx="436.33" cy="109.8" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 43 · 423.07 ms</title></circle>
+<circle cx="432.90" cy="131.9" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 44 · 415.16 ms</title></circle>
+<circle cx="434.35" cy="125.1" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 45 · 418.49 ms</title></circle>
+<circle cx="431.77" cy="118.3" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 46 · 412.55 ms</title></circle>
+<circle cx="424.89" cy="111.5" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 47 · 396.67 ms</title></circle>
+<circle cx="426.35" cy="133.6" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 48 · 400.05 ms</title></circle>
+<circle cx="425.03" cy="126.8" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 49 · 396.99 ms</title></circle>
+<circle cx="424.91" cy="120.0" r="3.6" fill="#164bb6" opacity=".44"><title>Batch 50 · 396.71 ms</title></circle>
+<path d="M435.1 99v42" stroke="#164bb6" stroke-width="3"/>
+<text x="30" y="185" font-weight="600" font-size="16" text-anchor="start" fill="#047468">Lanyon-derived weights</text>
+<text x="1027" y="185" font-weight="650" font-size="17" text-anchor="end" fill="#047468">467.3 ms</text>
+<circle cx="455.62" cy="165.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 1 · 467.59 ms</title></circle>
+<circle cx="463.34" cy="187.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 2 · 485.41 ms</title></circle>
+<circle cx="460.53" cy="180.7" r="3.6" fill="#047468" opacity=".44"><title>Batch 3 · 478.91 ms</title></circle>
+<circle cx="471.93" cy="173.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 4 · 505.22 ms</title></circle>
+<circle cx="480.44" cy="167.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 5 · 524.85 ms</title></circle>
+<circle cx="511.35" cy="189.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 6 · 596.19 ms</title></circle>
+<circle cx="466.90" cy="182.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 7 · 493.61 ms</title></circle>
+<circle cx="494.00" cy="175.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 8 · 556.16 ms</title></circle>
+<circle cx="448.07" cy="168.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 9 · 450.16 ms</title></circle>
+<circle cx="454.25" cy="190.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 10 · 464.42 ms</title></circle>
+<circle cx="467.12" cy="184.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 11 · 494.12 ms</title></circle>
+<circle cx="466.25" cy="177.3" r="3.6" fill="#047468" opacity=".44"><title>Batch 12 · 492.12 ms</title></circle>
+<circle cx="459.11" cy="170.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 13 · 475.63 ms</title></circle>
+<circle cx="468.46" cy="192.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 14 · 497.23 ms</title></circle>
+<circle cx="510.02" cy="185.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 15 · 593.12 ms</title></circle>
+<circle cx="456.57" cy="179.0" r="3.6" fill="#047468" opacity=".44"><title>Batch 16 · 469.78 ms</title></circle>
+<circle cx="468.97" cy="172.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 17 · 498.39 ms</title></circle>
+<circle cx="473.77" cy="165.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 18 · 509.47 ms</title></circle>
+<circle cx="459.33" cy="187.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 19 · 476.15 ms</title></circle>
+<circle cx="469.56" cy="180.7" r="3.6" fill="#047468" opacity=".44"><title>Batch 20 · 499.75 ms</title></circle>
+<circle cx="451.81" cy="173.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 21 · 458.80 ms</title></circle>
+<circle cx="451.37" cy="167.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 22 · 457.79 ms</title></circle>
+<circle cx="454.18" cy="189.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 23 · 464.26 ms</title></circle>
+<circle cx="474.26" cy="182.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 24 · 510.61 ms</title></circle>
+<circle cx="471.10" cy="175.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 25 · 503.31 ms</title></circle>
+<circle cx="482.93" cy="168.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 26 · 530.61 ms</title></circle>
+<circle cx="457.01" cy="190.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 27 · 470.79 ms</title></circle>
+<circle cx="452.65" cy="184.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 28 · 460.73 ms</title></circle>
+<circle cx="450.44" cy="177.3" r="3.6" fill="#047468" opacity=".44"><title>Batch 29 · 455.64 ms</title></circle>
+<circle cx="465.20" cy="170.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 30 · 489.70 ms</title></circle>
+<circle cx="451.36" cy="192.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 31 · 457.74 ms</title></circle>
+<circle cx="452.60" cy="185.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 32 · 460.62 ms</title></circle>
+<circle cx="450.68" cy="179.0" r="3.6" fill="#047468" opacity=".44"><title>Batch 33 · 456.18 ms</title></circle>
+<circle cx="456.50" cy="172.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 34 · 469.61 ms</title></circle>
+<circle cx="464.88" cy="165.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 35 · 488.95 ms</title></circle>
+<circle cx="448.98" cy="187.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 36 · 452.27 ms</title></circle>
+<circle cx="453.34" cy="180.7" r="3.6" fill="#047468" opacity=".44"><title>Batch 37 · 462.32 ms</title></circle>
+<circle cx="451.75" cy="173.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 38 · 458.66 ms</title></circle>
+<circle cx="451.72" cy="167.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 39 · 458.59 ms</title></circle>
+<circle cx="448.22" cy="189.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 40 · 450.50 ms</title></circle>
+<circle cx="450.28" cy="182.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 41 · 455.26 ms</title></circle>
+<circle cx="450.32" cy="175.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 42 · 455.35 ms</title></circle>
+<circle cx="454.98" cy="168.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 43 · 466.12 ms</title></circle>
+<circle cx="455.35" cy="190.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 44 · 466.96 ms</title></circle>
+<circle cx="455.38" cy="184.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 45 · 467.03 ms</title></circle>
+<circle cx="448.53" cy="177.3" r="3.6" fill="#047468" opacity=".44"><title>Batch 46 · 451.23 ms</title></circle>
+<circle cx="446.49" cy="170.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 47 · 446.51 ms</title></circle>
+<circle cx="446.42" cy="192.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 48 · 446.34 ms</title></circle>
+<circle cx="445.85" cy="185.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 49 · 445.03 ms</title></circle>
+<circle cx="444.25" cy="179.0" r="3.6" fill="#047468" opacity=".44"><title>Batch 50 · 441.35 ms</title></circle>
+<path d="M455.5 158v42" stroke="#047468" stroke-width="3"/>
+<text x="30" y="244" font-weight="600" font-size="16" text-anchor="start" fill="#047468">Hand-coded weights</text>
+<text x="1027" y="244" font-weight="650" font-size="17" text-anchor="end" fill="#047468">462.8 ms</text>
+<circle cx="453.36" cy="224.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 1 · 462.38 ms</title></circle>
+<circle cx="461.13" cy="246.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 2 · 480.29 ms</title></circle>
+<circle cx="452.72" cy="239.7" r="3.6" fill="#047468" opacity=".44"><title>Batch 3 · 460.89 ms</title></circle>
+<circle cx="472.75" cy="232.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 4 · 507.11 ms</title></circle>
+<circle cx="494.94" cy="226.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 5 · 558.32 ms</title></circle>
+<circle cx="522.68" cy="248.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 6 · 622.33 ms</title></circle>
+<circle cx="479.38" cy="241.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 7 · 522.41 ms</title></circle>
+<circle cx="473.86" cy="234.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 8 · 509.68 ms</title></circle>
+<circle cx="452.18" cy="227.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 9 · 459.64 ms</title></circle>
+<circle cx="450.81" cy="249.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 10 · 456.49 ms</title></circle>
+<circle cx="467.13" cy="243.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 11 · 494.14 ms</title></circle>
+<circle cx="464.39" cy="236.3" r="3.6" fill="#047468" opacity=".44"><title>Batch 12 · 487.83 ms</title></circle>
+<circle cx="465.27" cy="229.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 13 · 489.86 ms</title></circle>
+<circle cx="466.14" cy="251.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 14 · 491.87 ms</title></circle>
+<circle cx="457.39" cy="244.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 15 · 471.68 ms</title></circle>
+<circle cx="458.83" cy="238.0" r="3.6" fill="#047468" opacity=".44"><title>Batch 16 · 474.98 ms</title></circle>
+<circle cx="458.36" cy="231.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 17 · 473.91 ms</title></circle>
+<circle cx="472.79" cy="224.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 18 · 507.22 ms</title></circle>
+<circle cx="457.88" cy="246.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 19 · 472.80 ms</title></circle>
+<circle cx="449.12" cy="239.7" r="3.6" fill="#047468" opacity=".44"><title>Batch 20 · 452.60 ms</title></circle>
+<circle cx="451.45" cy="232.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 21 · 457.96 ms</title></circle>
+<circle cx="450.25" cy="226.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 22 · 455.19 ms</title></circle>
+<circle cx="453.80" cy="248.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 23 · 463.39 ms</title></circle>
+<circle cx="462.31" cy="241.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 24 · 483.01 ms</title></circle>
+<circle cx="467.97" cy="234.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 25 · 496.10 ms</title></circle>
+<circle cx="474.77" cy="227.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 26 · 511.78 ms</title></circle>
+<circle cx="475.27" cy="249.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 27 · 512.93 ms</title></circle>
+<circle cx="451.04" cy="243.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 28 · 457.01 ms</title></circle>
+<circle cx="448.34" cy="236.3" r="3.6" fill="#047468" opacity=".44"><title>Batch 29 · 450.78 ms</title></circle>
+<circle cx="457.16" cy="229.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 30 · 471.14 ms</title></circle>
+<circle cx="454.24" cy="251.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 31 · 464.41 ms</title></circle>
+<circle cx="452.22" cy="244.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 32 · 459.74 ms</title></circle>
+<circle cx="451.36" cy="238.0" r="3.6" fill="#047468" opacity=".44"><title>Batch 33 · 457.75 ms</title></circle>
+<circle cx="466.00" cy="231.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 34 · 491.53 ms</title></circle>
+<circle cx="449.26" cy="224.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 35 · 452.90 ms</title></circle>
+<circle cx="448.70" cy="246.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 36 · 451.62 ms</title></circle>
+<circle cx="452.68" cy="239.7" r="3.6" fill="#047468" opacity=".44"><title>Batch 37 · 460.80 ms</title></circle>
+<circle cx="447.37" cy="232.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 38 · 448.54 ms</title></circle>
+<circle cx="451.62" cy="226.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 39 · 458.34 ms</title></circle>
+<circle cx="448.94" cy="248.2" r="3.6" fill="#047468" opacity=".44"><title>Batch 40 · 452.17 ms</title></circle>
+<circle cx="449.29" cy="241.4" r="3.6" fill="#047468" opacity=".44"><title>Batch 41 · 452.97 ms</title></circle>
+<circle cx="450.93" cy="234.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 42 · 456.77 ms</title></circle>
+<circle cx="455.44" cy="227.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 43 · 467.17 ms</title></circle>
+<circle cx="453.65" cy="249.9" r="3.6" fill="#047468" opacity=".44"><title>Batch 44 · 463.04 ms</title></circle>
+<circle cx="451.98" cy="243.1" r="3.6" fill="#047468" opacity=".44"><title>Batch 45 · 459.19 ms</title></circle>
+<circle cx="453.43" cy="236.3" r="3.6" fill="#047468" opacity=".44"><title>Batch 46 · 462.52 ms</title></circle>
+<circle cx="444.47" cy="229.5" r="3.6" fill="#047468" opacity=".44"><title>Batch 47 · 441.87 ms</title></circle>
+<circle cx="445.20" cy="251.6" r="3.6" fill="#047468" opacity=".44"><title>Batch 48 · 443.53 ms</title></circle>
+<circle cx="444.18" cy="244.8" r="3.6" fill="#047468" opacity=".44"><title>Batch 49 · 441.18 ms</title></circle>
+<circle cx="449.49" cy="238.0" r="3.6" fill="#047468" opacity=".44"><title>Batch 50 · 453.44 ms</title></circle>
+<path d="M453.5 217v42" stroke="#047468" stroke-width="3"/>
+<text x="30" y="303" font-weight="600" font-size="16" text-anchor="start" fill="#a84810">Lanyon flux</text>
+<text x="1027" y="303" font-weight="650" font-size="17" text-anchor="end" fill="#a84810">1,165.0 ms</text>
+<circle cx="747.62" cy="283.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 1 · 1141.44 ms</title></circle>
+<circle cx="752.40" cy="305.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 2 · 1152.45 ms</title></circle>
+<circle cx="825.90" cy="298.7" r="3.6" fill="#a84810" opacity=".44"><title>Batch 3 · 1322.07 ms</title></circle>
+<circle cx="801.29" cy="291.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 4 · 1265.28 ms</title></circle>
+<circle cx="835.27" cy="285.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 5 · 1343.71 ms</title></circle>
+<circle cx="875.73" cy="307.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 6 · 1437.06 ms</title></circle>
+<circle cx="860.64" cy="300.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 7 · 1402.25 ms</title></circle>
+<circle cx="787.99" cy="293.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 8 · 1234.60 ms</title></circle>
+<circle cx="781.71" cy="286.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 9 · 1220.11 ms</title></circle>
+<circle cx="758.16" cy="308.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 10 · 1165.76 ms</title></circle>
+<circle cx="749.69" cy="302.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 11 · 1146.22 ms</title></circle>
+<circle cx="759.10" cy="295.3" r="3.6" fill="#a84810" opacity=".44"><title>Batch 12 · 1167.92 ms</title></circle>
+<circle cx="765.74" cy="288.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 13 · 1183.25 ms</title></circle>
+<circle cx="800.48" cy="310.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 14 · 1263.42 ms</title></circle>
+<circle cx="844.23" cy="303.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 15 · 1364.37 ms</title></circle>
+<circle cx="802.59" cy="297.0" r="3.6" fill="#a84810" opacity=".44"><title>Batch 16 · 1268.28 ms</title></circle>
+<circle cx="757.95" cy="290.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 17 · 1165.27 ms</title></circle>
+<circle cx="764.38" cy="283.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 18 · 1180.10 ms</title></circle>
+<circle cx="772.59" cy="305.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 19 · 1199.05 ms</title></circle>
+<circle cx="755.22" cy="298.7" r="3.6" fill="#a84810" opacity=".44"><title>Batch 20 · 1158.98 ms</title></circle>
+<circle cx="795.20" cy="291.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 21 · 1251.22 ms</title></circle>
+<circle cx="749.14" cy="285.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 22 · 1144.93 ms</title></circle>
+<circle cx="757.70" cy="307.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 23 · 1164.70 ms</title></circle>
+<circle cx="793.07" cy="300.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 24 · 1246.32 ms</title></circle>
+<circle cx="809.92" cy="293.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 25 · 1285.21 ms</title></circle>
+<circle cx="759.16" cy="286.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 26 · 1168.06 ms</title></circle>
+<circle cx="805.62" cy="308.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 27 · 1275.28 ms</title></circle>
+<circle cx="752.76" cy="302.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 28 · 1153.29 ms</title></circle>
+<circle cx="760.81" cy="295.3" r="3.6" fill="#a84810" opacity=".44"><title>Batch 29 · 1171.87 ms</title></circle>
+<circle cx="801.93" cy="288.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 30 · 1266.75 ms</title></circle>
+<circle cx="751.61" cy="310.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 31 · 1150.64 ms</title></circle>
+<circle cx="750.46" cy="303.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 32 · 1147.98 ms</title></circle>
+<circle cx="755.54" cy="297.0" r="3.6" fill="#a84810" opacity=".44"><title>Batch 33 · 1159.71 ms</title></circle>
+<circle cx="756.98" cy="290.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 34 · 1163.03 ms</title></circle>
+<circle cx="754.81" cy="283.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 35 · 1158.03 ms</title></circle>
+<circle cx="751.12" cy="305.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 36 · 1149.52 ms</title></circle>
+<circle cx="743.59" cy="298.7" r="3.6" fill="#a84810" opacity=".44"><title>Batch 37 · 1132.12 ms</title></circle>
+<circle cx="750.86" cy="291.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 38 · 1148.91 ms</title></circle>
+<circle cx="744.87" cy="285.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 39 · 1135.08 ms</title></circle>
+<circle cx="746.83" cy="307.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 40 · 1139.61 ms</title></circle>
+<circle cx="747.62" cy="300.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 41 · 1141.44 ms</title></circle>
+<circle cx="748.64" cy="293.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 42 · 1143.78 ms</title></circle>
+<circle cx="759.89" cy="286.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 43 · 1169.75 ms</title></circle>
+<circle cx="757.99" cy="308.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 44 · 1165.36 ms</title></circle>
+<circle cx="748.95" cy="302.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 45 · 1144.50 ms</title></circle>
+<circle cx="748.55" cy="295.3" r="3.6" fill="#a84810" opacity=".44"><title>Batch 46 · 1143.57 ms</title></circle>
+<circle cx="739.50" cy="288.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 47 · 1122.69 ms</title></circle>
+<circle cx="737.56" cy="310.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 48 · 1118.22 ms</title></circle>
+<circle cx="732.55" cy="303.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 49 · 1106.66 ms</title></circle>
+<circle cx="730.55" cy="297.0" r="3.6" fill="#a84810" opacity=".44"><title>Batch 50 · 1102.04 ms</title></circle>
+<path d="M757.8 276v42" stroke="#a84810" stroke-width="3"/>
+<text x="30" y="362" font-weight="600" font-size="16" text-anchor="start" fill="#a84810">Hand-coded flux</text>
+<text x="1027" y="362" font-weight="650" font-size="17" text-anchor="end" fill="#a84810">1,132.1 ms</text>
+<circle cx="746.42" cy="342.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 1 · 1138.66 ms</title></circle>
+<circle cx="762.27" cy="364.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 2 · 1175.23 ms</title></circle>
+<circle cx="744.44" cy="357.7" r="3.6" fill="#a84810" opacity=".44"><title>Batch 3 · 1134.09 ms</title></circle>
+<circle cx="786.41" cy="350.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 4 · 1230.95 ms</title></circle>
+<circle cx="814.26" cy="344.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 5 · 1295.20 ms</title></circle>
+<circle cx="819.75" cy="366.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 6 · 1307.87 ms</title></circle>
+<circle cx="830.42" cy="359.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 7 · 1332.50 ms</title></circle>
+<circle cx="767.62" cy="352.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 8 · 1187.59 ms</title></circle>
+<circle cx="746.91" cy="345.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 9 · 1139.79 ms</title></circle>
+<circle cx="738.46" cy="367.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 10 · 1120.28 ms</title></circle>
+<circle cx="758.11" cy="361.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 11 · 1165.63 ms</title></circle>
+<circle cx="748.32" cy="354.3" r="3.6" fill="#a84810" opacity=".44"><title>Batch 12 · 1143.06 ms</title></circle>
+<circle cx="787.16" cy="347.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 13 · 1232.67 ms</title></circle>
+<circle cx="776.94" cy="369.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 14 · 1209.09 ms</title></circle>
+<circle cx="773.09" cy="362.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 15 · 1200.20 ms</title></circle>
+<circle cx="743.05" cy="356.0" r="3.6" fill="#a84810" opacity=".44"><title>Batch 16 · 1130.89 ms</title></circle>
+<circle cx="745.53" cy="349.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 17 · 1136.60 ms</title></circle>
+<circle cx="788.51" cy="342.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 18 · 1235.78 ms</title></circle>
+<circle cx="782.49" cy="364.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 19 · 1221.91 ms</title></circle>
+<circle cx="732.02" cy="357.7" r="3.6" fill="#a84810" opacity=".44"><title>Batch 20 · 1105.44 ms</title></circle>
+<circle cx="737.12" cy="350.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 21 · 1117.19 ms</title></circle>
+<circle cx="735.29" cy="344.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 22 · 1112.99 ms</title></circle>
+<circle cx="734.12" cy="366.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 23 · 1110.28 ms</title></circle>
+<circle cx="780.37" cy="359.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 24 · 1217.00 ms</title></circle>
+<circle cx="784.67" cy="352.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 25 · 1226.93 ms</title></circle>
+<circle cx="743.68" cy="345.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 26 · 1132.33 ms</title></circle>
+<circle cx="782.70" cy="367.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 27 · 1222.39 ms</title></circle>
+<circle cx="744.89" cy="361.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 28 · 1135.14 ms</title></circle>
+<circle cx="784.08" cy="354.3" r="3.6" fill="#a84810" opacity=".44"><title>Batch 29 · 1225.57 ms</title></circle>
+<circle cx="748.06" cy="347.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 30 · 1142.45 ms</title></circle>
+<circle cx="741.60" cy="369.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 31 · 1127.53 ms</title></circle>
+<circle cx="735.74" cy="362.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 32 · 1114.01 ms</title></circle>
+<circle cx="736.12" cy="356.0" r="3.6" fill="#a84810" opacity=".44"><title>Batch 33 · 1114.89 ms</title></circle>
+<circle cx="739.51" cy="349.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 34 · 1122.71 ms</title></circle>
+<circle cx="735.67" cy="342.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 35 · 1113.85 ms</title></circle>
+<circle cx="731.81" cy="364.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 36 · 1104.95 ms</title></circle>
+<circle cx="734.07" cy="357.7" r="3.6" fill="#a84810" opacity=".44"><title>Batch 37 · 1110.15 ms</title></circle>
+<circle cx="736.95" cy="350.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 38 · 1116.80 ms</title></circle>
+<circle cx="733.04" cy="344.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 39 · 1107.79 ms</title></circle>
+<circle cx="733.68" cy="366.2" r="3.6" fill="#a84810" opacity=".44"><title>Batch 40 · 1109.26 ms</title></circle>
+<circle cx="734.35" cy="359.4" r="3.6" fill="#a84810" opacity=".44"><title>Batch 41 · 1110.80 ms</title></circle>
+<circle cx="733.65" cy="352.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 42 · 1109.19 ms</title></circle>
+<circle cx="736.48" cy="345.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 43 · 1115.71 ms</title></circle>
+<circle cx="743.44" cy="367.9" r="3.6" fill="#a84810" opacity=".44"><title>Batch 44 · 1131.78 ms</title></circle>
+<circle cx="744.82" cy="361.1" r="3.6" fill="#a84810" opacity=".44"><title>Batch 45 · 1134.97 ms</title></circle>
+<circle cx="738.51" cy="354.3" r="3.6" fill="#a84810" opacity=".44"><title>Batch 46 · 1120.42 ms</title></circle>
+<circle cx="724.75" cy="347.5" r="3.6" fill="#a84810" opacity=".44"><title>Batch 47 · 1088.65 ms</title></circle>
+<circle cx="722.82" cy="369.6" r="3.6" fill="#a84810" opacity=".44"><title>Batch 48 · 1084.19 ms</title></circle>
+<circle cx="724.95" cy="362.8" r="3.6" fill="#a84810" opacity=".44"><title>Batch 49 · 1089.12 ms</title></circle>
+<circle cx="725.00" cy="356.0" r="3.6" fill="#a84810" opacity=".44"><title>Batch 50 · 1089.23 ms</title></circle>
+<path d="M743.6 335v42" stroke="#a84810" stroke-width="3"/>
+<text x="30" y="457" font-weight="500" font-size="16" text-anchor="start" fill="#172d42">Each dot shows one of 50 vortex runs. Vertical marks show medians. Shorter times are better.</text>
+<text x="903" y="457" font-weight="600" font-size="15" text-anchor="end" fill="#172d42">Time (ms)</text>
+</g></svg>

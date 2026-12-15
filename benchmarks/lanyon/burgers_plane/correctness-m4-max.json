@@ -1,0 +1,3286 @@
+{
+  "case_count": 42,
+  "rational_case_count": 3,
+  "cases": [
+    {
+      "case": "line_x",
+      "n": 32,
+      "dt": 0.0046875,
+      "time": 0.3,
+      "two_dimensional_cfl": [
+        5404319552844595,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 7.101524229780054e-17,
+          "max_euler_mass_residual": 2.7755575615628914e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.996003610813204e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 64,
+          "observed_frames": 65,
+          "rhs_evaluations": 128,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 5.0198560586078855e-17,
+          "initial_sha256": "fc2a7b51393acf85ad60894758a7ba061a213528c69da8796f41ca7c64c72996",
+          "final_sha256": "0ff35905393c0a63292979afa8d49367c6cdfb2d9da694603bb80623aa566820",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 7.101524229780054e-17,
+          "max_euler_mass_residual": 2.7755575615628914e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 64,
+          "observed_frames": 65,
+          "rhs_evaluations": 128,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 5.0198560586078855e-17,
+          "initial_sha256": "fc2a7b51393acf85ad60894758a7ba061a213528c69da8796f41ca7c64c72996",
+          "final_sha256": "0ff35905393c0a63292979afa8d49367c6cdfb2d9da694603bb80623aa566820",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9935868511442059,
+        0.9935868511442059
+      ],
+      "max_line_gaps": {
+        "generated": 0.0,
+        "guarded": 0.0
+      }
+    },
+    {
+      "case": "line_y",
+      "n": 32,
+      "dt": 0.0046875,
+      "time": 0.3,
+      "two_dimensional_cfl": [
+        5404319552844595,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6653345369377348e-16,
+          "max_euler_mass_residual": 1.6653345369377348e-16,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.996003610813204e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 64,
+          "observed_frames": 65,
+          "rhs_evaluations": 128,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -5.551115123125783e-17,
+          "initial_sha256": "c8175729ce0b01dca4e14cf4150bf51e62a9d63a7e99b738c651f146c2fe8f39",
+          "final_sha256": "e4caf7bf1b7f9dfee6fa29c1360300b3be1cc97ee1c3a9dcf830bf328a69f5bf",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6653345369377348e-16,
+          "max_euler_mass_residual": 1.6653345369377348e-16,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 64,
+          "observed_frames": 65,
+          "rhs_evaluations": 128,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -5.551115123125783e-17,
+          "initial_sha256": "c8175729ce0b01dca4e14cf4150bf51e62a9d63a7e99b738c651f146c2fe8f39",
+          "final_sha256": "e4caf7bf1b7f9dfee6fa29c1360300b3be1cc97ee1c3a9dcf830bf328a69f5bf",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9935868511442059,
+        0.9935868511442059
+      ],
+      "max_line_gaps": {
+        "generated": 0.0,
+        "guarded": 0.0
+      }
+    },
+    {
+      "case": "smooth_diagonal",
+      "n": 32,
+      "dt": 0.0044444444444444444,
+      "time": 0.04,
+      "two_dimensional_cfl": [
+        5124095576030431,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5374089925706227e-17,
+          "max_euler_mass_residual": 7.860465750519907e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 3.3306690738754696e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 9,
+          "observed_frames": 10,
+          "rhs_evaluations": 18,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 1.5374089925706227e-17,
+          "initial_sha256": "f6afecac26e97caea9ee9cdfb5bea3216a488b702ac1d27ce10b4cbafb5e2a97",
+          "final_sha256": "199fccd9df737d94eb44545fad3c59d7d138116abdc5ecb81695238af42c12db",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5590930360203328e-17,
+          "max_euler_mass_residual": 8.40256683676266e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 3.3306690738754696e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 9,
+          "observed_frames": 10,
+          "rhs_evaluations": 18,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 1.5590930360203328e-17,
+          "initial_sha256": "f6afecac26e97caea9ee9cdfb5bea3216a488b702ac1d27ce10b4cbafb5e2a97",
+          "final_sha256": "656f0cd1419a75733ecf265dfa6f992d5d66ac4ad8911e3c8df1a419099cefc4",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9967913640449608,
+        0.9967913640449608
+      ],
+      "mean_absolute_errors": {
+        "generated": 0.006509137674579736,
+        "guarded": 0.006509137674579736
+      },
+      "max_quadrature_refinement_gap": 3.3306690738754696e-16
+    },
+    {
+      "case": "stationary_diagonal",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 3.243115898297503e-18,
+          "max_euler_mass_residual": 4.2343947063194546e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 8.606432266567714e-19,
+          "initial_sha256": "545ac994c18def05d31f0cb2d6582520f58fef84d6df4e2b152e3459c1e6b209",
+          "final_sha256": "d67ffd8721813397261a14d430f875f05c525e63ccaee081f801174a34544353",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 3.676975739096969e-18,
+          "max_euler_mass_residual": 4.667733393253712e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 8.321211969156819e-19,
+          "initial_sha256": "545ac994c18def05d31f0cb2d6582520f58fef84d6df4e2b152e3459c1e6b209",
+          "final_sha256": "6c83ac069beb7c5fb86bdc0cb97aa99397e3c3861beb63e0ce8066fb1b3f8cbd",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9967913640449608,
+        0.9967913640449608
+      ],
+      "mean_absolute_errors": {
+        "generated": 0.014092748894990065,
+        "guarded": 0.014092748894990063
+      }
+    },
+    {
+      "case": "mixed",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "097a9367a27ce1fb3f9d967aa88362ace20841f0aea3808791757ea70105cf9a",
+          "final_sha256": "18607d7576edb571f5daf593bb3baba9949c2105ef1b11d3a0a4b048835b43b2",
+          "minimum_trace": 0.19084680308431134
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 3.3306690738754696e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "097a9367a27ce1fb3f9d967aa88362ace20841f0aea3808791757ea70105cf9a",
+          "final_sha256": "da10ad3ec96e0775779df33edf203fe739fe9dce9314fac52364d9455a8d136c",
+          "minimum_trace": 0.19084680308431134
+        },
+        "raw": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 3.3306690738754696e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "097a9367a27ce1fb3f9d967aa88362ace20841f0aea3808791757ea70105cf9a",
+          "final_sha256": "da10ad3ec96e0775779df33edf203fe739fe9dce9314fac52364d9455a8d136c",
+          "minimum_trace": 0.19084680308431134,
+          "max_guarded_field_gap": 0.0
+        }
+      },
+      "initial_range": [
+        0.19084680308431134,
+        0.8091531969156887
+      ]
+    },
+    {
+      "case": "mixed_signed",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.0816681711721685e-17,
+          "max_euler_mass_residual": 2.0816681711721685e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -6.938893903907228e-18,
+          "initial_sha256": "d4e35681e805b0137b00fc9a6c13a7a8bd4010d73b7d82cded29eed82d438572",
+          "final_sha256": "9ddce7807ec7636f2bfae1a774f6309e419e754279bf30f84d1353a898b332bb",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.0816681711721685e-17,
+          "max_euler_mass_residual": 2.7755575615628914e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -6.938893903907228e-18,
+          "initial_sha256": "d4e35681e805b0137b00fc9a6c13a7a8bd4010d73b7d82cded29eed82d438572",
+          "final_sha256": "235dea952f685177adc2ed331318735cebea74572b5180c76bebf79dcc4a102d",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.8958275152161961,
+        0.8958275152161961
+      ]
+    },
+    {
+      "case": "patch",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.3877787807814457e-17,
+          "max_euler_mass_residual": 1.3877787807814457e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 5.551115123125783e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "b9a8160a8a3faa71f705101d5969079228595a88a3265b3d8f3b98080a0854da",
+          "final_sha256": "f79f41ff2368eff93f2355b095abe2db98167cd21f57b6352db037fe380fec40",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.3877787807814457e-17,
+          "max_euler_mass_residual": 1.3877787807814457e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 5.551115123125783e-16,
+          "max_cross_field_gap": 1.1102230246251565e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "b9a8160a8a3faa71f705101d5969079228595a88a3265b3d8f3b98080a0854da",
+          "final_sha256": "61fa86defada714fbaf4b7a3ac46da2cf9378303855424cd14a4f388f30352af",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.0,
+        0.75
+      ]
+    },
+    {
+      "case": "open_xy_gain",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": false,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.1232334506949826e-16,
+          "max_euler_mass_residual": 1.6761765586625899e-16,
+          "max_stage_flux_gap": 3.552713678800501e-15,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.02337514088834886,
+          "independent_boundary_mass": 0.02337514088834886,
+          "mass_change": 0.02337514088834891,
+          "initial_sha256": "96def31e36dc231f6292785d4b239661fa5b2e3e5be0c144021b2e1e8b9c4f0c",
+          "final_sha256": "8520d31d68753744bbab44a152b52a82b62047fc217d38f55a8b2ad14df07b52",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.1232334506949826e-16,
+          "max_euler_mass_residual": 1.6761765586625899e-16,
+          "max_stage_flux_gap": 3.552713678800501e-15,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 1.1102230246251565e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.02337514088834886,
+          "independent_boundary_mass": 0.02337514088834886,
+          "mass_change": 0.02337514088834891,
+          "initial_sha256": "96def31e36dc231f6292785d4b239661fa5b2e3e5be0c144021b2e1e8b9c4f0c",
+          "final_sha256": "3d73cde8b476c883f0cae00260cf1b30a8a23498a0cdc6fa2f6065f1a0313015",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.2971875,
+        0.7428125000000001
+      ]
+    },
+    {
+      "case": "open_xy_loss",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": false,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.238158880978446e-16,
+          "max_euler_mass_residual": 1.7477339020466331e-16,
+          "max_stage_flux_gap": 3.552713678800501e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": -0.022063691351968603,
+          "independent_boundary_mass": -0.022063691351968603,
+          "mass_change": -0.022063691351968617,
+          "initial_sha256": "89e202e27fdd5019709a002ebd8c83e3bbf220101be68a15a0ad9cfb306b38cc",
+          "final_sha256": "ce958af6af6dad09c60692b129db474edbf4fa39c095ac6fe24f65db4070044a",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.238158880978446e-16,
+          "max_euler_mass_residual": 1.7477339020466331e-16,
+          "max_stage_flux_gap": 3.552713678800501e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": -0.022063691351968603,
+          "independent_boundary_mass": -0.022063691351968603,
+          "mass_change": -0.022063691351968617,
+          "initial_sha256": "89e202e27fdd5019709a002ebd8c83e3bbf220101be68a15a0ad9cfb306b38cc",
+          "final_sha256": "f945d3faf1d56da2993491914d04906c6bb19ccbc5f8ef7e05e88612451198ad",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.2971875,
+        0.7428125000000001
+      ]
+    },
+    {
+      "case": "open_x_gain",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 9.551821139597294e-17,
+          "max_euler_mass_residual": 1.1275702593849246e-16,
+          "max_stage_flux_gap": 1.7763568394002505e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.014465116186530241,
+          "independent_boundary_mass": 0.014465116186530241,
+          "mass_change": 0.014465116186530236,
+          "initial_sha256": "733377ba07d8996e09c4f77f1f6c18eb462bf599fdb1a4963746a4e15d5388d8",
+          "final_sha256": "2ffdfdc759f9e36be7b81ac88d656f41ab87f66b5aa281142dcae4fdef2be982",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 9.551821139597294e-17,
+          "max_euler_mass_residual": 1.1275702593849246e-16,
+          "max_stage_flux_gap": 1.7763568394002505e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.014465116186530241,
+          "independent_boundary_mass": 0.014465116186530241,
+          "mass_change": 0.014465116186530236,
+          "initial_sha256": "733377ba07d8996e09c4f77f1f6c18eb462bf599fdb1a4963746a4e15d5388d8",
+          "final_sha256": "2b8a4fe8eec226796809c3242923b45179cb5e98aa2bedb6da48dd90cb6f9755",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.31713907254875506,
+        0.722860927451245
+      ]
+    },
+    {
+      "case": "open_x_loss",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5319776697220178e-16,
+          "max_euler_mass_residual": 1.6317242695906842e-16,
+          "max_stage_flux_gap": 1.7763568394002505e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": -0.014161004977210862,
+          "independent_boundary_mass": -0.014161004977210864,
+          "mass_change": -0.014161004977210845,
+          "initial_sha256": "8539d2833d6cadc0457de0ea6ba09514e8689b39c7bb82be3688b7f82dd5faed",
+          "final_sha256": "b3e20537cd4e5d4d039013bb7b8fd29d36cce0e6de2da4c2f32c6f1a6cc549cd",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.1254018550399536e-16,
+          "max_euler_mass_residual": 1.5005358067199381e-16,
+          "max_stage_flux_gap": 1.7763568394002505e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 3.3306690738754696e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": -0.014161004977210862,
+          "independent_boundary_mass": -0.014161004977210864,
+          "mass_change": -0.014161004977210845,
+          "initial_sha256": "8539d2833d6cadc0457de0ea6ba09514e8689b39c7bb82be3688b7f82dd5faed",
+          "final_sha256": "46bc5418a195fea0eb19e94a62c956a91c68efcc8c7c19a4f27b45fb66058c17",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.31713907254875506,
+        0.722860927451245
+      ]
+    },
+    {
+      "case": "open_y_gain",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6479873021779667e-16,
+          "max_euler_mass_residual": 1.5932350924674488e-16,
+          "max_stage_flux_gap": 1.3322676295501878e-15,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.008451048366520175,
+          "independent_boundary_mass": 0.008451048366520175,
+          "mass_change": 0.00845104836652022,
+          "initial_sha256": "4fa2cd28a24157341781a72a67ddabb20a0b70c70d06b2a9925623e6f200cd36",
+          "final_sha256": "2fc749ce048e1a8f7d4ebe4a4a97923a88c5633dbc37e24d400aaaa7c0c9d73f",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6479873021779667e-16,
+          "max_euler_mass_residual": 1.5932350924674488e-16,
+          "max_stage_flux_gap": 1.3322676295501878e-15,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 1.1102230246251565e-16,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.008451048366520175,
+          "independent_boundary_mass": 0.008451048366520175,
+          "mass_change": 0.00845104836652022,
+          "initial_sha256": "4fa2cd28a24157341781a72a67ddabb20a0b70c70d06b2a9925623e6f200cd36",
+          "final_sha256": "2fc749ce048e1a8f7d4ebe4a4a97923a88c5633dbc37e24d400aaaa7c0c9d73f",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.37551948859094175,
+        0.6644805114090583
+      ]
+    },
+    {
+      "case": "open_y_loss",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.7330971727180788e-16,
+          "max_euler_mass_residual": 1.6073297207097603e-16,
+          "max_stage_flux_gap": 1.3322676295501878e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": -0.008346456113744898,
+          "independent_boundary_mass": -0.008346456113744898,
+          "mass_change": -0.00834645611374496,
+          "initial_sha256": "6bcc45dc554bfa78bd87e4855808a9dcf24dfc9409ab0177607441b98fbf4d45",
+          "final_sha256": "d8473a06b98b67f40e76cb1748df489f2ca97f3e908cd797ebfcd061c3c8cc99",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.7330971727180788e-16,
+          "max_euler_mass_residual": 1.6073297207097603e-16,
+          "max_stage_flux_gap": 1.3322676295501878e-15,
+          "max_reference_field_gap": 4.440892098500626e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": -0.008346456113744898,
+          "independent_boundary_mass": -0.008346456113744898,
+          "mass_change": -0.00834645611374496,
+          "initial_sha256": "6bcc45dc554bfa78bd87e4855808a9dcf24dfc9409ab0177607441b98fbf4d45",
+          "final_sha256": "d8473a06b98b67f40e76cb1748df489f2ca97f3e908cd797ebfcd061c3c8cc99",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.37551948859094175,
+        0.6644805114090583
+      ]
+    },
+    {
+      "case": "line_x",
+      "n": 64,
+      "dt": 0.00234375,
+      "time": 0.3,
+      "two_dimensional_cfl": [
+        5404319552844595,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 6.526897078362737e-17,
+          "max_euler_mass_residual": 4.8518047218726323e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.6653345369377348e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 128,
+          "observed_frames": 129,
+          "rhs_evaluations": 256,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -1.8431436932253575e-17,
+          "initial_sha256": "cc48706ea5b7fa837334dfd38f230570ccff0f4d12681d596a15547d4c066cee",
+          "final_sha256": "66b9f367d75c1f29f8fa2348165b68441b6e774b7ff331a02e883542f10fe37b",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 6.526897078362737e-17,
+          "max_euler_mass_residual": 4.8518047218726323e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.7763568394002505e-15,
+          "max_cross_field_gap": 4.440892098500626e-16,
+          "steps": 128,
+          "observed_frames": 129,
+          "rhs_evaluations": 256,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -2.190088388420719e-17,
+          "initial_sha256": "cc48706ea5b7fa837334dfd38f230570ccff0f4d12681d596a15547d4c066cee",
+          "final_sha256": "f2c5879892c6399774d329b4d0395757688291c7f8509584e239c9abc5c53fb4",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9983943930356184,
+        0.9983943930356184
+      ],
+      "max_line_gaps": {
+        "generated": 0.0,
+        "guarded": 1.1102230246251565e-16
+      }
+    },
+    {
+      "case": "line_y",
+      "n": 64,
+      "dt": 0.00234375,
+      "time": 0.3,
+      "two_dimensional_cfl": [
+        5404319552844595,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6653345369377348e-16,
+          "max_euler_mass_residual": 1.6653345369377348e-16,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.6653345369377348e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 128,
+          "observed_frames": 129,
+          "rhs_evaluations": 256,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -1.1102230246251565e-16,
+          "initial_sha256": "0dfe0388adddd91a90f3abe82bc81cfe6301914e0c7b1b4061b19acbead6bbf1",
+          "final_sha256": "bb9593fb2f2ecc6f24ed1a58f96c75a2e642836557dd829aaad36db750aee2dd",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6653345369377348e-16,
+          "max_euler_mass_residual": 1.6653345369377348e-16,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.7763568394002505e-15,
+          "max_cross_field_gap": 4.440892098500626e-16,
+          "steps": 128,
+          "observed_frames": 129,
+          "rhs_evaluations": 256,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -1.1102230246251565e-16,
+          "initial_sha256": "0dfe0388adddd91a90f3abe82bc81cfe6301914e0c7b1b4061b19acbead6bbf1",
+          "final_sha256": "a0741f347614dd44ae1fbe7ebfb32437428963d7a11b56f2094075212ec66068",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9983943930356184,
+        0.9983943930356184
+      ],
+      "max_line_gaps": {
+        "generated": 0.0,
+        "guarded": 1.1102230246251565e-16
+      }
+    },
+    {
+      "case": "smooth_diagonal",
+      "n": 64,
+      "dt": 0.0022222222222222222,
+      "time": 0.04,
+      "two_dimensional_cfl": [
+        5124095576030431,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.0087672143145824e-17,
+          "max_euler_mass_residual": 9.875610071597091e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 18,
+          "observed_frames": 19,
+          "rhs_evaluations": 36,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 6.561050467252544e-18,
+          "initial_sha256": "6a15714d255d142c388a5aee50352365e6336ee10792316b4b97569e9302c39d",
+          "final_sha256": "2da58d4353534430de3aa2eec19e480726782829ea43c128da2e744614755160",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.0087672143145824e-17,
+          "max_euler_mass_residual": 9.875610071597091e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 1.1102230246251565e-16,
+          "steps": 18,
+          "observed_frames": 19,
+          "rhs_evaluations": 36,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 8.07893350873225e-18,
+          "initial_sha256": "6a15714d255d142c388a5aee50352365e6336ee10792316b4b97569e9302c39d",
+          "final_sha256": "992bbbc447ab62f76292e80a40dfa149f3023a25b68d0a91025ab45c5d9534ff",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9991970675392312,
+        0.9991970675392312
+      ],
+      "mean_absolute_errors": {
+        "generated": 0.002004431065185451,
+        "guarded": 0.00200443106518545
+      },
+      "max_quadrature_refinement_gap": 3.3306690738754696e-16
+    },
+    {
+      "case": "stationary_diagonal",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.470400393282942e-18,
+          "max_euler_mass_residual": 5.6919369975847715e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 5.551115123125783e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -1.6291533152998356e-18,
+          "initial_sha256": "66774e39e74d601845da171edb6cad0c6a615ad0c60f8392a0fd850babb2a4a1",
+          "final_sha256": "ea5fd6206053ce9f76d9634f5dc00267983e946765bdc37e72c2b4902376cd40",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.3814905498219336e-18,
+          "max_euler_mass_residual": 6.532155163499629e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 5.551115123125783e-16,
+          "max_cross_field_gap": 6.661338147750939e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -2.156466665656161e-18,
+          "initial_sha256": "66774e39e74d601845da171edb6cad0c6a615ad0c60f8392a0fd850babb2a4a1",
+          "final_sha256": "8a6ace7353d44eeac1b025c787208f2e1ef2178a31043e925b13a214d3095631",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9991970675392312,
+        0.9991970675392312
+      ],
+      "mean_absolute_errors": {
+        "generated": 0.004134231380045701,
+        "guarded": 0.004134231380045702
+      }
+    },
+    {
+      "case": "mixed",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "f958d2c2ce9d06387ad34972d31561adf9d39fff460e2d898d071ce11c5eb990",
+          "final_sha256": "808ea861cd35433cbbcb1b49d4d0549b524cabbac9081e0dd41c430a2fafa1b4",
+          "minimum_trace": 0.18821820102373282
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 6.661338147750939e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "f958d2c2ce9d06387ad34972d31561adf9d39fff460e2d898d071ce11c5eb990",
+          "final_sha256": "28c02d4120e78b0047c469f024243aa8758c8b464bf0e3d940b6ca5c288ad2aa",
+          "minimum_trace": 0.18821820102373282
+        },
+        "raw": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 6.661338147750939e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "f958d2c2ce9d06387ad34972d31561adf9d39fff460e2d898d071ce11c5eb990",
+          "final_sha256": "28c02d4120e78b0047c469f024243aa8758c8b464bf0e3d940b6ca5c288ad2aa",
+          "minimum_trace": 0.18821820102373282,
+          "max_guarded_field_gap": 0.0
+        }
+      },
+      "initial_range": [
+        0.18821820102373282,
+        0.8117817989762672
+      ]
+    },
+    {
+      "case": "mixed_signed",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.0816681711721685e-17,
+          "max_euler_mass_residual": 2.0816681711721685e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.1102230246251565e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 1.3877787807814457e-17,
+          "initial_sha256": "2d9dfa7ade2880825388e211d9765b7c603cccf3a0da44d4064d3376700aec09",
+          "final_sha256": "af518c30d09019f09de2434ac4d27ee755320a124e062ac9d669ce9564647cf1",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.0816681711721685e-17,
+          "max_euler_mass_residual": 2.0816681711721685e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.1102230246251565e-15,
+          "max_cross_field_gap": 4.440892098500626e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 1.3877787807814457e-17,
+          "initial_sha256": "2d9dfa7ade2880825388e211d9765b7c603cccf3a0da44d4064d3376700aec09",
+          "final_sha256": "6b8b5c4d1f6a5a0bf7f4e2a18e5c2aa8d7e9e5dd76b3a4338f5e1d6a75469f76",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9039651282562157,
+        0.9039651282562157
+      ]
+    },
+    {
+      "case": "patch",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 6.938893903907228e-18,
+          "max_euler_mass_residual": 6.938893903907228e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 7.771561172376096e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "331f3249962c6fb794f0e16acd560ceffe1074161b31c211227a663c6380572d",
+          "final_sha256": "b0fe814789ff615701e8ea5a622d3119e01008753e24abbd26a698704b55cf2c",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 6.938893903907228e-18,
+          "max_euler_mass_residual": 6.938893903907228e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 7.771561172376096e-16,
+          "max_cross_field_gap": 4.440892098500626e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -6.938893903907228e-18,
+          "initial_sha256": "331f3249962c6fb794f0e16acd560ceffe1074161b31c211227a663c6380572d",
+          "final_sha256": "bf2871d45917cefc2efc5a2aef724985770ce1f0bf13ced74f55b25cb8220962",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.0,
+        0.75
+      ]
+    },
+    {
+      "case": "open_xy_gain",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.1449174941446927e-16,
+          "max_euler_mass_residual": 1.5872719805187785e-16,
+          "max_stage_flux_gap": 1.2434497875801753e-14,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.02372981495119331,
+          "independent_boundary_mass": 0.02372981495119331,
+          "mass_change": 0.023729814951193307,
+          "initial_sha256": "f3a2b3f8b1871b46d8cce17a682b69048289ec490574d9daa11aca515a92a64f",
+          "final_sha256": "acbe72ef818b6d5853e223606feecb009bc9941c4d901b62a20e14b628be637a",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.1449174941446927e-16,
+          "max_euler_mass_residual": 1.5872719805187785e-16,
+          "max_stage_flux_gap": 1.2434497875801753e-14,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 1.1102230246251565e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.02372981495119331,
+          "independent_boundary_mass": 0.02372981495119331,
+          "mass_change": 0.023729814951193307,
+          "initial_sha256": "f3a2b3f8b1871b46d8cce17a682b69048289ec490574d9daa11aca515a92a64f",
+          "final_sha256": "3cc6fe3a7b4e0f18063aec167ecdaeaf999a0e02028241d962b86059d6fee294",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.29359375,
+        0.74640625
+      ]
+    },
+    {
+      "case": "open_xy_loss",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5178830414797062e-16,
+          "max_euler_mass_residual": 1.3205582460873444e-16,
+          "max_stage_flux_gap": 1.2434497875801753e-14,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": -0.022335412891162972,
+          "independent_boundary_mass": -0.022335412891162972,
+          "mass_change": -0.02233541289116303,
+          "initial_sha256": "f4f399b01fa5c48e7fd491e06541380c3d4a9e01938bfcb5db338e9604db5e86",
+          "final_sha256": "76dab56a2eed92d51495c55ab8515b50e7b45b00c1a3908778d4cf85cb722006",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5178830414797062e-16,
+          "max_euler_mass_residual": 1.3205582460873444e-16,
+          "max_stage_flux_gap": 1.2434497875801753e-14,
+          "max_reference_field_gap": 6.661338147750939e-16,
+          "max_cross_field_gap": 2.220446049250313e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": -0.022335412891162972,
+          "independent_boundary_mass": -0.022335412891162972,
+          "mass_change": -0.02233541289116303,
+          "initial_sha256": "f4f399b01fa5c48e7fd491e06541380c3d4a9e01938bfcb5db338e9604db5e86",
+          "final_sha256": "4e277338490553f3101a5c0763697a12739dbfc1aa0bfb9ba5433f4b794a9934",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.29359375,
+        0.74640625
+      ]
+    },
+    {
+      "case": "open_x_gain",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.3568790188656088e-16,
+          "max_euler_mass_residual": 1.5829351718288365e-16,
+          "max_stage_flux_gap": 5.329070518200751e-15,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.014683708582383872,
+          "independent_boundary_mass": 0.014683708582383872,
+          "mass_change": 0.014683708582383881,
+          "initial_sha256": "c5fdf752ca6e474468056294dd4bf05cc64c1fbfa084914eff972d091c978783",
+          "final_sha256": "afe39bc2b60f163a72ed7f4c9474cd909249bf5ed0dc714c46f341625cb5d282",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.3568790188656088e-16,
+          "max_euler_mass_residual": 1.5829351718288365e-16,
+          "max_stage_flux_gap": 5.329070518200751e-15,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 5.551115123125783e-17,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.014683708582383872,
+          "independent_boundary_mass": 0.014683708582383872,
+          "mass_change": 0.014683708582383881,
+          "initial_sha256": "c5fdf752ca6e474468056294dd4bf05cc64c1fbfa084914eff972d091c978783",
+          "final_sha256": "afe39bc2b60f163a72ed7f4c9474cd909249bf5ed0dc714c46f341625cb5d282",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.31482600874629735,
+        0.7251739912537026
+      ]
+    },
+    {
+      "case": "open_x_loss",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.9092800257469733e-16,
+          "max_euler_mass_residual": 1.279900664619138e-16,
+          "max_stage_flux_gap": 5.329070518200751e-15,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": -0.014334668497411796,
+          "independent_boundary_mass": -0.014334668497411794,
+          "mass_change": -0.014334668497411718,
+          "initial_sha256": "ec2746f7e335a73f55d1f9505220c7bdcb4ce0ba020270e35b34a9867dde1433",
+          "final_sha256": "6609fce5db7134a4959d7822ada056d43381fa105d5d3bb6bd2ef81822a8dc7f",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.9092800257469733e-16,
+          "max_euler_mass_residual": 1.279900664619138e-16,
+          "max_stage_flux_gap": 5.329070518200751e-15,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 1.6653345369377348e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": -0.014334668497411796,
+          "independent_boundary_mass": -0.014334668497411794,
+          "mass_change": -0.014334668497411718,
+          "initial_sha256": "ec2746f7e335a73f55d1f9505220c7bdcb4ce0ba020270e35b34a9867dde1433",
+          "final_sha256": "348f8f23d598feb69ff701690edac03f50c8c72ba0079f77db231eaf577b3268",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.31482600874629735,
+        0.7251739912537026
+      ]
+    },
+    {
+      "case": "open_y_gain",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.241859042156902e-16,
+          "max_euler_mass_residual": 1.750444407477847e-16,
+          "max_stage_flux_gap": 5.329070518200751e-15,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.008574687255270736,
+          "independent_boundary_mass": 0.008574687255270734,
+          "mass_change": 0.008574687255270774,
+          "initial_sha256": "d75940dd506dd99e06348e6fe885d04a4e9e615b7fb68547133f1f47e74a57c7",
+          "final_sha256": "fafad23963991467aa135a0aaa5346b0a12e5233d95c79e95faacdca74960dae",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.241859042156902e-16,
+          "max_euler_mass_residual": 1.750444407477847e-16,
+          "max_stage_flux_gap": 5.329070518200751e-15,
+          "max_reference_field_gap": 9.992007221626409e-16,
+          "max_cross_field_gap": 3.3306690738754696e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": 0.008574687255270736,
+          "independent_boundary_mass": 0.008574687255270734,
+          "mass_change": 0.008574687255270774,
+          "initial_sha256": "d75940dd506dd99e06348e6fe885d04a4e9e615b7fb68547133f1f47e74a57c7",
+          "final_sha256": "952476b77f36d44de1bad4b50e3617ab10cb6ee8426f93fba47e6ea14f1b8ee7",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.37391026892873974,
+        0.6660897310712603
+      ]
+    },
+    {
+      "case": "open_y_loss",
+      "n": 64,
+      "dt": 0.002325581395348837,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.576158908250802e-16,
+          "max_euler_mass_residual": 1.2858637765678083e-16,
+          "max_stage_flux_gap": 3.552713678800501e-15,
+          "max_reference_field_gap": 1.1102230246251565e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": -0.008454507858600671,
+          "independent_boundary_mass": -0.008454507858600673,
+          "mass_change": -0.00845450785860069,
+          "initial_sha256": "1b2c48e8d7c778dbd8b517a7b18d23c683b7c452b535f8dc21bcfad408b4f7b6",
+          "final_sha256": "41ac8a8d05719ecb3032a4e4ce0027ec09f08333ba4afc21854865e6c68d1f82",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.576158908250802e-16,
+          "max_euler_mass_residual": 1.2858637765678083e-16,
+          "max_stage_flux_gap": 3.552713678800501e-15,
+          "max_reference_field_gap": 1.1102230246251565e-15,
+          "max_cross_field_gap": 4.440892098500626e-16,
+          "steps": 43,
+          "observed_frames": 44,
+          "rhs_evaluations": 86,
+          "boundary_mass": -0.008454507858600671,
+          "independent_boundary_mass": -0.008454507858600673,
+          "mass_change": -0.00845450785860069,
+          "initial_sha256": "1b2c48e8d7c778dbd8b517a7b18d23c683b7c452b535f8dc21bcfad408b4f7b6",
+          "final_sha256": "b6b54f6eedfa0a635818595517d874f40dbd083db1e2049105e11e7190f94549",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.37391026892873974,
+        0.6660897310712603
+      ]
+    },
+    {
+      "case": "line_x",
+      "n": 128,
+      "dt": 0.001171875,
+      "time": 0.3,
+      "two_dimensional_cfl": [
+        5404319552844595,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 9.538268612441225e-17,
+          "max_euler_mass_residual": 5.380353280959316e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 2.7755575615628914e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 256,
+          "observed_frames": 257,
+          "rhs_evaluations": 512,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -3.824523163442617e-17,
+          "initial_sha256": "532d4f3d26cbb22a3d106c517d894bd9d4de0ff5f897439b4195eb373bcce230",
+          "final_sha256": "a10b10d578df72a08716076810c5982a43bed33273907e002d0c567df1009e2b",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 9.538268612441225e-17,
+          "max_euler_mass_residual": 5.380353280959316e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 2.7755575615628914e-15,
+          "max_cross_field_gap": 3.3306690738754696e-16,
+          "steps": 256,
+          "observed_frames": 257,
+          "rhs_evaluations": 512,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -3.824523163442617e-17,
+          "initial_sha256": "532d4f3d26cbb22a3d106c517d894bd9d4de0ff5f897439b4195eb373bcce230",
+          "final_sha256": "25a975334a34c39980a3a7f1e5b38c02b34d32599a0c8ed58dc82412d197e8e0",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9995984531496791,
+        0.9995984531496791
+      ],
+      "max_line_gaps": {
+        "generated": 0.0,
+        "guarded": 1.1102230246251565e-16
+      }
+    },
+    {
+      "case": "line_y",
+      "n": 128,
+      "dt": 0.001171875,
+      "time": 0.3,
+      "two_dimensional_cfl": [
+        5404319552844595,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6653345369377348e-16,
+          "max_euler_mass_residual": 1.1102230246251565e-16,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 2.7755575615628914e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 256,
+          "observed_frames": 257,
+          "rhs_evaluations": 512,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "1aacde47b8421c850bc7ec1c7332448f6859dac23420f84de989b31715dbb3cc",
+          "final_sha256": "ff0369f42dffabde30dda09a5c1ff606fdc1ba5652795874337adc5c799b5335",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.6653345369377348e-16,
+          "max_euler_mass_residual": 1.1102230246251565e-16,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 2.7755575615628914e-15,
+          "max_cross_field_gap": 3.3306690738754696e-16,
+          "steps": 256,
+          "observed_frames": 257,
+          "rhs_evaluations": 512,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "1aacde47b8421c850bc7ec1c7332448f6859dac23420f84de989b31715dbb3cc",
+          "final_sha256": "f76aca9c103cc5f51cec9652d5883727bddb4ce029e6ae3295410c0180b515b3",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9995984531496791,
+        0.9995984531496791
+      ],
+      "max_line_gaps": {
+        "generated": 0.0,
+        "guarded": 1.1102230246251565e-16
+      }
+    },
+    {
+      "case": "smooth_diagonal",
+      "n": 128,
+      "dt": 0.001142857142857143,
+      "time": 0.04,
+      "two_dimensional_cfl": [
+        2635249153387079,
+        9007199254740992
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.086302026450142e-17,
+          "max_euler_mass_residual": 1.588681760980365e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.1102230246251565e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 35,
+          "observed_frames": 36,
+          "rhs_evaluations": 70,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -2.086302026450142e-17,
+          "initial_sha256": "4b15e6dd521dcabb7078847f725c05608d0691225b1a08f9fea00434769408c4",
+          "final_sha256": "340ec0ff4ecb6c5e6e1118d63102305a0d151a22507ba296be54ee4b7c17b098",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.036881645471891e-17,
+          "max_euler_mass_residual": 1.5283730151358587e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.1102230246251565e-15,
+          "max_cross_field_gap": 5.551115123125783e-16,
+          "steps": 35,
+          "observed_frames": 36,
+          "rhs_evaluations": 70,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -1.5434968440699846e-17,
+          "initial_sha256": "4b15e6dd521dcabb7078847f725c05608d0691225b1a08f9fea00434769408c4",
+          "final_sha256": "d8764833339ee24b6123228126bc1b0fcc81fa5708d8739b270040bca639fd42",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9997992185115969,
+        0.9997992185115969
+      ],
+      "mean_absolute_errors": {
+        "generated": 0.0005273412857523073,
+        "guarded": 0.0005273412857523122
+      },
+      "max_quadrature_refinement_gap": 4.440892098500626e-16
+    },
+    {
+      "case": "stationary_diagonal",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 8.593474311677015e-18,
+          "max_euler_mass_residual": 8.601943884183112e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 8.881784197001252e-16,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -4.66250633302966e-18,
+          "initial_sha256": "5698601cc6a5fb666e58761b0f389e4484d242bc3662d401606a646d9cdc9901",
+          "final_sha256": "b971d5d7cdf3bc171ab161f6e9fc8aa253521d5644d57591ef624e844e5682f4",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 9.254323451291295e-18,
+          "max_euler_mass_residual": 8.00902081764474e-18,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 8.881784197001252e-16,
+          "max_cross_field_gap": 5.551115123125783e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": -4.584610800133142e-18,
+          "initial_sha256": "5698601cc6a5fb666e58761b0f389e4484d242bc3662d401606a646d9cdc9901",
+          "final_sha256": "e2e3fb4c20f1bc08a29baea56363e25271c16535f37fe303ecf816e63677d567",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9997992185115969,
+        0.9997992185115969
+      ],
+      "mean_absolute_errors": {
+        "generated": 0.001124581697619336,
+        "guarded": 0.001124581697619336
+      }
+    },
+    {
+      "case": "mixed",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "e8f493b9221c45b9c405122933a12ffad8278672afcc77e7f9404e970dcb01df",
+          "final_sha256": "2490b92d651685eb134f9e367cbb92aa6cde2ec3eb41fb53a455a0661c019b7c",
+          "minimum_trace": 0.18766255094483003
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 6.661338147750939e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "e8f493b9221c45b9c405122933a12ffad8278672afcc77e7f9404e970dcb01df",
+          "final_sha256": "f20f2d776967e29634e58d620f6d14a5901c41d6033f9b6eb678b003a8e9c653",
+          "minimum_trace": 0.18766255094483003
+        },
+        "raw": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 5.551115123125783e-17,
+          "max_euler_mass_residual": 5.551115123125783e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 6.661338147750939e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "e8f493b9221c45b9c405122933a12ffad8278672afcc77e7f9404e970dcb01df",
+          "final_sha256": "f20f2d776967e29634e58d620f6d14a5901c41d6033f9b6eb678b003a8e9c653",
+          "minimum_trace": 0.18766255094483003,
+          "max_guarded_field_gap": 0.0
+        }
+      },
+      "initial_range": [
+        0.18766255094483003,
+        0.8123374490551699
+      ]
+    },
+    {
+      "case": "mixed_signed",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.0816681711721685e-17,
+          "max_euler_mass_residual": 2.0816681711721685e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.4432899320127035e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "3aa2907a630a1f6391b4cbacef2fcf7bd6c01d73f22d99c233ff96818ab3b246",
+          "final_sha256": "bc791ec1f5434669154699476272fd7377bdcfb7f4193d722dbe722d877d53c9",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 2.0816681711721685e-17,
+          "max_euler_mass_residual": 2.0816681711721685e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.3877787807814457e-15,
+          "max_cross_field_gap": 1.1102230246251565e-15,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "3aa2907a630a1f6391b4cbacef2fcf7bd6c01d73f22d99c233ff96818ab3b246",
+          "final_sha256": "4a4ba948619108463f4562b84c013b62b6ae4797c11c874cf4f6dde2ff8ca1cd",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.9057217354717686,
+        0.9057217354717686
+      ]
+    },
+    {
+      "case": "patch",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 6.938893903907228e-18,
+          "max_euler_mass_residual": 1.3877787807814457e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.4432899320127035e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "ea3ac53d2424dae5aeff7c3ec2c0347bbfde31ed593102116d69f2cec19dcfc8",
+          "final_sha256": "3701ac751d3a2cd6b945f05026215c838883e35dbfaa407e4c112678805eb036",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 6.938893903907228e-18,
+          "max_euler_mass_residual": 1.3877787807814457e-17,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 7.771561172376096e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "ea3ac53d2424dae5aeff7c3ec2c0347bbfde31ed593102116d69f2cec19dcfc8",
+          "final_sha256": "c4513a907d64cffcf890c6c962a43eae0ef780bd2baba7e4774d657e58e466b5",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.0,
+        0.75
+      ]
+    },
+    {
+      "case": "open_xy_gain",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.9369271811453537e-16,
+          "max_euler_mass_residual": 1.4924042904262969e-16,
+          "max_stage_flux_gap": 4.618527782440651e-14,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.023889039136372737,
+          "independent_boundary_mass": 0.023889039136372726,
+          "mass_change": 0.023889039136372747,
+          "initial_sha256": "f98b850d937cf6cd9b683fffea164144c75b10dbb302d681a64698a4bf90abea",
+          "final_sha256": "1f5f8f9e68e8050daea94568356c2c32ab8657687f2757472c1fbd15c36eaea4",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.9369271811453537e-16,
+          "max_euler_mass_residual": 1.4924042904262969e-16,
+          "max_stage_flux_gap": 4.618527782440651e-14,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 1.1102230246251565e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.023889039136372737,
+          "independent_boundary_mass": 0.023889039136372726,
+          "mass_change": 0.023889039136372747,
+          "initial_sha256": "f98b850d937cf6cd9b683fffea164144c75b10dbb302d681a64698a4bf90abea",
+          "final_sha256": "25df4df4a561484d2dc292ef0c4d447e785468b55446a5e546ca98fbd8c59b58",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.291796875,
+        0.7482031250000001
+      ]
+    },
+    {
+      "case": "open_xy_loss",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.780802068307441e-16,
+          "max_euler_mass_residual": 2.0876312831208388e-16,
+          "max_stage_flux_gap": 3.197442310920451e-14,
+          "max_reference_field_gap": 1.3322676295501878e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": -0.02244366147640741,
+          "independent_boundary_mass": -0.02244366147640741,
+          "mass_change": -0.022443661476407417,
+          "initial_sha256": "07619da0f14333492ede8637e9a5ba2f60f2f5729a6f7bce610c35823ed64a08",
+          "final_sha256": "0f3290ca6620fcff564631b843189fdabe5f3a1c4407f26fe16944b156e23cb0",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.780802068307441e-16,
+          "max_euler_mass_residual": 2.0876312831208388e-16,
+          "max_stage_flux_gap": 3.197442310920451e-14,
+          "max_reference_field_gap": 1.3322676295501878e-15,
+          "max_cross_field_gap": 1.1102230246251565e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": -0.02244366147640741,
+          "independent_boundary_mass": -0.02244366147640741,
+          "mass_change": -0.022443661476407417,
+          "initial_sha256": "07619da0f14333492ede8637e9a5ba2f60f2f5729a6f7bce610c35823ed64a08",
+          "final_sha256": "52df7d16acdf4853e470150e87fd80d9a006d4e0f1be05c527cdad04bcae2b73",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.291796875,
+        0.7482031250000001
+      ]
+    },
+    {
+      "case": "open_x_gain",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5658589876121898e-16,
+          "max_euler_mass_residual": 1.790830938402932e-16,
+          "max_stage_flux_gap": 2.1316282072803006e-14,
+          "max_reference_field_gap": 1.6653345369377348e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.014782808022518657,
+          "independent_boundary_mass": 0.014782808022518657,
+          "mass_change": 0.014782808022518634,
+          "initial_sha256": "b511b2f59b18696431c320b680666a2a7d42c1b8b404ea2436c2dbf30de7269c",
+          "final_sha256": "6a3c78f10771ec13b96594d46531dd8e1b092b8710731e5cb954f9964d62b47c",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5658589876121898e-16,
+          "max_euler_mass_residual": 1.790830938402932e-16,
+          "max_stage_flux_gap": 2.1316282072803006e-14,
+          "max_reference_field_gap": 1.6653345369377348e-15,
+          "max_cross_field_gap": 8.881784197001252e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.014782808022518657,
+          "independent_boundary_mass": 0.014782808022518657,
+          "mass_change": 0.014782808022518634,
+          "initial_sha256": "b511b2f59b18696431c320b680666a2a7d42c1b8b404ea2436c2dbf30de7269c",
+          "final_sha256": "bc9172ca77356dc06f7de645181194e0513259117beb3f21035cb8b7598f7f69",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.3136416566076022,
+        0.7263583433923978
+      ]
+    },
+    {
+      "case": "open_x_loss",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.9705374484924043e-16,
+          "max_euler_mass_residual": 1.5764299587939234e-16,
+          "max_stage_flux_gap": 2.1316282072803006e-14,
+          "max_reference_field_gap": 1.7763568394002505e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": -0.014402894550338111,
+          "independent_boundary_mass": -0.01440289455033811,
+          "mass_change": -0.014402894550338052,
+          "initial_sha256": "4cb8e86bfee57dfd8c6b5a97cb73458a660bbca75b2217d78592df6a289e5309",
+          "final_sha256": "bf6f5331a255b98f21a4c613e2307955f763243564496870ae07455d65edbc66",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.9705374484924043e-16,
+          "max_euler_mass_residual": 1.5764299587939234e-16,
+          "max_stage_flux_gap": 2.1316282072803006e-14,
+          "max_reference_field_gap": 1.7763568394002505e-15,
+          "max_cross_field_gap": 6.661338147750939e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": -0.014402894550338111,
+          "independent_boundary_mass": -0.01440289455033811,
+          "mass_change": -0.014402894550338052,
+          "initial_sha256": "4cb8e86bfee57dfd8c6b5a97cb73458a660bbca75b2217d78592df6a289e5309",
+          "final_sha256": "cb486df7cc4d01cf14359c903964bf0afa2890bd52994ef2b0241e1cc43737bc",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.3136416566076022,
+        0.7263583433923978
+      ]
+    },
+    {
+      "case": "open_y_gain",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.902910337983621e-16,
+          "max_euler_mass_residual": 1.859000149997958e-16,
+          "max_stage_flux_gap": 8.881784197001252e-15,
+          "max_reference_field_gap": 1.6653345369377348e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.00862928375952919,
+          "independent_boundary_mass": 0.008629283759529191,
+          "mass_change": 0.008629283759529205,
+          "initial_sha256": "8ffa0d5249c834e3cee383bafa8462a4f1d0df87ac8f2a8190b8845fb0dfae40",
+          "final_sha256": "6e6503512dc2d0a7a030f438861ae3331b46854d2972aadcc1c0578534f580ca",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.902910337983621e-16,
+          "max_euler_mass_residual": 1.859000149997958e-16,
+          "max_stage_flux_gap": 8.881784197001252e-15,
+          "max_reference_field_gap": 1.6653345369377348e-15,
+          "max_cross_field_gap": 4.440892098500626e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": 0.00862928375952919,
+          "independent_boundary_mass": 0.008629283759529191,
+          "mass_change": 0.008629283759529205,
+          "initial_sha256": "8ffa0d5249c834e3cee383bafa8462a4f1d0df87ac8f2a8190b8845fb0dfae40",
+          "final_sha256": "500ee66a545ee0cebde03202d7f83e8294d9480f7f9d47997fd7b91aaba9b486",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.3731806805112991,
+        0.6668193194887009
+      ]
+    },
+    {
+      "case": "open_y_loss",
+      "n": 128,
+      "dt": 0.0011627906976744186,
+      "time": 0.1,
+      "two_dimensional_cfl": [
+        335151600176409,
+        1125899906842624
+      ],
+      "periodic_x": true,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5890338090490674e-16,
+          "max_euler_mass_residual": 1.193842117178101e-16,
+          "max_stage_flux_gap": 1.2434497875801753e-14,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 0.0,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": -0.008498418030897062,
+          "independent_boundary_mass": -0.008498418030897062,
+          "mass_change": -0.008498418030897015,
+          "initial_sha256": "cb606018c66762917b87ec59306666647f8d70794eb2b069f559697156485298",
+          "final_sha256": "36e9e11ce95a8cfe55d1ed220a277e7f802d60d90678974106a58b7d756b836f",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 1.5890338090490674e-16,
+          "max_euler_mass_residual": 1.193842117178101e-16,
+          "max_stage_flux_gap": 1.2434497875801753e-14,
+          "max_reference_field_gap": 1.5543122344752192e-15,
+          "max_cross_field_gap": 3.3306690738754696e-16,
+          "steps": 86,
+          "observed_frames": 87,
+          "rhs_evaluations": 172,
+          "boundary_mass": -0.008498418030897062,
+          "independent_boundary_mass": -0.008498418030897062,
+          "mass_change": -0.008498418030897015,
+          "initial_sha256": "cb606018c66762917b87ec59306666647f8d70794eb2b069f559697156485298",
+          "final_sha256": "555fbd449f9e440b3d0e1fc2317736b03d34234c126c7e131c4998b755504716",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.3731806805112991,
+        0.6668193194887009
+      ]
+    },
+    {
+      "case": "zero",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+          "final_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+          "final_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "constant_negative_open_x",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "081a2cf88f56fc030bae8a9ed60a6de22ff202077dace899fa9452f50f820ede",
+          "final_sha256": "081a2cf88f56fc030bae8a9ed60a6de22ff202077dace899fa9452f50f820ede",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "081a2cf88f56fc030bae8a9ed60a6de22ff202077dace899fa9452f50f820ede",
+          "final_sha256": "081a2cf88f56fc030bae8a9ed60a6de22ff202077dace899fa9452f50f820ede",
+          "minimum_trace": null
+        }
+      },
+      "initial_range": [
+        -0.375,
+        -0.375
+      ]
+    },
+    {
+      "case": "constant_positive_open_y",
+      "n": 32,
+      "dt": 0.004545454545454546,
+      "time": 0.10000000000000002,
+      "two_dimensional_cfl": [
+        5240552293667487,
+        18014398509481984
+      ],
+      "periodic_x": true,
+      "periodic_y": false,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "4478ee97bccf60298af4db610f7d2fc6d0a8c32230803be4942235e81acdd9f1",
+          "final_sha256": "4478ee97bccf60298af4db610f7d2fc6d0a8c32230803be4942235e81acdd9f1",
+          "minimum_trace": 0.625
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "4478ee97bccf60298af4db610f7d2fc6d0a8c32230803be4942235e81acdd9f1",
+          "final_sha256": "4478ee97bccf60298af4db610f7d2fc6d0a8c32230803be4942235e81acdd9f1",
+          "minimum_trace": 0.625
+        },
+        "raw": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 22,
+          "observed_frames": 23,
+          "rhs_evaluations": 44,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "4478ee97bccf60298af4db610f7d2fc6d0a8c32230803be4942235e81acdd9f1",
+          "final_sha256": "4478ee97bccf60298af4db610f7d2fc6d0a8c32230803be4942235e81acdd9f1",
+          "minimum_trace": 0.625,
+          "max_guarded_field_gap": 0.0
+        }
+      },
+      "initial_range": [
+        0.625,
+        0.625
+      ]
+    }
+  ],
+  "native_solve_count": 95,
+  "observed_frame_count": 5343,
+  "rational_cases": [
+    {
+      "case": "signed_periodic",
+      "n": 4,
+      "dt": 0.03125,
+      "time": 0.03125,
+      "two_dimensional_cfl": [
+        1,
+        4
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 1,
+          "observed_frames": 2,
+          "rhs_evaluations": 2,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "b27ea1cd53f672f468b79dbee8e97d187933dc0fa36812e1ba41e2ebe3e63eaf",
+          "final_sha256": "8860b730c2382b4154140d225dca96285b48776f2aa86826dc9e40146dfc87c0",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 1,
+          "observed_frames": 2,
+          "rhs_evaluations": 2,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "b27ea1cd53f672f468b79dbee8e97d187933dc0fa36812e1ba41e2ebe3e63eaf",
+          "final_sha256": "8860b730c2382b4154140d225dca96285b48776f2aa86826dc9e40146dfc87c0",
+          "minimum_trace": null
+        }
+      },
+      "oracle_final_sha256": "8860b730c2382b4154140d225dca96285b48776f2aa86826dc9e40146dfc87c0",
+      "stage1_error": 0.0,
+      "final_errors": {
+        "generated": 0.0,
+        "guarded": 0.0
+      },
+      "transfer_errors": {
+        "generated": 0.0,
+        "guarded": 0.0
+      },
+      "exact_cumulative_transfer": [
+        0,
+        1
+      ],
+      "nonzero_slopes_by_stage": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "active_wraps_by_stage": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "mutation_gaps": {
+        "sign": 0.07021308364346623,
+        "neighbor": 0.014029382495209575,
+        "volume": 0.01570226764306426
+      }
+    },
+    {
+      "case": "signed_open_x",
+      "n": 4,
+      "dt": 0.03125,
+      "time": 0.03125,
+      "two_dimensional_cfl": [
+        1,
+        4
+      ],
+      "periodic_x": false,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 1,
+          "observed_frames": 2,
+          "rhs_evaluations": 2,
+          "boundary_mass": -3.39631806127727e-05,
+          "independent_boundary_mass": -3.39631806127727e-05,
+          "mass_change": -3.39631806127727e-05,
+          "initial_sha256": "b27ea1cd53f672f468b79dbee8e97d187933dc0fa36812e1ba41e2ebe3e63eaf",
+          "final_sha256": "aa45fcbcbd8c9618f5290632266f27147b06d5b06f1c29bdfc1d4a13c8bfba60",
+          "minimum_trace": null
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 1,
+          "observed_frames": 2,
+          "rhs_evaluations": 2,
+          "boundary_mass": -3.39631806127727e-05,
+          "independent_boundary_mass": -3.39631806127727e-05,
+          "mass_change": -3.39631806127727e-05,
+          "initial_sha256": "b27ea1cd53f672f468b79dbee8e97d187933dc0fa36812e1ba41e2ebe3e63eaf",
+          "final_sha256": "aa45fcbcbd8c9618f5290632266f27147b06d5b06f1c29bdfc1d4a13c8bfba60",
+          "minimum_trace": null
+        }
+      },
+      "oracle_final_sha256": "aa45fcbcbd8c9618f5290632266f27147b06d5b06f1c29bdfc1d4a13c8bfba60",
+      "stage1_error": 0.0,
+      "final_errors": {
+        "generated": 0.0,
+        "guarded": 0.0
+      },
+      "transfer_errors": {
+        "generated": 0.0,
+        "guarded": 0.0
+      },
+      "exact_cumulative_transfer": [
+        -583483,
+        17179869184
+      ],
+      "nonzero_slopes_by_stage": [
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "active_wraps_by_stage": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "mutation_gaps": {}
+    },
+    {
+      "case": "positive_periodic",
+      "n": 4,
+      "dt": 0.03125,
+      "time": 0.03125,
+      "two_dimensional_cfl": [
+        1,
+        4
+      ],
+      "periodic_x": true,
+      "periodic_y": true,
+      "providers": {
+        "generated": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 1,
+          "observed_frames": 2,
+          "rhs_evaluations": 2,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "b5f3c5f0ae16a1161aaad4bf01cce00c81d88a57274be13a2833c79bc2ac6fe9",
+          "final_sha256": "9eebb3684cd78f3ee10800d6a5f495a750165570f1d19821605f4856474d24c0",
+          "minimum_trace": 0.25
+        },
+        "guarded": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 1,
+          "observed_frames": 2,
+          "rhs_evaluations": 2,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "b5f3c5f0ae16a1161aaad4bf01cce00c81d88a57274be13a2833c79bc2ac6fe9",
+          "final_sha256": "9eebb3684cd78f3ee10800d6a5f495a750165570f1d19821605f4856474d24c0",
+          "minimum_trace": 0.25
+        },
+        "raw": {
+          "max_range_excess": 0.0,
+          "max_mass_residual": 0.0,
+          "max_euler_mass_residual": 0.0,
+          "max_stage_flux_gap": 0.0,
+          "max_reference_field_gap": 0.0,
+          "max_cross_field_gap": 0.0,
+          "steps": 1,
+          "observed_frames": 2,
+          "rhs_evaluations": 2,
+          "boundary_mass": 0.0,
+          "independent_boundary_mass": 0.0,
+          "mass_change": 0.0,
+          "initial_sha256": "b5f3c5f0ae16a1161aaad4bf01cce00c81d88a57274be13a2833c79bc2ac6fe9",
+          "final_sha256": "9eebb3684cd78f3ee10800d6a5f495a750165570f1d19821605f4856474d24c0",
+          "minimum_trace": 0.25,
+          "max_guarded_field_gap": 0.0
+        }
+      },
+      "oracle_final_sha256": "9eebb3684cd78f3ee10800d6a5f495a750165570f1d19821605f4856474d24c0",
+      "stage1_error": 0.0,
+      "final_errors": {
+        "generated": 0.0,
+        "guarded": 0.0,
+        "raw": 0.0
+      },
+      "transfer_errors": {
+        "generated": 0.0,
+        "guarded": 0.0,
+        "raw": 0.0
+      },
+      "exact_cumulative_transfer": [
+        0,
+        1
+      ],
+      "nonzero_slopes_by_stage": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "active_wraps_by_stage": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "mutation_gaps": {}
+    }
+  ],
+  "public_probes": {
+    "fluctuation_probes": [
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          0.0,
+          0.0
+        ],
+        "outputs": [
+          "NaN",
+          "NaN"
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          0.0,
+          0.0
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          -0.0,
+          -0.0
+        ],
+        "outputs": [
+          "NaN",
+          "NaN"
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          -0.0,
+          -0.0
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          0.0,
+          -0.0
+        ],
+        "outputs": [
+          "NaN",
+          "NaN"
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          0.0,
+          -0.0
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          0.625,
+          0.625
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          0.625,
+          0.625
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          -0.375,
+          -0.375
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          -0.375,
+          -0.375
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          0.0,
+          0.75
+        ],
+        "outputs": [
+          -0.140625,
+          0.421875
+        ],
+        "oracle": [
+          -0.140625,
+          0.421875
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          0.0,
+          0.75
+        ],
+        "outputs": [
+          -0.140625,
+          0.421875
+        ],
+        "oracle": [
+          -0.140625,
+          0.421875
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          -0.25,
+          0.0
+        ],
+        "outputs": [
+          -0.046875,
+          0.015625
+        ],
+        "oracle": [
+          -0.046875,
+          0.015625
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          -0.25,
+          0.0
+        ],
+        "outputs": [
+          -0.046875,
+          0.015625
+        ],
+        "oracle": [
+          -0.046875,
+          0.015625
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          -0.375,
+          0.5
+        ],
+        "outputs": [
+          -0.19140625,
+          0.24609375
+        ],
+        "oracle": [
+          -0.19140625,
+          0.24609375
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          -0.375,
+          0.5
+        ],
+        "outputs": [
+          -0.19140625,
+          0.24609375
+        ],
+        "oracle": [
+          -0.19140625,
+          0.24609375
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": false,
+        "pair": [
+          0.75,
+          -0.375
+        ],
+        "outputs": [
+          0.31640625,
+          -0.52734375
+        ],
+        "oracle": [
+          0.31640625,
+          -0.52734375
+        ]
+      },
+      {
+        "axis": 0,
+        "guarded": true,
+        "pair": [
+          0.75,
+          -0.375
+        ],
+        "outputs": [
+          0.31640625,
+          -0.52734375
+        ],
+        "oracle": [
+          0.31640625,
+          -0.52734375
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          0.0,
+          0.0
+        ],
+        "outputs": [
+          "NaN",
+          "NaN"
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          0.0,
+          0.0
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          -0.0,
+          -0.0
+        ],
+        "outputs": [
+          "NaN",
+          "NaN"
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          -0.0,
+          -0.0
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          0.0,
+          -0.0
+        ],
+        "outputs": [
+          "NaN",
+          "NaN"
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          0.0,
+          -0.0
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          0.625,
+          0.625
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          0.625,
+          0.625
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          -0.375,
+          -0.375
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          -0.375,
+          -0.375
+        ],
+        "outputs": [
+          0.0,
+          0.0
+        ],
+        "oracle": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          0.0,
+          0.75
+        ],
+        "outputs": [
+          -0.140625,
+          0.421875
+        ],
+        "oracle": [
+          -0.140625,
+          0.421875
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          0.0,
+          0.75
+        ],
+        "outputs": [
+          -0.140625,
+          0.421875
+        ],
+        "oracle": [
+          -0.140625,
+          0.421875
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          -0.25,
+          0.0
+        ],
+        "outputs": [
+          -0.046875,
+          0.015625
+        ],
+        "oracle": [
+          -0.046875,
+          0.015625
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          -0.25,
+          0.0
+        ],
+        "outputs": [
+          -0.046875,
+          0.015625
+        ],
+        "oracle": [
+          -0.046875,
+          0.015625
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          -0.375,
+          0.5
+        ],
+        "outputs": [
+          -0.19140625,
+          0.24609375
+        ],
+        "oracle": [
+          -0.19140625,
+          0.24609375
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          -0.375,
+          0.5
+        ],
+        "outputs": [
+          -0.19140625,
+          0.24609375
+        ],
+        "oracle": [
+          -0.19140625,
+          0.24609375
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": false,
+        "pair": [
+          0.75,
+          -0.375
+        ],
+        "outputs": [
+          0.31640625,
+          -0.52734375
+        ],
+        "oracle": [
+          0.31640625,
+          -0.52734375
+        ]
+      },
+      {
+        "axis": 1,
+        "guarded": true,
+        "pair": [
+          0.75,
+          -0.375
+        ],
+        "outputs": [
+          0.31640625,
+          -0.52734375
+        ],
+        "oracle": [
+          0.31640625,
+          -0.52734375
+        ]
+      }
+    ],
+    "raw_zero_solve_status": 4,
+    "raw_zero_output_unchanged": true
+  },
+  "convergence": {
+    "smooth_diagonal": {
+      "generated": {
+        "errors": [
+          0.006509137674579736,
+          0.002004431065185451,
+          0.0005273412857523073
+        ],
+        "last_refinement_order": 1.9263839469079578
+      },
+      "guarded": {
+        "errors": [
+          0.006509137674579736,
+          0.00200443106518545,
+          0.0005273412857523122
+        ],
+        "last_refinement_order": 1.9263839469079438
+      }
+    },
+    "stationary_diagonal": {
+      "generated": {
+        "errors": [
+          0.014092748894990065,
+          0.004134231380045701,
+          0.001124581697619336
+        ],
+        "last_refinement_order": 1.8782306616082518
+      },
+      "guarded": {
+        "errors": [
+          0.014092748894990063,
+          0.004134231380045702,
+          0.001124581697619336
+        ],
+        "last_refinement_order": 1.878230661608252
+      }
+    }
+  },
+  "unique_timing_input_counts": {
+    "mixed-64": 128,
+    "patch-64": 128,
+    "mixed-128": 128,
+    "patch-128": 128
+  },
+  "build": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "target": "arm64-apple-macosx27.2.0",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "flags": [
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/burgers-plane.dylib"
+    ],
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/burgers-plane.dylib",
+      "-I",
+      "solver",
+      "-DCK_BURGERS_PLANE_PIN=\"$BUILD/inviscid_burgers_2d.c\"",
+      "solver/burgers_plane.c",
+      "benchmarks/lanyon/burgers_plane/adapter.c",
+      "solver/burgers.c",
+      "-lm",
+      "-o",
+      "$BUILD/burgers-plane.dylib"
+    ],
+    "sources_sha256": {
+      "docs/BURGERS-PLANE-PRD.md": "71cb66639084d4ae1cf5812e031ec7e9b8236fe130f9c9dbf7188ef8188934ea",
+      "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+      "tools/generate_burgers_plane.py": "1639af3d80f7150b271e97a4dfecbb066d36cbdf51254d0d69ba63952b48ca95",
+      "solver/burgers_plane.c": "3cf327a8d2aa575fc33668de7cd68a7b21ba2b121d4f3dbd2ead13ec5fc0b49d",
+      "solver/burgers_plane.h": "3ca2d0d5babf5f39f19133af493c40aa7a49082e1f0312bfdb9df8daa3ffa3b9",
+      "solver/burgers_plane_generated.h": "5999d4753e8228945881161468e4c5412d649178b7b922417cad60b3580faa10",
+      "solver/burgers_plane_spatial.inc": "673fe8b5e30c254b6a75df03fbf4c18f14dda241489c77baa850260760db8273",
+      "solver/burgers_plane_internal.h": "4733fe3896750203ff731a9312884366a0e6000eac31a4f83e3ecbeec1732fcf",
+      "solver/burgers.c": "2cd3908d1179647e6836a239d63e42e7d1df9b158e25a5e8ec5b3d59083b2401",
+      "solver/burgers.h": "f114e0630c0db2941bbb19771c6c5d1d5328bed8c7aba6f69ab823d3e43a7396",
+      "solver/burgers_internal.h": "be53ba94ec02373ab86f40a191e8c392c0600926a3d348e99abf9aaeafabb022",
+      "solver/burgers_spatial.h": "7e0ccc4662276006295fd357fe0450fed1b781c14305d6f7c9a539a058dc53e9",
+      "benchmarks/lanyon/burgers_plane/adapter.c": "ede083b839c5e5415509dd921b7e396d96cc268e357bb30e322b139066a297ea",
+      "benchmarks/lanyon/burgers_plane/adapter.h": "72b64129f5da25e90d5cff0e4db822982d8bf968a648207d05ee3cc337f7023c",
+      "benchmarks/lanyon/burgers_plane/native.py": "ec08bf59c4bb2601c37ca5bd8f31cac490b2a68253204c46ba31cd0b022e854a",
+      "benchmarks/lanyon/burgers_plane/fixtures.py": "9a6ecc653eca32ed003efaad560d3a00387e8f2a5da9a95e2abfc555a8c0eca6",
+      "benchmarks/lanyon/burgers_plane/reference.py": "043bade64b5772bba58a5e646eab7313bb24adc4f29ac6787e080f9a66d8db50",
+      "benchmarks/lanyon/burgers_plane/audit.py": "2d9b03347a2eb1d27e4780cd50fed6e1e8504ae1cd0e6c0dba6f7e6a63fefab6",
+      "benchmarks/lanyon/burgers_plane/verify.py": "2227c5916c6bf065c1a9cbdedd9887421dea0e698108dfdf8bab1177d0826af1"
+    },
+    "public_pin": {
+      "repository": "lanyonai/BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "path": "implementations/inviscid_burgers_2d.c",
+      "git_blob_sha1": "1ebe139049bf21c8fdde5e97b8593851a4041010",
+      "sha256": "ba143f5fd4704fecf2c09ac847bf802767c0adc72f1ad432b82e5fcc1f3531ce"
+    },
+    "library_sha256": "2615d140cb3aeef4079d683e8fdf775551e0ba9215e197d2bc8b75bcdc8ae1c2"
+  },
+  "python": "3.12.12",
+  "numpy": "2.5.5",
+  "physical_tolerance": 1e-11,
+  "field_tolerance": 1e-10
+}

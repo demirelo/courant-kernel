@@ -1,0 +1,65 @@
+{
+  "format": "ck-ad3-timing-freeze-v1",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-mcpu=apple-m4",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-lto",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "public_diagnostic_flags": [
+    "-Wno-gnu-empty-struct",
+    "-Wno-strict-prototypes",
+    "-Wno-unused-parameter",
+    "-Wno-unused-variable"
+  ],
+  "pins": {
+    "iso": {
+      "variant": "advection_diffusion_iso_3d",
+      "filename": "advection_diffusion_iso_3d.c",
+      "url": "https://raw.githubusercontent.com/lanyonai/AdvectionDiffusion/71d2724e9d5bee03913a5a0fd151255f0478feed/implementations/advection_diffusion_iso_3d.c",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "git_blob_sha1": "cf204859578b2e977497906e2204bc58c6f0ad92",
+      "sha256": "9f9cc8ad6abcce5befad5bb87799bb35115b6619fa342e8290cf4b89cd1c58a6"
+    },
+    "full": {
+      "variant": "advection_diffusion_full_3d",
+      "filename": "advection_diffusion_full_3d.c",
+      "url": "https://raw.githubusercontent.com/lanyonai/AdvectionDiffusion/71d2724e9d5bee03913a5a0fd151255f0478feed/implementations/advection_diffusion_full_3d.c",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "git_blob_sha1": "c002416d35cd80f739e47a0c7742bb5734af6e3b",
+      "sha256": "cc8740c184dd4c3a3bba0c8afd33da786d7fd12493cc735fd4461e86045c29e8"
+    }
+  },
+  "python_version": "3.12.12",
+  "numpy_version": "2.5.5",
+  "accuracy": "benchmarks/lanyon/ad3/accuracy.json",
+  "public_probe": "benchmarks/lanyon/ad3/accuracy.json",
+  "files": {
+    "benchmarks/lanyon/ad3/accuracy.json": "223701e3fb600a59a500c0b38e5f6512386f4f316febd5dc13a81152ab3557be",
+    "benchmarks/lanyon/ad3/fixture.py": "2918459c0528ed3fe206a965c55819c0581548081e1ee5c15f9fbad48bb571d2",
+    "benchmarks/lanyon/ad3/public_adapter.c": "f39324f15b030a5f031635ae881fbde5173385b02fc3d8e936cced29ad5c25b9",
+    "benchmarks/lanyon/ad3/public_adapter.h": "82df27f13a867b82bf9a28bc8b657b8572b98c6293150abf574496062d0c6e24",
+    "benchmarks/lanyon/ad3/test_memory.c": "ed2737b7eb5171457fc7b191a2c50f70dd6e99e7b0bde86f9aadb0293f889d2e",
+    "benchmarks/lanyon/ad3/verify.py": "852fba92f44001d965a7b577f8679e1fad25fc0198864733ce89212e8dbc0ad2",
+    "benchmarks/lanyon/ad3_time/PLAN.md": "871fb63f3fcef2e60dc54ce1af203cfa9f420f74f937eaa65b3f12bf5cca3ade",
+    "benchmarks/lanyon/ad3_time/driver.c": "b169c0f9ac26461fc1d7b89184199018eefd0b7a8225e1f01513ca8beabc0a42",
+    "benchmarks/lanyon/ad3_time/review.py": "cf29eb0a60b2b03924be7daa4834ede2fd3e817572366d5a8a7c8234cea0b05e",
+    "benchmarks/lanyon/ad3_time/run.py": "10f98e25f8f9e0670939d8b9a968a5cd84e49e71c9de5cd137f2748b4b80e723",
+    "benchmarks/lanyon/burgers2_time/protocol.py": "1bb5bf87c44589b3679c389f2c9af8248787c5a3056c493424fbef05b7237aad",
+    "benchmarks/lanyon/burgers2_time/timer.c": "1016c8cef1ac333eaebca37f1cae975d47faf310e1c6e7600097b009eba47ca7",
+    "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+    "docs/AD3-PRD.md": "faf9c4cb967debdd22f42ede0f737cec2b1fc2ff61638149a0784cfe9c1a8327",
+    "solver/ck_ad3.c": "24fb2a26557dfba35991690602ebf43cb3d308e24c59e516404f6b6bcab4aeb6",
+    "solver/ck_ad3.h": "33f989d57dc04f87023009bb2c3289fc3f86d5de0608138a316af079b8bb6aeb",
+    "solver/ck_ad3_fourier.c": "a178ee40dcaaf8d88a03e86497896d74dc4bb7bdb87c3d7e3f3b2465abb4529f",
+    "solver/ck_ad3_internal.h": "1982f4d7a1791a416a295b545f6d03dc080929a745fcd511ef7a7cb407ad3c8b"
+  }
+}

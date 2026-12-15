@@ -1,0 +1,5856 @@
+{
+  "classifications": {
+    "scalar_dg_named": 6,
+    "standard_lf": 65,
+    "wave_propagation": 1
+  },
+  "compiled_adapters": {
+    "advection_diffusion_full_1d": "c9b8cb197daebd87491f4da77cd68096a1905a551daf9cd23334c7611644edc8",
+    "advection_diffusion_full_1d_dg_p1": "c9b8cb197daebd87491f4da77cd68096a1905a551daf9cd23334c7611644edc8",
+    "advection_diffusion_full_1d_dg_p2": "c9b8cb197daebd87491f4da77cd68096a1905a551daf9cd23334c7611644edc8",
+    "advection_diffusion_full_2d": "4c70e30e7717642d903d5e54a4126711a4b4a72306d99420f862b4bc0545c0af",
+    "advection_diffusion_full_2d_dg_p1": "4c70e30e7717642d903d5e54a4126711a4b4a72306d99420f862b4bc0545c0af",
+    "advection_diffusion_full_2d_dg_p2": "4c70e30e7717642d903d5e54a4126711a4b4a72306d99420f862b4bc0545c0af",
+    "advection_diffusion_full_3d": "a4d3d82180cf828b683593d778046bc8f7f64225aa07b4bd83328c86e4d80933",
+    "advection_diffusion_iso_1d": "494b8e10ea8a411442e5e7d43a343b51d0f590e584868b53b852fcd1b749045b",
+    "advection_diffusion_iso_1d_dg_p1": "494b8e10ea8a411442e5e7d43a343b51d0f590e584868b53b852fcd1b749045b",
+    "advection_diffusion_iso_1d_dg_p2": "494b8e10ea8a411442e5e7d43a343b51d0f590e584868b53b852fcd1b749045b",
+    "advection_diffusion_iso_2d": "91bf479e681c1b5b80426efdc5f9daeced8537bcf732e88bab0580b2a7c0a9c6",
+    "advection_diffusion_iso_2d_dg_p1": "91bf479e681c1b5b80426efdc5f9daeced8537bcf732e88bab0580b2a7c0a9c6",
+    "advection_diffusion_iso_2d_dg_p2": "91bf479e681c1b5b80426efdc5f9daeced8537bcf732e88bab0580b2a7c0a9c6",
+    "advection_diffusion_iso_3d": "153d794c7f99177191eba54c05956ab5afe1ada8ebfd43524b750e6bc4b4fe9a",
+    "compressible_euler_1d": "92f663fe49f763fe23243f6d7d4ad31a7fa0999a79d07ffb48a2acdff9d7a8ec",
+    "compressible_euler_3d": "faab2c3f82df88b6e3c32867463da5f2197195f207f46120272bcac86703449d",
+    "es_vlasov_1x1v": "e551abf77a58332efa80c539432dbc439cb5e5db76b4ca025e533a969d1851cf",
+    "es_vlasov_1x2v": "85172e3c7ed9b69a7e871fb63a18a24afef1ce1d441261b1967a7f8e5899cf6d",
+    "es_vlasov_1x3v": "eaf8b61ba52825126961f399e90c52a3321092d72111b435db9985d2df93670c",
+    "es_vlasov_2x2v": "50fc9da765e4d96ba83b1da0c4cf63c707c167a2e4938ca410d639391d7658f2",
+    "es_vlasov_2x3v": "90bbe1691a72f76e2b813eab99a0bafa906544765175c8ac1758fa8258e0b05b",
+    "es_vlasov_3x3v": "ca8bdde3ef1aac5d2732cd9ca6df47ce6b80a9c8aae5241ba3ea422515b307da",
+    "gr_hyperbolic_maxwell_1d": "c9334ce8bcdfa8387e26c3908f48b3a846506c0b4212ba7bdf3c8592900fe87e",
+    "gr_hyperbolic_maxwell_2d": "f78d6a7f7e087af51374e35fe7618843823e7a424179ecebb0fba5d4853cfa03",
+    "gr_hyperbolic_maxwell_3d": "20468b8b3a63adbf41a43b0dfa70f40acee3afb14a4a57c817427b4b66cbbc56",
+    "gr_maxwell_1d": "d5e31b1bd10083bec0ba0ae3af23afb1b7df3e0eeeb9bc37b06a85811047840c",
+    "gr_maxwell_2d": "7453619993f6b57c3ce2c7ef418e77a565e3634d618dc557ce63a30603f3ba12",
+    "gr_maxwell_3d": "5d1c382cbbe089f31d865a68447bfd355dad1edf17baf5e4f65f4c4c06ed2c05",
+    "hyperbolic_ideal_mhd_1d": "90861244c341a169ccd7d928b32e05cc0178512ea98facd926e70cd0e8d8f2a0",
+    "hyperbolic_ideal_mhd_2d": "3f2eaa684f3d34bce5230fcd72c59fdc20edcf6a4b2cf5866c7cb822f1e562f4",
+    "hyperbolic_ideal_mhd_3d": "07b6fec506c3416f7c1bcd335e14cf949ee8cff1e965bc7411c82864e77b9fee",
+    "hyperbolic_maxwell_1d": "b5f9885a556bcac66c574bdec456ad74ab97206205b9327c7d53a4d3cfba0c8f",
+    "hyperbolic_maxwell_2d": "41ddb0e9fa11725f1d11f5dc2c7e030073c90570bcfaff264c826ec5925087fb",
+    "hyperbolic_maxwell_3d": "c9934bb0cba84e77d6d09880452683b743e79d3e004361265ccea64ddb36b8f9",
+    "ideal_mhd_1d": "2c2cb1ba7aca9610bfbf1c2999c2695ca8d9c044cc90afb9c3c05eeda7fbb03b",
+    "ideal_mhd_2d": "4a859a4fa60d8704a3521af5f0baa27f3a7ea838b4c44d73d6347927dda33ee3",
+    "ideal_mhd_3d": "45274f69d35fde33b9062fd2d9ac956b54bcb7518c14727c02224bcf01b9ad78",
+    "inviscid_burgers_1d": "a6eb8e430b7a25cb927b097dba5640293db1acc7b40c7dbdd3b2f92f5f7c32ab",
+    "inviscid_burgers_1d_dg_p1": "18eb2cbd51497c600ff670c2601537dce2c99a62fe5c2327779e4772d42d15ac",
+    "inviscid_burgers_1d_dg_p2": "502c87db87aadc720e1cb88e9e8fd5e6bb394c051e6631188fbd93f1d95602af",
+    "inviscid_burgers_2d": "0c8e1b6eef8f11c321a9fe373baae88c717127ed5665512f68a841f549f62c27",
+    "inviscid_burgers_2d_dg_p1": "0c8e1b6eef8f11c321a9fe373baae88c717127ed5665512f68a841f549f62c27",
+    "inviscid_burgers_2d_dg_p2": "5a42ba139ae6010bde5483a0c2c2ff6f081ac920d33de2300dea79812c78bedd",
+    "inviscid_burgers_3d": "106be9699e0944c0a07b032fdf0deb344d8fce32ae89e79b9bb222e1233c1dd8",
+    "isothermal_euler_1d": "171ad50862744af97633d1fe529e0195cf1f039f98a98e320dc82b63d419966c",
+    "isothermal_euler_2d": "243e3b9186d8407a63fdf9839aacb50677bb513281a629079fbf12ea7e0c01f5",
+    "isothermal_euler_3d": "f291cd8345b54339308493e2d9e9ef7e428a9ee611b60f705df67abda382ffc2",
+    "linear_advection_1d": "5687ae0d808f7d48851b8192231d04c3e7cff3b009c2b95f304c82499250baab",
+    "linear_advection_1d_dg_p1": "d313d2bb920498ba4659e2dffe7e09d1f6b9188cc9096e0d16b07f09c36ff142",
+    "linear_advection_1d_dg_p2": "3b44bf7f8e634aa4bae2f6f9574f29bf03644679e3548990e9b1af7b4a88773c",
+    "linear_advection_2d": "e686e0626a452689de1182adc9ac720072826b3b8c70eebe066571152e426619",
+    "linear_advection_2d_dg_p1": "e686e0626a452689de1182adc9ac720072826b3b8c70eebe066571152e426619",
+    "linear_advection_2d_dg_p2": "68e9ed84165d65e44a62b21bc0aea99bffaf8bb8b6640ff5343f9b3379030864",
+    "linear_advection_3d": "898d5b66b1318fe26f62cc46229c094e2ed44dde33e8a02893799f439de4067c",
+    "maxwell_1d": "8a4a52b0fe4688d04a03a2ab804974a337f0c11f08b6c90b50bd093d9113860f",
+    "maxwell_2d": "b0d32556e50c2eff48c32bb2fd58528614fd45e987f98bddf8e3cba0719a6e3c",
+    "maxwell_3d": "067136ccd28963d6ca6f0b80eaa32a98384f8ff889d5a1b0e6906114cddedde9",
+    "viscous_burgers_full_1d": "0f80cfbb2f89d8bbd96c24feb4be8a8b8ce77638877bd3e62b0cb920d4463258",
+    "viscous_burgers_full_1d_dg_p1": "0f80cfbb2f89d8bbd96c24feb4be8a8b8ce77638877bd3e62b0cb920d4463258",
+    "viscous_burgers_full_1d_dg_p2": "0f80cfbb2f89d8bbd96c24feb4be8a8b8ce77638877bd3e62b0cb920d4463258",
+    "viscous_burgers_full_2d": "228e2b96a4c11a1dfd6733bd27499e2b164c924d7022659920a40441f56ba77a",
+    "viscous_burgers_full_2d_dg_p1": "228e2b96a4c11a1dfd6733bd27499e2b164c924d7022659920a40441f56ba77a",
+    "viscous_burgers_full_2d_dg_p2": "228e2b96a4c11a1dfd6733bd27499e2b164c924d7022659920a40441f56ba77a",
+    "viscous_burgers_full_3d": "081667f792718ca048a0a06ca96a26a5cd615184b9a816ffad1a48ba01e49825",
+    "viscous_burgers_isotropic_1d": "0ba1b76f17d0d51fdd0b03f2f40f324461146f9df256cde1ee465b0af64ab270",
+    "viscous_burgers_isotropic_1d_dg_p1": "0ba1b76f17d0d51fdd0b03f2f40f324461146f9df256cde1ee465b0af64ab270",
+    "viscous_burgers_isotropic_1d_dg_p2": "0ba1b76f17d0d51fdd0b03f2f40f324461146f9df256cde1ee465b0af64ab270",
+    "viscous_burgers_isotropic_2d": "6a1b28a43cd7508c27acc99bbab6a2548aadfd25021f6eef4481b42ada5c7076",
+    "viscous_burgers_isotropic_2d_dg_p1": "6a1b28a43cd7508c27acc99bbab6a2548aadfd25021f6eef4481b42ada5c7076",
+    "viscous_burgers_isotropic_2d_dg_p2": "6a1b28a43cd7508c27acc99bbab6a2548aadfd25021f6eef4481b42ada5c7076",
+    "viscous_burgers_isotropic_3d": "fe1fc9f23ee162a406df0027b15cdb7e1810d9676c4d6def6b1951e89e15d356"
+  },
+  "compiler": {
+    "architecture": "arm64",
+    "binary64": {
+      "contraction": "off",
+      "fast_math": false,
+      "float_eval_method": 0,
+      "mantissa_bits": 53,
+      "max_exponent": 1024,
+      "min_exponent": -1021,
+      "radix": 2,
+      "rounding": "FE_TONEAREST",
+      "sizeof_double": 8
+    },
+    "compiler": [
+      "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+      "Target: arm64-apple-darwin27.2.0",
+      "Thread model: posix",
+      "InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+    ],
+    "include_sets": [
+      {
+        "direct_includes": [
+          "math.h",
+          "stdlib.h",
+          "stdbool.h",
+          "float.h",
+          "fenv.h"
+        ],
+        "header_dependencies": [
+          {
+            "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_float.h",
+            "sha256": "423f74269d269d1bea5661517bb2685d670ff2acd4158a885d4780dd3b8bc0c8"
+          },
+          {
+            "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_header_macro.h",
+            "sha256": "7ee2302b023d41fd787a326059980800594c6e2cbac134b3167947d0025a72d7"
+          },
+          {
+            "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/float.h",
+            "sha256": "e01d54aa02c8268038e34e98b1c8e87b0b71b6a0a3a23efec84a33fd5c42867f"
+          },
+          {
+            "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/ptrcheck.h",
+            "sha256": "ac60d1e96ac17d789d1879b968d391dfbfa222f12213ba95f14592453eebe338"
+          },
+          {
+            "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/stdbool.h",
+            "sha256": "48655faf4ebd4ca0af26a1ee8e3e16f8dc68385c9cd550ffb3629320681305b3"
+          },
+          {
+            "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/stdint.h",
+            "sha256": "f43783466c93f77a6464274ebf18f9e4cc46f0d90770ddee2993c6cf39f7514f"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json",
+            "sha256": "82165b15ee21419d4cffaba8895797391b908ac9499ba70f561f3e1bd16758d6"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h",
+            "sha256": "d39d74d343b5f3dc147525c5f4ba99c1ae9133bccc57eb6205a74d0ba99d92cb"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h",
+            "sha256": "e6af434988fdfb150c1eaa593ad9c421c3c2dabdb1cb1908e123baa305f16619"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h",
+            "sha256": "4c15ffce0467946a20beaa2eb25eba2cbe1788c620aaeb2516c39436a88fe276"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h",
+            "sha256": "ac777f1ab509ef2851de9bfa718a159b8eacb140aa8b6c3b0105b34d5b413b60"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_abort.h",
+            "sha256": "ad37627745fd324a640fa93c5f9909250c036d577457090a1e72ee939cd7fc7b"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_bounds.h",
+            "sha256": "3d9f049f5fac54421170fa34a845b244dce7b83a3c68ddd589909df759854700"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdlib.h",
+            "sha256": "19041cffa8a37743cc48561f75eccd96917125a7dc4d785a78049972ab1a911c"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types.h",
+            "sha256": "532c4b0f11274f6b10875db65e154e6cedaa20fdd189f5f40a8780c9a4c39449"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_intmax_t.h",
+            "sha256": "215f90a4efdca4991735be55a1ff701964dde07d8b4a8382ec8ed41ecbf5f115"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint16_t.h",
+            "sha256": "adf29323b0ecb87cbc43ac3ff25c096de7a214ceb90007c2828616151c66ad37"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint32_t.h",
+            "sha256": "951131475ec815813c8ff40d5e875029cd968334fd3a42d5a65fbe7851d1718c"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint64_t.h",
+            "sha256": "a5692cddb9c42d1b55ebcd6fa445b212c4b0c46db4583aaf3293ed6386d3d0d6"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint8_t.h",
+            "sha256": "0a5c0353c8410f5e502db7971d987ac83a9ec3148905f10984c78152f541de68"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uintmax_t.h",
+            "sha256": "0b154b16a3945edff78f00321d90a662d522e197c08e7de3b68f0ea44ae0d042"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/alloca.h",
+            "sha256": "5e956d0cffbf6d069d2cc9cee52686e1e7b73e3e2939cfb3fd3a7ca096bd8980"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_endian.h",
+            "sha256": "488530aceccfa1f364f2850a5f2956e22436db8b12b33d2a41567c4ac9d60788"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_mcontext.h",
+            "sha256": "6af56aec1a82613dbd54b09d95eaf96fa7b9443a4cf4c7e9ba689f6de6047186"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_types.h",
+            "sha256": "4f0bde85f9a41cc7d30fff22ebd7e8f4eb206a55a926eda012a2e7481e3524fa"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/endian.h",
+            "sha256": "60bd5d1363d89d52e5cfc95b83a35d392a8315835f9d60089d4e05b8f4d1cc68"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/signal.h",
+            "sha256": "de0bc923b92bd88f3bd8bcd38b20f8123277732d7d3309cb2a5bdc60bb4dd8c6"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/types.h",
+            "sha256": "b9eccd5a3feb3a62e22e42936656c8822e7e3e8708d759b1512deee05f682f0d"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/fenv.h",
+            "sha256": "810c6384b279de3c3f49889bcec98dccec98062fc6757d4ab42b1e6e9aa61292"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/float.h",
+            "sha256": "4346c126d6f51ea8b63ea394f609f2474b26fdb9257c65cf3d2b43aaef36cd3e"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/libkern/_OSByteOrder.h",
+            "sha256": "f0febaef6f9ec75339ebdd896dab2a6d1a1934628d76098f165f1db1b4b74c14"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+            "sha256": "7c686aa04afa38a20a0163eccca9941aeb8328779884c2603d8a9a773896a677"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/mach/arm/_structs.h",
+            "sha256": "30e201a2bf77b2b09163250db64760f303903590904a3daabd9b96cbcba19b7e"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/mach/machine/_structs.h",
+            "sha256": "410350f04225bf139bd89f1a99418a55734e4ab2101bb93dc301f790a130f59c"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_endian.h",
+            "sha256": "17eb7d38845502ce04aac3ab709dffeb4ec253781051b5d7894703e9786730de"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_mcontext.h",
+            "sha256": "9d3425653d2a1623d785dee4601c3c00e05f4797d7e840b00f17d529f8c6c51e"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_types.h",
+            "sha256": "f27264f8fdec9f164b4fc2b556f666ed7c5c0e5b88fd9f23db0b731ffa6cf864"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/endian.h",
+            "sha256": "37f9e1c8599a729e605477a5b6a77cea727fa66816e4585d0dd32e3ba377f450"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/signal.h",
+            "sha256": "09b1798034cf3b5217df3e415d6053df9c2e16b858036fc11888e63f4493f53f"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/types.h",
+            "sha256": "76e7c59451d996fe674a6fc7e518366609a95875c9b9aec9fd590a3ac138dddd"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc/_malloc.h",
+            "sha256": "582378b3f3074aa1aa831dd0c378d4dc71cfdd77d1840ca6291fca5a85f95abe"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h",
+            "sha256": "637f4e32fed7f9005738b465b124f388458270855001d68ec3ce92e643171cae"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc/_ptrcheck.h",
+            "sha256": "d3c4e809117b24467e9313cc348c0495aad8780cea6bf58177743b9be09c3591"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/math.h",
+            "sha256": "29257328cdb3459ed98ac8ff2d1feae14e5c7caaf3f90d62dd24c22849c75b00"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdint.h",
+            "sha256": "9d070aad02d9f2ba1f2248d093b4194b62cf8d363778c737d1110f4736e5ed3c"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdlib.h",
+            "sha256": "7995a2df951dd1fdbd9fd4ec38900b79ef1797655ff239728fdbac56bb9bd7ff"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/__endian.h",
+            "sha256": "8697850f0ec13e9082081e9b8dda8f94053970f3546e4a8d42738b16400eac91"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_endian.h",
+            "sha256": "fcb57b694d555b2a8646e35bc68cc6864deecbc8d5528cd40bf764b1ff14d3fd"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_posix_availability.h",
+            "sha256": "452bff9ae32655a49b65802e29b21c67a546be1446553f908ef9850a694746bd"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+            "sha256": "987973d4e4f0c84a929fb1288755637453d88bf1410b778f81b2550ea4ad211c"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_pthread/_pthread_types.h",
+            "sha256": "741433612525badf767d48b1924d4c7ba564ccc5c1bab5cb7045c238850fa86b"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_symbol_aliasing.h",
+            "sha256": "1fca032431f48bfd19173b325f49fe413c072d6bb0e033b6f4421a4577cc5abe"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types.h",
+            "sha256": "863c4f07045775002b63b7e616742d9f746e4a02da4441442d8fe1138bbd0ff9"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_ct_rune_t.h",
+            "sha256": "17b8b91c92c4929111a4e854a38a04c3d07fe0da2a31f3692e1407db6a69de63"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_dev_t.h",
+            "sha256": "4ba3d19759544b9f7bf424d2a16a518ff586e31ed968d525440e678cfbb07a5d"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_id_t.h",
+            "sha256": "fb7255c9872e2a805c206796326e21d47146e22c93c09752126d7166bdaba5e5"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int16_t.h",
+            "sha256": "e40d40ad59c6dc98577b2c7cfdba1121ebfee17b29e093cbd10b7936df496d8e"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int32_t.h",
+            "sha256": "77127195e57f1690402377ddd72e3dcda684ddf591346f08ef4772dddcbbc281"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int64_t.h",
+            "sha256": "a2427b34e5e83996bd28d83cec920cf3b82a366af90e767234557bd11fa33a18"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int8_t.h",
+            "sha256": "607f6beede0251eb801e763493df26fd45d46eb951e4ff9cac17f1ac951b8cc0"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_intptr_t.h",
+            "sha256": "b2a7ba9b9b2d357d75e59114874658f893b23ea6d1357815b027d8189075daba"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_mode_t.h",
+            "sha256": "7c4261bde41387fc23aefe5dee1e6298ae6b6f5592bca51947fdd9736e0640a6"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h",
+            "sha256": "3e021525d2a711070e9c78ea2791e020ef6105c51121d8496d617f89a83d2f92"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_pid_t.h",
+            "sha256": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_rune_t.h",
+            "sha256": "36cd7e6c6ce34e125b4c52f005262d38eba8ef8486c7cac7adedcc5d37cc3b49"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_sigaltstack.h",
+            "sha256": "2bc87d34186fe6524fe89fa1e2d878462c6688134d03880b8bfa1486db297687"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_sigset_t.h",
+            "sha256": "df99c73ecdbde1fcb3a4a22169871e036240452472b8ea70f287456d42593972"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_size_t.h",
+            "sha256": "3e1bcf6c23ad00e0fe2b5a4683e687299baf51cf26b0a4ebc73db6140378acc2"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_timeval.h",
+            "sha256": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int16_t.h",
+            "sha256": "9dabbd8280c28416a5ba115355678d2540588df1a7251bd9b4a13e30c309a71b"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int32_t.h",
+            "sha256": "196cba7a865c086bba457758d3b2605a4c1299c54a758366b7d420a585895f1d"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int64_t.h",
+            "sha256": "d096eee54a5acc2c3cd5cf71256d69198ada8f8d82cdb0a717bc8ed65650ad93"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int8_t.h",
+            "sha256": "7505dbbdf3ecca2b8e585871ad81c0e67a3cb63c97c47abe73fe262e071a3ebb"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_ucontext.h",
+            "sha256": "d67fecbd5fba1fc876b41b0a69ff080e3d47c9884f3ea4012f8a334ffda62681"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_uid_t.h",
+            "sha256": "d2140a65a17943a857381757c0b73a920f35ade41dc9809437c168be457c276a"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_uintptr_t.h",
+            "sha256": "f435cf25e4f06dace9c1884c066392bafd204c6d71f16696e71acde5912bc81f"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_wchar_t.h",
+            "sha256": "f0c3da0beecb5feb19ddede0ea9d5fbb9274e7b1de1b7cb91f64196ac1395008"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/appleapiopts.h",
+            "sha256": "efd9793f56c08917cf1ddf5108b78240ede88a5bbc8977d6fdaf1684b6b01c1c"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h",
+            "sha256": "ac1a889ee7e6f3025e01be9981d26751489b9e63e926035201cae07ab9e6576f"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/resource.h",
+            "sha256": "1067178025c5fd88c9a1b8206a07c2695ef94dd471fe2783f06c512995382961"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/signal.h",
+            "sha256": "46001a703a66591b9adc873dcdfe4a545bb26cd5fc52b31ede9e0cda9ddbac7a"
+          },
+          {
+            "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/wait.h",
+            "sha256": "59742f1ebee76c58ce7c36a44f4ee7cbf4faa6edfaad7a32208190e193d76bf6"
+          }
+        ],
+        "macro_count": 2824,
+        "macro_sha256": "734de903b974239e2b40f3553ffd9a63a7e590df0780d37aacee045aab100e63"
+      }
+    ],
+    "link_flags": [
+      "-dynamiclib",
+      "-lm"
+    ],
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "preprocess_and_compile_flags": [
+      "-std=c11",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fPIC"
+    ],
+    "target": "arm64-apple-darwin27.2.0"
+  },
+  "detail_sha256": "23f5c4e0b4c1a348f67bf0a7f46598112ece36284520521689231d36eaec3aa5",
+  "format": 1,
+  "inventory": [
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "944366180cbb5f8cfe615c8a6968f2da60d7d83b",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_full_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_1d_x_flux",
+          "plus": "advection_diffusion_full_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_full_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_full_1d",
+      "parameter_fields": [
+        "a",
+        "Dxx"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_full_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "9f9095af2c7273500a20d23d8aaf7b92b46d6c475920b2b3a763cabaf7281069",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_full_1d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "def67af0f499939f8725d5790fa6620329f1665e",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_full_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_1d_x_flux",
+          "plus": "advection_diffusion_full_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_full_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_full_1d",
+      "parameter_fields": [
+        "a",
+        "Dxx"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_full_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "54b7eaa10d9d34c4bca08ca14046434a90823e3112da77c0b4c9bc5b41e2dd37",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_full_1d_dg_p1"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "995de158dabf17fcbdd6c2fe9888a7c2188ccfe1",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_full_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_1d_x_flux",
+          "plus": "advection_diffusion_full_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_full_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_full_1d",
+      "parameter_fields": [
+        "a",
+        "Dxx"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_full_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "9d825d5b7db6c5784fe534a952b3c45ef80b048360071040405c9b181fa43f3b",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_full_1d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "c14762b29fdb9bd6ac1536b1a23f086d2c3076c0",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_full_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_2d_x_flux",
+          "plus": "advection_diffusion_full_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_full_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_full_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_2d_y_flux",
+          "plus": "advection_diffusion_full_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_full_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_full_2d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "Dxx",
+        "Dxy",
+        "Dyx",
+        "Dyy"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_full_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "87e42f0ce97bc3082d26af8612f229c296fa78d16574f71fd47a1cffde918df8",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_full_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "b8cb2b7ac07e30769c7b611bdfca1703238e4a47",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_full_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_2d_x_flux",
+          "plus": "advection_diffusion_full_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_full_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_full_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_2d_y_flux",
+          "plus": "advection_diffusion_full_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_full_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_full_2d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "Dxx",
+        "Dxy",
+        "Dyx",
+        "Dyy"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_full_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "8a3fe47f233d4dac35765b8c27103b25ddc469c333e12e0499e73563249bcf9e",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_full_2d_dg_p1"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "db5f3820b8b7ead31df4835e15738ca9a134b13e",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_full_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_2d_x_flux",
+          "plus": "advection_diffusion_full_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_full_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_full_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_2d_y_flux",
+          "plus": "advection_diffusion_full_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_full_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_full_2d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "Dxx",
+        "Dxy",
+        "Dyx",
+        "Dyy"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_full_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "b27fd54afcfee5911504e402dd88fd6f6f2fdfccaebabf616b745a6901d711bd",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_full_2d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "c002416d35cd80f739e47a0c7742bb5734af6e3b",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_full_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_3d_x_flux",
+          "plus": "advection_diffusion_full_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_full_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_full_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_3d_y_flux",
+          "plus": "advection_diffusion_full_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_full_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "advection_diffusion_full_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "advection_diffusion_full_3d_z_flux",
+          "plus": "advection_diffusion_full_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "advection_diffusion_full_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_full_3d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "az",
+        "Dxx",
+        "Dxy",
+        "Dxz",
+        "Dyx",
+        "Dyy",
+        "Dyz",
+        "Dzx",
+        "Dzy",
+        "Dzz"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_full_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "cc8740c184dd4c3a3bba0c8afd33da786d7fd12493cc735fd4461e86045c29e8",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_full_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "b1398dada3e1ce92afac380fd57b7b5c3c709178",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_iso_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_1d_x_flux",
+          "plus": "advection_diffusion_iso_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_iso_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_iso_1d",
+      "parameter_fields": [
+        "a",
+        "D"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_iso_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "891f525a03e0685c0e4a5e738388ba16267356ce6552ac0cb9d319fe731605e3",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_iso_1d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "ac2d066eebd3c617352dfab8807d8dfc1270c3c3",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_iso_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_1d_x_flux",
+          "plus": "advection_diffusion_iso_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_iso_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_iso_1d",
+      "parameter_fields": [
+        "a",
+        "D"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_iso_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "7b0982997787d39d55dbd60f3330776eb8ebc5c5bbca0877bce50c2a78401cba",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_iso_1d_dg_p1"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "2ee1aee48fea8a3db423b888dd8c65d124f125a6",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_iso_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_1d_x_flux",
+          "plus": "advection_diffusion_iso_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_iso_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_iso_1d",
+      "parameter_fields": [
+        "a",
+        "D"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_iso_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "9bbd7076b5720f38a49a957c549411b780f669fce8af9e2a3a248424119db03f",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_iso_1d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "06f038e43860f8cb48aa0e7b90f5838e5301683f",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_iso_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_2d_x_flux",
+          "plus": "advection_diffusion_iso_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_iso_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_iso_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_2d_y_flux",
+          "plus": "advection_diffusion_iso_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_iso_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_iso_2d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "D"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_iso_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "efbfe1901960fea2fa7dc9c475d4121058152dce58f68053c1d4f2b78bc1811e",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_iso_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "a0266a6a0834b18ea80e604308cd28ad393c6e8e",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_iso_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_2d_x_flux",
+          "plus": "advection_diffusion_iso_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_iso_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_iso_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_2d_y_flux",
+          "plus": "advection_diffusion_iso_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_iso_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_iso_2d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "D"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_iso_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "227c05752a6c0d0b3ff39a4fa46e1bfb86c274ddad130b08d41d32d0158393d3",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_iso_2d_dg_p1"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "ec5e3e003a4e6baf71c6cd26d37798a4e26e2376",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_iso_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_2d_x_flux",
+          "plus": "advection_diffusion_iso_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_iso_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_iso_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_2d_y_flux",
+          "plus": "advection_diffusion_iso_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_iso_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_iso_2d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "D"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_iso_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "0acfd28facfb15754ec9ec82e295637f01ae2f5750cbdfeadba282b9fcdbf0af",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_iso_2d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "cf204859578b2e977497906e2204bc58c6f0ad92",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "advection_diffusion_iso_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_3d_x_flux",
+          "plus": "advection_diffusion_iso_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "advection_diffusion_iso_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "advection_diffusion_iso_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_3d_y_flux",
+          "plus": "advection_diffusion_iso_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "advection_diffusion_iso_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "advection_diffusion_iso_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "advection_diffusion_iso_3d_z_flux",
+          "plus": "advection_diffusion_iso_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "advection_diffusion_iso_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "advection_diffusion_iso_3d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "az",
+        "D"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "advection_diffusion_iso_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "9f9cc8ad6abcce5befad5bb87799bb35115b6619fa342e8290cf4b89cd1c58a6",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "advection_diffusion_iso_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "597445c4c479a34bc49d1fc0b6ef78fd1f1723b0",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "linear_advection_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "linear_advection_1d_x_flux",
+          "plus": "linear_advection_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "linear_advection_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "linear_advection_1d",
+      "parameter_fields": [
+        "a"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "linear_advection_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "40d6a9e706071f94db96916bf9e4a4927fc1b0724bdc5b8e0da52ca240495b43",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "linear_advection_1d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "scalar_dg_named",
+      "git_blob_sha1": "2f4c8c0eb5064fb0308582abb5080b3d5f3f115f",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "linear_advection_1d_p1_dg_x_left_fluctuation",
+          "physical_flux": "linear_advection_1d_x_flux",
+          "plus": "linear_advection_1d_p1_dg_x_right_fluctuation",
+          "speed": "linear_advection_1d_p1_dg_x_speed_family"
+        }
+      ],
+      "model_prefix": "linear_advection_1d",
+      "parameter_fields": [
+        "a"
+      ],
+      "reason": "Scalar wave, speed and fluctuation formulas match standard LF",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "linear_advection_1d_p1_dg",
+      "scalar_component_equivalent_to": "linear_advection_1d",
+      "source_sha256": "687dfb4b9e4714e272ef33f5c29a5892c1e4e6554b1117f2004a43b44dac04ec",
+      "standard_api_missing": [
+        "linear_advection_1d_lax_friedrichs_x_speed_family",
+        "linear_advection_1d_lax_friedrichs_x_left_fluctuation",
+        "linear_advection_1d_lax_friedrichs_x_right_fluctuation"
+      ],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "linear_advection_1d_dg_p1"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "scalar_dg_named",
+      "git_blob_sha1": "e3cfaf49d71208098052a315b988819cb4a0a198",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "linear_advection_1d_p2_dg_x_left_fluctuation",
+          "physical_flux": "linear_advection_1d_x_flux",
+          "plus": "linear_advection_1d_p2_dg_x_right_fluctuation",
+          "speed": "linear_advection_1d_p2_dg_x_speed_family"
+        }
+      ],
+      "model_prefix": "linear_advection_1d",
+      "parameter_fields": [
+        "a"
+      ],
+      "reason": "Scalar wave, speed and fluctuation formulas match standard LF",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "linear_advection_1d_p2_dg",
+      "scalar_component_equivalent_to": "linear_advection_1d",
+      "source_sha256": "2ed811104e8d255f4d96cdc493a531c72ff8613850aadb8f27f566b559f4bde3",
+      "standard_api_missing": [
+        "linear_advection_1d_lax_friedrichs_x_speed_family",
+        "linear_advection_1d_lax_friedrichs_x_left_fluctuation",
+        "linear_advection_1d_lax_friedrichs_x_right_fluctuation"
+      ],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "linear_advection_1d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "b714369e58c6f53e1d5915561f5188619b4de9b8",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "linear_advection_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "linear_advection_2d_x_flux",
+          "plus": "linear_advection_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "linear_advection_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "linear_advection_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "linear_advection_2d_y_flux",
+          "plus": "linear_advection_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "linear_advection_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "linear_advection_2d",
+      "parameter_fields": [
+        "ax",
+        "ay"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "linear_advection_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "72d7067dba242860f1e7b21dc42226f746505e18f11501c31d12f83960abb636",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "linear_advection_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "1487bdad062cfc78012fa256ef1274c87ebdc8fb",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "linear_advection_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "linear_advection_2d_x_flux",
+          "plus": "linear_advection_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "linear_advection_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "linear_advection_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "linear_advection_2d_y_flux",
+          "plus": "linear_advection_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "linear_advection_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "linear_advection_2d",
+      "parameter_fields": [
+        "ax",
+        "ay"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "linear_advection_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "31cde12857e1ea1ca170a57aa91ec0b3363995a4f5137261f16241609c298023",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "linear_advection_2d_dg_p1"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "scalar_dg_named",
+      "git_blob_sha1": "f3cae069b02f30ee0210018045f880ec49db2516",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "linear_advection_2d_p2_dg_x_left_fluctuation",
+          "physical_flux": "linear_advection_2d_x_flux",
+          "plus": "linear_advection_2d_p2_dg_x_right_fluctuation",
+          "speed": "linear_advection_2d_p2_dg_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "linear_advection_2d_p2_dg_y_left_fluctuation",
+          "physical_flux": "linear_advection_2d_y_flux",
+          "plus": "linear_advection_2d_p2_dg_y_right_fluctuation",
+          "speed": "linear_advection_2d_p2_dg_y_speed_family"
+        }
+      ],
+      "model_prefix": "linear_advection_2d",
+      "parameter_fields": [
+        "ax",
+        "ay"
+      ],
+      "reason": "Scalar wave, speed and fluctuation formulas match standard LF",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "linear_advection_2d_p2_dg",
+      "scalar_component_equivalent_to": "linear_advection_2d",
+      "source_sha256": "a3351e8ef33680985f6ce38052f72d413aacf50aa358f26ad74829fc150f9be6",
+      "standard_api_missing": [
+        "linear_advection_2d_lax_friedrichs_x_speed_family",
+        "linear_advection_2d_lax_friedrichs_x_left_fluctuation",
+        "linear_advection_2d_lax_friedrichs_x_right_fluctuation",
+        "linear_advection_2d_lax_friedrichs_y_speed_family",
+        "linear_advection_2d_lax_friedrichs_y_left_fluctuation",
+        "linear_advection_2d_lax_friedrichs_y_right_fluctuation"
+      ],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "linear_advection_2d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "df5d9b5e72769d1a61a92f2f4cf839d5f808f2a6",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "linear_advection_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "linear_advection_3d_x_flux",
+          "plus": "linear_advection_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "linear_advection_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "linear_advection_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "linear_advection_3d_y_flux",
+          "plus": "linear_advection_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "linear_advection_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "linear_advection_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "linear_advection_3d_z_flux",
+          "plus": "linear_advection_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "linear_advection_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "linear_advection_3d",
+      "parameter_fields": [
+        "ax",
+        "ay",
+        "az"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "routine_prefix": "linear_advection_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "dfa08ec36cbbecbea0b53e02d4984bdd9a92a968ad4448a6f8db44fe1623c4a3",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "linear_advection_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "65d41a190456f818357605918dd62dd8d69457a4",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "inviscid_burgers_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "inviscid_burgers_1d_x_flux",
+          "plus": "inviscid_burgers_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "inviscid_burgers_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "inviscid_burgers_1d",
+      "parameter_fields": [],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "inviscid_burgers_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "f045ea7f2355527cf8c3f38f5d922c3b120d9a586959ab8d31e6d3f416789f43",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "inviscid_burgers_1d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "scalar_dg_named",
+      "git_blob_sha1": "279604850f6d7e444c7b10b743bce3b75002f4a7",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "inviscid_burgers_1d_p1_dg_x_left_fluctuation",
+          "physical_flux": "inviscid_burgers_1d_x_flux",
+          "plus": "inviscid_burgers_1d_p1_dg_x_right_fluctuation",
+          "speed": "inviscid_burgers_1d_p1_dg_x_speed_family"
+        }
+      ],
+      "model_prefix": "inviscid_burgers_1d",
+      "parameter_fields": [],
+      "reason": "Scalar wave, speed and fluctuation formulas match standard LF",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "inviscid_burgers_1d_p1_dg",
+      "scalar_component_equivalent_to": "inviscid_burgers_1d",
+      "source_sha256": "ada159f761b6531957894e86e308a40b2fd1f71ea9b5560c3e57aec8f39a3804",
+      "standard_api_missing": [
+        "inviscid_burgers_1d_lax_friedrichs_x_speed_family",
+        "inviscid_burgers_1d_lax_friedrichs_x_left_fluctuation",
+        "inviscid_burgers_1d_lax_friedrichs_x_right_fluctuation"
+      ],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "inviscid_burgers_1d_dg_p1"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "scalar_dg_named",
+      "git_blob_sha1": "54e5c3d86c55a4b9cba68797a4b1e1d84ae3c09d",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "inviscid_burgers_1d_p2_dg_x_left_fluctuation",
+          "physical_flux": "inviscid_burgers_1d_x_flux",
+          "plus": "inviscid_burgers_1d_p2_dg_x_right_fluctuation",
+          "speed": "inviscid_burgers_1d_p2_dg_x_speed_family"
+        }
+      ],
+      "model_prefix": "inviscid_burgers_1d",
+      "parameter_fields": [],
+      "reason": "Scalar wave, speed and fluctuation formulas match standard LF",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "inviscid_burgers_1d_p2_dg",
+      "scalar_component_equivalent_to": "inviscid_burgers_1d",
+      "source_sha256": "60be5f61dcf3556dd4d169220592e8cd19d6b4097e1d165c357cf35ca9614067",
+      "standard_api_missing": [
+        "inviscid_burgers_1d_lax_friedrichs_x_speed_family",
+        "inviscid_burgers_1d_lax_friedrichs_x_left_fluctuation",
+        "inviscid_burgers_1d_lax_friedrichs_x_right_fluctuation"
+      ],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "inviscid_burgers_1d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "1ebe139049bf21c8fdde5e97b8593851a4041010",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "inviscid_burgers_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "inviscid_burgers_2d_x_flux",
+          "plus": "inviscid_burgers_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "inviscid_burgers_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "inviscid_burgers_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "inviscid_burgers_2d_y_flux",
+          "plus": "inviscid_burgers_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "inviscid_burgers_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "inviscid_burgers_2d",
+      "parameter_fields": [],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "inviscid_burgers_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "ba143f5fd4704fecf2c09ac847bf802767c0adc72f1ad432b82e5fcc1f3531ce",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "inviscid_burgers_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "1cecec56777bcfe00ed090afedcb68fe0dfca4ff",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "inviscid_burgers_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "inviscid_burgers_2d_x_flux",
+          "plus": "inviscid_burgers_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "inviscid_burgers_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "inviscid_burgers_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "inviscid_burgers_2d_y_flux",
+          "plus": "inviscid_burgers_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "inviscid_burgers_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "inviscid_burgers_2d",
+      "parameter_fields": [],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "inviscid_burgers_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "6a7c4a89a953e335738945c8859b67270a3fb156e21c69ef342e1b3e38babb10",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "inviscid_burgers_2d_dg_p1"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "scalar_dg_named",
+      "git_blob_sha1": "c9149cee33f87da9220f22e69303ad53d54246ec",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "inviscid_burgers_2d_p2_dg_x_left_fluctuation",
+          "physical_flux": "inviscid_burgers_2d_x_flux",
+          "plus": "inviscid_burgers_2d_p2_dg_x_right_fluctuation",
+          "speed": "inviscid_burgers_2d_p2_dg_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "inviscid_burgers_2d_p2_dg_y_left_fluctuation",
+          "physical_flux": "inviscid_burgers_2d_y_flux",
+          "plus": "inviscid_burgers_2d_p2_dg_y_right_fluctuation",
+          "speed": "inviscid_burgers_2d_p2_dg_y_speed_family"
+        }
+      ],
+      "model_prefix": "inviscid_burgers_2d",
+      "parameter_fields": [],
+      "reason": "Scalar wave, speed and fluctuation formulas match standard LF",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "inviscid_burgers_2d_p2_dg",
+      "scalar_component_equivalent_to": "inviscid_burgers_2d",
+      "source_sha256": "bb014a5fea9d7d34bfcb9cfc57d95385e7557cd6f06a197519feebfccc6e1dda",
+      "standard_api_missing": [
+        "inviscid_burgers_2d_lax_friedrichs_x_speed_family",
+        "inviscid_burgers_2d_lax_friedrichs_x_left_fluctuation",
+        "inviscid_burgers_2d_lax_friedrichs_x_right_fluctuation",
+        "inviscid_burgers_2d_lax_friedrichs_y_speed_family",
+        "inviscid_burgers_2d_lax_friedrichs_y_left_fluctuation",
+        "inviscid_burgers_2d_lax_friedrichs_y_right_fluctuation"
+      ],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "inviscid_burgers_2d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "b0efcdc3ce3de533272aefae8542af76d4b6afbb",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "inviscid_burgers_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "inviscid_burgers_3d_x_flux",
+          "plus": "inviscid_burgers_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "inviscid_burgers_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "inviscid_burgers_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "inviscid_burgers_3d_y_flux",
+          "plus": "inviscid_burgers_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "inviscid_burgers_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "inviscid_burgers_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "inviscid_burgers_3d_z_flux",
+          "plus": "inviscid_burgers_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "inviscid_burgers_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "inviscid_burgers_3d",
+      "parameter_fields": [],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "inviscid_burgers_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "0f37806fc38474440aca0e27c0d839e5f7ccd6f6f06e5dc0665b25a996dba03d",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "inviscid_burgers_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "302d7cf8b26da7784f3816aa4128be20bd036a3f",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_full_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_1d_x_flux",
+          "plus": "viscous_burgers_full_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_full_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_full_1d",
+      "parameter_fields": [
+        "nu_xx"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_full_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "2faddb75d8f27c423e837587931489842d2f0dc642be07d664f190af7d996bcf",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_full_1d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "8f377e5a861ef194646ddc4b518ff286612e9489",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_full_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_1d_x_flux",
+          "plus": "viscous_burgers_full_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_full_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_full_1d",
+      "parameter_fields": [
+        "nu_xx"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_full_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "5f90eaa2110a5beb4d27ae44c3738f345f2175fa480cbc11be03232bb7f33e83",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_full_1d_dg_p1"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "d5138f546669f8f0e54ca301c08dd9cc35cdd055",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_full_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_1d_x_flux",
+          "plus": "viscous_burgers_full_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_full_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_full_1d",
+      "parameter_fields": [
+        "nu_xx"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_full_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "24e0e8c847d9099c80694c17bb6cc9c7b98dcdd19efce535c3a73cd99d6849fb",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_full_1d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "941b0a36a91c26d92056c37d2aa334f517a3e158",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_full_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_2d_x_flux",
+          "plus": "viscous_burgers_full_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_full_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_full_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_2d_y_flux",
+          "plus": "viscous_burgers_full_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_full_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_full_2d",
+      "parameter_fields": [
+        "nu_xx",
+        "nu_xy",
+        "nu_yx",
+        "nu_yy"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_full_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "c016db226354ef3fe019f37f963731bd958ee8b679c32bd26a66fe41c85a1b88",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_full_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "47b89775696d010af37475dc3ea1f1bd0b447393",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_full_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_2d_x_flux",
+          "plus": "viscous_burgers_full_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_full_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_full_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_2d_y_flux",
+          "plus": "viscous_burgers_full_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_full_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_full_2d",
+      "parameter_fields": [
+        "nu_xx",
+        "nu_xy",
+        "nu_yx",
+        "nu_yy"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_full_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "3032ab75da11636973833c0620f7166897f393db6938dfd9ba2a470630ce7945",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_full_2d_dg_p1"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "ef82ce2e4d865db7979bcfd38067cdb0b5b5395b",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_full_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_2d_x_flux",
+          "plus": "viscous_burgers_full_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_full_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_full_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_2d_y_flux",
+          "plus": "viscous_burgers_full_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_full_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_full_2d",
+      "parameter_fields": [
+        "nu_xx",
+        "nu_xy",
+        "nu_yx",
+        "nu_yy"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_full_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "d84529b0d2ed3255456f93ecc0adf191d48b66ed9d7af9dd89248d99f4bd8e68",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_full_2d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "c92091a0d1613387d7f676d282150c612a024368",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_full_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_3d_x_flux",
+          "plus": "viscous_burgers_full_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_full_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_full_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_3d_y_flux",
+          "plus": "viscous_burgers_full_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_full_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "viscous_burgers_full_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "viscous_burgers_full_3d_z_flux",
+          "plus": "viscous_burgers_full_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "viscous_burgers_full_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_full_3d",
+      "parameter_fields": [
+        "nu_xx",
+        "nu_xy",
+        "nu_xz",
+        "nu_yx",
+        "nu_yy",
+        "nu_yz",
+        "nu_zx",
+        "nu_zy",
+        "nu_zz"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_full_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "c3e08044cce675e334fb1054ee5de2eb2d3c575b8c1183bb6124520552165f01",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_full_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "c56d3da4f73da6458ae12b4ccdf2a89c0235f808",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_iso_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_1d_x_flux",
+          "plus": "viscous_burgers_iso_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_iso_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_iso_1d",
+      "parameter_fields": [
+        "nu"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_iso_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "457ac1ab24a14fd34e5440e5ff40fbc16032b6b5b2c05d4a7bde7937882f344f",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_isotropic_1d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "5b159af0920daa81412759fb2895af05960d55c6",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_iso_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_1d_x_flux",
+          "plus": "viscous_burgers_iso_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_iso_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_iso_1d",
+      "parameter_fields": [
+        "nu"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_iso_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "1e56163523f78afae002b5189bc2984cb3578ab67bc8a371972065d1b3f2c9f4",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_isotropic_1d_dg_p1"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "a5b0bb92adfe9940d87c614856fd463ab1a9104b",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_iso_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_1d_x_flux",
+          "plus": "viscous_burgers_iso_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_iso_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_iso_1d",
+      "parameter_fields": [
+        "nu"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_iso_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "20457b82b5557afa617a859411f46738689ddb090bbd8c935423eea211e09fe3",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_isotropic_1d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "7ae54ba56bd80a054202304bb3c9d9350e3ece22",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_iso_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_2d_x_flux",
+          "plus": "viscous_burgers_iso_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_iso_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_iso_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_2d_y_flux",
+          "plus": "viscous_burgers_iso_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_iso_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_iso_2d",
+      "parameter_fields": [
+        "nu"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_iso_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "1183c5b175aeca8bcb5987f9a7e51d492b8a937a3ff51dfa8606932b0cc1e45b",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_isotropic_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "337b3a7296203a45c8209598c64e84cf1902d080",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_iso_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_2d_x_flux",
+          "plus": "viscous_burgers_iso_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_iso_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_iso_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_2d_y_flux",
+          "plus": "viscous_burgers_iso_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_iso_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_iso_2d",
+      "parameter_fields": [
+        "nu"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_iso_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "324bfe343434d1a06178e409e4b76b80d7fb82e01a6926a9bcd43322c7f89a29",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_isotropic_2d_dg_p1"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "6ae5e8599daec57ec51891d412a7dc4f741aeb81",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_iso_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_2d_x_flux",
+          "plus": "viscous_burgers_iso_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_iso_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_iso_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_2d_y_flux",
+          "plus": "viscous_burgers_iso_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_iso_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_iso_2d",
+      "parameter_fields": [
+        "nu"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_iso_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "a76a726075db2ba2db5464179cb8eed1816f1ed48d5d2972d73d844e3c1f3f59",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_isotropic_2d_dg_p2"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "0940e3ff261436cab1fc4e2819e5a0bad2e15f8d",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "viscous_burgers_iso_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_3d_x_flux",
+          "plus": "viscous_burgers_iso_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "viscous_burgers_iso_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "viscous_burgers_iso_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_3d_y_flux",
+          "plus": "viscous_burgers_iso_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "viscous_burgers_iso_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "viscous_burgers_iso_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "viscous_burgers_iso_3d_z_flux",
+          "plus": "viscous_burgers_iso_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "viscous_burgers_iso_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "viscous_burgers_iso_3d",
+      "parameter_fields": [
+        "nu"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "routine_prefix": "viscous_burgers_iso_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "8b874c110f95ed8955e843f7a9ec614182292ddb8ff6a25c3dd90ce7d18c528e",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f"
+      ],
+      "variant": "viscous_burgers_isotropic_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "fbd70a9407d02ce2e49b6d6f37152c70ca679de4",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "compressible_euler_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "compressible_euler_1d_x_flux",
+          "plus": "compressible_euler_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "compressible_euler_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "compressible_euler_1d",
+      "parameter_fields": [
+        "gas_gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "CompressibleEuler",
+      "revision": "a736aa5f8b17efd225c4692404e2442361d06729",
+      "routine_prefix": "compressible_euler_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "f1f284f550d790c88f293e1d67a91434dc9b8c6187f88caed0f776c5039cf756",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "mom",
+        "energy"
+      ],
+      "variant": "compressible_euler_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "wave_propagation",
+      "git_blob_sha1": "0ccb1cf3ad6bdbca3d6a7bcedb54cb122b63814f",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "compressible_euler_2d_wave_propagation_x_left_fluctuation",
+          "physical_flux": "compressible_euler_2d_x_flux",
+          "plus": "compressible_euler_2d_wave_propagation_x_right_fluctuation",
+          "speed": "compressible_euler_2d_wave_propagation_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "compressible_euler_2d_wave_propagation_y_left_fluctuation",
+          "physical_flux": "compressible_euler_2d_y_flux",
+          "plus": "compressible_euler_2d_wave_propagation_y_right_fluctuation",
+          "speed": "compressible_euler_2d_wave_propagation_y_speed_family"
+        }
+      ],
+      "model_prefix": "compressible_euler_2d",
+      "parameter_fields": [
+        "gas_gamma"
+      ],
+      "reason": "Declares wave propagation instead of LF",
+      "repository": "CompressibleEuler",
+      "revision": "a736aa5f8b17efd225c4692404e2442361d06729",
+      "routine_prefix": "compressible_euler_2d_wave_propagation",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "57c04f1aedeb877363c1814a1d79aa792cd6423fc3e95b9393b179c0333393a6",
+      "standard_api_missing": [
+        "compressible_euler_2d_lax_friedrichs_x_speed_family",
+        "compressible_euler_2d_lax_friedrichs_x_left_fluctuation",
+        "compressible_euler_2d_lax_friedrichs_x_right_fluctuation",
+        "compressible_euler_2d_lax_friedrichs_y_speed_family",
+        "compressible_euler_2d_lax_friedrichs_y_left_fluctuation",
+        "compressible_euler_2d_lax_friedrichs_y_right_fluctuation"
+      ],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "energy"
+      ],
+      "variant": "compressible_euler_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "3ae5878f747b05f070d79889f228e0742fe25d9f",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "compressible_euler_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "compressible_euler_3d_x_flux",
+          "plus": "compressible_euler_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "compressible_euler_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "compressible_euler_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "compressible_euler_3d_y_flux",
+          "plus": "compressible_euler_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "compressible_euler_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "compressible_euler_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "compressible_euler_3d_z_flux",
+          "plus": "compressible_euler_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "compressible_euler_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "compressible_euler_3d",
+      "parameter_fields": [
+        "gas_gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "CompressibleEuler",
+      "revision": "a736aa5f8b17efd225c4692404e2442361d06729",
+      "routine_prefix": "compressible_euler_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "84c3feea3502932be588bb3009718e06086b374bf834a01c75e2a29cce79afaf",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz",
+        "energy"
+      ],
+      "variant": "compressible_euler_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "e524aacdaa0a7c064f72bbb5d632876e43bc58ae",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "isothermal_euler_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "isothermal_euler_1d_x_flux",
+          "plus": "isothermal_euler_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "isothermal_euler_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "isothermal_euler_1d",
+      "parameter_fields": [
+        "vt"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "CompressibleEuler",
+      "revision": "a736aa5f8b17efd225c4692404e2442361d06729",
+      "routine_prefix": "isothermal_euler_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "40d28b73c49e73c757f24acabea92663a5222b4daa13ab1b1b14ce59f550652f",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "mom"
+      ],
+      "variant": "isothermal_euler_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "1bde7b44974a12911682d327e564eb2d38dc1c10",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "isothermal_euler_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "isothermal_euler_2d_x_flux",
+          "plus": "isothermal_euler_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "isothermal_euler_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "isothermal_euler_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "isothermal_euler_2d_y_flux",
+          "plus": "isothermal_euler_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "isothermal_euler_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "isothermal_euler_2d",
+      "parameter_fields": [
+        "vt"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "CompressibleEuler",
+      "revision": "a736aa5f8b17efd225c4692404e2442361d06729",
+      "routine_prefix": "isothermal_euler_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "efbf57303218a5671d175fe3769a199c96351ae719dd1a45f9825f95e5f02d62",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy"
+      ],
+      "variant": "isothermal_euler_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "41aa2b2268e42f1a6aee118a79deb5f18932feb8",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "isothermal_euler_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "isothermal_euler_3d_x_flux",
+          "plus": "isothermal_euler_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "isothermal_euler_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "isothermal_euler_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "isothermal_euler_3d_y_flux",
+          "plus": "isothermal_euler_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "isothermal_euler_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "isothermal_euler_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "isothermal_euler_3d_z_flux",
+          "plus": "isothermal_euler_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "isothermal_euler_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "isothermal_euler_3d",
+      "parameter_fields": [
+        "vt"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "CompressibleEuler",
+      "revision": "a736aa5f8b17efd225c4692404e2442361d06729",
+      "routine_prefix": "isothermal_euler_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "bcc5574119ebc791bbc759596d12479ae65a5e37fdfee46415d522be5cdfbd4d",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz"
+      ],
+      "variant": "isothermal_euler_3d"
+    },
+    {
+      "axes": [
+        "x",
+        "vx"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "c0921a5f0e78e83b9e6c7c56c87e79294dbf1229",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "es_vlasov_1x1v_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "es_vlasov_1x1v_x_flux",
+          "plus": "es_vlasov_1x1v_lax_friedrichs_x_right_fluctuation",
+          "speed": "es_vlasov_1x1v_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "vx",
+          "minus": "es_vlasov_1x1v_lax_friedrichs_vx_left_fluctuation",
+          "physical_flux": "es_vlasov_1x1v_vx_flux",
+          "plus": "es_vlasov_1x1v_lax_friedrichs_vx_right_fluctuation",
+          "speed": "es_vlasov_1x1v_lax_friedrichs_vx_speed_family"
+        }
+      ],
+      "model_prefix": "es_vlasov_1x1v",
+      "parameter_fields": [
+        "q",
+        "m"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "ElectrostaticVlasov",
+      "revision": "f43676e2eb1c39917747ef373b8402aa60867016",
+      "routine_prefix": "es_vlasov_1x1v_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "aca72a04d065ae7f8a55335f0a2b95da348bf12e72cb20120399ec356ea3c805",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f",
+        "Ex"
+      ],
+      "variant": "es_vlasov_1x1v"
+    },
+    {
+      "axes": [
+        "x",
+        "vx",
+        "vy"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "a40772c070c4393a1b7203d2caa1a53d976011f9",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "es_vlasov_1x2v_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "es_vlasov_1x2v_x_flux",
+          "plus": "es_vlasov_1x2v_lax_friedrichs_x_right_fluctuation",
+          "speed": "es_vlasov_1x2v_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "vx",
+          "minus": "es_vlasov_1x2v_lax_friedrichs_vx_left_fluctuation",
+          "physical_flux": "es_vlasov_1x2v_vx_flux",
+          "plus": "es_vlasov_1x2v_lax_friedrichs_vx_right_fluctuation",
+          "speed": "es_vlasov_1x2v_lax_friedrichs_vx_speed_family"
+        },
+        {
+          "axis": "vy",
+          "minus": "es_vlasov_1x2v_lax_friedrichs_vy_left_fluctuation",
+          "physical_flux": "es_vlasov_1x2v_vy_flux",
+          "plus": "es_vlasov_1x2v_lax_friedrichs_vy_right_fluctuation",
+          "speed": "es_vlasov_1x2v_lax_friedrichs_vy_speed_family"
+        }
+      ],
+      "model_prefix": "es_vlasov_1x2v",
+      "parameter_fields": [
+        "q",
+        "m"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "ElectrostaticVlasov",
+      "revision": "f43676e2eb1c39917747ef373b8402aa60867016",
+      "routine_prefix": "es_vlasov_1x2v_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "2e83781e16f47f50fd2e5a189f069b8d4f61b183a0d5ca217e0aecbd52cbeed5",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey"
+      ],
+      "variant": "es_vlasov_1x2v"
+    },
+    {
+      "axes": [
+        "x",
+        "vx",
+        "vy",
+        "vz"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "95e9b478edbc39963208d277ca6d32fa3fb00ed2",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "es_vlasov_1x3v_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "es_vlasov_1x3v_x_flux",
+          "plus": "es_vlasov_1x3v_lax_friedrichs_x_right_fluctuation",
+          "speed": "es_vlasov_1x3v_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "vx",
+          "minus": "es_vlasov_1x3v_lax_friedrichs_vx_left_fluctuation",
+          "physical_flux": "es_vlasov_1x3v_vx_flux",
+          "plus": "es_vlasov_1x3v_lax_friedrichs_vx_right_fluctuation",
+          "speed": "es_vlasov_1x3v_lax_friedrichs_vx_speed_family"
+        },
+        {
+          "axis": "vy",
+          "minus": "es_vlasov_1x3v_lax_friedrichs_vy_left_fluctuation",
+          "physical_flux": "es_vlasov_1x3v_vy_flux",
+          "plus": "es_vlasov_1x3v_lax_friedrichs_vy_right_fluctuation",
+          "speed": "es_vlasov_1x3v_lax_friedrichs_vy_speed_family"
+        },
+        {
+          "axis": "vz",
+          "minus": "es_vlasov_1x3v_lax_friedrichs_vz_left_fluctuation",
+          "physical_flux": "es_vlasov_1x3v_vz_flux",
+          "plus": "es_vlasov_1x3v_lax_friedrichs_vz_right_fluctuation",
+          "speed": "es_vlasov_1x3v_lax_friedrichs_vz_speed_family"
+        }
+      ],
+      "model_prefix": "es_vlasov_1x3v",
+      "parameter_fields": [
+        "q",
+        "m"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "ElectrostaticVlasov",
+      "revision": "f43676e2eb1c39917747ef373b8402aa60867016",
+      "routine_prefix": "es_vlasov_1x3v_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "2f9ccd43adfd611e0c4bc261ed1c56e6a0625b1367c924c13c06cd3e15a57b07",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey",
+        "Ez"
+      ],
+      "variant": "es_vlasov_1x3v"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "vx",
+        "vy"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "a962f1b791b9d5dc95d28acda5ec22d553cbe1be",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "es_vlasov_2x2v_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "es_vlasov_2x2v_x_flux",
+          "plus": "es_vlasov_2x2v_lax_friedrichs_x_right_fluctuation",
+          "speed": "es_vlasov_2x2v_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "es_vlasov_2x2v_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "es_vlasov_2x2v_y_flux",
+          "plus": "es_vlasov_2x2v_lax_friedrichs_y_right_fluctuation",
+          "speed": "es_vlasov_2x2v_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "vx",
+          "minus": "es_vlasov_2x2v_lax_friedrichs_vx_left_fluctuation",
+          "physical_flux": "es_vlasov_2x2v_vx_flux",
+          "plus": "es_vlasov_2x2v_lax_friedrichs_vx_right_fluctuation",
+          "speed": "es_vlasov_2x2v_lax_friedrichs_vx_speed_family"
+        },
+        {
+          "axis": "vy",
+          "minus": "es_vlasov_2x2v_lax_friedrichs_vy_left_fluctuation",
+          "physical_flux": "es_vlasov_2x2v_vy_flux",
+          "plus": "es_vlasov_2x2v_lax_friedrichs_vy_right_fluctuation",
+          "speed": "es_vlasov_2x2v_lax_friedrichs_vy_speed_family"
+        }
+      ],
+      "model_prefix": "es_vlasov_2x2v",
+      "parameter_fields": [
+        "q",
+        "m"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "ElectrostaticVlasov",
+      "revision": "f43676e2eb1c39917747ef373b8402aa60867016",
+      "routine_prefix": "es_vlasov_2x2v_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "a7423779fed104ec6a3d06fea2297cf958f9a1ddd31f450bb6eb758cf394524d",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey"
+      ],
+      "variant": "es_vlasov_2x2v"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "vx",
+        "vy",
+        "vz"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "b8a65b256d5e2f3ca2250ece5353af01afd96597",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "es_vlasov_2x3v_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "es_vlasov_2x3v_x_flux",
+          "plus": "es_vlasov_2x3v_lax_friedrichs_x_right_fluctuation",
+          "speed": "es_vlasov_2x3v_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "es_vlasov_2x3v_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "es_vlasov_2x3v_y_flux",
+          "plus": "es_vlasov_2x3v_lax_friedrichs_y_right_fluctuation",
+          "speed": "es_vlasov_2x3v_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "vx",
+          "minus": "es_vlasov_2x3v_lax_friedrichs_vx_left_fluctuation",
+          "physical_flux": "es_vlasov_2x3v_vx_flux",
+          "plus": "es_vlasov_2x3v_lax_friedrichs_vx_right_fluctuation",
+          "speed": "es_vlasov_2x3v_lax_friedrichs_vx_speed_family"
+        },
+        {
+          "axis": "vy",
+          "minus": "es_vlasov_2x3v_lax_friedrichs_vy_left_fluctuation",
+          "physical_flux": "es_vlasov_2x3v_vy_flux",
+          "plus": "es_vlasov_2x3v_lax_friedrichs_vy_right_fluctuation",
+          "speed": "es_vlasov_2x3v_lax_friedrichs_vy_speed_family"
+        },
+        {
+          "axis": "vz",
+          "minus": "es_vlasov_2x3v_lax_friedrichs_vz_left_fluctuation",
+          "physical_flux": "es_vlasov_2x3v_vz_flux",
+          "plus": "es_vlasov_2x3v_lax_friedrichs_vz_right_fluctuation",
+          "speed": "es_vlasov_2x3v_lax_friedrichs_vz_speed_family"
+        }
+      ],
+      "model_prefix": "es_vlasov_2x3v",
+      "parameter_fields": [
+        "q",
+        "m"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "ElectrostaticVlasov",
+      "revision": "f43676e2eb1c39917747ef373b8402aa60867016",
+      "routine_prefix": "es_vlasov_2x3v_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "3707c0b9f9805bfc99900d6dff748fa54a1707fda91f74b321756efa7eadb475",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey",
+        "Ez"
+      ],
+      "variant": "es_vlasov_2x3v"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z",
+        "vx",
+        "vy",
+        "vz"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "515d0df01a3c92bd0de2b8d5b926910035dc069e",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "es_vlasov_3x3v_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "es_vlasov_3x3v_x_flux",
+          "plus": "es_vlasov_3x3v_lax_friedrichs_x_right_fluctuation",
+          "speed": "es_vlasov_3x3v_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "es_vlasov_3x3v_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "es_vlasov_3x3v_y_flux",
+          "plus": "es_vlasov_3x3v_lax_friedrichs_y_right_fluctuation",
+          "speed": "es_vlasov_3x3v_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "es_vlasov_3x3v_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "es_vlasov_3x3v_z_flux",
+          "plus": "es_vlasov_3x3v_lax_friedrichs_z_right_fluctuation",
+          "speed": "es_vlasov_3x3v_lax_friedrichs_z_speed_family"
+        },
+        {
+          "axis": "vx",
+          "minus": "es_vlasov_3x3v_lax_friedrichs_vx_left_fluctuation",
+          "physical_flux": "es_vlasov_3x3v_vx_flux",
+          "plus": "es_vlasov_3x3v_lax_friedrichs_vx_right_fluctuation",
+          "speed": "es_vlasov_3x3v_lax_friedrichs_vx_speed_family"
+        },
+        {
+          "axis": "vy",
+          "minus": "es_vlasov_3x3v_lax_friedrichs_vy_left_fluctuation",
+          "physical_flux": "es_vlasov_3x3v_vy_flux",
+          "plus": "es_vlasov_3x3v_lax_friedrichs_vy_right_fluctuation",
+          "speed": "es_vlasov_3x3v_lax_friedrichs_vy_speed_family"
+        },
+        {
+          "axis": "vz",
+          "minus": "es_vlasov_3x3v_lax_friedrichs_vz_left_fluctuation",
+          "physical_flux": "es_vlasov_3x3v_vz_flux",
+          "plus": "es_vlasov_3x3v_lax_friedrichs_vz_right_fluctuation",
+          "speed": "es_vlasov_3x3v_lax_friedrichs_vz_speed_family"
+        }
+      ],
+      "model_prefix": "es_vlasov_3x3v",
+      "parameter_fields": [
+        "q",
+        "m"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "ElectrostaticVlasov",
+      "revision": "f43676e2eb1c39917747ef373b8402aa60867016",
+      "routine_prefix": "es_vlasov_3x3v_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "025b43d63dd3dda19318f15f91ed11a2b14af464de24290e449ea8593d7cb59e",
+      "standard_api_missing": [],
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey",
+        "Ez"
+      ],
+      "variant": "es_vlasov_3x3v"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "ee017d77ac159f35c9cb3c41ed9599e6b8c8a96c",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "gr_hyperbolic_maxwell_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "gr_hyperbolic_maxwell_1d_x_flux",
+          "plus": "gr_hyperbolic_maxwell_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "gr_hyperbolic_maxwell_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "gr_hyperbolic_maxwell_1d",
+      "parameter_fields": [
+        "c",
+        "chi",
+        "gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "GeneralRelativisticMaxwell",
+      "revision": "b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3",
+      "routine_prefix": "gr_hyperbolic_maxwell_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "e3001d37fda52c558bd140cdba9dea5ba30619ae013fa97dd8bd68cd469981c4",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Dx",
+        "Dy",
+        "Dz",
+        "Bx",
+        "By",
+        "Bz",
+        "phi",
+        "psi",
+        "alpha",
+        "beta_x",
+        "beta_y",
+        "beta_z"
+      ],
+      "variant": "gr_hyperbolic_maxwell_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "c8644ace697d00cbfdebb1f460579bfb703634d5",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "gr_hyperbolic_maxwell_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "gr_hyperbolic_maxwell_2d_x_flux",
+          "plus": "gr_hyperbolic_maxwell_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "gr_hyperbolic_maxwell_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "gr_hyperbolic_maxwell_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "gr_hyperbolic_maxwell_2d_y_flux",
+          "plus": "gr_hyperbolic_maxwell_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "gr_hyperbolic_maxwell_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "gr_hyperbolic_maxwell_2d",
+      "parameter_fields": [
+        "c",
+        "chi",
+        "gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "GeneralRelativisticMaxwell",
+      "revision": "b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3",
+      "routine_prefix": "gr_hyperbolic_maxwell_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "d582e3e19fb0bf55196f63ae8b5a1b20ad1667e52d4aeed34114d95d43c9fc68",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Dx",
+        "Dy",
+        "Dz",
+        "Bx",
+        "By",
+        "Bz",
+        "phi",
+        "psi",
+        "alpha",
+        "beta_x",
+        "beta_y",
+        "beta_z"
+      ],
+      "variant": "gr_hyperbolic_maxwell_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "71675e8c37cc03d81ad69528a9e8425414b5bc70",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "gr_hyperbolic_maxwell_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "gr_hyperbolic_maxwell_3d_x_flux",
+          "plus": "gr_hyperbolic_maxwell_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "gr_hyperbolic_maxwell_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "gr_hyperbolic_maxwell_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "gr_hyperbolic_maxwell_3d_y_flux",
+          "plus": "gr_hyperbolic_maxwell_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "gr_hyperbolic_maxwell_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "gr_hyperbolic_maxwell_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "gr_hyperbolic_maxwell_3d_z_flux",
+          "plus": "gr_hyperbolic_maxwell_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "gr_hyperbolic_maxwell_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "gr_hyperbolic_maxwell_3d",
+      "parameter_fields": [
+        "c",
+        "chi",
+        "gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "GeneralRelativisticMaxwell",
+      "revision": "b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3",
+      "routine_prefix": "gr_hyperbolic_maxwell_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "4978de4f5aeab5750273d9f70a4c50732693c7f57e67c641c00b8985f8d9bba4",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Dx",
+        "Dy",
+        "Dz",
+        "Bx",
+        "By",
+        "Bz",
+        "phi",
+        "psi",
+        "alpha",
+        "beta_x",
+        "beta_y",
+        "beta_z"
+      ],
+      "variant": "gr_hyperbolic_maxwell_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "7a1c77bd00f1b159247b1c7284db52e469170a60",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "gr_maxwell_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "gr_maxwell_1d_x_flux",
+          "plus": "gr_maxwell_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "gr_maxwell_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "gr_maxwell_1d",
+      "parameter_fields": [
+        "c"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "GeneralRelativisticMaxwell",
+      "revision": "b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3",
+      "routine_prefix": "gr_maxwell_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "578ecaedd900f9cdb0f1929a08e1fef9a9dfdf7f864fdb715424c98f51c9f396",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Dx",
+        "Dy",
+        "Dz",
+        "Bx",
+        "By",
+        "Bz",
+        "alpha",
+        "beta_x",
+        "beta_y",
+        "beta_z"
+      ],
+      "variant": "gr_maxwell_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "c1b57df3483d8afc69eda34e4fab3a5d2ea37f22",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "gr_maxwell_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "gr_maxwell_2d_x_flux",
+          "plus": "gr_maxwell_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "gr_maxwell_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "gr_maxwell_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "gr_maxwell_2d_y_flux",
+          "plus": "gr_maxwell_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "gr_maxwell_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "gr_maxwell_2d",
+      "parameter_fields": [
+        "c"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "GeneralRelativisticMaxwell",
+      "revision": "b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3",
+      "routine_prefix": "gr_maxwell_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "8f1b98e2bf707b63a63ee771545b5453a88623eba39e34b3bb1e83c3676e352d",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Dx",
+        "Dy",
+        "Dz",
+        "Bx",
+        "By",
+        "Bz",
+        "alpha",
+        "beta_x",
+        "beta_y",
+        "beta_z"
+      ],
+      "variant": "gr_maxwell_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "bea7804f53faef7010675fd17b28e578e251f1b8",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "gr_maxwell_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "gr_maxwell_3d_x_flux",
+          "plus": "gr_maxwell_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "gr_maxwell_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "gr_maxwell_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "gr_maxwell_3d_y_flux",
+          "plus": "gr_maxwell_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "gr_maxwell_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "gr_maxwell_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "gr_maxwell_3d_z_flux",
+          "plus": "gr_maxwell_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "gr_maxwell_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "gr_maxwell_3d",
+      "parameter_fields": [
+        "c"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "GeneralRelativisticMaxwell",
+      "revision": "b13da44d9e93e9f3c8dbdab48590fc2e08a8bff3",
+      "routine_prefix": "gr_maxwell_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "0fb9192af6b9d3d63ce3e37e6a3f660360a43b9da021e98809761d97a4b40d48",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Dx",
+        "Dy",
+        "Dz",
+        "Bx",
+        "By",
+        "Bz",
+        "alpha",
+        "beta_x",
+        "beta_y",
+        "beta_z"
+      ],
+      "variant": "gr_maxwell_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "8622344b3113259910bd7bd6c87e245d69ddc5d8",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "hyperbolic_ideal_mhd_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "hyperbolic_ideal_mhd_1d_x_flux",
+          "plus": "hyperbolic_ideal_mhd_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "hyperbolic_ideal_mhd_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "hyperbolic_ideal_mhd_1d",
+      "parameter_fields": [
+        "gas_gamma",
+        "chi"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "IdealMHD",
+      "revision": "beeff1a31d5b738edb877b08d8a32ce390509cb2",
+      "routine_prefix": "hyperbolic_ideal_mhd_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "ce9620818ff8fa65c72d214e4bcc563030723abbac69ca4f447a15d7286f0150",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz",
+        "Bx",
+        "By",
+        "Bz",
+        "energy",
+        "psi"
+      ],
+      "variant": "hyperbolic_ideal_mhd_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "9c9cc09e047ab7eb76e2d157ebf4a3f7ca0f5be0",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "hyperbolic_ideal_mhd_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "hyperbolic_ideal_mhd_2d_x_flux",
+          "plus": "hyperbolic_ideal_mhd_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "hyperbolic_ideal_mhd_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "hyperbolic_ideal_mhd_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "hyperbolic_ideal_mhd_2d_y_flux",
+          "plus": "hyperbolic_ideal_mhd_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "hyperbolic_ideal_mhd_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "hyperbolic_ideal_mhd_2d",
+      "parameter_fields": [
+        "gas_gamma",
+        "chi"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "IdealMHD",
+      "revision": "beeff1a31d5b738edb877b08d8a32ce390509cb2",
+      "routine_prefix": "hyperbolic_ideal_mhd_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "9b113891e831b8929c50ad2d249b648d6f13384861ce3650d7bb0eebc3930d36",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz",
+        "Bx",
+        "By",
+        "Bz",
+        "energy",
+        "psi"
+      ],
+      "variant": "hyperbolic_ideal_mhd_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "859f7ae66c63f3bfc95250522bd7f9f8bc27be77",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "hyperbolic_ideal_mhd_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "hyperbolic_ideal_mhd_3d_x_flux",
+          "plus": "hyperbolic_ideal_mhd_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "hyperbolic_ideal_mhd_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "hyperbolic_ideal_mhd_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "hyperbolic_ideal_mhd_3d_y_flux",
+          "plus": "hyperbolic_ideal_mhd_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "hyperbolic_ideal_mhd_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "hyperbolic_ideal_mhd_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "hyperbolic_ideal_mhd_3d_z_flux",
+          "plus": "hyperbolic_ideal_mhd_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "hyperbolic_ideal_mhd_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "hyperbolic_ideal_mhd_3d",
+      "parameter_fields": [
+        "gas_gamma",
+        "chi"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "IdealMHD",
+      "revision": "beeff1a31d5b738edb877b08d8a32ce390509cb2",
+      "routine_prefix": "hyperbolic_ideal_mhd_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "0082f8fa5ca8d1a3a7b3171fe450f86b7f7de8ad2c531f44081a66a057c861ea",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz",
+        "Bx",
+        "By",
+        "Bz",
+        "energy",
+        "psi"
+      ],
+      "variant": "hyperbolic_ideal_mhd_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "76ab98da8e864a5cef2328fe50d89feeaf7d69a4",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "ideal_mhd_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "ideal_mhd_1d_x_flux",
+          "plus": "ideal_mhd_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "ideal_mhd_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "ideal_mhd_1d",
+      "parameter_fields": [
+        "gas_gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "IdealMHD",
+      "revision": "beeff1a31d5b738edb877b08d8a32ce390509cb2",
+      "routine_prefix": "ideal_mhd_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "55f19d454f26aecc935caff677dcb0fb70b72aefc60c06196435727ad10cfd1a",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz",
+        "Bx",
+        "By",
+        "Bz",
+        "energy"
+      ],
+      "variant": "ideal_mhd_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "004da86b06b99983d67ba45c218f96142db0eb82",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "ideal_mhd_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "ideal_mhd_2d_x_flux",
+          "plus": "ideal_mhd_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "ideal_mhd_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "ideal_mhd_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "ideal_mhd_2d_y_flux",
+          "plus": "ideal_mhd_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "ideal_mhd_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "ideal_mhd_2d",
+      "parameter_fields": [
+        "gas_gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "IdealMHD",
+      "revision": "beeff1a31d5b738edb877b08d8a32ce390509cb2",
+      "routine_prefix": "ideal_mhd_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "29b631845dbd247a849e5cbc13de3bf532522cd232dc41716c56612fe8193290",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz",
+        "Bx",
+        "By",
+        "Bz",
+        "energy"
+      ],
+      "variant": "ideal_mhd_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "b82840133df947549c887f399b2a317886b59617",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "ideal_mhd_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "ideal_mhd_3d_x_flux",
+          "plus": "ideal_mhd_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "ideal_mhd_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "ideal_mhd_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "ideal_mhd_3d_y_flux",
+          "plus": "ideal_mhd_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "ideal_mhd_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "ideal_mhd_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "ideal_mhd_3d_z_flux",
+          "plus": "ideal_mhd_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "ideal_mhd_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "ideal_mhd_3d",
+      "parameter_fields": [
+        "gas_gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "IdealMHD",
+      "revision": "beeff1a31d5b738edb877b08d8a32ce390509cb2",
+      "routine_prefix": "ideal_mhd_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "787314b15b2e9c8a6cdbdce87ca236bc976174be7426a72f627088fba165e1e3",
+      "standard_api_missing": [],
+      "state_fields": [
+        "rho",
+        "momx",
+        "momy",
+        "momz",
+        "Bx",
+        "By",
+        "Bz",
+        "energy"
+      ],
+      "variant": "ideal_mhd_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "640e8485f552a2c800a1da766d6f7a09a5d8e863",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "hyperbolic_maxwell_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "hyperbolic_maxwell_1d_x_flux",
+          "plus": "hyperbolic_maxwell_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "hyperbolic_maxwell_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "hyperbolic_maxwell_1d",
+      "parameter_fields": [
+        "c",
+        "chi",
+        "gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "MaxwellEquations",
+      "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+      "routine_prefix": "hyperbolic_maxwell_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "aaa507bf39fccaee614ead06df50e43e60c9edfeb95bc1a0625515272b348983",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Ex",
+        "Ey",
+        "Ez",
+        "Bx",
+        "By",
+        "Bz",
+        "phi",
+        "psi"
+      ],
+      "variant": "hyperbolic_maxwell_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "f76416b94c328482ead30703e833198f8fb73331",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "hyperbolic_maxwell_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "hyperbolic_maxwell_2d_x_flux",
+          "plus": "hyperbolic_maxwell_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "hyperbolic_maxwell_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "hyperbolic_maxwell_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "hyperbolic_maxwell_2d_y_flux",
+          "plus": "hyperbolic_maxwell_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "hyperbolic_maxwell_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "hyperbolic_maxwell_2d",
+      "parameter_fields": [
+        "c",
+        "chi",
+        "gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "MaxwellEquations",
+      "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+      "routine_prefix": "hyperbolic_maxwell_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "c530c78059e3d5dc73d10634a30adf9a2502b63ab4c634cd52c3f7ea4fe6ffb3",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Ex",
+        "Ey",
+        "Ez",
+        "Bx",
+        "By",
+        "Bz",
+        "phi",
+        "psi"
+      ],
+      "variant": "hyperbolic_maxwell_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "5dd8360fe35eaf6a6ec81d48de69a7a3d7ba097d",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "hyperbolic_maxwell_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "hyperbolic_maxwell_3d_x_flux",
+          "plus": "hyperbolic_maxwell_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "hyperbolic_maxwell_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "hyperbolic_maxwell_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "hyperbolic_maxwell_3d_y_flux",
+          "plus": "hyperbolic_maxwell_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "hyperbolic_maxwell_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "hyperbolic_maxwell_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "hyperbolic_maxwell_3d_z_flux",
+          "plus": "hyperbolic_maxwell_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "hyperbolic_maxwell_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "hyperbolic_maxwell_3d",
+      "parameter_fields": [
+        "c",
+        "chi",
+        "gamma"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "MaxwellEquations",
+      "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+      "routine_prefix": "hyperbolic_maxwell_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "1c3ea82aa1682028050fc320d2b7e2f2dd2a0c3661198ab300312ed526ed4ba9",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Ex",
+        "Ey",
+        "Ez",
+        "Bx",
+        "By",
+        "Bz",
+        "phi",
+        "psi"
+      ],
+      "variant": "hyperbolic_maxwell_3d"
+    },
+    {
+      "axes": [
+        "x"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "410d0d1127584898c77ea0187fc4934c9892406e",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "maxwell_1d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "maxwell_1d_x_flux",
+          "plus": "maxwell_1d_lax_friedrichs_x_right_fluctuation",
+          "speed": "maxwell_1d_lax_friedrichs_x_speed_family"
+        }
+      ],
+      "model_prefix": "maxwell_1d",
+      "parameter_fields": [
+        "c"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "MaxwellEquations",
+      "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+      "routine_prefix": "maxwell_1d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "6ebadb4aa3b56b986a4786c70b74b5d9c3bf20f72e602e2a10f570ff3799086d",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Ex",
+        "Ey",
+        "Ez",
+        "Bx",
+        "By",
+        "Bz"
+      ],
+      "variant": "maxwell_1d"
+    },
+    {
+      "axes": [
+        "x",
+        "y"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "f53dafe468467a26356055b05ae4a1d18e4f885c",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "maxwell_2d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "maxwell_2d_x_flux",
+          "plus": "maxwell_2d_lax_friedrichs_x_right_fluctuation",
+          "speed": "maxwell_2d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "maxwell_2d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "maxwell_2d_y_flux",
+          "plus": "maxwell_2d_lax_friedrichs_y_right_fluctuation",
+          "speed": "maxwell_2d_lax_friedrichs_y_speed_family"
+        }
+      ],
+      "model_prefix": "maxwell_2d",
+      "parameter_fields": [
+        "c"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "MaxwellEquations",
+      "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+      "routine_prefix": "maxwell_2d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "573049d0ac0edfeb0ac248bce071beda87d65b9b81643123fbbd1de593429f97",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Ex",
+        "Ey",
+        "Ez",
+        "Bx",
+        "By",
+        "Bz"
+      ],
+      "variant": "maxwell_2d"
+    },
+    {
+      "axes": [
+        "x",
+        "y",
+        "z"
+      ],
+      "classification": "standard_lf",
+      "git_blob_sha1": "61b2f2047756d644694632fc8c430b0391ce834e",
+      "interfaces": [
+        {
+          "axis": "x",
+          "minus": "maxwell_3d_lax_friedrichs_x_left_fluctuation",
+          "physical_flux": "maxwell_3d_x_flux",
+          "plus": "maxwell_3d_lax_friedrichs_x_right_fluctuation",
+          "speed": "maxwell_3d_lax_friedrichs_x_speed_family"
+        },
+        {
+          "axis": "y",
+          "minus": "maxwell_3d_lax_friedrichs_y_left_fluctuation",
+          "physical_flux": "maxwell_3d_y_flux",
+          "plus": "maxwell_3d_lax_friedrichs_y_right_fluctuation",
+          "speed": "maxwell_3d_lax_friedrichs_y_speed_family"
+        },
+        {
+          "axis": "z",
+          "minus": "maxwell_3d_lax_friedrichs_z_left_fluctuation",
+          "physical_flux": "maxwell_3d_z_flux",
+          "plus": "maxwell_3d_lax_friedrichs_z_right_fluctuation",
+          "speed": "maxwell_3d_lax_friedrichs_z_speed_family"
+        }
+      ],
+      "model_prefix": "maxwell_3d",
+      "parameter_fields": [
+        "c"
+      ],
+      "reason": "Declared on the physical state",
+      "repository": "MaxwellEquations",
+      "revision": "801558f7f5e5f47398f9be0b6365c0193dcb2691",
+      "routine_prefix": "maxwell_3d_lax_friedrichs",
+      "scalar_component_equivalent_to": null,
+      "source_sha256": "da55be9f2c8f268a1f34c471f4be3dfd9c935267837d79cf2e58201106844a52",
+      "standard_api_missing": [],
+      "state_fields": [
+        "Ex",
+        "Ey",
+        "Ez",
+        "Bx",
+        "By",
+        "Bz"
+      ],
+      "variant": "maxwell_3d"
+    }
+  ],
+  "manifest_sha256": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+  "negative_controls": [
+    {
+      "exact": {
+        "flux_jump": [
+          45,
+          128
+        ],
+        "flux_left": [
+          1,
+          32
+        ],
+        "flux_right": [
+          49,
+          128
+        ],
+        "minus": [
+          -81,
+          256
+        ],
+        "plus": [
+          171,
+          256
+        ],
+        "speed_magnitude": [
+          7,
+          8
+        ]
+      },
+      "name": "exchanged_splits",
+      "observed": {
+        "checks": {
+          "admissible": true,
+          "conditional_split": false,
+          "exact_zero": null,
+          "fluctuation_sum": true,
+          "fluctuations_finite": true,
+          "passed": false,
+          "pin_flux_left": true,
+          "pin_flux_right": true,
+          "reference_split": false,
+          "speed_magnitude": true,
+          "speed_signs": true
+        },
+        "exact_given_returned_speeds": [
+          [
+            -81,
+            256
+          ],
+          [
+            171,
+            256
+          ]
+        ],
+        "flux_left": 0.03125,
+        "flux_right": 0.3828125,
+        "guard_applied": false,
+        "minus": 0.66796875,
+        "plus": -0.31640625,
+        "speed1": -0.875,
+        "speed2": 0.875,
+        "status": 0
+      },
+      "required_checks": {
+        "conditional_split": false,
+        "fluctuation_sum": true,
+        "reference_split": false,
+        "speed_magnitude": true,
+        "speed_signs": true
+      }
+    },
+    {
+      "exact": {
+        "flux_jump": [
+          45,
+          128
+        ],
+        "flux_left": [
+          1,
+          32
+        ],
+        "flux_right": [
+          49,
+          128
+        ],
+        "minus": [
+          -81,
+          256
+        ],
+        "plus": [
+          171,
+          256
+        ],
+        "speed_magnitude": [
+          7,
+          8
+        ]
+      },
+      "name": "incorrect_speed_signs",
+      "observed": {
+        "checks": {
+          "admissible": true,
+          "conditional_split": true,
+          "exact_zero": null,
+          "fluctuation_sum": true,
+          "fluctuations_finite": true,
+          "passed": false,
+          "pin_flux_left": true,
+          "pin_flux_right": true,
+          "reference_split": true,
+          "speed_magnitude": true,
+          "speed_signs": false
+        },
+        "exact_given_returned_speeds": [
+          [
+            -81,
+            256
+          ],
+          [
+            171,
+            256
+          ]
+        ],
+        "flux_left": 0.03125,
+        "flux_right": 0.3828125,
+        "guard_applied": false,
+        "minus": -0.31640625,
+        "plus": 0.66796875,
+        "speed1": 0.875,
+        "speed2": -0.875,
+        "status": 0
+      },
+      "required_checks": {
+        "conditional_split": true,
+        "fluctuation_sum": true,
+        "speed_magnitude": true,
+        "speed_signs": false
+      }
+    },
+    {
+      "exact": {
+        "flux_jump": [
+          45,
+          128
+        ],
+        "flux_left": [
+          1,
+          32
+        ],
+        "flux_right": [
+          49,
+          128
+        ],
+        "minus": [
+          -81,
+          256
+        ],
+        "plus": [
+          171,
+          256
+        ],
+        "speed_magnitude": [
+          7,
+          8
+        ]
+      },
+      "name": "consistent_wrong_magnitude_min_instead_of_max",
+      "observed": {
+        "checks": {
+          "admissible": true,
+          "conditional_split": true,
+          "exact_zero": null,
+          "fluctuation_sum": true,
+          "fluctuations_finite": true,
+          "passed": false,
+          "pin_flux_left": true,
+          "pin_flux_right": true,
+          "reference_split": false,
+          "speed_magnitude": false,
+          "speed_signs": true
+        },
+        "exact_given_returned_speeds": [
+          [
+            9,
+            256
+          ],
+          [
+            81,
+            256
+          ]
+        ],
+        "flux_left": 0.03125,
+        "flux_right": 0.3828125,
+        "guard_applied": false,
+        "minus": 0.03515625,
+        "plus": 0.31640625,
+        "speed1": -0.25,
+        "speed2": 0.25,
+        "status": 0
+      },
+      "required_checks": {
+        "conditional_split": true,
+        "fluctuation_sum": true,
+        "reference_split": false,
+        "speed_magnitude": false,
+        "speed_signs": true
+      }
+    },
+    {
+      "exact": {
+        "flux_jump": [
+          45,
+          128
+        ],
+        "flux_left": [
+          1,
+          32
+        ],
+        "flux_right": [
+          49,
+          128
+        ],
+        "minus": [
+          -81,
+          256
+        ],
+        "plus": [
+          171,
+          256
+        ],
+        "speed_magnitude": [
+          7,
+          8
+        ]
+      },
+      "name": "changed_flux_term",
+      "observed": {
+        "checks": {
+          "admissible": true,
+          "conditional_split": false,
+          "exact_zero": null,
+          "fluctuation_sum": false,
+          "fluctuations_finite": true,
+          "passed": false,
+          "pin_flux_left": true,
+          "pin_flux_right": false,
+          "reference_split": false,
+          "speed_magnitude": true,
+          "speed_signs": true
+        },
+        "exact_given_returned_speeds": [
+          [
+            -81,
+            256
+          ],
+          [
+            171,
+            256
+          ]
+        ],
+        "flux_left": 0.03125,
+        "flux_right": 0.4453125,
+        "guard_applied": false,
+        "minus": -0.28515625,
+        "plus": 0.69921875,
+        "speed1": -0.875,
+        "speed2": 0.875,
+        "status": 0
+      },
+      "required_checks": {
+        "conditional_split": false,
+        "fluctuation_sum": false,
+        "pin_flux_left": true,
+        "pin_flux_right": false,
+        "speed_magnitude": true
+      }
+    },
+    {
+      "exact": {
+        "flux_jump": [
+          0,
+          1
+        ],
+        "flux_left": [
+          9,
+          128
+        ],
+        "flux_right": [
+          9,
+          128
+        ],
+        "minus": [
+          0,
+          1
+        ],
+        "plus": [
+          0,
+          1
+        ],
+        "speed_magnitude": [
+          3,
+          8
+        ]
+      },
+      "name": "small_nonzero_equal_state",
+      "observed": {
+        "checks": {
+          "admissible": true,
+          "conditional_split": true,
+          "exact_zero": false,
+          "fluctuation_sum": true,
+          "fluctuations_finite": true,
+          "passed": false,
+          "pin_flux_left": true,
+          "pin_flux_right": true,
+          "reference_split": true,
+          "speed_magnitude": true,
+          "speed_signs": true
+        },
+        "exact_given_returned_speeds": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "flux_left": 0.0703125,
+        "flux_right": 0.0703125,
+        "guard_applied": false,
+        "minus": 0.0,
+        "plus": 3.552713678800501e-15,
+        "speed1": -0.375,
+        "speed2": 0.375,
+        "status": 0
+      },
+      "required_checks": {
+        "conditional_split": true,
+        "exact_zero": false,
+        "fluctuation_sum": true,
+        "reference_split": true
+      }
+    }
+  ],
+  "rows": [
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_1d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_2d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_2d"
+    },
+    {
+      "axis": "x",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_1d_p1_dg_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_1d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_1d_p2_dg_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_1d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_2d_dg_p1"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_2d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_2d_p2_dg_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_2d_dg_p2"
+    },
+    {
+      "axis": "y",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_2d_p2_dg_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_2d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_3d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_3d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_3d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_3d"
+    },
+    {
+      "axis": "z",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "inviscid_burgers_3d_lax_friedrichs_z_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "inviscid_burgers_3d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_1d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_1d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_1d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_2d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_2d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_2d_dg_p1"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_2d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_2d_dg_p2"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_2d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_3d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_3d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_3d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_3d"
+    },
+    {
+      "axis": "z",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_full_3d_lax_friedrichs_z_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_full_3d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_1d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_1d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_1d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_2d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_2d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_2d_dg_p1"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_2d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_2d_dg_p2"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_2d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_3d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_3d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_3d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_3d"
+    },
+    {
+      "axis": "z",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fmax(fabs(f_L), fabs(f_R))",
+        "divisions": 2,
+        "prefix": "viscous_burgers_iso_3d_lax_friedrichs_z_"
+      },
+      "guarded_pass": 39,
+      "lines": {
+        "guarded": {
+          "pass": 2
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 1
+        }
+      },
+      "probes": 39,
+      "raw_conditional_split_pass": 36,
+      "raw_finite_pass": 36,
+      "raw_nonfinite": 3,
+      "raw_speed_pass": 39,
+      "raw_sum_pass": 36,
+      "repository": "BurgersEquation",
+      "variant": "viscous_burgers_isotropic_3d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_1d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_1d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_1d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_2d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_2d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_2d_dg_p1"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_2d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_2d_dg_p2"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_2d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_3d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_3d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_3d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_3d"
+    },
+    {
+      "axis": "z",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(az)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_full_3d_lax_friedrichs_z_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_full_3d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_1d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_1d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_1d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_2d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_2d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_2d_dg_p1"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_2d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_2d_dg_p2"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_2d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_3d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_3d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_3d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_3d"
+    },
+    {
+      "axis": "z",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(az)",
+        "divisions": 2,
+        "prefix": "advection_diffusion_iso_3d_lax_friedrichs_z_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "advection_diffusion_iso_3d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "linear_advection_1d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_1d"
+    },
+    {
+      "axis": "x",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "linear_advection_1d_p1_dg_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_1d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fabs(a)",
+        "divisions": 2,
+        "prefix": "linear_advection_1d_p2_dg_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_1d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "linear_advection_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_2d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "linear_advection_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_2d"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "linear_advection_2d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_2d_dg_p1"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "linear_advection_2d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_2d_dg_p1"
+    },
+    {
+      "axis": "x",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "linear_advection_2d_p2_dg_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_2d_dg_p2"
+    },
+    {
+      "axis": "y",
+      "classification": "scalar_dg_named",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "linear_advection_2d_p2_dg_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_2d_dg_p2"
+    },
+    {
+      "axis": "x",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ax)",
+        "divisions": 2,
+        "prefix": "linear_advection_3d_lax_friedrichs_x_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_3d"
+    },
+    {
+      "axis": "y",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(ay)",
+        "divisions": 2,
+        "prefix": "linear_advection_3d_lax_friedrichs_y_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_3d"
+    },
+    {
+      "axis": "z",
+      "classification": "standard_lf",
+      "formula": {
+        "denominator": "fabs(az)",
+        "divisions": 2,
+        "prefix": "linear_advection_3d_lax_friedrichs_z_"
+      },
+      "guarded_pass": 117,
+      "lines": {
+        "guarded": {
+          "pass": 3
+        },
+        "raw": {
+          "fail_nonfinite": 1,
+          "pass": 2
+        }
+      },
+      "probes": 117,
+      "raw_conditional_split_pass": 78,
+      "raw_finite_pass": 78,
+      "raw_nonfinite": 39,
+      "raw_speed_pass": 117,
+      "raw_sum_pass": 78,
+      "repository": "AdvectionDiffusion",
+      "variant": "linear_advection_3d"
+    }
+  ],
+  "scalar_file_counts": {
+    "scalar_dg_named": 6,
+    "standard_lf": 36
+  },
+  "sources": {
+    "benchmarks/lanyon/flux_audit/models.py": "3e480291e62d9ee8f6acfec2d6d9c7aff1aeb80211fc16aa0e52fc51c588e4b5",
+    "benchmarks/lanyon/flux_audit/native.py": "c87edfca8789e408615230a19fcbecce0de9f8794a385dd3a2de04cb15048d8f",
+    "benchmarks/lanyon/flux_audit/rational.py": "d4f20fff26ece24997c3d73654af4641df06e48357309f0c6f15286fbc6615d9",
+    "benchmarks/lanyon/flux_audit/subset.py": "dd22772fcbaf427bf091a7efa35dc97e652f180e2732fceecf0830a989a0ab2e",
+    "benchmarks/lanyon/inventory.py": "0acd9aa811deaea6b6137e65b5c1b23a465332472ee5abd5c1f840d9af31fbf5",
+    "benchmarks/lanyon/lf_audit/formula.py": "4c55f7fa0cfc86afc24bf3a36ca231b19f2b50017150ef7b5d2ed18f32d11058",
+    "benchmarks/lanyon/lf_audit/native_lf.py": "a03998df8659c5e5829d1848fd55e7922d5333e6e05571e3a6ff7aaa42925e7e",
+    "benchmarks/lanyon/lf_audit/records.py": "759aecb036d217965bbe7ed7943a37a2c838b495550b0d0bc72630980549c576",
+    "benchmarks/lanyon/lf_audit/run.py": "803b93c173ea9d5edcc0257508680faa1ee987243743160aba2927c341e46ec2",
+    "benchmarks/lanyon/lf_audit/scalar.py": "fdfb98631561201ab6e6cd1261e16010aff21958db54cad772aa9dc8d6f0b8cf",
+    "benchmarks/lanyon/lf_audit/step.py": "25a96259dc68a43c1bd70c37b8e229052a3a6ccc82688ea9beb3ec0a0cedf3e5",
+    "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+    "docs/LF-AUDIT-PRD.md": "446937a0ace6f3ddde993f9da8e8eee299f1b68cebd233d8547c1161b3acbc31"
+  }
+}

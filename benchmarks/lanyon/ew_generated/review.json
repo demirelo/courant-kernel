@@ -1,0 +1,42 @@
+{
+  "assembly_sha256": "e8e478af6ebe2e09ade1d6dc8aec04678b5abc8bd992a53b5bd3915459838c12",
+  "scope": "Apple arm64 assembly from otool -tvV. Hex offsets refer to the linked file. The inspection covers the two interior loops per path.",
+  "loops": [
+    {
+      "symbol": "_sweep_x",
+      "fsqrt_sites": 3,
+      "range": [
+        "2100",
+        "2168"
+      ],
+      "use": "The two vector groups form a subtraction and addition from the same flux jump and scaled jump. Half-scaled minus goes to the rate pair stored at 2164. Plus combines with the two trace flux changes into carries at 2128 and 2168."
+    },
+    {
+      "symbol": "_sweep_y",
+      "fsqrt_sites": 3,
+      "range": [
+        "259c",
+        "26b0"
+      ],
+      "use": "The paired signs at 25ac through 260c feed the scaled rate additions at x6 and the four carry stores at x19. The last internal difference and carry are at 26a8 and 26ac."
+    },
+    {
+      "symbol": "_sweep_x.4",
+      "fsqrt_sites": 5,
+      "range": [
+        "3dc0",
+        "3e80"
+      ],
+      "use": "Division by the speed feeds the two wave states. Negative and positive splits at 3e1c and 3e3c enter separate products. The scaled rates store at 3e74. Positive contributions and internal differences give the carries at 3e78 and 3e80."
+    },
+    {
+      "symbol": "_sweep_y.5",
+      "fsqrt_sites": 5,
+      "range": [
+        "43b0",
+        "4534"
+      ],
+      "use": "Negative speed parts at 4404 and 440c feed the four cell corrections at x6. Positive parts at 4444 and 444c combine with the internal flux changes for the x19 stores at 44c0, 44ec, 4510 and 4534."
+    }
+  ]
+}

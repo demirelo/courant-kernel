@@ -1,0 +1,29 @@
+namespace CourantKernel.BurgersDG
+
+theorem bounds (x y : ℝ) (hx : bounded x) (hy : bounded y) :
+    -y ≤ flux x y ∧ flux x y ≤ x ∧ x - 1/2 ≤ flux x y ∧ flux x y ≤ 3/2 - y
+
+theorem simpson (a b c : ℝ) :
+    (node a b c (-1) + 4*node a b c 0 + node a b c 1)/6 = a
+
+theorem euler_mean (a b c l r s : ℝ) (hl : bounded l) (hr : bounded r)
+    (hx : bounded (node a b c (-1))) (hm : bounded (node a b c 0))
+    (hy : bounded (node a b c 1)) (hs : 0 ≤ s) (hc : s ≤ 1/6) :
+    bounded (a + s * (flux l (node a b c (-1)) - flux (node a b c 1) r))
+
+theorem blend (u v t : ℝ) (hu : bounded u) (hv : bounded v) (ht : bounded t) :
+    bounded ((1-t)*u + t*v)
+
+theorem rescale (a lo hi d : ℝ) (ha : bounded a) (hl : lo ≤ d) (hh : d ≤ hi) :
+    bounded (a + scale a lo hi * d)
+
+theorem quadratic (x y M : ℝ) (hM : 0 ≤ M) :
+    flux (M*x) (M*y) = M^2 * flux x y
+
+theorem scaled_mean (a b c l r s M : ℝ) (hl : bounded l) (hr : bounded r)
+    (hx : bounded (node a b c (-1))) (hm : bounded (node a b c 0))
+    (hy : bounded (node a b c 1)) (hs : 0 ≤ s) (hM : 0 ≤ M) (hc : s*M ≤ 1/6) :
+    let next := M*a + s*(flux (M*l) (M*node a b c (-1)) - flux (M*node a b c 1) (M*r))
+    0 ≤ next ∧ next ≤ M
+
+end CourantKernel.BurgersDG

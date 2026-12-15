@@ -1,0 +1,68 @@
+namespace CourantKernel.GeneratedBurgersWaves
+open PeriodicGrid
+open BurgersLine (Boundary)
+open scoped BigOperators Classical
+
+theorem wave_flux_difference (westLeft westRight eastLeft eastRight
+    westJump eastJump westSpeed eastSpeed : ℝ) :
+    plusWave westLeft westRight westJump westSpeed +
+        minusWave eastLeft eastRight eastJump eastSpeed + (eastLeft - westRight) =
+      sharedFlux eastLeft eastRight eastJump eastSpeed -
+        sharedFlux westLeft westRight westJump westSpeed
+
+theorem open_cut (interior ghost fluxInterior fluxGhost speed : ℝ)
+    (hTrace : ghost = interior) (hFlux : fluxGhost = fluxInterior) :
+    minusWave fluxInterior fluxGhost (ghost - interior) speed = 0 ∧
+    plusWave fluxInterior fluxGhost (ghost - interior) speed = 0 ∧
+    sharedFlux fluxInterior fluxGhost (ghost - interior) speed = fluxInterior
+
+theorem wave_flux_difference_with_cuts (cutWest cutEast : Prop)
+    (qWestLeft qWestRight qEastLeft qEastRight
+      westLeft westRight eastLeft eastRight westSpeed eastSpeed : ℝ)
+    (hWest : cutWest → qWestLeft = qWestRight ∧ westLeft = westRight)
+    (hEast : cutEast → qEastRight = qEastLeft ∧ eastRight = eastLeft) :
+    (if cutWest then 0 else plusWave westLeft westRight (qWestRight - qWestLeft) westSpeed) +
+        (if cutEast then 0 else minusWave eastLeft eastRight (qEastRight - qEastLeft) eastSpeed) +
+        (eastLeft - westRight) =
+      (if cutEast then eastLeft else sharedFlux eastLeft eastRight (qEastRight - qEastLeft) eastSpeed) -
+        (if cutWest then westRight else sharedFlux westLeft westRight (qWestRight - qWestLeft) westSpeed)
+
+theorem reconstruct_eq {G : PeriodicGrid} (boundary : Boundary) (u : State G) (j : Cell G) :
+    reconstruct boundary u j = (BurgersLine.leftTrace boundary u j, BurgersLine.rightTrace boundary u j)
+
+theorem waves_eq (left right : ℝ) :
+    waves left right = (BurgersLine.nativeMinus left right, BurgersLine.nativePlus left right)
+
+theorem copied_endpoints {G : PeriodicGrid} (u : State G) :
+    let left := (reconstruct .openEnds u 0).1
+    let right := (reconstruct .openEnds u (-1)).2
+    let ghost := endpointGhosts u
+    left = ghost.1 ∧ right = ghost.2 ∧
+      physicalFlux left = physicalFlux ghost.1 ∧ physicalFlux right = physicalFlux ghost.2
+
+theorem cut_waves_eq_zero {G : PeriodicGrid} (u : State G) :
+    faceWaves .openEnds u (-1) = (0, 0)
+
+theorem transfer_eq {G : PeriodicGrid} (boundary : Boundary) (u : State G) :
+    transfer boundary u = BurgersLine.transfer boundary u
+
+theorem euler_eq {G : PeriodicGrid} (boundary : Boundary) (scale : ℝ) :
+    euler (G := G) boundary scale = BurgersLine.euler boundary scale
+
+theorem ssprk2_eq {G : PeriodicGrid} (boundary : Boundary) (scale : ℝ) :
+    ssprk2 (G := G) boundary scale = BurgersLine.ssprk2 boundary scale
+
+theorem transferIncrement_eq_shared {G : PeriodicGrid} (boundary : Boundary) (dt dx : ℝ) (u : State G) :
+    transferIncrement boundary dt dx u = GeneratedBurgers.transferIncrement boundary dt dx u
+
+theorem iterate_eq_shared {G : PeriodicGrid} (boundary : Boundary) (scale : ℝ)
+    (steps : ℕ) (u : State G) :
+    iterate boundary scale steps u = GeneratedBurgers.iterate boundary scale steps u
+
+theorem iterate_mass_balance {G : PeriodicGrid} (boundary : Boundary) (dt dx : ℝ)
+    (hDx : 0 < dx) (u : State G) (steps : ℕ) :
+    BurgersEvolution.mass dx (iterate boundary (dt / dx) steps u) =
+      BurgersEvolution.mass dx u +
+        ∑ k ∈ Finset.range steps, transferIncrement boundary dt dx (iterate boundary (dt / dx) k u)
+
+end CourantKernel.GeneratedBurgersWaves

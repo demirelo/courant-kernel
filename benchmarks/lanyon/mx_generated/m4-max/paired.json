@@ -1,0 +1,151 @@
+{
+  "conditions": [
+    {
+      "n": 100,
+      "baseline": "native",
+      "decision": "CK faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 21450729.5,
+          "baseline_ns": 31186542.0,
+          "paired_median": 1.4542913967198325,
+          "ck_first": 1.4533766480176986,
+          "baseline_first": 1.4549346399855556,
+          "interval_95": [
+            1.4533766480176986,
+            1.4555642852794564
+          ],
+          "max_gap": 0,
+          "interval_seed": 420018
+        },
+        {
+          "ck_ns": 21483312.5,
+          "baseline_ns": 31218124.5,
+          "paired_median": 1.453333560623347,
+          "ck_first": 1.4535119508233232,
+          "baseline_first": 1.4531440008523229,
+          "interval_95": [
+            1.45282441362621,
+            1.4537786210431596
+          ],
+          "max_gap": 0,
+          "interval_seed": 420118
+        }
+      ]
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "decision": "CK faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 21435083.5,
+          "baseline_ns": 41955896.0,
+          "paired_median": 1.957686443287339,
+          "ck_first": 1.961903797947425,
+          "baseline_first": 1.9548850593366542,
+          "interval_95": [
+            1.9531810894406245,
+            1.9608244741880583
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 420019
+        },
+        {
+          "ck_ns": 21489396.0,
+          "baseline_ns": 41946458.0,
+          "paired_median": 1.9515469041655849,
+          "ck_first": 1.9513447069781882,
+          "baseline_first": 1.9522080884037192,
+          "interval_95": [
+            1.9503828963786938,
+            1.9552959325510428
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 420119
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "decision": "CK faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 5710291.5,
+          "baseline_ns": 8350854.0,
+          "paired_median": 1.4633105889110134,
+          "ck_first": 1.463748185169477,
+          "baseline_first": 1.4615907786184072,
+          "interval_95": [
+            1.4591841444869234,
+            1.4704236246905527
+          ],
+          "max_gap": 0,
+          "interval_seed": 420020
+        },
+        {
+          "ck_ns": 5724333.5,
+          "baseline_ns": 8374104.0,
+          "paired_median": 1.462251258212106,
+          "ck_first": 1.4636734078959777,
+          "baseline_first": 1.461197147965104,
+          "interval_95": [
+            1.4600573120808291,
+            1.4653004807084147
+          ],
+          "max_gap": 0,
+          "interval_seed": 420120
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "decision": "CK faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 5733687.5,
+          "baseline_ns": 11068812.5,
+          "paired_median": 1.9337220415406102,
+          "ck_first": 1.93838883148333,
+          "baseline_first": 1.9305329557216546,
+          "interval_95": [
+            1.9220680806826334,
+            1.938747014087244
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 420021
+        },
+        {
+          "ck_ns": 5724917.0,
+          "baseline_ns": 11081250.5,
+          "paired_median": 1.937845673208059,
+          "ck_first": 1.9382086733609407,
+          "baseline_first": 1.937845673208059,
+          "interval_95": [
+            1.9306365667113339,
+            1.940359569113625
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 420121
+        }
+      ]
+    }
+  ],
+  "measured_solves": 384,
+  "ratio": "baseline / generated",
+  "margin": 1.02,
+  "raw_sha256": [
+    "c8517124a4e2224cc68a5cbb1dfe780279413feff8e8aa939314c7f19eccd5e4",
+    "7dec0ca5ea3b54dbd55dcff7e87d0549d38d5bc8656d47737b94e977456176bf"
+  ]
+}

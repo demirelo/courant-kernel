@@ -1,0 +1,341 @@
+{
+  "algebra": {
+    "diffusion": {
+      "selected": "1.0 * viscosity * (right - left) / dx",
+      "terms": [
+        [
+          [
+            0,
+            1,
+            1,
+            -1,
+            0
+          ],
+          "1"
+        ],
+        [
+          [
+            1,
+            0,
+            1,
+            -1,
+            0
+          ],
+          "-1"
+        ]
+      ]
+    },
+    "minus": {
+      "general_terms": [
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          "-1/2"
+        ],
+        [
+          [
+            0,
+            2,
+            0
+          ],
+          "1/4"
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          "1/2"
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          "-1/4"
+        ]
+      ],
+      "maximum_branches": {
+        "+left": [
+          [
+            [
+              0,
+              2
+            ],
+            "1/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "-1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "1/4"
+          ]
+        ],
+        "+right": [
+          [
+            [
+              0,
+              2
+            ],
+            "-1/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "-1/4"
+          ]
+        ],
+        "-left": [
+          [
+            [
+              0,
+              2
+            ],
+            "1/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "-3/4"
+          ]
+        ],
+        "-right": [
+          [
+            [
+              0,
+              2
+            ],
+            "3/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "-1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "-1/4"
+          ]
+        ]
+      },
+      "secant_form": "0.5 * (0.5 * (right + left) - alpha) * (right - left)",
+      "selected": "0.5 * (0.5 * right * right - 0.5 * left * left - alpha * (right - left))",
+      "zero_pair": "0"
+    },
+    "plus": {
+      "general_terms": [
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          "1/2"
+        ],
+        [
+          [
+            0,
+            2,
+            0
+          ],
+          "1/4"
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          "-1/2"
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          "-1/4"
+        ]
+      ],
+      "maximum_branches": {
+        "+left": [
+          [
+            [
+              0,
+              2
+            ],
+            "1/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "-3/4"
+          ]
+        ],
+        "+right": [
+          [
+            [
+              0,
+              2
+            ],
+            "3/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "-1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "-1/4"
+          ]
+        ],
+        "-left": [
+          [
+            [
+              0,
+              2
+            ],
+            "1/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "-1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "1/4"
+          ]
+        ],
+        "-right": [
+          [
+            [
+              0,
+              2
+            ],
+            "-1/4"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "1/2"
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            "-1/4"
+          ]
+        ]
+      },
+      "secant_form": "0.5 * (0.5 * (right + left) + alpha) * (right - left)",
+      "selected": "0.5 * (0.5 * right * right - 0.5 * left * left + alpha * (right - left))",
+      "zero_pair": "0"
+    }
+  },
+  "diffusion_domain": "positive viscosity and dx with x_right = x_left + dx, including at the seam",
+  "diffusion_variables": [
+    "left",
+    "right",
+    "viscosity",
+    "dx",
+    "x"
+  ],
+  "generated_regeneration_checked": true,
+  "lf_general_domain": "alpha > 0, |(left + right)/2| <= alpha <= M",
+  "lf_general_variables": [
+    "left",
+    "right",
+    "alpha"
+  ],
+  "lf_maximum_branch_variables": [
+    "left",
+    "right"
+  ],
+  "lf_pinned_speed": "max(abs(left), abs(right))",
+  "pin_revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+  "pins": {
+    "full": {
+      "blob": "302d7cf8b26da7784f3816aa4128be20bd036a3f",
+      "parameter": "nu_xx",
+      "sha256": "2faddb75d8f27c423e837587931489842d2f0dc642be07d664f190af7d996bcf",
+      "source": "viscous_burgers_full_1d.c"
+    },
+    "iso": {
+      "blob": "c56d3da4f73da6458ae12b4ccdf2a89c0235f808",
+      "parameter": "nu",
+      "sha256": "457ac1ab24a14fd34e5440e5ff40fbc16032b6b5b2c05d4a7bde7937882f344f",
+      "source": "viscous_burgers_isotropic_1d.c"
+    }
+  },
+  "public_source_bindings_checked": true,
+  "scope": "R31 exact real source expressions and periodic stencil bindings",
+  "source_sha256": {
+    "benchmarks/lanyon/viscous_line/adapter_full.c": "1e78ea86516ecca6a834bcfb236f034bc67a533b419983c467aa8c9aa5f9ba83",
+    "benchmarks/lanyon/viscous_line/adapter_iso.c": "b06be74903af16a12e31be1abc77374df3f31581b6ff042db2f81bab7d528e7a",
+    "benchmarks/lanyon/viscous_line/adapter_pin.inc": "ab97afdf24a0797a21cbad0a37257dcf0db4bfec4fe48943a92a18feb65c3a95",
+    "solver/viscous_line.c": "2570f1ef470591945d54dfa97b0727253f99f6b3a9bd89bd863f4bd648a3d6fa",
+    "solver/viscous_line_generated.h": "68a02346ab83e900251589e9ba1d45dd80c82d4c28306a6ca8e6968a7787936a",
+    "solver/viscous_line_spatial.inc": "ad483c72c3f56f4df3ebf65660055810a28bddfb70c7780ad3ce5dffb82d18f3",
+    "tools/generate_viscous_line.py": "68c0ad7cf701a9283cd86a27661781bb3151961b1b5a2ecb79279e4e7c2afd0b"
+  }
+}

@@ -1,0 +1,2752 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "c_flags": [
+    "-std=c11",
+    "-O3",
+    "-flto",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic"
+  ],
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "native_build": {
+    "pass": true,
+    "status": "pass"
+  },
+  "variants": {
+    "1x1v": {
+      "first_euler_stage": {
+        "dt": 0.03954175905395402,
+        "occupied_index": [
+          2,
+          4
+        ],
+        "occupied_velocity": [
+          0.6537499999999999
+        ],
+        "acceleration": [
+          0.67
+        ],
+        "field_seed": 18703,
+        "field_component_min": [
+          -0.5316128379842945
+        ],
+        "field_component_max": [
+          1.0050000000000001
+        ],
+        "charge": 2.0,
+        "mass": 3.0,
+        "spacing": [
+          0.13375,
+          0.1675
+        ],
+        "expected_displacement": [
+          0.025850424981522437,
+          0.026492978566149194
+        ],
+        "measured_displacement": [
+          0.02585042498152243,
+          0.026492978566149183
+        ],
+        "difference": [
+          -6.938893903907228e-18,
+          -1.0408340855860843e-17
+        ],
+        "displacement_cells": [
+          0.1932742054693266,
+          0.15816703621581607
+        ],
+        "tolerance": [
+          1.07e-11,
+          1.34e-11
+        ],
+        "outward_by_axis": [
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "near_limit_rk_step": {
+          "target_min_cfl": 0.4999999999995,
+          "run": {
+            "steps": 1,
+            "reached_time": 0.03954175905395402,
+            "initial_mass": 0.022403125000000003,
+            "final_mass": 0.022403125000000003,
+            "min_state": 0.0,
+            "max_cfl": 0.499999999999998,
+            "outward_by_axis": [
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "euler_stage_mins": [
+            0.0,
+            0.0
+          ],
+          "euler_stages_finite": true,
+          "rk_replay_max_abs_error": 0.0,
+          "outward_replay_max_abs_error": 0.0,
+          "pass": true
+        },
+        "pass": true,
+        "status": "pass"
+      },
+      "smooth": {
+        "free_streaming": {
+          "shape": [
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24
+          ],
+          "acceleration": [
+            0.0
+          ],
+          "ck_l1": 0.010468305263789033,
+          "stationary_control_l1": 0.07338147869317901,
+          "quadrature_l1_change": 4.350981143571524e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07125,
+              "translation_cells": 0.5327102803738317,
+              "marginal_l1": 0.00997745913818175,
+              "stationary_control_l1": 0.07338147869317899,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 7.07310729083921e-17,
+              "stationary_control_l1": 4.0884114670125545e-17,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 3,
+            "reached_time": 0.125,
+            "initial_mass": 0.39327085714285714,
+            "final_mass": 0.39327085714285714,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "positive": {
+          "shape": [
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24
+          ],
+          "acceleration": [
+            0.66
+          ],
+          "ck_l1": 0.05886609512270193,
+          "stationary_control_l1": 0.18552018657791303,
+          "quadrature_l1_change": 5.0677647842056754e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07640625,
+              "translation_cells": 0.5712616822429906,
+              "marginal_l1": 0.010087690360998344,
+              "stationary_control_l1": 0.07881121966135429,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": 0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.05647607730219761,
+              "stationary_control_l1": 0.16930028908115718,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 4,
+            "reached_time": 0.125,
+            "initial_mass": 0.39327085714285714,
+            "final_mass": 0.39312596933336236,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.00014488780949478705
+            ],
+            "mass_balance_residual": 8.131516293641283e-20,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "negative": {
+          "shape": [
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": -2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24
+          ],
+          "acceleration": [
+            -0.66
+          ],
+          "ck_l1": 0.05770265799079418,
+          "stationary_control_l1": 0.1826070283849824,
+          "quadrature_l1_change": 6.995380837093724e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.06609374999999999,
+              "translation_cells": 0.4941588785046728,
+              "marginal_l1": 0.009457062397919387,
+              "stationary_control_l1": 0.06795009612466224,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.05651926987673248,
+              "stationary_control_l1": 0.16930028908115705,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 4,
+            "reached_time": 0.125,
+            "initial_mass": 0.39327085714285714,
+            "final_mass": 0.3931258423048492,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0001450148380079311
+            ],
+            "mass_balance_residual": -8.592302216947623e-18,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        }
+      },
+      "pass": true,
+      "status": "pass"
+    },
+    "1x2v": {
+      "first_euler_stage": {
+        "dt": 0.0288122652378127,
+        "occupied_index": [
+          2,
+          4,
+          3
+        ],
+        "occupied_velocity": [
+          0.6537499999999999,
+          -0.83875
+        ],
+        "acceleration": [
+          0.67,
+          -0.93
+        ],
+        "field_seed": 18703,
+        "field_component_min": [
+          -0.6570662233436986,
+          -1.395
+        ],
+        "field_component_max": [
+          1.0050000000000001,
+          0.5867672210111491
+        ],
+        "charge": 2.0,
+        "mass": 3.0,
+        "spacing": [
+          0.13375,
+          0.1675,
+          0.1975
+        ],
+        "expected_displacement": [
+          0.018836018399220052,
+          0.01930421770933451,
+          -0.02679540667116581
+        ],
+        "measured_displacement": [
+          0.018836018399220028,
+          0.019304217709334437,
+          -0.026795406671165756
+        ],
+        "difference": [
+          -2.42861286636753e-17,
+          -7.28583859910259e-17,
+          5.551115123125783e-17
+        ],
+        "displacement_cells": [
+          0.14083004410631814,
+          0.1152490609512508,
+          0.1356729451704598
+        ],
+        "tolerance": [
+          1.07e-11,
+          1.34e-11,
+          1.58e-11
+        ],
+        "outward_by_axis": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "near_limit_rk_step": {
+          "target_min_cfl": 0.4999999999995,
+          "run": {
+            "steps": 1,
+            "reached_time": 0.0288122652378127,
+            "initial_mass": 0.004424617187500001,
+            "final_mass": 0.004424617187500001,
+            "min_state": 0.0,
+            "max_cfl": 0.49999999999999795,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "euler_stage_mins": [
+            0.0,
+            0.0
+          ],
+          "euler_stages_finite": true,
+          "rk_replay_max_abs_error": 0.0,
+          "outward_replay_max_abs_error": 0.0,
+          "pass": true
+        },
+        "pass": true,
+        "status": "pass"
+      },
+      "smooth": {
+        "free_streaming": {
+          "shape": [
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009,
+            -1.53
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24,
+            0.050000000000000044
+          ],
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "ck_l1": 0.004536664406890058,
+          "stationary_control_l1": 0.03180143625194683,
+          "quadrature_l1_change": 2.4470019453162175e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07125,
+              "translation_cells": 0.5327102803738317,
+              "marginal_l1": 0.00432394572022688,
+              "stationary_control_l1": 0.031801436251946834,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 2.4101030145131516e-17,
+              "stationary_control_l1": 2.0171180643759753e-17,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 4.328974841354832e-18,
+              "stationary_control_l1": 1.0254451042641944e-16,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 3,
+            "reached_time": 0.125,
+            "initial_mass": 0.17043235317551025,
+            "final_mass": 0.17043235317551023,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": -2.7755575615628914e-17,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "positive": {
+          "shape": [
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009,
+            -1.53
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24,
+            0.050000000000000044
+          ],
+          "acceleration": [
+            0.66,
+            0.91
+          ],
+          "ck_l1": 0.04368488479228466,
+          "stationary_control_l1": 0.11864230929404662,
+          "quadrature_l1_change": 4.9498258209294585e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07640625,
+              "translation_cells": 0.5712616822429906,
+              "marginal_l1": 0.004409610304772918,
+              "stationary_control_l1": 0.03415453085209778,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": 0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.024405114606703558,
+              "stationary_control_l1": 0.07336990813665689,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.02895121950021247,
+              "stationary_control_l1": 0.0844922030324953,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 5,
+            "reached_time": 0.125,
+            "initial_mass": 0.17043235317551025,
+            "final_mass": 0.1702558877191978,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              6.692906870209983e-05,
+              0.00010953638761032573
+            ],
+            "mass_balance_residual": -2.1250362580715887e-17,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "negative": {
+          "shape": [
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": -2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009,
+            -1.53
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24,
+            0.050000000000000044
+          ],
+          "acceleration": [
+            -0.66,
+            -0.91
+          ],
+          "ck_l1": 0.043594579501492814,
+          "stationary_control_l1": 0.11816792618353618,
+          "quadrature_l1_change": 5.9392441066447e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.06609374999999999,
+              "translation_cells": 0.4941588785046728,
+              "marginal_l1": 0.004070001673429004,
+              "stationary_control_l1": 0.02944763022911077,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.024408591646909433,
+              "stationary_control_l1": 0.07336990813665685,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": -0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.028952726704033465,
+              "stationary_control_l1": 0.0844922030324953,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 5,
+            "reached_time": 0.125,
+            "initial_mass": 0.17043235317551025,
+            "final_mass": 0.17025586939477128,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              6.693543732921831e-05,
+              0.00010954834340973429
+            ],
+            "mass_balance_residual": -2.5912431922403556e-17,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        }
+      },
+      "pass": true,
+      "status": "pass"
+    },
+    "1x3v": {
+      "first_euler_stage": {
+        "dt": 0.024121122104441534,
+        "occupied_index": [
+          2,
+          4,
+          3,
+          4
+        ],
+        "occupied_velocity": [
+          0.6537499999999999,
+          -0.83875,
+          0.9800000000000001
+        ],
+        "acceleration": [
+          0.67,
+          -0.93,
+          0.81
+        ],
+        "field_seed": 18703,
+        "field_component_min": [
+          -0.6570662233436986,
+          -1.395,
+          -0.6662964276925198
+        ],
+        "field_component_max": [
+          1.0050000000000001,
+          0.6968730923683095,
+          1.215
+        ],
+        "charge": 2.0,
+        "mass": 3.0,
+        "spacing": [
+          0.13375,
+          0.1675,
+          0.1975,
+          0.24
+        ],
+        "expected_displacement": [
+          0.01576918357577865,
+          0.016161151809975828,
+          -0.02243264355713063,
+          0.019538108904597642
+        ],
+        "measured_displacement": [
+          0.01576918357577864,
+          0.016161151809975904,
+          -0.022432643557130594,
+          0.019538108904597506
+        ],
+        "difference": [
+          -1.0408340855860843e-17,
+          7.632783294297951e-17,
+          3.469446951953614e-17,
+          -1.3530843112619095e-16
+        ],
+        "displacement_cells": [
+          0.1179004379497469,
+          0.09648448841776613,
+          0.11358300535256013,
+          0.08140878710249018
+        ],
+        "tolerance": [
+          1.07e-11,
+          1.34e-11,
+          1.58e-11,
+          1.92e-11
+        ],
+        "outward_by_axis": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "near_limit_rk_step": {
+          "target_min_cfl": 0.4999999999995,
+          "run": {
+            "steps": 1,
+            "reached_time": 0.024121122104441534,
+            "initial_mass": 0.001061908125,
+            "final_mass": 0.001061908125,
+            "min_state": 0.0,
+            "max_cfl": 0.4999999999999979,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "euler_stage_mins": [
+            0.0,
+            0.0
+          ],
+          "euler_stages_finite": true,
+          "rk_replay_max_abs_error": 0.0,
+          "outward_replay_max_abs_error": 0.0,
+          "pass": true
+        },
+        "pass": true,
+        "status": "pass"
+      },
+      "smooth": {
+        "free_streaming": {
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ck_l1": 0.0023891370956513553,
+          "stationary_control_l1": 0.016747544942739542,
+          "quadrature_l1_change": 1.5051904289074686e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07125,
+              "translation_cells": 0.5327102803738317,
+              "marginal_l1": 0.002277113357577768,
+              "stationary_control_l1": 0.016747544942739542,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 1.9158016319187344e-17,
+              "stationary_control_l1": 1.9128542447927054e-17,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 1.1553757534032983e-17,
+              "stationary_control_l1": 2.2812776355463083e-17,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 4.939820823224306e-17,
+              "stationary_control_l1": 1.2299446476918274e-16,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 3,
+            "reached_time": 0.125,
+            "initial_mass": 0.08975454667802868,
+            "final_mass": 0.08975454667802868,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "positive": {
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            0.66,
+            0.91,
+            0.74
+          ],
+          "ck_l1": 0.027649254235343965,
+          "stationary_control_l1": 0.0696471795629148,
+          "quadrature_l1_change": 3.829224658174348e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07640625,
+              "translation_cells": 0.5712616822429906,
+              "marginal_l1": 0.002327658720683807,
+              "stationary_control_l1": 0.01798675179045331,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": 0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.012826310593985058,
+              "stationary_control_l1": 0.03863868990785314,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.015236921524109218,
+              "stationary_control_l1": 0.044496008179855794,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.0925,
+              "translation_cells": 0.3854166666666667,
+              "marginal_l1": 0.010199882936620793,
+              "stationary_control_l1": 0.03072935587307048,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 6,
+            "reached_time": 0.125,
+            "initial_mass": 0.08975454667802868,
+            "final_mass": 0.08964305669900645,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              3.580028662638191e-05,
+              5.8857367552511765e-05,
+              1.683232484334407e-05
+            ],
+            "mass_balance_residual": 7.074419175467916e-18,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "negative": {
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": -2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            -0.66,
+            -0.91,
+            -0.74
+          ],
+          "ck_l1": 0.027646213404368427,
+          "stationary_control_l1": 0.0695417891933589,
+          "quadrature_l1_change": 3.8544810771074566e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.06609374999999999,
+              "translation_cells": 0.4941588785046728,
+              "marginal_l1": 0.0021401409737806885,
+              "stationary_control_l1": 0.015507963439513415,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.01283038112715451,
+              "stationary_control_l1": 0.03863868990785313,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": -0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.015236891272952432,
+              "stationary_control_l1": 0.04449600817985581,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": -0.0925,
+              "translation_cells": 0.3854166666666667,
+              "marginal_l1": 0.01019987988071532,
+              "stationary_control_l1": 0.03072935587307042,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 6,
+            "reached_time": 0.125,
+            "initial_mass": 0.08975454667802868,
+            "final_mass": 0.08964304402679953,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              3.5813167212992006e-05,
+              5.885720943409294e-05,
+              1.6832274582069922e-05
+            ],
+            "mass_balance_residual": 1.4907779871675686e-18,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        }
+      },
+      "pass": true,
+      "status": "pass"
+    },
+    "2x2v": {
+      "first_euler_stage": {
+        "dt": 0.018805765059304258,
+        "occupied_index": [
+          2,
+          3,
+          4,
+          3
+        ],
+        "occupied_velocity": [
+          0.6537499999999999,
+          -0.83875
+        ],
+        "acceleration": [
+          0.67,
+          -0.93
+        ],
+        "field_seed": 18703,
+        "field_component_min": [
+          -0.7929288791562752,
+          -1.395
+        ],
+        "field_component_max": [
+          1.0050000000000001,
+          1.1069305032770884
+        ],
+        "charge": 2.0,
+        "mass": 3.0,
+        "spacing": [
+          0.13375,
+          0.155,
+          0.1675,
+          0.1975
+        ],
+        "expected_displacement": [
+          0.012294268907520157,
+          -0.015773335443491448,
+          0.012599862589733854,
+          -0.01748936150515296
+        ],
+        "measured_displacement": [
+          0.01229426890752014,
+          -0.015773335443491354,
+          0.012599862589733779,
+          -0.0174893615051529
+        ],
+        "difference": [
+          -1.734723475976807e-17,
+          9.367506770274758e-17,
+          -7.45931094670027e-17,
+          5.898059818321144e-17
+        ],
+        "displacement_cells": [
+          0.09191976753286098,
+          0.10176345447413837,
+          0.07522306023721703,
+          0.08855372914001498
+        ],
+        "tolerance": [
+          1.07e-11,
+          1.2399999999999999e-11,
+          1.34e-11,
+          1.58e-11
+        ],
+        "outward_by_axis": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "near_limit_rk_step": {
+          "target_min_cfl": 0.4999999999995,
+          "run": {
+            "steps": 1,
+            "reached_time": 0.018805765059304258,
+            "initial_mass": 0.0006858156640625002,
+            "final_mass": 0.0006858156640625002,
+            "min_state": 0.0,
+            "max_cfl": 0.499999999999998,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "euler_stage_mins": [
+            0.0,
+            0.0
+          ],
+          "euler_stages_finite": true,
+          "rk_replay_max_abs_error": 0.0,
+          "outward_replay_max_abs_error": 0.0,
+          "pass": true
+        },
+        "pass": true,
+        "field_index_negative_control": {
+          "measured_displacement": [
+            0.01229426890752014,
+            -0.015773335443491354,
+            -0.001195308200111267,
+            0.001705381808345674
+          ],
+          "detected": true
+        },
+        "status": "pass"
+      },
+      "smooth": {
+        "free_streaming": {
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.10000000000000009,
+            -1.53
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.24,
+            0.050000000000000044
+          ],
+          "acceleration": [
+            0.0,
+            0.0
+          ],
+          "ck_l1": 0.010968650113829985,
+          "stationary_control_l1": 0.0577290697892375,
+          "quadrature_l1_change": 4.697716817300843e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07125,
+              "translation_cells": 0.5327102803738317,
+              "marginal_l1": 0.005099110536447987,
+              "stationary_control_l1": 0.03943378095241409,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.0925,
+              "translation_cells": 0.5967741935483871,
+              "marginal_l1": 0.00824697951082924,
+              "stationary_control_l1": 0.04354027209271797,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 4.9453471740856106e-17,
+              "stationary_control_l1": 1.032089006077451e-16,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 1.6179927243929057e-16,
+              "stationary_control_l1": 1.8102483304678274e-16,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 5,
+            "reached_time": 0.125,
+            "initial_mass": 0.21133611793763274,
+            "final_mass": 0.21133611793763274,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "positive": {
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.10000000000000009,
+            -1.53
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.24,
+            0.050000000000000044
+          ],
+          "acceleration": [
+            0.66,
+            0.91
+          ],
+          "ck_l1": 0.05484630991804006,
+          "stationary_control_l1": 0.15251876935059167,
+          "quadrature_l1_change": 5.997414226357449e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07640625,
+              "translation_cells": 0.5712616822429906,
+              "marginal_l1": 0.005455025658382673,
+              "stationary_control_l1": 0.04235161825660124,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.085390625,
+              "translation_cells": 0.5509072580645161,
+              "marginal_l1": 0.007829832089786727,
+              "stationary_control_l1": 0.040414989111946596,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.030137365602750942,
+              "stationary_control_l1": 0.09097868608945461,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.035760990977444514,
+              "stationary_control_l1": 0.10477033176029414,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 7,
+            "reached_time": 0.125,
+            "initial_mass": 0.21133611793763274,
+            "final_mass": 0.2111076471291338,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              8.63849286388262e-05,
+              0.00014208587986010474
+            ],
+            "mass_balance_residual": -1.1926223897340549e-17,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "negative": {
+          "shape": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": -2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.10000000000000009,
+            -1.53
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.24,
+            0.050000000000000044
+          ],
+          "acceleration": [
+            -0.66,
+            -0.91
+          ],
+          "ck_l1": 0.05493633259265963,
+          "stationary_control_l1": 0.15231644326241497,
+          "quadrature_l1_change": 6.45062320863903e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.06609374999999999,
+              "translation_cells": 0.4941588785046728,
+              "marginal_l1": 0.0050027517230047565,
+              "stationary_control_l1": 0.036515061484097354,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.099609375,
+              "translation_cells": 0.6426411290322581,
+              "marginal_l1": 0.00862247467514934,
+              "stationary_control_l1": 0.046609058334088196,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": -0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.030143587221829977,
+              "stationary_control_l1": 0.09097868608945449,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": -0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.03575959144366231,
+              "stationary_control_l1": 0.10477033176029414,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 7,
+            "reached_time": 0.125,
+            "initial_mass": 0.21133611793763274,
+            "final_mass": 0.21110764010570784,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              8.640238821893659e-05,
+              0.0001420754437059662
+            ],
+            "mass_balance_residual": 7.995991022080595e-18,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        }
+      },
+      "pass": true,
+      "status": "pass"
+    },
+    "2x3v": {
+      "first_euler_stage": {
+        "dt": 0.016687475091303892,
+        "occupied_index": [
+          2,
+          3,
+          4,
+          3,
+          4
+        ],
+        "occupied_velocity": [
+          0.6537499999999999,
+          -0.83875,
+          0.9800000000000001
+        ],
+        "acceleration": [
+          0.67,
+          -0.93,
+          0.81
+        ],
+        "field_seed": 18703,
+        "field_component_min": [
+          -0.7974660615006982,
+          -1.395,
+          -0.9495048761061503
+        ],
+        "field_component_max": [
+          1.0050000000000001,
+          1.1006326233064714,
+          1.215
+        ],
+        "charge": 2.0,
+        "mass": 3.0,
+        "spacing": [
+          0.13375,
+          0.155,
+          0.1675,
+          0.1975,
+          0.24
+        ],
+        "expected_displacement": [
+          0.010909436840939918,
+          -0.01399661973283114,
+          0.011180608311173608,
+          -0.01551935183491262,
+          0.013516854823956153
+        ],
+        "measured_displacement": [
+          0.010909436840939923,
+          -0.013996619732831062,
+          0.011180608311173734,
+          -0.015519351834912598,
+          0.013516854823956148
+        ],
+        "difference": [
+          5.204170427930421e-18,
+          7.806255641895632e-17,
+          1.2663481374630692e-16,
+          2.2551405187698492e-17,
+          -5.204170427930421e-18
+        ],
+        "displacement_cells": [
+          0.08156588292291528,
+          0.09030077246987832,
+          0.06674990036521557,
+          0.07857899663246896,
+          0.05632022843315064
+        ],
+        "tolerance": [
+          1.07e-11,
+          1.2399999999999999e-11,
+          1.34e-11,
+          1.58e-11,
+          1.92e-11
+        ],
+        "outward_by_axis": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "near_limit_rk_step": {
+          "target_min_cfl": 0.4999999999995,
+          "run": {
+            "steps": 1,
+            "reached_time": 0.016687475091303892,
+            "initial_mass": 0.000164595759375,
+            "final_mass": 0.00016459575937499997,
+            "min_state": 0.0,
+            "max_cfl": 0.499999999999998,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": -2.710505431213761e-20,
+            "pass": true
+          },
+          "euler_stage_mins": [
+            0.0,
+            0.0
+          ],
+          "euler_stages_finite": true,
+          "rk_replay_max_abs_error": 0.0,
+          "outward_replay_max_abs_error": 0.0,
+          "pass": true
+        },
+        "pass": true,
+        "field_index_negative_control": {
+          "measured_displacement": [
+            0.010909436840939923,
+            -0.013996619732831062,
+            0.0032090749704904997,
+            0.010557508377741498,
+            -0.0010191102461530877
+          ],
+          "detected": true
+        },
+        "status": "pass"
+      },
+      "smooth": {
+        "free_streaming": {
+          "shape": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ck_l1": 0.005776404539946122,
+          "stationary_control_l1": 0.030401777553006444,
+          "quadrature_l1_change": 2.567517675122252e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07125,
+              "translation_cells": 0.5327102803738317,
+              "marginal_l1": 0.002685337297365962,
+              "stationary_control_l1": 0.020766955728997047,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.0925,
+              "translation_cells": 0.5967741935483871,
+              "marginal_l1": 0.004343095038388704,
+              "stationary_control_l1": 0.022929551291799362,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 2.854367588331353e-17,
+              "stationary_control_l1": 2.3774214035973688e-17,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 7.516014014601058e-17,
+              "stationary_control_l1": 5.641122115991604e-17,
+              "pass": true
+            },
+            {
+              "axis": 4,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 8.69832888633626e-17,
+              "stationary_control_l1": 1.3798546516959055e-16,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 5,
+            "reached_time": 0.125,
+            "initial_mass": 0.11129563788075558,
+            "final_mass": 0.11129563788075558,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "positive": {
+          "shape": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            0.66,
+            0.91,
+            0.74
+          ],
+          "ck_l1": 0.03458798058724551,
+          "stationary_control_l1": 0.08890863322980819,
+          "quadrature_l1_change": 4.6708778802126126e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07640625,
+              "translation_cells": 0.5712616822429906,
+              "marginal_l1": 0.002880871872253662,
+              "stationary_control_l1": 0.022303572220162115,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.085390625,
+              "translation_cells": 0.5509072580645161,
+              "marginal_l1": 0.004122289554196183,
+              "stationary_control_l1": 0.021283687980325712,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.01587040366019992,
+              "stationary_control_l1": 0.047911975485737904,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.01882651466338767,
+              "stationary_control_l1": 0.05517505014302122,
+              "pass": true
+            },
+            {
+              "axis": 4,
+              "translation": 0.0925,
+              "translation_cells": 0.3854166666666667,
+              "marginal_l1": 0.012644386344198653,
+              "stationary_control_l1": 0.03810440128260746,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 8,
+            "reached_time": 0.125,
+            "initial_mass": 0.11129563788075558,
+            "final_mass": 0.11115316524791667,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              4.574996696321387e-05,
+              7.528492063101204e-05,
+              2.1437745244695424e-05
+            ],
+            "mass_balance_residual": 1.0462550964485118e-17,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "negative": {
+          "shape": [
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": -2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            -0.66,
+            -0.91,
+            -0.74
+          ],
+          "ck_l1": 0.03458046529730193,
+          "stationary_control_l1": 0.0888490021562213,
+          "quadrature_l1_change": 4.383075605408982e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.06609374999999999,
+              "translation_cells": 0.4941588785046728,
+              "marginal_l1": 0.0026376089238380183,
+              "stationary_control_l1": 0.01922987466499664,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.099609375,
+              "translation_cells": 0.6426411290322581,
+              "marginal_l1": 0.004542518036774594,
+              "stationary_control_l1": 0.024545661806111813,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": -0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.015872508758321593,
+              "stationary_control_l1": 0.04791197548573785,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": -0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.01882386732705488,
+              "stationary_control_l1": 0.055175050143021244,
+              "pass": true
+            },
+            {
+              "axis": 4,
+              "translation": -0.0925,
+              "translation_cells": 0.3854166666666667,
+              "marginal_l1": 0.012644389387479266,
+              "stationary_control_l1": 0.038104401282607364,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 8,
+            "reached_time": 0.125,
+            "initial_mass": 0.11129563788075558,
+            "final_mass": 0.1111531765503572,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              4.5753220405407786e-05,
+              7.527036132858953e-05,
+              2.1437748664392408e-05
+            ],
+            "mass_balance_residual": 4.0115480381963664e-18,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        }
+      },
+      "pass": true,
+      "status": "pass"
+    },
+    "3x3v": {
+      "first_euler_stage": {
+        "dt": 0.012623718242135469,
+        "occupied_index": [
+          2,
+          3,
+          4,
+          4,
+          3,
+          4
+        ],
+        "occupied_velocity": [
+          0.6537499999999999,
+          -0.83875,
+          0.9800000000000001
+        ],
+        "acceleration": [
+          0.67,
+          -0.93,
+          0.81
+        ],
+        "field_seed": 18703,
+        "field_component_min": [
+          -0.8002678632138632,
+          -1.395,
+          -0.9686781864104115
+        ],
+        "field_component_max": [
+          1.0050000000000001,
+          1.1139747558259276,
+          1.215
+        ],
+        "charge": 2.0,
+        "mass": 3.0,
+        "spacing": [
+          0.13375,
+          0.155,
+          0.17625000000000002,
+          0.1675,
+          0.1975,
+          0.24
+        ],
+        "expected_displacement": [
+          0.008252755800796062,
+          -0.010588143675591124,
+          0.01237124387729276,
+          0.008457891222230765,
+          -0.011740057965185987,
+          0.01022521177612973
+        ],
+        "measured_displacement": [
+          0.008252755800796069,
+          -0.010588143675591133,
+          0.01237124387729277,
+          0.008457891222230729,
+          -0.011740057965186068,
+          0.010225211776129783
+        ],
+        "difference": [
+          6.938893903907228e-18,
+          -8.673617379884035e-18,
+          1.0408340855860843e-17,
+          -3.642919299551295e-17,
+          -8.153200337090993e-17,
+          5.377642775528102e-17
+        ],
+        "displacement_cells": [
+          0.0617028471087556,
+          0.06831060435865241,
+          0.07019145462293763,
+          0.05049487296854188,
+          0.05944333146929613,
+          0.04260504906720721
+        ],
+        "tolerance": [
+          1.07e-11,
+          1.2399999999999999e-11,
+          1.41e-11,
+          1.34e-11,
+          1.58e-11,
+          1.92e-11
+        ],
+        "outward_by_axis": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "minimum": 0.0,
+        "near_limit_rk_step": {
+          "target_min_cfl": 0.4999999999995,
+          "run": {
+            "steps": 1,
+            "reached_time": 0.012623718242135469,
+            "initial_mass": 2.9010002589843757e-05,
+            "final_mass": 2.9010002589843757e-05,
+            "min_state": 0.0,
+            "max_cfl": 0.499999999999998,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "euler_stage_mins": [
+            0.0,
+            0.0
+          ],
+          "euler_stages_finite": true,
+          "rk_replay_max_abs_error": 0.0,
+          "outward_replay_max_abs_error": 0.0,
+          "pass": true
+        },
+        "pass": true,
+        "field_index_negative_control": {
+          "measured_displacement": [
+            0.008252755800796069,
+            -0.010588143675591133,
+            0.01237124387729277,
+            -0.0020169324894109275,
+            -0.003967801962109774,
+            1.2137706762227474e-05
+          ],
+          "detected": true
+        },
+        "swapped_axes_negative_control": {
+          "dt": 0.012549014971377734,
+          "measured_displacement": [
+            0.008203918537538185,
+            -0.010525486307243037,
+            0.012298034671950175,
+            -0.011670583923381272,
+            0.008407840030823066,
+            0.010164702126815972
+          ],
+          "expected_without_swap": [
+            0.008203918537538192,
+            -0.010525486307243074,
+            0.01229803467195018,
+            0.008407840030823083,
+            -0.011670583923381293,
+            0.010164702126815965
+          ],
+          "detected": true
+        },
+        "status": "pass"
+      },
+      "smooth": {
+        "free_streaming": {
+          "shape": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.37,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.04,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ck_l1": 0.0103401054758627,
+          "stationary_control_l1": 0.05371970157648975,
+          "quadrature_l1_change": 5.1851700354378237e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07125,
+              "translation_cells": 0.5327102803738317,
+              "marginal_l1": 0.0037561801445899364,
+              "stationary_control_l1": 0.029281407577885832,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.0925,
+              "translation_cells": 0.5967741935483871,
+              "marginal_l1": 0.006115182314671308,
+              "stationary_control_l1": 0.032330667321437113,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.10749999999999998,
+              "translation_cells": 0.6099290780141843,
+              "marginal_l1": 0.004436754126514509,
+              "stationary_control_l1": 0.0337648178502346,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 9.948275092542745e-17,
+              "stationary_control_l1": 1.4611931636832403e-16,
+              "pass": true
+            },
+            {
+              "axis": 4,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 1.8229486215938856e-16,
+              "stationary_control_l1": 4.196002586947905e-16,
+              "pass": true
+            },
+            {
+              "axis": 5,
+              "translation": 0.0,
+              "translation_cells": 0.0,
+              "marginal_l1": 8.496873030996687e-16,
+              "stationary_control_l1": 1.1969880023288416e-15,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 7,
+            "reached_time": 0.125,
+            "initial_mass": 0.1569268494118654,
+            "final_mass": 0.1569268494118654,
+            "min_state": 0.0,
+            "max_cfl": 0.49999999999999994,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mass_balance_residual": 0.0,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "positive": {
+          "shape": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": 2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.37,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.04,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            0.66,
+            0.91,
+            0.74
+          ],
+          "ck_l1": 0.049330005300865155,
+          "stationary_control_l1": 0.12903133157788949,
+          "quadrature_l1_change": 6.068163763658788e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.07640625,
+              "translation_cells": 0.5712616822429906,
+              "marginal_l1": 0.004058456699202747,
+              "stationary_control_l1": 0.03144803683042859,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.085390625,
+              "translation_cells": 0.5509072580645161,
+              "marginal_l1": 0.005816076098335169,
+              "stationary_control_l1": 0.03001000005225925,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.11328124999999999,
+              "translation_cells": 0.6427304964539006,
+              "marginal_l1": 0.004847005283506414,
+              "stationary_control_l1": 0.0355951120853084,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": 0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.022358584969306233,
+              "stationary_control_l1": 0.0675558854348905,
+              "pass": true
+            },
+            {
+              "axis": 4,
+              "translation": 0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.026512193016512274,
+              "stationary_control_l1": 0.07779682070165983,
+              "pass": true
+            },
+            {
+              "axis": 5,
+              "translation": 0.0925,
+              "translation_cells": 0.3854166666666667,
+              "marginal_l1": 0.01782673214839895,
+              "stationary_control_l1": 0.053727205808476765,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 10,
+            "reached_time": 0.125,
+            "initial_mass": 0.1569268494118654,
+            "final_mass": 0.15672378399254827,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              6.520285675602218e-05,
+              0.00010733224180437169,
+              3.053032075676345e-05
+            ],
+            "mass_balance_residual": 1.848564704087785e-17,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        },
+        "negative": {
+          "shape": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "time": 0.125,
+          "charge": -2.0,
+          "mass": 3.0,
+          "lower": [
+            -0.21,
+            0.18,
+            -0.37,
+            -0.10000000000000009,
+            -1.53,
+            -0.09999999999999998
+          ],
+          "upper": [
+            0.8600000000000001,
+            1.42,
+            1.04,
+            1.24,
+            0.050000000000000044,
+            1.8199999999999998
+          ],
+          "acceleration": [
+            -0.66,
+            -0.91,
+            -0.74
+          ],
+          "ck_l1": 0.04919706363483297,
+          "stationary_control_l1": 0.12892632031032678,
+          "quadrature_l1_change": 6.580784874247346e-17,
+          "axis_gates": [
+            {
+              "axis": 0,
+              "translation": 0.06609374999999999,
+              "translation_cells": 0.4941588785046728,
+              "marginal_l1": 0.003711738302422127,
+              "stationary_control_l1": 0.027114123277645272,
+              "pass": true
+            },
+            {
+              "axis": 1,
+              "translation": -0.099609375,
+              "translation_cells": 0.6426411290322581,
+              "marginal_l1": 0.00640508365798552,
+              "stationary_control_l1": 0.03460938314661767,
+              "pass": true
+            },
+            {
+              "axis": 2,
+              "translation": 0.10171874999999998,
+              "translation_cells": 0.5771276595744679,
+              "marginal_l1": 0.0042705373803556095,
+              "stationary_control_l1": 0.03192968848568719,
+              "pass": true
+            },
+            {
+              "axis": 3,
+              "translation": -0.0825,
+              "translation_cells": 0.4925373134328358,
+              "marginal_l1": 0.0223612941593452,
+              "stationary_control_l1": 0.06755588543489044,
+              "pass": true
+            },
+            {
+              "axis": 4,
+              "translation": -0.11375,
+              "translation_cells": 0.5759493670886076,
+              "marginal_l1": 0.026511092935101132,
+              "stationary_control_l1": 0.07779682070165972,
+              "pass": true
+            },
+            {
+              "axis": 5,
+              "translation": -0.0925,
+              "translation_cells": 0.3854166666666667,
+              "marginal_l1": 0.01782673174955473,
+              "stationary_control_l1": 0.053727205808475925,
+              "pass": true
+            }
+          ],
+          "run": {
+            "steps": 10,
+            "reached_time": 0.125,
+            "initial_mass": 0.1569268494118654,
+            "final_mass": 0.15672378358175063,
+            "min_state": 0.0,
+            "max_cfl": 0.5,
+            "outward_by_axis": [
+              0.0,
+              0.0,
+              0.0,
+              6.520978794824783e-05,
+              0.00010732516967241018,
+              3.0530872494153336e-05
+            ],
+            "mass_balance_residual": 2.6617163334519134e-17,
+            "pass": true
+          },
+          "pass": true,
+          "status": "pass"
+        }
+      },
+      "pass": true,
+      "status": "pass"
+    }
+  },
+  "boundary_outflow": {
+    "lower": {
+      "expected_first_stage_outward": [
+        0.010937500000000001,
+        0.005000000000000001
+      ],
+      "first_stage_outward": [
+        0.010937500000000001,
+        0.005000000000000001
+      ],
+      "run": {
+        "steps": 1,
+        "reached_time": 0.05,
+        "initial_mass": 0.0625,
+        "final_mass": 0.048594531249999996,
+        "min_state": 0.0,
+        "max_cfl": 0.255,
+        "outward_by_axis": [
+          0.00954296875,
+          0.0043625
+        ],
+        "mass_balance_residual": -3.469446951953614e-18,
+        "pass": true
+      },
+      "pass": true,
+      "status": "pass"
+    },
+    "upper": {
+      "expected_first_stage_outward": [
+        0.010937500000000001,
+        0.005000000000000001
+      ],
+      "first_stage_outward": [
+        0.010937500000000001,
+        0.005000000000000001
+      ],
+      "run": {
+        "steps": 1,
+        "reached_time": 0.05,
+        "initial_mass": 0.0625,
+        "final_mass": 0.048594531249999996,
+        "min_state": 0.0,
+        "max_cfl": 0.255,
+        "outward_by_axis": [
+          0.00954296875,
+          0.0043625
+        ],
+        "mass_balance_residual": -3.469446951953614e-18,
+        "pass": true
+      },
+      "pass": true,
+      "status": "pass"
+    }
+  },
+  "input_validation": {
+    "status_codes": {
+      "nonpositive_mass": 1,
+      "nonfinite_field": 1,
+      "reversed_bounds": 1,
+      "dx_greater_than_dv": 1,
+      "negative_state": 4,
+      "nonfinite_state": 4,
+      "cfl_above_limit": 3
+    },
+    "pass": true,
+    "status": "pass"
+  },
+  "well": {
+    "time": 0.5,
+    "initial_h_upper_bound": 0.4325050400000001,
+    "resolution": {
+      "32": {
+        "run": {
+          "steps": 59,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193683054793,
+          "final_mass": 0.13006193682933317,
+          "min_state": 0.0,
+          "max_cfl": 0.5,
+          "outward_by_axis": [
+            3.0491845599370548e-15,
+            1.2117220764215664e-12
+          ],
+          "mass_balance_residual": 2.0738587888368328e-17,
+          "pass": true
+        },
+        "opposite_run": {
+          "steps": 59,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193683054793,
+          "final_mass": 0.13006193682933317,
+          "min_state": 0.0,
+          "max_cfl": 0.5,
+          "outward_by_axis": [
+            3.0491845599370548e-15,
+            1.2117220764215664e-12
+          ],
+          "mass_balance_residual": 2.0738587888368328e-17,
+          "pass": true
+        },
+        "ck_l1": 0.030064985856675427,
+        "relative_energy_drift": 0.15058698247208388,
+        "charge_field_reversal_linf": 0.0,
+        "status": "pass",
+        "pass": true
+      },
+      "64": {
+        "run": {
+          "steps": 123,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193552353945,
+          "final_mass": 0.13006193552353948,
+          "min_state": 0.0,
+          "max_cfl": 0.5,
+          "outward_by_axis": [
+            4.955086866823506e-26,
+            4.1337715032435215e-21
+          ],
+          "mass_balance_residual": 2.775970943668303e-17,
+          "pass": true
+        },
+        "opposite_run": {
+          "steps": 123,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193552353945,
+          "final_mass": 0.13006193552353948,
+          "min_state": 0.0,
+          "max_cfl": 0.5,
+          "outward_by_axis": [
+            4.955086866823506e-26,
+            4.1337715032435215e-21
+          ],
+          "mass_balance_residual": 2.775970943668303e-17,
+          "pass": true
+        },
+        "ck_l1": 0.010089214296430674,
+        "relative_energy_drift": 0.04682860115817073,
+        "charge_field_reversal_linf": 0.0,
+        "status": "pass",
+        "pass": true
+      },
+      "128": {
+        "run": {
+          "steps": 251,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193583328582,
+          "final_mass": 0.13006193583328585,
+          "min_state": 0.0,
+          "max_cfl": 0.5,
+          "outward_by_axis": [
+            4.2832018528646615e-46,
+            1.7914872195774063e-36
+          ],
+          "mass_balance_residual": 2.7755575615628914e-17,
+          "pass": true
+        },
+        "opposite_run": {
+          "steps": 251,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193583328582,
+          "final_mass": 0.13006193583328585,
+          "min_state": 0.0,
+          "max_cfl": 0.5,
+          "outward_by_axis": [
+            4.2832018528646615e-46,
+            1.7914872195774063e-36
+          ],
+          "mass_balance_residual": 2.7755575615628914e-17,
+          "pass": true
+        },
+        "ck_l1": 0.0037277547241441307,
+        "relative_energy_drift": 0.01268404776790537,
+        "charge_field_reversal_linf": 0.0,
+        "status": "pass",
+        "pass": true
+      },
+      "256": {
+        "run": {
+          "steps": 507,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193585931783,
+          "final_mass": 0.13006193585931783,
+          "min_state": 0.0,
+          "max_cfl": 0.49999999999999994,
+          "outward_by_axis": [
+            1.061229891888309e-84,
+            2.1010082510662334e-65
+          ],
+          "mass_balance_residual": 2.1010082510662334e-65,
+          "pass": true
+        },
+        "opposite_run": {
+          "steps": 507,
+          "reached_time": 0.5,
+          "initial_mass": 0.13006193585931783,
+          "final_mass": 0.13006193585931783,
+          "min_state": 0.0,
+          "max_cfl": 0.49999999999999994,
+          "outward_by_axis": [
+            1.061229891888309e-84,
+            2.1010082510662334e-65
+          ],
+          "mass_balance_residual": 2.1010082510662334e-65,
+          "pass": true
+        },
+        "ck_l1": 0.0011185456611993584,
+        "relative_energy_drift": 0.003240880026606014,
+        "charge_field_reversal_linf": 0.0,
+        "status": "pass",
+        "pass": true,
+        "reference_change_l1": 6.030721395856905e-10
+      }
+    },
+    "final_order": 1.7366827866044336,
+    "base_reference": {
+      "gauss_nodes_per_axis": 4,
+      "backward_rk4_steps": 48
+    },
+    "refined_reference_n256": {
+      "gauss_nodes_per_axis": 8,
+      "backward_rk4_steps": 96
+    },
+    "reference_change_n256_l1": 6.030721395856905e-10,
+    "gates": {
+      "all_runs": true,
+      "compact_support_h_lt_2": true,
+      "decreasing_energy_drift": true,
+      "decreasing_l1": true,
+      "final_energy_drift_le_one_percent": true,
+      "final_order_ge_1_5": true,
+      "reference_change_le_one_percent_of_ck_error": true
+    },
+    "pass": true,
+    "status": "pass"
+  },
+  "pinned": {
+    "1x1v": {
+      "url": "https://raw.githubusercontent.com/lanyonai/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations/es_vlasov_1x1v.c",
+      "expected_git_blob": "c0921a5f0e78e83b9e6c7c56c87e79294dbf1229",
+      "pass": true,
+      "status": "pass",
+      "altered_blob_detected": true,
+      "sha256": "aca72a04d065ae7f8a55335f0a2b95da348bf12e72cb20120399ec356ea3c805",
+      "state_fields": [
+        "f",
+        "Ex"
+      ],
+      "flux_fields": [
+        "flux_f",
+        "flux_Ex"
+      ],
+      "seed": 41953,
+      "samples": 128,
+      "axis_flux": {
+        "x": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vx": {
+          "max_normalized_error": 1.1102230246251565e-16,
+          "failed": 0,
+          "nonfinite": 0
+        }
+      },
+      "zero_field_flux": {
+        "max_normalized_error": 0.0,
+        "failed": 0,
+        "nonfinite": 0,
+        "nonzero_values": 0
+      },
+      "mutation_detected": {
+        "swapped_axis": true,
+        "flipped_acceleration": true
+      }
+    },
+    "1x2v": {
+      "url": "https://raw.githubusercontent.com/lanyonai/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations/es_vlasov_1x2v.c",
+      "expected_git_blob": "a40772c070c4393a1b7203d2caa1a53d976011f9",
+      "pass": true,
+      "status": "pass",
+      "altered_blob_detected": true,
+      "sha256": "2e83781e16f47f50fd2e5a189f069b8d4f61b183a0d5ca217e0aecbd52cbeed5",
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey"
+      ],
+      "flux_fields": [
+        "flux_f",
+        "flux_Ex",
+        "flux_Ey"
+      ],
+      "seed": 41953,
+      "samples": 128,
+      "axis_flux": {
+        "x": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vx": {
+          "max_normalized_error": 2.220446049250313e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vy": {
+          "max_normalized_error": 2.220446049250313e-16,
+          "failed": 0,
+          "nonfinite": 0
+        }
+      },
+      "zero_field_flux": {
+        "max_normalized_error": 0.0,
+        "failed": 0,
+        "nonfinite": 0,
+        "nonzero_values": 0
+      },
+      "mutation_detected": {
+        "swapped_axis": true,
+        "flipped_acceleration": true
+      }
+    },
+    "1x3v": {
+      "url": "https://raw.githubusercontent.com/lanyonai/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations/es_vlasov_1x3v.c",
+      "expected_git_blob": "95e9b478edbc39963208d277ca6d32fa3fb00ed2",
+      "pass": true,
+      "status": "pass",
+      "altered_blob_detected": true,
+      "sha256": "2f9ccd43adfd611e0c4bc261ed1c56e6a0625b1367c924c13c06cd3e15a57b07",
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey",
+        "Ez"
+      ],
+      "flux_fields": [
+        "flux_f",
+        "flux_Ex",
+        "flux_Ey",
+        "flux_Ez"
+      ],
+      "seed": 41953,
+      "samples": 128,
+      "axis_flux": {
+        "x": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vx": {
+          "max_normalized_error": 2.220446049250313e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vy": {
+          "max_normalized_error": 3.1266368598883242e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vz": {
+          "max_normalized_error": 2.220446049250313e-16,
+          "failed": 0,
+          "nonfinite": 0
+        }
+      },
+      "zero_field_flux": {
+        "max_normalized_error": 0.0,
+        "failed": 0,
+        "nonfinite": 0,
+        "nonzero_values": 0
+      },
+      "mutation_detected": {
+        "swapped_axis": true,
+        "flipped_acceleration": true
+      }
+    },
+    "2x2v": {
+      "url": "https://raw.githubusercontent.com/lanyonai/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations/es_vlasov_2x2v.c",
+      "expected_git_blob": "a962f1b791b9d5dc95d28acda5ec22d553cbe1be",
+      "pass": true,
+      "status": "pass",
+      "altered_blob_detected": true,
+      "sha256": "a7423779fed104ec6a3d06fea2297cf958f9a1ddd31f450bb6eb758cf394524d",
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey"
+      ],
+      "flux_fields": [
+        "flux_f",
+        "flux_Ex",
+        "flux_Ey"
+      ],
+      "seed": 41953,
+      "samples": 128,
+      "axis_flux": {
+        "x": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "y": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vx": {
+          "max_normalized_error": 1.8822461139153288e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vy": {
+          "max_normalized_error": 2.1479089439847364e-16,
+          "failed": 0,
+          "nonfinite": 0
+        }
+      },
+      "zero_field_flux": {
+        "max_normalized_error": 0.0,
+        "failed": 0,
+        "nonfinite": 0,
+        "nonzero_values": 0
+      },
+      "mutation_detected": {
+        "swapped_axis": true,
+        "flipped_acceleration": true
+      }
+    },
+    "2x3v": {
+      "url": "https://raw.githubusercontent.com/lanyonai/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations/es_vlasov_2x3v.c",
+      "expected_git_blob": "b8a65b256d5e2f3ca2250ece5353af01afd96597",
+      "pass": true,
+      "status": "pass",
+      "altered_blob_detected": true,
+      "sha256": "3707c0b9f9805bfc99900d6dff748fa54a1707fda91f74b321756efa7eadb475",
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey",
+        "Ez"
+      ],
+      "flux_fields": [
+        "flux_f",
+        "flux_Ex",
+        "flux_Ey",
+        "flux_Ez"
+      ],
+      "seed": 41953,
+      "samples": 128,
+      "axis_flux": {
+        "x": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "y": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vx": {
+          "max_normalized_error": 2.219490250598537e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vy": {
+          "max_normalized_error": 2.220446049250313e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vz": {
+          "max_normalized_error": 2.5542533667133677e-16,
+          "failed": 0,
+          "nonfinite": 0
+        }
+      },
+      "zero_field_flux": {
+        "max_normalized_error": 0.0,
+        "failed": 0,
+        "nonfinite": 0,
+        "nonzero_values": 0
+      },
+      "mutation_detected": {
+        "swapped_axis": true,
+        "flipped_acceleration": true
+      }
+    },
+    "3x3v": {
+      "url": "https://raw.githubusercontent.com/lanyonai/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations/es_vlasov_3x3v.c",
+      "expected_git_blob": "515d0df01a3c92bd0de2b8d5b926910035dc069e",
+      "pass": true,
+      "status": "pass",
+      "altered_blob_detected": true,
+      "sha256": "025b43d63dd3dda19318f15f91ed11a2b14af464de24290e449ea8593d7cb59e",
+      "state_fields": [
+        "f",
+        "Ex",
+        "Ey",
+        "Ez"
+      ],
+      "flux_fields": [
+        "flux_f",
+        "flux_Ex",
+        "flux_Ey",
+        "flux_Ez"
+      ],
+      "seed": 41953,
+      "samples": 128,
+      "axis_flux": {
+        "x": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "y": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "z": {
+          "max_normalized_error": 0.0,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vx": {
+          "max_normalized_error": 2.1753011784557633e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vy": {
+          "max_normalized_error": 1.936219458040271e-16,
+          "failed": 0,
+          "nonfinite": 0
+        },
+        "vz": {
+          "max_normalized_error": 2.417319905145395e-16,
+          "failed": 0,
+          "nonfinite": 0
+        }
+      },
+      "zero_field_flux": {
+        "max_normalized_error": 0.0,
+        "failed": 0,
+        "nonfinite": 0,
+        "nonzero_values": 0
+      },
+      "mutation_detected": {
+        "swapped_axis": true,
+        "flipped_acceleration": true
+      }
+    }
+  },
+  "native_pass": true,
+  "pinned_pass": true
+}

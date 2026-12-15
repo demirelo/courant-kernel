@@ -1,0 +1,43 @@
+namespace CourantKernel.Walk
+open Chebyshev Residual Stencil
+
+theorem step_mix {I : Type*} (n : ℕ) (b : ℚ) (c : ℕ → ℚ) (v : ℕ → I → ℚ) (i : I) :
+    mix n b (transition n c) v i = transport n b c v i
+
+theorem walk_bound {I : Type*} [Add I] (s : I → List (ℚ × I)) (n K : ℕ) (b ρ e r : ℚ)
+    (d : ℕ → ℚ) (u out : I → ℚ) (v : ℕ → I → ℚ)
+    (hn : ∀ i, ∀ t ∈ s i, 0 ≤ t.1) (hρ : ∀ i, weightSum (s i) ≤ ρ)
+    (h0 : ∀ i, |u i - (b + v 0 i)| ≤ e)
+    (hd : ∀ k < K, ∀ i, |errorTerm (operator s) n b v k i| ≤ d k)
+    (hr : ∀ i, |mix n b (weights n K) v i - out i| ≤ r) (i : I) :
+    |(applyRows s)^[K] u i - out i| ≤ budget ρ e d K + r
+
+end CourantKernel.Walk
+
+namespace CourantKernel.Fluid
+
+theorem clamp_eq (x y : ℝ) :
+    max 0 (min x y) + min 0 (max x y) = branched x y
+
+theorem kinetic (x y r s : ℝ) (hr : 0 < r) (hs : 0 < s) :
+    ((x+y)/2)^2 / ((r+s)/2) ≤ (x^2/r + y^2/s)/2
+
+theorem pressure_average (γ r s x y z a b c M N L E F : ℝ)
+    (hg : 1 < γ) (hr : 0 < r) (hs : 0 < s) (hm : L ≤ (M+N)/2)
+    (hp : 0 < pressure γ r x y z M E) (hq : 0 < pressure γ s a b c N F) :
+    0 < pressure γ ((r+s)/2) ((x+a)/2) ((y+b)/2) ((z+c)/2) L ((E+F)/2)
+
+theorem magnetic_average (x y z a b c : ℝ) :
+    ((x+a)/2)^2 + ((y+b)/2)^2 + ((z+c)/2)^2 ≤
+      (x^2+y^2+z^2 + (a^2+b^2+c^2))/2
+
+theorem discriminant (a b t : ℝ) :
+    (a+(b+t))^2 - 4*a*b = (a-(b+t))^2 + 4*a*t
+
+theorem fast_root (a b t : ℝ) (ha : 0 ≤ a) (ht : 0 ≤ t) :
+    fastSquared a b t ^ 2 - (a+(b+t))*fastSquared a b t + a*b = 0
+
+theorem fast_bounds (a b t : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (ht : 0 ≤ t) :
+    max a (b+t) ≤ fastSquared a b t ∧ fastSquared a b t ≤ a+(b+t)
+
+end CourantKernel.Fluid

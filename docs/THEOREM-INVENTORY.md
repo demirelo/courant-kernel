@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 216 public theorems. The 12 statement bundles and their
-extensions cover 213. The worked example adds three. The contract checker
+The inventory covers 550 public theorems. The repository includes 40 statement bundles.
+The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -347,3 +347,352 @@ do not enter the library count.
 - **Axiom audit:** `CourantKernel/AxiomAudit.lean` (manifest count includes all three)
 - **Claim boundary:** a documentation-grade reuse demonstration; no scheme, stability, or
   novelty claim beyond the composition of already-signed library results
+
+## R12 centered 2D advection–diffusion v1
+
+The [R12 bundle](../specs/R12-STATEMENTS-v1.txt) adds 12 exact rational
+theorems. `face_bounds`, `row_sum`, `row_nonneg` and `row_valid` connect the
+face and time-step limits to local convexity. `flux_form`, `mass` and
+`run_mass` connect the five weights to shared fluxes and total mass.
+`stream_zero` gives exact cancellation from a corner potential.
+`range_preserved`, `stable`, `run_stable` and `growth` state the resulting
+bounds. `Tests/R12Signatures.lean` and `Tests/R12AxiomAudit.lean` check
+types and axioms. The axiom allowlist remains propext, Classical.choice
+and Quot.sound. The native loop and continuum error require separate evidence.
+
+## R13 · Fourier synthesis
+
+[The contract](../specs/R13-STATEMENTS-v1.txt) covers reconstruction,
+diagonalization, the rational-to-complex cast, exponentiation by squaring,
+the complete powered update and its mass identity. The proof uses complex
+characters of a finite additive commutative group. The FFT and rounding
+errors remain outside this result. The SHA-256 digest is
+`037f84bcd02c8b0c3ee91738fb253cec24e67ab01b2ca3a1b2b48af00c26d7be`.
+
+## R14 · Residual bounds and scalar wave propagation
+
+The [R14 statements](../specs/R14-STATEMENTS-v1.txt) include a rational
+trajectory defect bound and a real-arithmetic proof of total variation
+diminution for the scalar two-stage pure-advection scheme. These results
+do not certify floating-point instruction execution.
+SHA-256 `7ab9c7e377632ad380998f58cc28934302ae7038e0dbc91ce1bb7104207595ed`.
+
+## R15 · Limited wave propagation and polynomial defects
+
+The [R15 statements](../specs/R15-STATEMENTS-v1.txt) cover mass conservation
+and total variation for one fully discrete wave update at Courant
+numbers up to one. They also give the exact one-step residual of
+a truncated Chebyshev expansion with arbitrary stored vectors. These
+results concern real and rational operations.
+SHA-256 `bb417060ee804ef519492ae7429faa3bae630cdfb7103f1ade21bfb5f524f00c`.
+
+## R16 · Conservative waves and transverse modes
+
+The [R16 statements](../specs/R16-STATEMENTS-v1.txt) include the real CFL
+condition for the single-stage wave plan, the component flux identity,
+periodic telescoping, two-stage balance, Burgers shock speed and the
+two Maxwell characteristic pairs per axis. They exclude the numerical
+boundary and positivity checks, and floating-point execution.
+SHA-256 `85ad06543aef55f540bad00bee2e7de2a5daa84912e6c5314b019a4222e79bca`.
+
+## R17 · Polynomial trajectories and fluid states
+
+The [R17 statements](../specs/R17-STATEMENTS-v1.txt) link the exact coefficient
+walk to the row-wise error estimate. The fluid results cover limiter
+equivalence, kinetic and magnetic convexity, positive pressure under
+averaging, and the fast magnetosonic root. They require admissible
+states. They do not prove that a numerical stage always produces one.
+SHA-256 `94584214562c88b9fa7a0f6a8883d7804513acd49a012fb071a3eedfb5b975b4`.
+
+## R18 · Phase-space transport
+
+The [R18 statements](../specs/R18-STATEMENTS-v1.txt) give trace bounds and
+nonnegativity for a real upwind Euler stage and SSPRK2. Each axis must
+have the same velocity at both faces of the cell, with nonnegative
+inflow traces and neighboring means. The sum of directional Courant
+numbers must be at most one half. A separate continuous derivative
+identity applies to the double-well characteristics. Discrete energy
+drift and floating-point positivity still require numerical checks.
+SHA-256 `0030c42388c75a6cb44e6edd4a010cd788333fc0a8b3a6b872fa4f311ec64d3b`.
+
+Lean reported the same axiom set for all four statements with
+`#print axioms` after importing `CourantKernel.Phase`.
+
+```text
+'CourantKernel.Phase.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CourantKernel.Phase.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CourantKernel.Phase.rk2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CourantKernel.Phase.continuous_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## R19 · Bounds on Burgers cell averages
+
+The [R19 statements](../specs/R19-STATEMENTS-v1.txt) cover the real
+Lax–Friedrichs flux of a nonnegative pulse. Simpson quadrature recovers
+the exact mean for degrees one and two. Scaling keeps selected nodes
+inside the unit interval. For a forward Euler stage, if all three nodes
+and both neighboring traces lie in [0,M], the new mean stays in [0,M]
+when M dt/dx ≤ 1/6. The scaled statement uses inputs normalized by M.
+The blend lemma covers convex combinations within the unit interval.
+Apply the stage result with M at most one for a limited pulse. If the
+polynomial speed estimate exceeds one, take M=1 for bounded nodes.
+
+These statements assume admissible stage inputs. They do not bound
+the full polynomial between nodes, establish total variation decay,
+or certify the compiled solver or its roundoff.
+SHA-256 `f5addf93d1279f25e4d491cad025432050c6e5182c4bcedfd8a697c3e71bb7c7`.
+
+## R20 · Integrated Burgers flux
+
+The [R20 statements](../specs/R20-STATEMENTS-v1.txt) evaluate the
+weak volume integrals against the first two nonconstant Legendre
+test functions. The proof integrates a polynomial of degree at most
+five using its explicit primitive. With modes a, b and c, the two
+results are a² + b²/3 + c²/5 and 2ab + 4bc/5. Set c=0 and retain
+only the first result for degree one. The constant test function
+has derivative zero. These exact integrals do not establish that
+the generated floating-point code evaluates them without error.
+SHA-256 `9b17851b443c635d06a71b6df92d282fc9abe3a2bb4d821f83d233606ed1de76`.
+
+## R21 · Tensor Burgers flux
+
+The [R21 statements](../specs/R21-STATEMENTS-v1.txt) prove the derivative
+formula and exact triple integrals for rational quadratics. They include
+the sixth moment that occurs in the transverse direction. For an arbitrary
+finite expansion with real amplitudes, the weak integral of the quadratic
+flux factors into an ordered sum of products of these one-dimensional
+moments. The last theorem proves that merging the two orders of each
+off-diagonal pair preserves the integral. The code check evaluates the rational factors in Lean and checks
+the merged binary64 literals in both generated kernels. The proof applies
+to real arithmetic. It does not verify floating-point accumulation,
+time integration or the compiler.
+SHA-256 `97e73607e592fc8c17f3061c1ea92b3bde2c8be18b3884568a162d084c982fdd`.
+
+## R22 · Three-dimensional discrete Fourier evolution
+
+The [R22 statements](../specs/R22-STATEMENTS-v1.txt) show how a centered
+face flux on a periodic grid gives a 19-point stencil. Opposite
+off-diagonal entries of the diffusion tensor enter as a sum. The proof
+evaluates the Fourier symbol and bounds it for a diagonally dominant
+symmetric part and a bounded time step. For each character with the
+specified phases, the cubic SSPRK3 response has magnitude at most one.
+The reconstruction theorem equates K updates with raising each mode
+response to the Kth power. The final theorem proves conservation of the
+sum over the grid. These results hold in exact complex arithmetic.
+It does not give a rounding bound for the FFT or a continuum error bound.
+SHA-256 `f93b4a0844bb5e2a16695125b53b9eb3c19b574913dcad4e4a7da4ff822a309c`.
+
+## R23 · Maxwell waves along one coordinate axis
+
+The [R23 statements](../specs/R23-STATEMENTS-v1.txt) cover both axes,
+both transverse polarizations and both signs. The [line model](../CourantKernel/MaxwellLine.lean)
+applies physical flux fluctuations and the within-cell flux change.
+Projection gives the scalar minmod update at each stage and after the
+SSPRK2 blend. Under the scalar CFL condition, each characteristic has
+nonincreasing total variation. The two transverse component sums stay
+constant and the longitudinal components stay fixed at each cell.
+These real-arithmetic guarantees apply to directional evolution.
+The [two-dimensional counterexample](../tools/test_maxwell_line.py)
+shows why variation in one characteristic can grow in an unsplit solve.
+
+SHA-256 `0710f3d153898f2e3d2c6a1a44a2796d183182b93eed9afb802087069094a06c`.
+
+## R24 · The two-dimensional Maxwell step
+
+The [R24 statements](../specs/R24-STATEMENTS-v1.txt) cover the
+[unsplit plane update](../CourantKernel/MaxwellPlane.lean). Both spatial
+directions use the same stage input. Each of the six field components
+keeps its sum over the periodic grid. A field uniform in one direction
+stays uniform in that direction and evolves exactly by the other line
+update. The total variation bound applies to these embedded lines under
+the scalar CFL bound. These are exact arithmetic results.
+
+SHA-256 `04383e67b3c0c5d0f6bf6943f51dc18e43180fb5001c58967201f7ee750014c8`.
+
+## R25 · Repeated finite-volume Burgers steps
+
+The [R25 statements](../specs/R25-STATEMENTS-v1.txt) cover the
+[line update](../CourantKernel/BurgersLine.lean) and its
+[evolution](../CourantKernel/BurgersEvolution.lean). For periodic and
+copied endpoints, each stage preserves the initial range and cannot
+increase total variation when |u| ≤ M initially and 0 ≤ Δt/Δx with
+M Δt/Δx ≤ 1/3. Open-line variation omits the difference between the
+endpoints. The mass change equals the accumulated physical boundary
+flux, with equal weights for both stages. It vanishes for periodic data.
+The results apply to real arithmetic. The [test plan](BURGERS-VERIFY-PRD.md)
+describes the separate checks on compiled code.
+
+SHA-256 `634978379fa984d0e070844b6b871d120a5e4eafdf2392e5971fdc7bcc3a2f38`.
+
+## R26 · Planar Burgers flow
+
+The [R26 statements](../specs/R26-STATEMENTS-v1.txt) cover the
+[unsplit plane update](../CourantKernel/BurgersPlane.lean). Each real
+Euler stage is the mean of two directional stages at twice the scale.
+With |u| ≤ M initially, a nonnegative scale and 2 M Δt/Δx ≤ 1/3,
+every complete step preserves the initial range. Each axis can have
+periodic or copied endpoints. The physical mass change accounts for
+both axes and both stages. Periodic fields keep their sum. Data
+constant along either axis evolve by the corresponding line solver.
+No general two-dimensional variation bound follows from this result.
+
+SHA-256 `a93b4537d0d8f103bd3b64d297165244ac49252af9f2fb4e6312975e98f0ef34`.
+
+## R27 · Fast magnetosonic speed
+
+The [R27 statements](../specs/R27-STATEMENTS-v1.txt) give necessary and
+sufficient conditions for a candidate to bound the given fast root.
+The [proof](../CourantKernel/FastWave.lean) covers both endpoints and
+the optional cleaning speed. The branch condition rejects the slow
+root even when it satisfies the polynomial. The proof assumes the
+endpoint formula. It does not establish an intermediate-state bound
+or certify floating-point programs.
+
+SHA-256 `6278313adce1a4181f3e55efa8f5e7f5ee6a891ba5b6ef29740be4fcf8014c4c`.
+
+## R28 · Half-turn symmetry in planar MHD
+
+The [R28 statements](../specs/R28-STATEMENTS-v1.txt) connect the
+[physical wave speeds](../CourantKernel/MHDFlux.lean) to R27.
+They also show how a half turn acts on the nine conserved fields.
+It swaps the [limited traces](../CourantKernel/MHDTraces.lean),
+including the case when a cell reverts to constant traces. Both traces remain
+admissible if the center cell is admissible. The
+[planar update](../CourantKernel/MHDPlane.lean) commutes with the
+rotation through any supplied list of step scales. Hence symmetric
+inputs remain symmetric in the real discrete method. These results
+give no estimate for asymmetric inputs or binary64 rounding.
+
+SHA-256 `b5429c328ec6f2de584eebb35680123184a17f388713191d5574f6ab7270a8be`.
+
+## R29 · Burgers flow on a periodic cube
+
+The [statements](../specs/R29-STATEMENTS-v1.txt) describe an unsplit
+[three-dimensional update](../CourantKernel/BurgersCube.lean).
+Its Euler stage averages three directional stages at triple scale.
+Each axis uses the guarded line fluctuation identity. The method
+preserves mass and the initial range when |u| ≤ M initially and
+each step has Δt/Δx ≥ 0 and 3 M Δt/Δx ≤ 1/3. Single-axis fields
+reduce to the line update. These results concern the real discrete
+method. They give no three-dimensional total variation bound.
+
+SHA-256 `eccf123d8c7e4fedcb5d373927f8e5ad79e0de5470b5f60ecf101826c045414c`.
+
+## R30 · Signed transport on a periodic cube
+
+The [statements](../specs/R30-STATEMENTS-v1.txt) cover a
+[three-dimensional update](../CourantKernel/AdvectionCube.lean)
+with constant signed velocity. A convex combination of line steps
+preserves the initial range for a Courant sum at most 1/3. Periodic
+fluxes preserve total mass. A zero velocity gives the identity.
+These results concern the discrete method in real arithmetic.
+
+SHA-256 `c90f4fc81de28f017954185cbd0a776e95f013161b19c0ccdade1d6bbca8964b`.
+
+## R31 · Viscous Burgers flow on a periodic line
+
+The [statements](../specs/R31-STATEMENTS-v1.txt) connect the
+[centered viscous flux](../CourantKernel/ViscousLine.lean) with a
+weighted average of an inviscid stage and the two neighboring values.
+With positive viscosity ν and spacing Δx, assume |u| ≤ M initially,
+Δt ≥ 0 and 3 M Δt/Δx + 2 ν Δt/Δx² ≤ 1. The real method preserves
+the initial range and does not increase total variation. Periodic mass
+stays constant through Euler stages and repeated SSPRK2 steps.
+The grid may have only one or two cells.
+
+SHA-256 `22ffac65cef0ac4e4678ea540ba75b2da4f88629ce8d8220169f2d88e65428e3`.
+
+## R32 · The Cole–Hopf reference
+
+The [statements](../specs/R32-STATEMENTS-v1.txt) cover the smooth
+[reference field](../CourantKernel/ColeHopf.lean) for viscous Burgers
+flow. Lean proves the differential equation, spatial periodicity and
+the exact cell averages for ν > 0 and t ≥ 0. At ν = 1/64, each average
+differs from the background b by at most π/16. The initial averages
+therefore satisfy the bound |b| + 1/4 required by the R31 tests.
+The proof gives no error rate for the discrete scheme.
+
+SHA-256 `73d50c1961eb2d61e18baf367809dd302566919034a65f742ab9122475d59a49`.
+
+## R33 · Viscous Burgers flow in two and three dimensions
+
+The [statements](../specs/R33-STATEMENTS-v1.txt) cover one
+[unsplit update](../CourantKernel/ViscousGrids.lean) on periodic
+squares and cubes. Lean relates the sum of flux differences to the
+average of directional Euler steps of length d Δt. The real update
+preserves mass. Under the step bound, repeated SSPRK2 steps preserve
+the initial range. Lean also proves that the axial and diagonal
+reference fields satisfy the continuous PDE and have the stated
+speed bound. The numerical quadrature and the compiled code remain
+outside the proof.
+
+SHA-256 `c6c32689479cf91fc1b05baf83b1d432d340e194c2f164745fda7f40feac49cb`.
+
+## R34 · Generated periodic advection
+
+The [statements](../specs/R34-STATEMENTS-v1.txt) refer to the
+[generated real update](../CourantKernel/Pulse.lean). Lean proves
+that it equals the independent limited wave method on every periodic
+state. Repeated steps conserve mass and do not increase periodic
+variation under the real Courant condition. The executable field
+comparisons cover only the checked binary64 traces.
+
+SHA-256 `85c03e816e27a81846c50d3f46703202db5d3cf5bcf06b30c013d5e313607f90`.
+
+## R35 · Synthesized Maxwell operators
+
+The [statements](../specs/R35-STATEMENTS-v1.txt) cover the [generated
+real operator](../CourantKernel/GeneratedMaxwell.lean). Lean checks
+reconstruction, signed fluctuations and the within-cell flux change,
+then proves the full Euler and SSPRK2 identities. Repeated steps
+preserve every component sum. The characteristic variation result
+applies to fields that repeat the same line under the stated step bound.
+
+SHA-256 `dd584fe9801ee18ab2ebb337b3f3816bfca951e0036688aae763b4f4878587d4`.
+
+## R36 · Synthesized Burgers operator
+
+The [statements](../specs/R36-STATEMENTS-v1.txt) cover the [generated
+real update](../CourantKernel/GeneratedBurgers.lean). Lean checks reconstruction,
+face flux, endpoint treatment, boundary transfer, both Euler stages and
+the full SSPRK2 update. It proves mass balance and transfers the range and
+total variation bounds to repeated steps under the stated assumptions.
+The quadratic entropy inequality applies at each two-state interface.
+
+SHA-256 `e520d565c0fda862e25f2f1ab297c499a8c3761c4d9898646208d952442e0b16`.
+
+## R37 · Explicit Burgers waves
+
+The [statements](../specs/R37-STATEMENTS-v1.txt) cover the [wave
+update](../CourantKernel/GeneratedBurgersWaves.lean). An algebraic identity
+connects signed waves and the shared flux for arbitrary physical flux
+values, jumps and speeds. At an open cut it requires matching ghost
+states and fluxes. The generated Burgers update satisfies these conditions.
+The two schedules agree on SSPRK2 evolution and boundary transfer over
+the reals, including repeated steps and mass balance.
+
+SHA-256 `dcf0bf938d97b840dac131527f5df5a95463789332c578b4af9a54b3d6e72969`.
+
+## R38 · Generated Euler components
+
+The [statements](../specs/R38-STATEMENTS-v1.txt) cover [ideal gas
+Euler](../CourantKernel/GeneratedEuler.lean) in both normal directions.
+They check conserved-variable reconstruction, pressure, velocity,
+physical fluxes, characteristic speeds and the local LF flux. If either
+trace is invalid, the guard uses the admissible center on both sides.
+The local rate equals the wave form, including copied boundaries and
+the sum of both directions. The proof does not cover global positivity
+or the adaptive time loop.
+
+SHA-256 `75a7367793aa04ceae6ecdc6fcc611226700969df8f1380a4a2b54e14b99145d`.
+
+## R39 · Explicit Euler waves
+
+The [statements](../specs/R39-STATEMENTS-v1.txt) cover the [generated
+wave rates](../CourantKernel/GeneratedEulerWaves.lean). Lean checks both
+signed waves, the internal flux change, the carry and the directional
+rate against the R38 conservative flux. Copied ghosts give zero endpoint
+slopes, and a singleton line has zero rate. The exact-real rate identity
+also covers the x sweep followed by the y contribution.
+
+SHA-256 `a0df6f0e1d4faa8793a063c29c5ceacbc4d1857b52e15539234d879b2d2cb78e`.

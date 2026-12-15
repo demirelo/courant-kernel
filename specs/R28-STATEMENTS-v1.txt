@@ -1,0 +1,57 @@
+namespace CourantKernel.MHD
+open scoped Classical
+
+theorem turn_turn (q : Cell) : turn (turn q) = q
+
+theorem pressure_turn (g : ℝ) (q : Cell) : pressure g (turn q) = pressure g q
+
+theorem admissible_turn (g : ℝ) (q : Cell) : admissible g (turn q) ↔ admissible g q
+
+theorem speed_turn (g c : ℝ) (y : Bool) (q : Cell) : speed g c y (turn q) = speed g c y q
+
+theorem flux_turn (g c : ℝ) (y : Bool) (q : Cell) (k : Component) :
+    flux g c y (turn q) k = -(parity k * flux g c y q k)
+
+theorem face_turn (g c : ℝ) (y : Bool) (l r : Cell) (k : Component) :
+    face g c y (turn r) (turn l) k = -(parity k * face g c y l r k)
+
+theorem endpoint_admissible (g : ℝ) (y : Bool) (q : Cell)
+    (hg : 1 < g) (hq : admissible g q) : (endpoint g y q).admissible
+
+theorem speed_eq_max_endpoint (g c : ℝ) (y : Bool) (q : Cell) :
+    speed g c y q = max (endpoint g y q).speed c
+
+theorem faceSpeed_le_iff (g c : ℝ) (y : Bool) (l r : Cell) (s : ℝ)
+    (hg : 1 < g) (hl : admissible g l) (hr : admissible g r) :
+    max (speed g c y l) (speed g c y r) ≤ s ↔
+      0 ≤ s ∧ (endpoint g y l).tests s ∧ (endpoint g y r).tests s ∧ c ≤ s
+
+theorem traces_ok (ok : Cell → Prop) (l m r : Cell) (hm : ok m) :
+    ok (traces ok l m r).1 ∧ ok (traces ok l m r).2
+
+theorem traces_turn (ok : Cell → Prop) (h : ∀ q, ok (turn q) ↔ ok q) (l m r : Cell) :
+    traces ok (turn r) (turn m) (turn l) = (turn (traces ok l m r).2, turn (traces ok l m r).1)
+
+theorem rotate_rotate {G : PeriodicGrid} (u : Plane G) : rotate (rotate u) = u
+
+theorem boundary_turn (g c : ℝ) (y : Bool) (a b d e : Cell) (k : Component) :
+    boundary g c y (turn e) (turn d) (turn b) (turn a) k =
+      -(parity k * boundary g c y a b d e k)
+
+theorem balance_turn (g c : ℝ) (y : Bool) (a b d e f : Cell) (k : Component) :
+    balance g c y (turn f) (turn e) (turn d) (turn b) (turn a) k =
+      parity k * balance g c y a b d e f k
+
+theorem euler_rotate {G : PeriodicGrid} (g c r : ℝ) (u : Plane G) :
+    euler g c r (rotate u) = rotate (euler g c r u)
+
+theorem rk_rotate {G : PeriodicGrid} (g c r : ℝ) (u : Plane G) :
+    rk g c r (rotate u) = rotate (rk g c r u)
+
+theorem advance_rotate {G : PeriodicGrid} (g c : ℝ) (scales : List ℝ) (u : Plane G) :
+    advance g c scales (rotate u) = rotate (advance g c scales u)
+
+theorem half_turn_preserved {G : PeriodicGrid} (g c : ℝ) (scales : List ℝ) (u : Plane G)
+    (h : rotate u = u) : rotate (advance g c scales u) = advance g c scales u
+
+end CourantKernel.MHD

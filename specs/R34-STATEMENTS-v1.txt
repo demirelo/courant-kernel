@@ -1,0 +1,18 @@
+namespace CourantKernel.Pulse
+open PeriodicGrid
+
+theorem advance_eq_limitedWave {G : PeriodicGrid} (a dt dx : ℝ) :
+    advance (G := G) a dt dx = LimitedWave.advance a dt dx
+
+theorem iterate_mass {G : PeriodicGrid} (a dt dx : ℝ) (k : ℕ) (u : State G) :
+    GridOperator.mass (iterate a dt dx k u) = GridOperator.mass u
+
+theorem iterate_step_tvd {G : PeriodicGrid} (a dt dx : ℝ) (h : SignedUpwind.CFL a dt dx)
+    (k : ℕ) (u : State G) :
+    totalVariation (iterate a dt dx (k + 1) u) ≤ totalVariation (iterate a dt dx k u)
+
+theorem iterate_tvd {G : PeriodicGrid} (a dt dx : ℝ) (h : SignedUpwind.CFL a dt dx)
+    (k : ℕ) (u : State G) :
+    totalVariation (iterate a dt dx k u) ≤ totalVariation u
+
+end CourantKernel.Pulse

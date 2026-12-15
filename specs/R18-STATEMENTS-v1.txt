@@ -1,0 +1,21 @@
+namespace CourantKernel.Phase
+
+theorem traces (l u r : ℝ) (hl : 0 ≤ l) (hu : 0 ≤ u) (hr : 0 ≤ r) :
+    0 ≤ trace l u r ∧ trace l u r ≤ 2*u ∧ trace l u r + trace r u l = 2*u
+
+theorem euler (n : ℕ) (u : ℝ) (c incoming left right : Fin n → ℝ)
+    (hu : 0 ≤ u) (hc : ∀ i, 0 ≤ c i) (hs : ∑ i, c i ≤ 1/2)
+    (hin : ∀ i, 0 ≤ incoming i) (hl : ∀ i, 0 ≤ left i) (hr : ∀ i, 0 ≤ right i) :
+    0 ≤ update n u c incoming left right
+
+theorem rk2 (n : ℕ) (u : ℝ) (c a l r b p q : Fin n → ℝ)
+    (hu : 0 ≤ u) (hc : ∀ i, 0 ≤ c i) (hs : ∑ i, c i ≤ 1/2)
+    (ha : ∀ i, 0 ≤ a i) (hl : ∀ i, 0 ≤ l i) (hr : ∀ i, 0 ≤ r i)
+    (hb : ∀ i, 0 ≤ b i) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) :
+    0 ≤ update n u c a l r ∧ 0 ≤ (u + update n (update n u c a l r) c b p q)/2
+
+theorem continuous_energy (x v : ℝ → ℝ) (t : ℝ) (hx : HasDerivAt x (v t) t)
+    (hv : HasDerivAt v (x t - x t ^ 3) t) :
+    HasDerivAt (fun s => v s ^ 2 / 2 + (x s ^ 2 - 1)^2 / 4) 0 t
+
+end CourantKernel.Phase

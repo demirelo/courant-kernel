@@ -1,0 +1,68 @@
+namespace CourantKernel.ViscousGrids
+
+open scoped BigOperators
+
+theorem line_admissible (d : Dimension) {ν dt dx M : ℝ} (h : Admissible d ν dt dx M) :
+    ViscousLine.Admissible ν ((d.count : ℝ) * dt) dx M
+
+theorem euler_eq_mean {d : Dimension} {G : PeriodicGrid} (ν dt dx : ℝ) (u : State d G) (p : Point d G) :
+    euler ν dt dx u p = (1 / (d.count : ℝ)) *
+      ∑ axis, ViscousLine.euler ν ((d.count : ℝ) * dt) dx (line u p axis) (p axis)
+
+theorem directionalChange_eq_flux_difference {d : Dimension} {G : PeriodicGrid} (ν dx : ℝ) (u : State d G)
+    (p : Point d G) (axis : Axis d) (hdx : 0 < dx) :
+    directionalChange ν dx u p axis = faceFlux ν dx u p axis - faceFlux ν dx u (shift p axis (-1)) axis
+
+theorem euler_eq_flux_divergences {d : Dimension} {G : PeriodicGrid} (ν dt dx : ℝ) (u : State d G)
+    (p : Point d G) (hdx : 0 < dx) :
+    euler ν dt dx u p = u p - (dt / dx) *
+      ∑ axis, (faceFlux ν dx u p axis - faceFlux ν dx u (shift p axis (-1)) axis)
+
+theorem euler_periodic_mass {d : Dimension} {G : PeriodicGrid} (ν dt dx : ℝ) (u : State d G) (hdx : 0 < dx) :
+    mass dx (euler ν dt dx u) = mass dx u
+
+theorem ssprk2_periodic_mass {d : Dimension} {G : PeriodicGrid} (ν dt dx : ℝ) (u : State d G) (hdx : 0 < dx) :
+    mass dx (ssprk2 ν dt dx u) = mass dx u
+
+theorem iterate_periodic_mass {d : Dimension} {G : PeriodicGrid} (ν dt dx : ℝ) (u : State d G) (steps : ℕ)
+    (hdx : 0 < dx) : mass dx (iterate ν dt dx steps u) = mass dx u
+
+theorem euler_inRange {d : Dimension} {G : PeriodicGrid} {ν dt dx M lo hi : ℝ} {u : State d G}
+    (h : Admissible d ν dt dx M) (hu : bounded M u) (hrange : inRange lo hi u) :
+    inRange lo hi (euler ν dt dx u)
+
+theorem ssprk2_inRange {d : Dimension} {G : PeriodicGrid} {ν dt dx M lo hi : ℝ} {u : State d G}
+    (h : Admissible d ν dt dx M) (hu : bounded M u) (hrange : inRange lo hi u) :
+    inRange lo hi (ssprk2 ν dt dx u)
+
+theorem iterate_bounded {d : Dimension} {G : PeriodicGrid} {ν dt dx M : ℝ} {u : State d G}
+    (h : Admissible d ν dt dx M) (hu : bounded M u) (steps : ℕ) : bounded M (iterate ν dt dx steps u)
+
+theorem iterate_inRange {d : Dimension} {G : PeriodicGrid} {ν dt dx M lo hi : ℝ} {u : State d G}
+    (h : Admissible d ν dt dx M) (hu : bounded M u) (hrange : inRange lo hi u) (steps : ℕ) :
+    inRange lo hi (iterate ν dt dx steps u)
+
+theorem axis_pde {d : Dimension} (ν b t : ℝ) (active : Axis d) (p : Coordinates d)
+    (hν : 0 < ν) (ht : 0 ≤ t) : Solves ν (axisField ν b active) t p
+
+theorem diagonal_time_deriv {d : Dimension} (ν b t : ℝ) (p : Coordinates d) (hν : 0 < ν) (ht : 0 ≤ t) :
+    deriv (fun s => diagonalField ν b s p) t =
+      (d.count : ℝ) * deriv (fun s => ColeHopf.u ν b s (∑ axis, p axis)) ((d.count : ℝ) * t)
+
+theorem diagonal_spatial_derivs {d : Dimension} (ν b t : ℝ) (p : Coordinates d) (axis : Axis d)
+    (hν : 0 < ν) (ht : 0 ≤ t) :
+    deriv (spatialProfile (diagonalField ν b t) p axis) (p axis) =
+      deriv (ColeHopf.u ν b ((d.count : ℝ) * t)) (∑ i, p i) ∧
+    deriv (deriv (spatialProfile (diagonalField ν b t) p axis)) (p axis) =
+      deriv (deriv (ColeHopf.u ν b ((d.count : ℝ) * t))) (∑ i, p i)
+
+theorem diagonal_pde {d : Dimension} (ν b t : ℝ) (p : Coordinates d) (hν : 0 < ν) (ht : 0 ≤ t) :
+    Solves ν (diagonalField ν b) t p
+
+theorem axis_field_speed_bound {d : Dimension} (b t : ℝ) (axis : Axis d) (p : Coordinates d) (ht : 0 ≤ t) :
+    |axisField (1 / 64) b axis t p - b| ≤ Real.pi / 16
+
+theorem diagonal_field_speed_bound {d : Dimension} (b t : ℝ) (p : Coordinates d) (ht : 0 ≤ t) :
+    |diagonalField (1 / 64) b t p - b| ≤ Real.pi / 16
+
+end CourantKernel.ViscousGrids

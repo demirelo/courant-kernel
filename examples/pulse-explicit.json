@@ -1,0 +1,11 @@
+{
+  "equation": "linear_advection",
+  "method": "minmod_predictor",
+  "boundary": "periodic",
+  "domain": ["0", "1"],
+  "cells": 64,
+  "velocity": "1",
+  "final_time": "2",
+  "target_cfl": "9/10",
+  "initial": {"kind": "square_pulse", "left": "1/4", "right": "1/2", "height": "1"}
+}

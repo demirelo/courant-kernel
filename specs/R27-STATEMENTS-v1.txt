@@ -1,0 +1,23 @@
+namespace CourantKernel.FastWave
+
+theorem discriminant_nonneg {aSq bSq bNormalSq : ℝ}
+    (ha : 0 ≤ aSq) (hNormal : bNormalSq ≤ bSq) :
+    0 ≤ discriminant aSq bSq bNormalSq
+
+theorem fastRoot_le_iff {aSq bSq bNormalSq t : ℝ}
+    (ha : 0 ≤ aSq) (hNormalNonneg : 0 ≤ bNormalSq) (hNormal : bNormalSq ≤ bSq) :
+    fastRoot aSq bSq bNormalSq ≤ t ↔ rootTests aSq bSq bNormalSq t
+
+theorem endpointSpeed_le_iff {q : Endpoint} {s : ℝ} (h : q.admissible) :
+    q.speed ≤ s ↔ 0 ≤ s ∧ q.tests s
+
+theorem cleanedEndpointSpeed_le_iff {q : Endpoint} {s chi : ℝ} (h : q.admissible) :
+    max q.speed chi ≤ s ↔ 0 ≤ s ∧ q.tests s ∧ chi ≤ s
+
+theorem faceSpeed_le_iff {left right : Endpoint} {s : ℝ} (hl : left.admissible) (hr : right.admissible) :
+    max left.speed right.speed ≤ s ↔ 0 ≤ s ∧ left.tests s ∧ right.tests s
+
+theorem cleanedFaceSpeed_le_iff {left right : Endpoint} {s chi : ℝ} (hl : left.admissible) (hr : right.admissible) :
+    max (max left.speed right.speed) chi ≤ s ↔ 0 ≤ s ∧ left.tests s ∧ right.tests s ∧ chi ≤ s
+
+end CourantKernel.FastWave

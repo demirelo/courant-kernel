@@ -1,0 +1,441 @@
+{
+  "build": {
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/viscous-line.dylib",
+      "-DCK_VL_COUNT",
+      "-I",
+      "solver",
+      "-DCK_VISCOUS_LINE_ISO_PIN=\"$BUILD/viscous_burgers_isotropic_1d.c\"",
+      "-DCK_VISCOUS_LINE_FULL_PIN=\"$BUILD/viscous_burgers_full_1d.c\"",
+      "solver/viscous_line.c",
+      "benchmarks/lanyon/viscous_line/adapter_iso.c",
+      "benchmarks/lanyon/viscous_line/adapter_full.c",
+      "benchmarks/lanyon/viscous_line/clock.c",
+      "-lm",
+      "-o",
+      "$BUILD/viscous-line.dylib"
+    ],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "flags": [
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/viscous-line.dylib",
+      "-DCK_VL_COUNT"
+    ],
+    "library_sha256": "b75c0e0250ae92a3b78f056afd3509bd9b05a93bd7cae791f1bd02e1c0bbdf9a",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "public_pins": {
+      "full": {
+        "flux_line": 115,
+        "git_blob_sha1": "302d7cf8b26da7784f3816aa4128be20bd036a3f",
+        "gradient_line": 493,
+        "path": "implementations/viscous_burgers_full_1d.c",
+        "repository": "lanyonai/BurgersEquation",
+        "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+        "sha256": "2faddb75d8f27c423e837587931489842d2f0dc642be07d664f190af7d996bcf"
+      },
+      "iso": {
+        "flux_line": 115,
+        "git_blob_sha1": "c56d3da4f73da6458ae12b4ccdf2a89c0235f808",
+        "gradient_line": 493,
+        "path": "implementations/viscous_burgers_isotropic_1d.c",
+        "repository": "lanyonai/BurgersEquation",
+        "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+        "sha256": "457ac1ab24a14fd34e5440e5ff40fbc16032b6b5b2c05d4a7bde7937882f344f"
+      }
+    },
+    "sources_sha256": {
+      "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+      "benchmarks/lanyon/viscous_line/adapter.h": "4a445fa748229334ca8c1f1efc06b5e3bccef41131d7c564062cea360d67ca53",
+      "benchmarks/lanyon/viscous_line/adapter_full.c": "1e78ea86516ecca6a834bcfb236f034bc67a533b419983c467aa8c9aa5f9ba83",
+      "benchmarks/lanyon/viscous_line/adapter_iso.c": "b06be74903af16a12e31be1abc77374df3f31581b6ff042db2f81bab7d528e7a",
+      "benchmarks/lanyon/viscous_line/adapter_pin.inc": "ab97afdf24a0797a21cbad0a37257dcf0db4bfec4fe48943a92a18feb65c3a95",
+      "benchmarks/lanyon/viscous_line/clock.c": "2abea7b5e41ed78001457f6e62c431a56734a922a5f11503dd20d5a4cc675b75",
+      "benchmarks/lanyon/viscous_line/native.py": "8e6a63d2cba5ef29298d8a4946e31876802a37d6b8f7232ba645e242476af83e",
+      "docs/VISCOUS-LINE-PRD.md": "2462c8402a55e0fdf0cdd4f5739cb71b66388a583da5eaaccf91484fc5369d39",
+      "solver/viscous_line.c": "2570f1ef470591945d54dfa97b0727253f99f6b3a9bd89bd863f4bd648a3d6fa",
+      "solver/viscous_line.h": "2aea3b1b65316997a6f78d5e5fbd163234a9f49369c84c11e52385c1cc9727a1",
+      "solver/viscous_line_cfl.h": "c83b0b848125d488e5e122658b7a0acf1e05291df514d54daa0b7a3872412011",
+      "solver/viscous_line_generated.h": "68a02346ab83e900251589e9ba1d45dd80c82d4c28306a6ca8e6968a7787936a",
+      "solver/viscous_line_internal.h": "b73921cc61bb7b0f4e9d591509d3c2a1320f353f90d39a82bb5c57b77975fbd4",
+      "solver/viscous_line_spatial.inc": "ad483c72c3f56f4df3ebf65660055810a28bddfb70c7780ad3ce5dffb82d18f3",
+      "tools/generate_viscous_line.py": "68c0ad7cf701a9283cd86a27661781bb3151961b1b5a2ecb79279e4e7c2afd0b"
+    },
+    "target": "arm64-apple-macosx27.2.0"
+  },
+  "columns": [
+    "stages",
+    "reconstructions",
+    "wave_faces",
+    "diffusion_faces",
+    "updates"
+  ],
+  "count_program_sha256": "c92a44f6e4fed63819cfa99f1c191308b192b13cfec336ec1e329034b30f0228",
+  "format": 1,
+  "pass": true,
+  "rows": [
+    {
+      "accepted_steps": 223,
+      "background": -0.5,
+      "dt": 0.0011210762331838565,
+      "expected": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "initial_sha256": "7f370c975c26709d5ef8857479bceb82cbb04dc16704578921745742a6c06084",
+      "n": 128,
+      "observed": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "output_sha256": "b28d1170c02abecdc076e5a3f90b1c06ee379cc83448172c21abc14cafaeee22",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 446,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 223,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 223,
+      "background": -0.5,
+      "dt": 0.0011210762331838565,
+      "expected": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "initial_sha256": "7f370c975c26709d5ef8857479bceb82cbb04dc16704578921745742a6c06084",
+      "n": 128,
+      "observed": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "output_sha256": "b28d1170c02abecdc076e5a3f90b1c06ee379cc83448172c21abc14cafaeee22",
+      "pass": true,
+      "provider": "iso_raw",
+      "rhs_evaluations": 446,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 223,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 223,
+      "background": -0.5,
+      "dt": 0.0011210762331838565,
+      "expected": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "initial_sha256": "7f370c975c26709d5ef8857479bceb82cbb04dc16704578921745742a6c06084",
+      "n": 128,
+      "observed": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "output_sha256": "b28d1170c02abecdc076e5a3f90b1c06ee379cc83448172c21abc14cafaeee22",
+      "pass": true,
+      "provider": "full_raw",
+      "rhs_evaluations": 446,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 223,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 223,
+      "background": 0.5,
+      "dt": 0.0011210762331838565,
+      "expected": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "initial_sha256": "7ad63bd6588b4440e761907515f922f0cde5e86fea4b2026a8a22b7385d773eb",
+      "n": 128,
+      "observed": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "output_sha256": "bc02fbf5aa4597bd1ab059d2b16640996600c30e6232771480c15f65164b0a76",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 446,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 223,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 223,
+      "background": 0.5,
+      "dt": 0.0011210762331838565,
+      "expected": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "initial_sha256": "7ad63bd6588b4440e761907515f922f0cde5e86fea4b2026a8a22b7385d773eb",
+      "n": 128,
+      "observed": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "output_sha256": "bc02fbf5aa4597bd1ab059d2b16640996600c30e6232771480c15f65164b0a76",
+      "pass": true,
+      "provider": "iso_raw",
+      "rhs_evaluations": 446,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 223,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 223,
+      "background": 0.5,
+      "dt": 0.0011210762331838565,
+      "expected": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "initial_sha256": "7ad63bd6588b4440e761907515f922f0cde5e86fea4b2026a8a22b7385d773eb",
+      "n": 128,
+      "observed": {
+        "diffusion_faces": 57088,
+        "reconstructions": 57088,
+        "stages": 446,
+        "updates": 57088,
+        "wave_faces": 57088
+      },
+      "output_sha256": "bc02fbf5aa4597bd1ab059d2b16640996600c30e6232771480c15f65164b0a76",
+      "pass": true,
+      "provider": "full_raw",
+      "rhs_evaluations": 446,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 223,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 729,
+      "background": -0.5,
+      "dt": 0.0003429355281207133,
+      "expected": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "initial_sha256": "d242e480bd789b564d4ef32e2ec94736cfc8315374cbe9eb9a4347bddaeb07eb",
+      "n": 256,
+      "observed": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "output_sha256": "3aac534a0fa5650dfe8a7bb5de24e6a4916d15e686350655d7a28496bbc4a596",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 1458,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 729,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 729,
+      "background": -0.5,
+      "dt": 0.0003429355281207133,
+      "expected": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "initial_sha256": "d242e480bd789b564d4ef32e2ec94736cfc8315374cbe9eb9a4347bddaeb07eb",
+      "n": 256,
+      "observed": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "output_sha256": "3aac534a0fa5650dfe8a7bb5de24e6a4916d15e686350655d7a28496bbc4a596",
+      "pass": true,
+      "provider": "iso_raw",
+      "rhs_evaluations": 1458,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 729,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 729,
+      "background": -0.5,
+      "dt": 0.0003429355281207133,
+      "expected": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "initial_sha256": "d242e480bd789b564d4ef32e2ec94736cfc8315374cbe9eb9a4347bddaeb07eb",
+      "n": 256,
+      "observed": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "output_sha256": "3aac534a0fa5650dfe8a7bb5de24e6a4916d15e686350655d7a28496bbc4a596",
+      "pass": true,
+      "provider": "full_raw",
+      "rhs_evaluations": 1458,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 729,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 729,
+      "background": 0.5,
+      "dt": 0.0003429355281207133,
+      "expected": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "initial_sha256": "e2e8800e29c44ca64d7499835d053edc145dc03509c8d9141f3b261a6fd048a5",
+      "n": 256,
+      "observed": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "output_sha256": "9b088e55f4492d836d7fcf366002f969f63d802b9a4e1e58142497bb02a9942e",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 1458,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 729,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 729,
+      "background": 0.5,
+      "dt": 0.0003429355281207133,
+      "expected": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "initial_sha256": "e2e8800e29c44ca64d7499835d053edc145dc03509c8d9141f3b261a6fd048a5",
+      "n": 256,
+      "observed": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "output_sha256": "9b088e55f4492d836d7fcf366002f969f63d802b9a4e1e58142497bb02a9942e",
+      "pass": true,
+      "provider": "iso_raw",
+      "rhs_evaluations": 1458,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 729,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 729,
+      "background": 0.5,
+      "dt": 0.0003429355281207133,
+      "expected": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "initial_sha256": "e2e8800e29c44ca64d7499835d053edc145dc03509c8d9141f3b261a6fd048a5",
+      "n": 256,
+      "observed": {
+        "diffusion_faces": 373248,
+        "reconstructions": 373248,
+        "stages": 1458,
+        "updates": 373248,
+        "wave_faces": 373248
+      },
+      "output_sha256": "9b088e55f4492d836d7fcf366002f969f63d802b9a4e1e58142497bb02a9942e",
+      "pass": true,
+      "provider": "full_raw",
+      "rhs_evaluations": 1458,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 729,
+      "viscosity": 0.015625
+    }
+  ]
+}

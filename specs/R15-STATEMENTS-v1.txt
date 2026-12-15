@@ -1,0 +1,32 @@
+namespace CourantKernel.LimitedWave
+open PeriodicGrid
+
+theorem plan_cfl (a T dx f n : ℝ) (ht : 0 ≤ T) (hx : 0 < dx)
+    (hf : f ≤ 1) (hn : 0 < n) (hs : T * (3/2 * |a| / dx) ≤ n*f) :
+    Minmod.CFL a (T/n) dx
+
+theorem realizes {G : PeriodicGrid} (a dt dx : ℝ) :
+    Harten.Realizes (advance (G := G) a dt dx)
+      (coeff a (SignedUpwind.courant a dt dx))
+
+theorem admissible {G : PeriodicGrid} (a c : ℝ) (hc : 0 ≤ c) (hu : c ≤ 1) :
+    Harten.Admissible (coeff (G := G) a c)
+
+theorem tvd {G : PeriodicGrid} (a dt dx : ℝ) (h : SignedUpwind.CFL a dt dx) :
+    Harten.TVD (advance (G := G) a dt dx)
+
+theorem mass {G : PeriodicGrid} (a dt dx : ℝ) :
+    GridOperator.MassPreserving (advance (G := G) a dt dx)
+
+end CourantKernel.LimitedWave
+
+namespace CourantKernel.Chebyshev
+
+theorem defect {I : Type*} (A : (I → ℚ) →ₗ[ℚ] (I → ℚ)) (n : ℕ) (b : ℚ) (c : ℕ → ℚ)
+    (v : ℕ → I → ℚ) (i : I) :
+    A (mix n b c v) i - transport n b c v i =
+      (A (fun _ => b) i - b) + c (n+1) / 2 * v (n+2) i -
+      c 0 * (v 1 i - A (v 0) i) -
+      ∑ j ∈ Finset.range (n+1), c (j+1) / 2 * localDefect A v j i
+
+end CourantKernel.Chebyshev

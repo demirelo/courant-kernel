@@ -1,0 +1,47 @@
+namespace CourantKernel.GeneratedEulerWaves
+open scoped Classical
+open GeneratedEuler (Axis Component State FaceState Stencil)
+
+theorem waves_eq_fluxes (left right : FaceState) (k : Component) :
+    (waves left right k).1 = GeneratedEuler.laxFace left right k - left.flux k ∧
+    (waves left right k).2 = right.flux k - GeneratedEuler.laxFace left right k
+
+theorem waves_sum (left right : FaceState) (k : Component) :
+    (waves left right k).1 + (waves left right k).2 = right.flux k - left.flux k
+
+theorem zero_endpoint_waves (left right : FaceState) (k : Component)
+    (hTrace : left.conserved k = right.conserved k) (hFlux : left.flux k = right.flux k) :
+    waves left right k = (0, 0)
+
+theorem internal_change_eq (lo hi : FaceState) (k : Component) :
+    internalChange lo hi k = hi.flux k - lo.flux k
+
+theorem carry_eq (incoming internal : ℝ) :
+    carry incoming internal = incoming + internal
+
+theorem directional_update_eq (cells carried outgoing : ℝ) :
+    directionalUpdate cells carried outgoing = -cells * (carried + outgoing)
+
+theorem accumulated_rate_eq (prior rate : ℝ) : accumulatedRate prior rate = prior + rate
+
+theorem copied_raw_traces (left center right : State) :
+    GeneratedEuler.rawTraces center center right = (center, center) ∧
+      GeneratedEuler.rawTraces left center center = (center, center)
+
+theorem directional_rate_eq_conservative (cells : ℝ) (cutWest cutEast : Prop)
+    (west lo hi east : FaceState) (k : Component)
+    (hFirst : cutWest → lo.flux k = hi.flux k) :
+    directionalCellRate cells cutWest cutEast west lo hi east k =
+      GeneratedEuler.directionalRate cells cutWest cutEast west lo hi east k
+
+theorem stencil_rate_eq_conservative (axis : Axis) (cells : ℝ) (s : Stencil) (k : Component) :
+    stencilRate axis cells s k = GeneratedEuler.stencilRate axis cells s k
+
+theorem singleton_rate_zero (axis : Axis) (s : Stencil) (k : Component)
+    (hWest : s.cutWest) (hEast : s.cutEast) :
+    stencilRate axis 1 s k = 0
+
+theorem planar_rate_eq_conservative (nx ny : ℝ) (xStencil yStencil : Stencil) (k : Component) :
+    planarRate nx ny xStencil yStencil k = GeneratedEuler.planarRate nx ny xStencil yStencil k
+
+end CourantKernel.GeneratedEulerWaves

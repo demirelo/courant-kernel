@@ -1,0 +1,41 @@
+{
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "seed": 2026122802,
+  "axes": [
+    {
+      "axis": "x",
+      "windows": {
+        "coordinate": 12,
+        "pure_mode": 16,
+        "signed_zero": 256,
+        "signed_mixed": 256,
+        "mixed": 384
+      },
+      "entries": 38808,
+      "negative_zeros": 3554,
+      "sha256": "c7e3cc391d8fa5663fca7946dfbffceaa28e236a802e8e0478f1e9a0ba677893"
+    },
+    {
+      "axis": "y",
+      "windows": {
+        "coordinate": 12,
+        "pure_mode": 16,
+        "signed_zero": 256,
+        "signed_mixed": 256,
+        "mixed": 384
+      },
+      "entries": 38808,
+      "negative_zeros": 3540,
+      "sha256": "4241f2283eaf409b52edebc84068d61420396a486c4fe21c1430630216fa2ae1"
+    }
+  ]
+}

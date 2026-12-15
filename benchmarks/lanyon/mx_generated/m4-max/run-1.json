@@ -1,0 +1,3629 @@
+{
+  "complete": true,
+  "host": {
+    "cpu": "Apple M4 Max",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "threads": 1,
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "numpy": "2.5.5",
+    "python": "3.12.12"
+  },
+  "run": 1,
+  "seed": 310084,
+  "library_sha256": "25a2d74fa4a1fa27a4c16c2e59773399f715e25184bf320b5cd096c20111a6f2",
+  "freeze_sha256": "1d43b7ac555521bd860ddc75d68ea5a6f3ff2256e100b523ea17a0c1bb4a92a4",
+  "load_before": [
+    4.40673828125,
+    7.26220703125,
+    12.89404296875
+  ],
+  "warm": [
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 25,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 42271625,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "9e8eb6259b7dce60e676b85e9f12304eebd596e0206acd6b7a0fea5789b0d4a4",
+        "output_sha256": "d3450f8adfa1fe1ab370214251f84f4c632d9fa0a96a453aa97785fdfccf4d32",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21371334,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "9e8eb6259b7dce60e676b85e9f12304eebd596e0206acd6b7a0fea5789b0d4a4",
+        "output_sha256": "d3450f8adfa1fe1ab370214251f84f4c632d9fa0a96a453aa97785fdfccf4d32",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 25,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11199750,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "a24002a71f6aacbddaf1bc121bf9badaf45f528f2b391192ecee73de85a50ba5",
+        "output_sha256": "051d91e3766ed1643ef5730076ea0a5faec4bfc318139278ec7ba317ca67b7ac",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5739791,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "a24002a71f6aacbddaf1bc121bf9badaf45f528f2b391192ecee73de85a50ba5",
+        "output_sha256": "051d91e3766ed1643ef5730076ea0a5faec4bfc318139278ec7ba317ca67b7ac",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 25,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5695375,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "a24002a71f6aacbddaf1bc121bf9badaf45f528f2b391192ecee73de85a50ba5",
+        "output_sha256": "051d91e3766ed1643ef5730076ea0a5faec4bfc318139278ec7ba317ca67b7ac",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8311667,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "a24002a71f6aacbddaf1bc121bf9badaf45f528f2b391192ecee73de85a50ba5",
+        "output_sha256": "051d91e3766ed1643ef5730076ea0a5faec4bfc318139278ec7ba317ca67b7ac",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 25,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21341959,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "9e8eb6259b7dce60e676b85e9f12304eebd596e0206acd6b7a0fea5789b0d4a4",
+        "output_sha256": "d3450f8adfa1fe1ab370214251f84f4c632d9fa0a96a453aa97785fdfccf4d32",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31006500,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "9e8eb6259b7dce60e676b85e9f12304eebd596e0206acd6b7a0fea5789b0d4a4",
+        "output_sha256": "d3450f8adfa1fe1ab370214251f84f4c632d9fa0a96a453aa97785fdfccf4d32",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 7,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8270708,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "cca34f59c629f45d238c2a62311b66a441c7806b3641a9d090a52b9039e0f720",
+        "output_sha256": "56eb8c9557e3bf1c5999685414c728986fc8fa5188ee0a6fbf5e50b5a40cf2b4",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5667166,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "cca34f59c629f45d238c2a62311b66a441c7806b3641a9d090a52b9039e0f720",
+        "output_sha256": "56eb8c9557e3bf1c5999685414c728986fc8fa5188ee0a6fbf5e50b5a40cf2b4",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 18,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21532542,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "1d6132c65fe96012a0409a56e3ba129f0836bc42dc9ccaf118500722da20603e",
+        "output_sha256": "c883c36a612385ca2d514df41b391fd50efe5d0b9d9ed0013f0c5c2c96aa5611",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 42784042,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "1d6132c65fe96012a0409a56e3ba129f0836bc42dc9ccaf118500722da20603e",
+        "output_sha256": "c883c36a612385ca2d514df41b391fd50efe5d0b9d9ed0013f0c5c2c96aa5611",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 8,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5691541,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "be3e80115e556ea1f9f9818bf79543bc5524ac85a50dca5c9bdb5437d4aff9df",
+        "output_sha256": "c48af7e86dfb439df16faf07b81428b488cd758620179589e704418ed6fb89d9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 10938333,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "be3e80115e556ea1f9f9818bf79543bc5524ac85a50dca5c9bdb5437d4aff9df",
+        "output_sha256": "c48af7e86dfb439df16faf07b81428b488cd758620179589e704418ed6fb89d9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 9,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8300500,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "7634b1c385af6f67389eea75f1db5086b1ae731d03e8a3c081f34139e60fe5a4",
+        "output_sha256": "646fe30a4c1b5d7b6a98cc6419ae33f293740db357597384e16d219a3986315b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5704042,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "7634b1c385af6f67389eea75f1db5086b1ae731d03e8a3c081f34139e60fe5a4",
+        "output_sha256": "646fe30a4c1b5d7b6a98cc6419ae33f293740db357597384e16d219a3986315b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 1,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41783292,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "bdf1b2ad330e180676f781ffb7cb600982b6d3c34688d7e0ec0f49034f652940",
+        "output_sha256": "bbda3da2b2227f9bbd913d86da3c95463cdf81a3e47f89f610f661bc870a3a6b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21424250,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "bdf1b2ad330e180676f781ffb7cb600982b6d3c34688d7e0ec0f49034f652940",
+        "output_sha256": "bbda3da2b2227f9bbd913d86da3c95463cdf81a3e47f89f610f661bc870a3a6b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 13,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21321291,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "db43aa100a5a992734042d9a7f39d7a1ddb700fcc4d04f8eb6e38bbebc093afb",
+        "output_sha256": "ad94239d0ba3b09ee215f3fda5d84cba2ff3fad0f5e754e6a5806d6ed6304615",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31109625,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "db43aa100a5a992734042d9a7f39d7a1ddb700fcc4d04f8eb6e38bbebc093afb",
+        "output_sha256": "ad94239d0ba3b09ee215f3fda5d84cba2ff3fad0f5e754e6a5806d6ed6304615",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 22,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21313959,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "4160dd26851f5b6303124e20c9585db2fee36ec3020d4d71c97990f3b9bca2e7",
+        "output_sha256": "471c21c4dd2b17355810a01a1fada5426382024aec887b020cea5a47b7a012e6",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 30995667,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "4160dd26851f5b6303124e20c9585db2fee36ec3020d4d71c97990f3b9bca2e7",
+        "output_sha256": "471c21c4dd2b17355810a01a1fada5426382024aec887b020cea5a47b7a012e6",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 7,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31064667,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "e556603c38f4d8fbc038e45b129a90b7c7afa86e4775af0a9bd8ac705ac03270",
+        "output_sha256": "ed5ae8c755261694976e40efd243bf725550eb88c24b389dcd6b0bb3cd668ffe",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21332125,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "e556603c38f4d8fbc038e45b129a90b7c7afa86e4775af0a9bd8ac705ac03270",
+        "output_sha256": "ed5ae8c755261694976e40efd243bf725550eb88c24b389dcd6b0bb3cd668ffe",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 8,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41456292,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "426474d0c6ba04f354aacc5abc87e9c285240fb172be1ec7bbef6494f5481658",
+        "output_sha256": "ff73c89a5cfabe48d09d62050f8b7f78b8d04a8078664a77f732f5b7df340371",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21306916,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "426474d0c6ba04f354aacc5abc87e9c285240fb172be1ec7bbef6494f5481658",
+        "output_sha256": "ff73c89a5cfabe48d09d62050f8b7f78b8d04a8078664a77f732f5b7df340371",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 12,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5698708,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "dd232dfb25f34feabd782a07259c626cca9a8aa7aa40382aeedb8acd892d6292",
+        "output_sha256": "b8104f4c1837d9a6151765666fa08f7000f7df2d3d26241d41471be501d9b165",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11074667,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "dd232dfb25f34feabd782a07259c626cca9a8aa7aa40382aeedb8acd892d6292",
+        "output_sha256": "b8104f4c1837d9a6151765666fa08f7000f7df2d3d26241d41471be501d9b165",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 21,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5694084,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "7508cbace53f449259db1e2e3d4c00aaefb67a94cb24ee35f637d14e91923bf7",
+        "output_sha256": "8038cf9fcb9812947600b026885472a3809ea1791cdb29749a6b36f4953a9abb",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8337958,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "7508cbace53f449259db1e2e3d4c00aaefb67a94cb24ee35f637d14e91923bf7",
+        "output_sha256": "8038cf9fcb9812947600b026885472a3809ea1791cdb29749a6b36f4953a9abb",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 1,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31095416,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "bdf1b2ad330e180676f781ffb7cb600982b6d3c34688d7e0ec0f49034f652940",
+        "output_sha256": "bbda3da2b2227f9bbd913d86da3c95463cdf81a3e47f89f610f661bc870a3a6b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21371500,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "bdf1b2ad330e180676f781ffb7cb600982b6d3c34688d7e0ec0f49034f652940",
+        "output_sha256": "bbda3da2b2227f9bbd913d86da3c95463cdf81a3e47f89f610f661bc870a3a6b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 3,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21292042,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "5b342113f9b96836b28b83e813d20754754bb6a3dfdd4ffff6d92e8aafbf30e3",
+        "output_sha256": "7bf85ae89ed1198eae2b2e818fc6e32d976c0d8e642a0235047e8a3096788267",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 41739792,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "5b342113f9b96836b28b83e813d20754754bb6a3dfdd4ffff6d92e8aafbf30e3",
+        "output_sha256": "7bf85ae89ed1198eae2b2e818fc6e32d976c0d8e642a0235047e8a3096788267",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 20,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5708417,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "be8e636d4a156f862276a9b6a682ce638a87263b1e688e8316b2adf1a1d123c2",
+        "output_sha256": "247662f3216248841d20f460e2a877d6558a845f1420fa043c082cc2caca1cef",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11126208,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "be8e636d4a156f862276a9b6a682ce638a87263b1e688e8316b2adf1a1d123c2",
+        "output_sha256": "247662f3216248841d20f460e2a877d6558a845f1420fa043c082cc2caca1cef",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 4,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5690833,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "e11e6098701613b7992110e83332393ab41e9d3753f4e58299bc0400f534a595",
+        "output_sha256": "ee574a14f50b3823790d6098b928e09b404828f50e15df7c0b39b2943ec7115f",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8333583,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "e11e6098701613b7992110e83332393ab41e9d3753f4e58299bc0400f534a595",
+        "output_sha256": "ee574a14f50b3823790d6098b928e09b404828f50e15df7c0b39b2943ec7115f",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 22,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11032917,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "20e911d64603d96dce8cde7d228863979a33dc76a1e59023c2681057711373a1",
+        "output_sha256": "f64c74782a233c0b411a210055bc0cf4e16a82f55fc5c2125525df86e1f7567a",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5702417,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "20e911d64603d96dce8cde7d228863979a33dc76a1e59023c2681057711373a1",
+        "output_sha256": "f64c74782a233c0b411a210055bc0cf4e16a82f55fc5c2125525df86e1f7567a",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 2,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8319834,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "c672c4bc75a26dcbbf807352b0c4a22c30fc6fef338826669acd73a42bd62504",
+        "output_sha256": "fd79409e96dbf73da65ce6cd37ea17d2049912a33f50ed70bd0317aaa7639f20",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5699542,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "c672c4bc75a26dcbbf807352b0c4a22c30fc6fef338826669acd73a42bd62504",
+        "output_sha256": "fd79409e96dbf73da65ce6cd37ea17d2049912a33f50ed70bd0317aaa7639f20",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 3,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5702625,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "675cc7c8bd82d450559055fdbb853329b21e361ca13bde1e2f1db315b17b502b",
+        "output_sha256": "3a046b20841ce6532ab0e3a2a4be0d4f03c3706e3514bd014f8e2060d75cfaa7",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11033000,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "675cc7c8bd82d450559055fdbb853329b21e361ca13bde1e2f1db315b17b502b",
+        "output_sha256": "3a046b20841ce6532ab0e3a2a4be0d4f03c3706e3514bd014f8e2060d75cfaa7",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 5,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5739416,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "9048cf20cfe71540a7cc04a1b13d1504a269878e0fc2089abd08ecd5d104898f",
+        "output_sha256": "1bdeb6dfc5ababad4265c722fdd53403259c22630b427d033d2ab1ab77f4421c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 10832042,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "9048cf20cfe71540a7cc04a1b13d1504a269878e0fc2089abd08ecd5d104898f",
+        "output_sha256": "1bdeb6dfc5ababad4265c722fdd53403259c22630b427d033d2ab1ab77f4421c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 17,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21350000,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "6053480c510f16eaa1e7510f4f68a071b52fa7fac56b792d4b106ba11d09e109",
+        "output_sha256": "632daad6c1b16720d69d34d79c3c3acb44386d936b1cf3d54abb257d1f1697b7",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 41802958,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "6053480c510f16eaa1e7510f4f68a071b52fa7fac56b792d4b106ba11d09e109",
+        "output_sha256": "632daad6c1b16720d69d34d79c3c3acb44386d936b1cf3d54abb257d1f1697b7",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 15,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21361166,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "f225f65ca0df7c18bbd650da2b792dfc3b4111daab0a3a9767b6950c5d7c0fd9",
+        "output_sha256": "6093c38d3902a86291ffedc0329cf0ec1442b42480d7a1e27596f13c57f0fbd3",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 41777500,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "f225f65ca0df7c18bbd650da2b792dfc3b4111daab0a3a9767b6950c5d7c0fd9",
+        "output_sha256": "6093c38d3902a86291ffedc0329cf0ec1442b42480d7a1e27596f13c57f0fbd3",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 10,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 10967083,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "cf7fde7868bc6518d711e0bdc87f9021f140e795335a25e2cf1ac41e07ecd633",
+        "output_sha256": "ae0a752261437766f76bbfa453c645ae30f02734420105ce55b6a87242d7e4e9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5679625,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "cf7fde7868bc6518d711e0bdc87f9021f140e795335a25e2cf1ac41e07ecd633",
+        "output_sha256": "ae0a752261437766f76bbfa453c645ae30f02734420105ce55b6a87242d7e4e9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 12,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8347625,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "dd232dfb25f34feabd782a07259c626cca9a8aa7aa40382aeedb8acd892d6292",
+        "output_sha256": "b8104f4c1837d9a6151765666fa08f7000f7df2d3d26241d41471be501d9b165",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5676917,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "dd232dfb25f34feabd782a07259c626cca9a8aa7aa40382aeedb8acd892d6292",
+        "output_sha256": "b8104f4c1837d9a6151765666fa08f7000f7df2d3d26241d41471be501d9b165",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 4,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 10996583,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "e11e6098701613b7992110e83332393ab41e9d3753f4e58299bc0400f534a595",
+        "output_sha256": "ee574a14f50b3823790d6098b928e09b404828f50e15df7c0b39b2943ec7115f",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5697375,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "e11e6098701613b7992110e83332393ab41e9d3753f4e58299bc0400f534a595",
+        "output_sha256": "ee574a14f50b3823790d6098b928e09b404828f50e15df7c0b39b2943ec7115f",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 21,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31093792,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "4ec062045c26c306e3f78cf08c77361d412183890811d52f05f7034d030193d4",
+        "output_sha256": "888b1bd8f65f8cab5c1800013561f4ca66005b5629974a65083c81dd61335ce1",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21385917,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "4ec062045c26c306e3f78cf08c77361d412183890811d52f05f7034d030193d4",
+        "output_sha256": "888b1bd8f65f8cab5c1800013561f4ca66005b5629974a65083c81dd61335ce1",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 15,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11010791,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "c276a88d11145880d96c9023ab72de19f57394b5965a662960e617df164040d7",
+        "output_sha256": "e4a0bfe0ee07e418d1d11f562c1188b4d986eee45521eb51887d7b361e942f1b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5697041,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "c276a88d11145880d96c9023ab72de19f57394b5965a662960e617df164040d7",
+        "output_sha256": "e4a0bfe0ee07e418d1d11f562c1188b4d986eee45521eb51887d7b361e942f1b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 10,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41858125,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "87752bf0c2399cbaf2ca8986e2b4f3c09b97b7542cb970e1fb9b2aa21505c200",
+        "output_sha256": "ab52bc2d1529165c208b93a1c0c6d595b1514f157287f7dc595ab65fa7127986",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21393417,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "87752bf0c2399cbaf2ca8986e2b4f3c09b97b7542cb970e1fb9b2aa21505c200",
+        "output_sha256": "ab52bc2d1529165c208b93a1c0c6d595b1514f157287f7dc595ab65fa7127986",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 7,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21273292,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "e556603c38f4d8fbc038e45b129a90b7c7afa86e4775af0a9bd8ac705ac03270",
+        "output_sha256": "ed5ae8c755261694976e40efd243bf725550eb88c24b389dcd6b0bb3cd668ffe",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 41920167,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "e556603c38f4d8fbc038e45b129a90b7c7afa86e4775af0a9bd8ac705ac03270",
+        "output_sha256": "ed5ae8c755261694976e40efd243bf725550eb88c24b389dcd6b0bb3cd668ffe",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 2,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21431875,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "638ae9416b676417364ea73649d43f21e083f0cbaf88ea50c7745f75615ea3e0",
+        "output_sha256": "6542620e3953d0e9dbbaf8a711fcb8759448ea2af76b686141bc669e0ff9a75b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31143834,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "638ae9416b676417364ea73649d43f21e083f0cbaf88ea50c7745f75615ea3e0",
+        "output_sha256": "6542620e3953d0e9dbbaf8a711fcb8759448ea2af76b686141bc669e0ff9a75b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 20,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41796833,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "45e9ce93de2a5a5742c2d6ae4acf412a0b87b4e7cb4b992322616a87f8ce2960",
+        "output_sha256": "bfd26fa7a76736544c75d67df9495f4d449c104829ec010427b0d54452b883c5",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21529209,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "45e9ce93de2a5a5742c2d6ae4acf412a0b87b4e7cb4b992322616a87f8ce2960",
+        "output_sha256": "bfd26fa7a76736544c75d67df9495f4d449c104829ec010427b0d54452b883c5",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 5,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 42118500,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "c8d31d2c73cde352357f37e3ca2e11da4d174a288a6374eadcd8367d2fd66683",
+        "output_sha256": "bcd2719cc51449bc1711b7e4d2e53f5d812d19a942556816bb6420ccca8d2eef",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21492125,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "c8d31d2c73cde352357f37e3ca2e11da4d174a288a6374eadcd8367d2fd66683",
+        "output_sha256": "bcd2719cc51449bc1711b7e4d2e53f5d812d19a942556816bb6420ccca8d2eef",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 4,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21488292,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "b3e0721f3c62414b40be7f9208677b83f46bc1446b95d2360e73eb7b1766898b",
+        "output_sha256": "305612d6f85c98f691fbe910a26edc3f8c2b2d714367400e07899b8d605d3425",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31229583,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "b3e0721f3c62414b40be7f9208677b83f46bc1446b95d2360e73eb7b1766898b",
+        "output_sha256": "305612d6f85c98f691fbe910a26edc3f8c2b2d714367400e07899b8d605d3425",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 21,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5811541,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "7508cbace53f449259db1e2e3d4c00aaefb67a94cb24ee35f637d14e91923bf7",
+        "output_sha256": "8038cf9fcb9812947600b026885472a3809ea1791cdb29749a6b36f4953a9abb",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11024625,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "7508cbace53f449259db1e2e3d4c00aaefb67a94cb24ee35f637d14e91923bf7",
+        "output_sha256": "8038cf9fcb9812947600b026885472a3809ea1791cdb29749a6b36f4953a9abb",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 0,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31250542,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7",
+        "output_sha256": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21489584,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7",
+        "output_sha256": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 3,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5731666,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "675cc7c8bd82d450559055fdbb853329b21e361ca13bde1e2f1db315b17b502b",
+        "output_sha256": "3a046b20841ce6532ab0e3a2a4be0d4f03c3706e3514bd014f8e2060d75cfaa7",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8364875,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "675cc7c8bd82d450559055fdbb853329b21e361ca13bde1e2f1db315b17b502b",
+        "output_sha256": "3a046b20841ce6532ab0e3a2a4be0d4f03c3706e3514bd014f8e2060d75cfaa7",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 15,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5698000,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "c276a88d11145880d96c9023ab72de19f57394b5965a662960e617df164040d7",
+        "output_sha256": "e4a0bfe0ee07e418d1d11f562c1188b4d986eee45521eb51887d7b361e942f1b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8388917,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "c276a88d11145880d96c9023ab72de19f57394b5965a662960e617df164040d7",
+        "output_sha256": "e4a0bfe0ee07e418d1d11f562c1188b4d986eee45521eb51887d7b361e942f1b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 19,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8335375,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "e4c0a660d4c6f6facb30ed4ea8e4fcd0209daabf635b99f93933b120dbf792da",
+        "output_sha256": "f22971f83615a115b23ffd087370596580be7b9e7fa9109085928d451925907c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5726834,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "e4c0a660d4c6f6facb30ed4ea8e4fcd0209daabf635b99f93933b120dbf792da",
+        "output_sha256": "f22971f83615a115b23ffd087370596580be7b9e7fa9109085928d451925907c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 19,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5767750,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "e4c0a660d4c6f6facb30ed4ea8e4fcd0209daabf635b99f93933b120dbf792da",
+        "output_sha256": "f22971f83615a115b23ffd087370596580be7b9e7fa9109085928d451925907c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11065458,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "e4c0a660d4c6f6facb30ed4ea8e4fcd0209daabf635b99f93933b120dbf792da",
+        "output_sha256": "f22971f83615a115b23ffd087370596580be7b9e7fa9109085928d451925907c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 8,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5727833,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "be3e80115e556ea1f9f9818bf79543bc5524ac85a50dca5c9bdb5437d4aff9df",
+        "output_sha256": "c48af7e86dfb439df16faf07b81428b488cd758620179589e704418ed6fb89d9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8380833,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "be3e80115e556ea1f9f9818bf79543bc5524ac85a50dca5c9bdb5437d4aff9df",
+        "output_sha256": "c48af7e86dfb439df16faf07b81428b488cd758620179589e704418ed6fb89d9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 2,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11093834,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "c672c4bc75a26dcbbf807352b0c4a22c30fc6fef338826669acd73a42bd62504",
+        "output_sha256": "fd79409e96dbf73da65ce6cd37ea17d2049912a33f50ed70bd0317aaa7639f20",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5752459,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "c672c4bc75a26dcbbf807352b0c4a22c30fc6fef338826669acd73a42bd62504",
+        "output_sha256": "fd79409e96dbf73da65ce6cd37ea17d2049912a33f50ed70bd0317aaa7639f20",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 9,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11031125,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "7634b1c385af6f67389eea75f1db5086b1ae731d03e8a3c081f34139e60fe5a4",
+        "output_sha256": "646fe30a4c1b5d7b6a98cc6419ae33f293740db357597384e16d219a3986315b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5747042,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "7634b1c385af6f67389eea75f1db5086b1ae731d03e8a3c081f34139e60fe5a4",
+        "output_sha256": "646fe30a4c1b5d7b6a98cc6419ae33f293740db357597384e16d219a3986315b",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 20,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21479750,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "45e9ce93de2a5a5742c2d6ae4acf412a0b87b4e7cb4b992322616a87f8ce2960",
+        "output_sha256": "bfd26fa7a76736544c75d67df9495f4d449c104829ec010427b0d54452b883c5",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31198958,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "45e9ce93de2a5a5742c2d6ae4acf412a0b87b4e7cb4b992322616a87f8ce2960",
+        "output_sha256": "bfd26fa7a76736544c75d67df9495f4d449c104829ec010427b0d54452b883c5",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 18,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5727166,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "5955febad81217e172ccd4d3e2b46ac987b5827dc99b40df4a72d805d7d45904",
+        "output_sha256": "5c591a232c00c6f3cfc983d04c3b184281594e8d96da42b57a4b6402efd03c63",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11098541,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "5955febad81217e172ccd4d3e2b46ac987b5827dc99b40df4a72d805d7d45904",
+        "output_sha256": "5c591a232c00c6f3cfc983d04c3b184281594e8d96da42b57a4b6402efd03c63",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 12,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21478375,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "8cfef3ca8be777dde8a3686642a265254fe3ab9957fbd76b9dd13066a1fb6876",
+        "output_sha256": "cf141e8423a84124f67bbfeb4210cdfa945a3f16faca6f83a00eb756a8d972fb",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31217167,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "8cfef3ca8be777dde8a3686642a265254fe3ab9957fbd76b9dd13066a1fb6876",
+        "output_sha256": "cf141e8423a84124f67bbfeb4210cdfa945a3f16faca6f83a00eb756a8d972fb",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 6,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8343500,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "91f66720732eb6bde770e345b90d59ff3933877131987f770c9a474ed6f31e4f",
+        "output_sha256": "7430a71d69ae031d283ed2100d3b5c6974a11b71fb0f172a37018a2c939f51d2",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5767791,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "91f66720732eb6bde770e345b90d59ff3933877131987f770c9a474ed6f31e4f",
+        "output_sha256": "7430a71d69ae031d283ed2100d3b5c6974a11b71fb0f172a37018a2c939f51d2",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 22,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41820417,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "4160dd26851f5b6303124e20c9585db2fee36ec3020d4d71c97990f3b9bca2e7",
+        "output_sha256": "471c21c4dd2b17355810a01a1fada5426382024aec887b020cea5a47b7a012e6",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21465833,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "4160dd26851f5b6303124e20c9585db2fee36ec3020d4d71c97990f3b9bca2e7",
+        "output_sha256": "471c21c4dd2b17355810a01a1fada5426382024aec887b020cea5a47b7a012e6",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 14,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5701208,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "fb15fbe5103cc20d52d30e42337b971531d0766138d52af88fa45807e02cc964",
+        "output_sha256": "797792ae7d8dc21221f6f478d19473473b34e0425ef44f5311e9a1c5655b39d3",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11072167,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "fb15fbe5103cc20d52d30e42337b971531d0766138d52af88fa45807e02cc964",
+        "output_sha256": "797792ae7d8dc21221f6f478d19473473b34e0425ef44f5311e9a1c5655b39d3",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 0,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41997708,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7",
+        "output_sha256": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21502209,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7",
+        "output_sha256": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 0,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11001917,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9",
+        "output_sha256": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5734166,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9",
+        "output_sha256": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 9,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 42044958,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "4866c65164dd5ff2fde4d17ba4770ca46dc71143c3539f37497e5e160bc42536",
+        "output_sha256": "eb9f9d66658551b485cd5521492bfd75191655a145cca07a3c5fd3bee51de994",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21453792,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "4866c65164dd5ff2fde4d17ba4770ca46dc71143c3539f37497e5e160bc42536",
+        "output_sha256": "eb9f9d66658551b485cd5521492bfd75191655a145cca07a3c5fd3bee51de994",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 1,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8380125,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "882facc3d9b52b9e1822c18250cd9bd71075ea1c97ca2a1bd54bdbfd58ce36a5",
+        "output_sha256": "e2f6382cac720e16679df8baa3c57ff8fadfb6c7fac62121f11cd699eceb3840",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5674708,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "882facc3d9b52b9e1822c18250cd9bd71075ea1c97ca2a1bd54bdbfd58ce36a5",
+        "output_sha256": "e2f6382cac720e16679df8baa3c57ff8fadfb6c7fac62121f11cd699eceb3840",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 13,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5747541,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "5737639d99a0526b405529aefc853442c8e224952a475425ad215d2b59946e05",
+        "output_sha256": "5cb6a03b400162219d2c6f04d1c236045c826571d93d57c0eeb7f4384846994d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11177916,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "5737639d99a0526b405529aefc853442c8e224952a475425ad215d2b59946e05",
+        "output_sha256": "5cb6a03b400162219d2c6f04d1c236045c826571d93d57c0eeb7f4384846994d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 3,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31227042,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "5b342113f9b96836b28b83e813d20754754bb6a3dfdd4ffff6d92e8aafbf30e3",
+        "output_sha256": "7bf85ae89ed1198eae2b2e818fc6e32d976c0d8e642a0235047e8a3096788267",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21467209,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "5b342113f9b96836b28b83e813d20754754bb6a3dfdd4ffff6d92e8aafbf30e3",
+        "output_sha256": "7bf85ae89ed1198eae2b2e818fc6e32d976c0d8e642a0235047e8a3096788267",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 10,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8300666,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "cf7fde7868bc6518d711e0bdc87f9021f140e795335a25e2cf1ac41e07ecd633",
+        "output_sha256": "ae0a752261437766f76bbfa453c645ae30f02734420105ce55b6a87242d7e4e9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5750583,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "cf7fde7868bc6518d711e0bdc87f9021f140e795335a25e2cf1ac41e07ecd633",
+        "output_sha256": "ae0a752261437766f76bbfa453c645ae30f02734420105ce55b6a87242d7e4e9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 6,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31195583,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "03c6de90f3742b6fde5682459e561bcc51eba828a5d87accb9e9b8f962a7a3c4",
+        "output_sha256": "2df85b9f39d2c4dc98f19eba720193de47481e94a74a71895f1f34c49473483a",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21486792,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "03c6de90f3742b6fde5682459e561bcc51eba828a5d87accb9e9b8f962a7a3c4",
+        "output_sha256": "2df85b9f39d2c4dc98f19eba720193de47481e94a74a71895f1f34c49473483a",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 15,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21456625,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "f225f65ca0df7c18bbd650da2b792dfc3b4111daab0a3a9767b6950c5d7c0fd9",
+        "output_sha256": "6093c38d3902a86291ffedc0329cf0ec1442b42480d7a1e27596f13c57f0fbd3",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31174250,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "f225f65ca0df7c18bbd650da2b792dfc3b4111daab0a3a9767b6950c5d7c0fd9",
+        "output_sha256": "6093c38d3902a86291ffedc0329cf0ec1442b42480d7a1e27596f13c57f0fbd3",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 8,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31148042,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "426474d0c6ba04f354aacc5abc87e9c285240fb172be1ec7bbef6494f5481658",
+        "output_sha256": "ff73c89a5cfabe48d09d62050f8b7f78b8d04a8078664a77f732f5b7df340371",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21390917,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "426474d0c6ba04f354aacc5abc87e9c285240fb172be1ec7bbef6494f5481658",
+        "output_sha256": "ff73c89a5cfabe48d09d62050f8b7f78b8d04a8078664a77f732f5b7df340371",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 4,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21410042,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "b3e0721f3c62414b40be7f9208677b83f46bc1446b95d2360e73eb7b1766898b",
+        "output_sha256": "305612d6f85c98f691fbe910a26edc3f8c2b2d714367400e07899b8d605d3425",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 42062000,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "b3e0721f3c62414b40be7f9208677b83f46bc1446b95d2360e73eb7b1766898b",
+        "output_sha256": "305612d6f85c98f691fbe910a26edc3f8c2b2d714367400e07899b8d605d3425",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 22,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5731833,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "20e911d64603d96dce8cde7d228863979a33dc76a1e59023c2681057711373a1",
+        "output_sha256": "f64c74782a233c0b411a210055bc0cf4e16a82f55fc5c2125525df86e1f7567a",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8347750,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "20e911d64603d96dce8cde7d228863979a33dc76a1e59023c2681057711373a1",
+        "output_sha256": "f64c74782a233c0b411a210055bc0cf4e16a82f55fc5c2125525df86e1f7567a",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 12,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41975375,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "8cfef3ca8be777dde8a3686642a265254fe3ab9957fbd76b9dd13066a1fb6876",
+        "output_sha256": "cf141e8423a84124f67bbfeb4210cdfa945a3f16faca6f83a00eb756a8d972fb",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21401792,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "8cfef3ca8be777dde8a3686642a265254fe3ab9957fbd76b9dd13066a1fb6876",
+        "output_sha256": "cf141e8423a84124f67bbfeb4210cdfa945a3f16faca6f83a00eb756a8d972fb",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 16,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5690792,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "f738d49ee5f66820c3d1d008944b0599fd633567b95027015ab0afa46de5ab34",
+        "output_sha256": "8db175d2d532ca25eb6a36913096926b98c836783796c8070f3c0e139812c0b6",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8367875,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "f738d49ee5f66820c3d1d008944b0599fd633567b95027015ab0afa46de5ab34",
+        "output_sha256": "8db175d2d532ca25eb6a36913096926b98c836783796c8070f3c0e139812c0b6",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 9,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31211833,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "4866c65164dd5ff2fde4d17ba4770ca46dc71143c3539f37497e5e160bc42536",
+        "output_sha256": "eb9f9d66658551b485cd5521492bfd75191655a145cca07a3c5fd3bee51de994",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21486875,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "4866c65164dd5ff2fde4d17ba4770ca46dc71143c3539f37497e5e160bc42536",
+        "output_sha256": "eb9f9d66658551b485cd5521492bfd75191655a145cca07a3c5fd3bee51de994",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 11,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8345125,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "47bbffbfa8b76b7545d6a379ce0717a1f366b4de52e91818b06e875a9ccaaba7",
+        "output_sha256": "c6cc5fdd6f4579e05f0807c39e38a2e91479fcd147cba7b3c80a9ee4d25409a5",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5698417,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "47bbffbfa8b76b7545d6a379ce0717a1f366b4de52e91818b06e875a9ccaaba7",
+        "output_sha256": "c6cc5fdd6f4579e05f0807c39e38a2e91479fcd147cba7b3c80a9ee4d25409a5",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 19,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21400542,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "20c3790b5d7319227e76d58b106447fab0c9bfa5095c046cd011f606dce5a437",
+        "output_sha256": "7f7c424f0b54d0e48d5537ddf271cb6f3bdb5efed042a0bb81bf537d913ee4f8",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 41852167,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "20c3790b5d7319227e76d58b106447fab0c9bfa5095c046cd011f606dce5a437",
+        "output_sha256": "7f7c424f0b54d0e48d5537ddf271cb6f3bdb5efed042a0bb81bf537d913ee4f8",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 6,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21550041,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "03c6de90f3742b6fde5682459e561bcc51eba828a5d87accb9e9b8f962a7a3c4",
+        "output_sha256": "2df85b9f39d2c4dc98f19eba720193de47481e94a74a71895f1f34c49473483a",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 41936417,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "03c6de90f3742b6fde5682459e561bcc51eba828a5d87accb9e9b8f962a7a3c4",
+        "output_sha256": "2df85b9f39d2c4dc98f19eba720193de47481e94a74a71895f1f34c49473483a",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 14,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31176208,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "910c017ba129c70162e8fd1df8648dbe9cc5239f6d7e9ed2fab7c9d33f698a73",
+        "output_sha256": "08fcdbc57bb76d6f526c9b0ff047e326842268b6c07cb26caaf56b2dae71b457",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21428792,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "910c017ba129c70162e8fd1df8648dbe9cc5239f6d7e9ed2fab7c9d33f698a73",
+        "output_sha256": "08fcdbc57bb76d6f526c9b0ff047e326842268b6c07cb26caaf56b2dae71b457",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 13,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 41978000,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "db43aa100a5a992734042d9a7f39d7a1ddb700fcc4d04f8eb6e38bbebc093afb",
+        "output_sha256": "ad94239d0ba3b09ee215f3fda5d84cba2ff3fad0f5e754e6a5806d6ed6304615",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21445917,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "db43aa100a5a992734042d9a7f39d7a1ddb700fcc4d04f8eb6e38bbebc093afb",
+        "output_sha256": "ad94239d0ba3b09ee215f3fda5d84cba2ff3fad0f5e754e6a5806d6ed6304615",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 18,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31233166,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "1d6132c65fe96012a0409a56e3ba129f0836bc42dc9ccaf118500722da20603e",
+        "output_sha256": "c883c36a612385ca2d514df41b391fd50efe5d0b9d9ed0013f0c5c2c96aa5611",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21444834,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "1d6132c65fe96012a0409a56e3ba129f0836bc42dc9ccaf118500722da20603e",
+        "output_sha256": "c883c36a612385ca2d514df41b391fd50efe5d0b9d9ed0013f0c5c2c96aa5611",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 5,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31193875,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "c8d31d2c73cde352357f37e3ca2e11da4d174a288a6374eadcd8367d2fd66683",
+        "output_sha256": "bcd2719cc51449bc1711b7e4d2e53f5d812d19a942556816bb6420ccca8d2eef",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21393458,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "c8d31d2c73cde352357f37e3ca2e11da4d174a288a6374eadcd8367d2fd66683",
+        "output_sha256": "bcd2719cc51449bc1711b7e4d2e53f5d812d19a942556816bb6420ccca8d2eef",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 16,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21396542,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "cb760ea5175ce7459b8e6305520fa7df1f7990179ffb5996f7a6e48e765269fb",
+        "output_sha256": "29aeffa20278745e4601c16542334801965421fe4e573dda2b6db2467489f58e",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31179209,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "cb760ea5175ce7459b8e6305520fa7df1f7990179ffb5996f7a6e48e765269fb",
+        "output_sha256": "29aeffa20278745e4601c16542334801965421fe4e573dda2b6db2467489f58e",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 23,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 42107709,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "339d264b3e99b97de5bc4460a9cc3aa701983a61926fec2790708869c869afe5",
+        "output_sha256": "938e76e79a9377dab855e891c11ff148d63a9e4f67139c551086c7dfdfd87e7d",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21421875,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "339d264b3e99b97de5bc4460a9cc3aa701983a61926fec2790708869c869afe5",
+        "output_sha256": "938e76e79a9377dab855e891c11ff148d63a9e4f67139c551086c7dfdfd87e7d",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 23,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5733209,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "f8fc3c2b1922e579062a7d9d9a98fc52a40ea478525190562239d25c0ff18f07",
+        "output_sha256": "fc33685f2fd99bb7aee11b3368ca76ad833ae58609c8346721f2517fe072005d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11116125,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "f8fc3c2b1922e579062a7d9d9a98fc52a40ea478525190562239d25c0ff18f07",
+        "output_sha256": "fc33685f2fd99bb7aee11b3368ca76ad833ae58609c8346721f2517fe072005d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 11,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21460333,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "6278541adf361d26e634cba4f2e581612d39f44103a12c38eaa1f3b2f5bcfc09",
+        "output_sha256": "5e2bacece3c5a207d1cf8a69f16d3b87887f2c0ffe9b1fdf41d9a6c5a74f2101",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31210625,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "6278541adf361d26e634cba4f2e581612d39f44103a12c38eaa1f3b2f5bcfc09",
+        "output_sha256": "5e2bacece3c5a207d1cf8a69f16d3b87887f2c0ffe9b1fdf41d9a6c5a74f2101",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 7,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11109875,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "cca34f59c629f45d238c2a62311b66a441c7806b3641a9d090a52b9039e0f720",
+        "output_sha256": "56eb8c9557e3bf1c5999685414c728986fc8fa5188ee0a6fbf5e50b5a40cf2b4",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5740291,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "cca34f59c629f45d238c2a62311b66a441c7806b3641a9d090a52b9039e0f720",
+        "output_sha256": "56eb8c9557e3bf1c5999685414c728986fc8fa5188ee0a6fbf5e50b5a40cf2b4",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 23,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21508125,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "339d264b3e99b97de5bc4460a9cc3aa701983a61926fec2790708869c869afe5",
+        "output_sha256": "938e76e79a9377dab855e891c11ff148d63a9e4f67139c551086c7dfdfd87e7d",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31239584,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "339d264b3e99b97de5bc4460a9cc3aa701983a61926fec2790708869c869afe5",
+        "output_sha256": "938e76e79a9377dab855e891c11ff148d63a9e4f67139c551086c7dfdfd87e7d",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 19,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21296208,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "20c3790b5d7319227e76d58b106447fab0c9bfa5095c046cd011f606dce5a437",
+        "output_sha256": "7f7c424f0b54d0e48d5537ddf271cb6f3bdb5efed042a0bb81bf537d913ee4f8",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31018333,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "20c3790b5d7319227e76d58b106447fab0c9bfa5095c046cd011f606dce5a437",
+        "output_sha256": "7f7c424f0b54d0e48d5537ddf271cb6f3bdb5efed042a0bb81bf537d913ee4f8",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 18,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5875250,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "5955febad81217e172ccd4d3e2b46ac987b5827dc99b40df4a72d805d7d45904",
+        "output_sha256": "5c591a232c00c6f3cfc983d04c3b184281594e8d96da42b57a4b6402efd03c63",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8423667,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "5955febad81217e172ccd4d3e2b46ac987b5827dc99b40df4a72d805d7d45904",
+        "output_sha256": "5c591a232c00c6f3cfc983d04c3b184281594e8d96da42b57a4b6402efd03c63",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 10,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 31252125,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "87752bf0c2399cbaf2ca8986e2b4f3c09b97b7542cb970e1fb9b2aa21505c200",
+        "output_sha256": "ab52bc2d1529165c208b93a1c0c6d595b1514f157287f7dc595ab65fa7127986",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 21466125,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "87752bf0c2399cbaf2ca8986e2b4f3c09b97b7542cb970e1fb9b2aa21505c200",
+        "output_sha256": "ab52bc2d1529165c208b93a1c0c6d595b1514f157287f7dc595ab65fa7127986",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 13,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5677458,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "5737639d99a0526b405529aefc853442c8e224952a475425ad215d2b59946e05",
+        "output_sha256": "5cb6a03b400162219d2c6f04d1c236045c826571d93d57c0eeb7f4384846994d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8353958,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "5737639d99a0526b405529aefc853442c8e224952a475425ad215d2b59946e05",
+        "output_sha256": "5cb6a03b400162219d2c6f04d1c236045c826571d93d57c0eeb7f4384846994d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 6,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 10921458,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "91f66720732eb6bde770e345b90d59ff3933877131987f770c9a474ed6f31e4f",
+        "output_sha256": "7430a71d69ae031d283ed2100d3b5c6974a11b71fb0f172a37018a2c939f51d2",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5690958,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "91f66720732eb6bde770e345b90d59ff3933877131987f770c9a474ed6f31e4f",
+        "output_sha256": "7430a71d69ae031d283ed2100d3b5c6974a11b71fb0f172a37018a2c939f51d2",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "native",
+      "shift": 17,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21517625,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "6053480c510f16eaa1e7510f4f68a071b52fa7fac56b792d4b106ba11d09e109",
+        "output_sha256": "632daad6c1b16720d69d34d79c3c3acb44386d936b1cf3d54abb257d1f1697b7",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 31117625,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "6053480c510f16eaa1e7510f4f68a071b52fa7fac56b792d4b106ba11d09e109",
+        "output_sha256": "632daad6c1b16720d69d34d79c3c3acb44386d936b1cf3d54abb257d1f1697b7",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 0,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5716541,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9",
+        "output_sha256": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8357125,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9",
+        "output_sha256": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 5,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5380334,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "9048cf20cfe71540a7cc04a1b13d1504a269878e0fc2089abd08ecd5d104898f",
+        "output_sha256": "1bdeb6dfc5ababad4265c722fdd53403259c22630b427d033d2ab1ab77f4421c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8040292,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "9048cf20cfe71540a7cc04a1b13d1504a269878e0fc2089abd08ecd5d104898f",
+        "output_sha256": "1bdeb6dfc5ababad4265c722fdd53403259c22630b427d033d2ab1ab77f4421c",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 16,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 20894000,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "cb760ea5175ce7459b8e6305520fa7df1f7990179ffb5996f7a6e48e765269fb",
+        "output_sha256": "29aeffa20278745e4601c16542334801965421fe4e573dda2b6db2467489f58e",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 43759833,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "cb760ea5175ce7459b8e6305520fa7df1f7990179ffb5996f7a6e48e765269fb",
+        "output_sha256": "29aeffa20278745e4601c16542334801965421fe4e573dda2b6db2467489f58e",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 17,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8651916,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "37897d25794caf2750c6e78b6e922a4365cf961a51d329a151e6462cc3e5260e",
+        "output_sha256": "821ab19ef15eb09952e545eca138c6d446997d63629ea6f1f6cc410acad79072",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5843917,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "37897d25794caf2750c6e78b6e922a4365cf961a51d329a151e6462cc3e5260e",
+        "output_sha256": "821ab19ef15eb09952e545eca138c6d446997d63629ea6f1f6cc410acad79072",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 2,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 43190541,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "638ae9416b676417364ea73649d43f21e083f0cbaf88ea50c7745f75615ea3e0",
+        "output_sha256": "6542620e3953d0e9dbbaf8a711fcb8759448ea2af76b686141bc669e0ff9a75b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 22353250,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "638ae9416b676417364ea73649d43f21e083f0cbaf88ea50c7745f75615ea3e0",
+        "output_sha256": "6542620e3953d0e9dbbaf8a711fcb8759448ea2af76b686141bc669e0ff9a75b",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 11,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21886875,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "6278541adf361d26e634cba4f2e581612d39f44103a12c38eaa1f3b2f5bcfc09",
+        "output_sha256": "5e2bacece3c5a207d1cf8a69f16d3b87887f2c0ffe9b1fdf41d9a6c5a74f2101",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 43177834,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "6278541adf361d26e634cba4f2e581612d39f44103a12c38eaa1f3b2f5bcfc09",
+        "output_sha256": "5e2bacece3c5a207d1cf8a69f16d3b87887f2c0ffe9b1fdf41d9a6c5a74f2101",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 14,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5787708,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "fb15fbe5103cc20d52d30e42337b971531d0766138d52af88fa45807e02cc964",
+        "output_sha256": "797792ae7d8dc21221f6f478d19473473b34e0425ef44f5311e9a1c5655b39d3",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 8444000,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "fb15fbe5103cc20d52d30e42337b971531d0766138d52af88fa45807e02cc964",
+        "output_sha256": "797792ae7d8dc21221f6f478d19473473b34e0425ef44f5311e9a1c5655b39d3",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 1,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11328458,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "882facc3d9b52b9e1822c18250cd9bd71075ea1c97ca2a1bd54bdbfd58ce36a5",
+        "output_sha256": "e2f6382cac720e16679df8baa3c57ff8fadfb6c7fac62121f11cd699eceb3840",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5787500,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "882facc3d9b52b9e1822c18250cd9bd71075ea1c97ca2a1bd54bdbfd58ce36a5",
+        "output_sha256": "e2f6382cac720e16679df8baa3c57ff8fadfb6c7fac62121f11cd699eceb3840",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 21,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21753875,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "4ec062045c26c306e3f78cf08c77361d412183890811d52f05f7034d030193d4",
+        "output_sha256": "888b1bd8f65f8cab5c1800013561f4ca66005b5629974a65083c81dd61335ce1",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 42712875,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "4ec062045c26c306e3f78cf08c77361d412183890811d52f05f7034d030193d4",
+        "output_sha256": "888b1bd8f65f8cab5c1800013561f4ca66005b5629974a65083c81dd61335ce1",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 23,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8755166,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "f8fc3c2b1922e579062a7d9d9a98fc52a40ea478525190562239d25c0ff18f07",
+        "output_sha256": "fc33685f2fd99bb7aee11b3368ca76ad833ae58609c8346721f2517fe072005d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5825541,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "f8fc3c2b1922e579062a7d9d9a98fc52a40ea478525190562239d25c0ff18f07",
+        "output_sha256": "fc33685f2fd99bb7aee11b3368ca76ad833ae58609c8346721f2517fe072005d",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 17,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11322584,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "37897d25794caf2750c6e78b6e922a4365cf961a51d329a151e6462cc3e5260e",
+        "output_sha256": "821ab19ef15eb09952e545eca138c6d446997d63629ea6f1f6cc410acad79072",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5890834,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "37897d25794caf2750c6e78b6e922a4365cf961a51d329a151e6462cc3e5260e",
+        "output_sha256": "821ab19ef15eb09952e545eca138c6d446997d63629ea6f1f6cc410acad79072",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 16,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 11899750,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "f738d49ee5f66820c3d1d008944b0599fd633567b95027015ab0afa46de5ab34",
+        "output_sha256": "8db175d2d532ca25eb6a36913096926b98c836783796c8070f3c0e139812c0b6",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5900334,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "f738d49ee5f66820c3d1d008944b0599fd633567b95027015ab0afa46de5ab34",
+        "output_sha256": "8db175d2d532ca25eb6a36913096926b98c836783796c8070f3c0e139812c0b6",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    },
+    {
+      "n": 100,
+      "baseline": "projected",
+      "shift": 14,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 21779916,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "910c017ba129c70162e8fd1df8648dbe9cc5239f6d7e9ed2fab7c9d33f698a73",
+        "output_sha256": "08fcdbc57bb76d6f526c9b0ff047e326842268b6c07cb26caaf56b2dae71b457",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 41466959,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "910c017ba129c70162e8fd1df8648dbe9cc5239f6d7e9ed2fab7c9d33f698a73",
+        "output_sha256": "08fcdbc57bb76d6f526c9b0ff047e326842268b6c07cb26caaf56b2dae71b457",
+        "plan": {
+          "n": 100,
+          "steps": 69,
+          "dt": 0.001985507246376812,
+          "cfl": 0.39710144927536234,
+          "scale": 0.19855072463768117
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "projected",
+      "shift": 11,
+      "first": "ck",
+      "ck": {
+        "status": 0,
+        "ns": 5800792,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "47bbffbfa8b76b7545d6a379ce0717a1f366b4de52e91818b06e875a9ccaaba7",
+        "output_sha256": "c6cc5fdd6f4579e05f0807c39e38a2e91479fcd147cba7b3c80a9ee4d25409a5",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      },
+      "other": {
+        "status": 0,
+        "ns": 11276709,
+        "symbol": "mx2_lanyon_projected_euler",
+        "input_sha256": "47bbffbfa8b76b7545d6a379ce0717a1f366b4de52e91818b06e875a9ccaaba7",
+        "output_sha256": "c6cc5fdd6f4579e05f0807c39e38a2e91479fcd147cba7b3c80a9ee4d25409a5",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 9680
+      }
+    },
+    {
+      "n": 64,
+      "baseline": "native",
+      "shift": 20,
+      "first": "other",
+      "other": {
+        "status": 0,
+        "ns": 8432000,
+        "symbol": "mx2_native_euler",
+        "input_sha256": "be8e636d4a156f862276a9b6a682ce638a87263b1e688e8316b2adf1a1d123c2",
+        "output_sha256": "247662f3216248841d20f460e2a877d6558a845f1420fa043c082cc2caca1cef",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 1120
+      },
+      "ck": {
+        "status": 0,
+        "ns": 5761750,
+        "symbol": "mx_generated_euler",
+        "input_sha256": "be8e636d4a156f862276a9b6a682ce638a87263b1e688e8316b2adf1a1d123c2",
+        "output_sha256": "247662f3216248841d20f460e2a877d6558a845f1420fa043c082cc2caca1cef",
+        "plan": {
+          "n": 64,
+          "steps": 44,
+          "dt": 0.003113636363636364,
+          "cfl": 0.3985454545454546,
+          "scale": 0.1992727272727273
+        },
+        "address": 19820
+      }
+    }
+  ],
+  "load_after": [
+    6.1357421875,
+    7.5732421875,
+    12.970703125
+  ]
+}

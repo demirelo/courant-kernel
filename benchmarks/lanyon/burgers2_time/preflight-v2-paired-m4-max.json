@@ -1,0 +1,57 @@
+{
+  "mode": "validation",
+  "input_archives_sha256": [
+    "2bfbd043df7b17cd84fef90c95edd092eaf89be5b933168cf8be539e617dd6ed",
+    "4c87882189f20c963bb1aefc167deb2584983dbdfb90772eeb8c214eeb4a4272"
+  ],
+  "host": {
+    "chip": "Apple M4 Max",
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "calling_threads": 1
+  },
+  "source_evidence": {
+    "manifest_sha256": "0ab368ede5fc69f10171e14048ba8ab5cd4ad353807ac7720eea950a931bd65c",
+    "probe_sha256": "d94767b7c5b95c8fc0b83d1a57131da1188013a2e5590b92ebb253a60d91fcec",
+    "accuracy_sha256": "760ee2ab4c7317b0afa6c563de6e1aa99667e8b103c8a50c085dfe941fbae9d2",
+    "protocol_sha256": "fbb47776e24e2674b5312f5c2320203f33cf7891cea617235cf3a6b8d0ff2a00"
+  },
+  "review_sha256": "7f882e39dbb3696048f0244bf65e626071a60cde4b4af2836ac8189c0f315517",
+  "seeds": [
+    79193,
+    83527
+  ],
+  "cases": [
+    {
+      "degree": 1,
+      "name": "single_mode",
+      "preflight_verified": true
+    },
+    {
+      "degree": 1,
+      "name": "signed_mixed",
+      "preflight_verified": true
+    },
+    {
+      "degree": 1,
+      "name": "stationary_transverse",
+      "preflight_verified": true
+    },
+    {
+      "degree": 2,
+      "name": "single_mode",
+      "preflight_verified": true
+    },
+    {
+      "degree": 2,
+      "name": "signed_mixed",
+      "preflight_verified": true
+    },
+    {
+      "degree": 2,
+      "name": "stationary_transverse",
+      "preflight_verified": true
+    }
+  ],
+  "all_preflight_checks_verified": true
+}

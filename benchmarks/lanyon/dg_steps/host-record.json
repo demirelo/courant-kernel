@@ -1,0 +1,68 @@
+{
+  "host_check_utc": "2026-12-15T00:36:54.453205+00:00",
+  "scope": "Host checked after timing on the same Mac. The original timing wrapper recorded architecture and compiler but did not query the chip name.",
+  "command": "sysctl -n machdep.cpu.brand_string",
+  "processor": "Apple M4 Max",
+  "reports": {
+    "accuracy-m4-max.json": {
+      "sha256": "558afe7d5db155d2d74077712595f5b08696efb49d5e0fc71e5dda9faa9ae9fd",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+      "checks": 2022,
+      "failures": [
+        "smaller native_gauss (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller native_gauss (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller native_gauss (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance"
+      ],
+      "timed_sine_limited": []
+    },
+    "timing-m4-max-1.json": {
+      "sha256": "0ceb1c4dcee72de5a29324122b5df4a3231df14c2d0ee48b2afae6a1642feb0c",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+      "checks": 2383,
+      "failures": [
+        "smaller native_gauss (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller native_gauss (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller native_gauss (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance"
+      ],
+      "timed_sine_limited": [
+        false,
+        false
+      ]
+    },
+    "timing-m4-max-2.json": {
+      "sha256": "d3366612a86e5f5865a508eb91f188d892c8c8ab6a8f58d469764f1d94aa5a99",
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+      "checks": 2383,
+      "failures": [
+        "smaller native_gauss (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 64, False) archived matching-provider L1 tolerance",
+        "smaller native_gauss (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 128, False) archived matching-provider L1 tolerance",
+        "smaller native_gauss (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance",
+        "smaller public_gauss (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance",
+        "smaller synthesized (2, 'sine_pre_shock', 256, False) archived matching-provider L1 tolerance"
+      ],
+      "timed_sine_limited": [
+        false,
+        false
+      ]
+    }
+  }
+}

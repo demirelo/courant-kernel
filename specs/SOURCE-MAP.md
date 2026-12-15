@@ -263,3 +263,26 @@ no claim about a Lanyon driver or the correctness of a compiler.
 The [guide](../docs/FRAMEWORK.md) describes the supported inputs.
 The SHA-256 digest of [the statements](R11-STATEMENTS-v1.txt) is
 `a7c257bf0e56b6bd3cede6873583c9a5bc948ccfbfdcf335369c5a27acfcd1d8`.
+
+## R12 · Centered 2D advection and diffusion
+
+CK specifies the shared-face rule and time driver in [the solver guide](../docs/AD2.md).
+The [contract](R12-STATEMENTS-v1.txt) pins exact rational theorems.
+The external [Lanyon FV file](https://github.com/lanyonai/AdvectionDiffusion/blob/71d2724e9d5bee03913a5a0fd151255f0478feed/implementations/advection_diffusion_iso_2d.c)
+supplies face averages, gradients, physical and diffusive fluxes and the
+separate limiter example. The [comparison driver](../benchmarks/ad2/adapter.c)
+belongs to CK. The Lean theorems make no claim about the external source,
+the C compiler or the minmod comparison.
+
+## R13 · Fourier synthesis
+
+The [exact transform](../CourantKernel/Spectral.lean) uses Mathlib's
+`AddChar.sum_apply_eq_ite` in `Analysis.Fourier.FiniteAbelian.PontryaginDuality`
+and the R12 centered flux identity. The [native transform](../solver/ck_synth.c)
+and the [selection rule](../docs/SYNTH-PRD.md) belong to CK.
+[The comparison](../benchmarks/synthesis/compare.c) uses the R12 pinned
+Lanyon functions through the matched builder. The powered algorithm is
+available to both coefficient sources. The proof covers the exact centered
+operator and makes no claim about Lanyon software conformance.
+The [statement digest](R13-STATEMENTS-v1.txt) is
+`037f84bcd02c8b0c3ee91738fb253cec24e67ab01b2ca3a1b2b48af00c26d7be`.

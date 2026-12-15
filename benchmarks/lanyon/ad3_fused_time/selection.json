@@ -1,0 +1,43 @@
+{
+  "holdout_seeds": [
+    51787,
+    93427
+  ],
+  "holdout_steps": [
+    2,
+    8,
+    32
+  ],
+  "host": {
+    "calling_threads": 1,
+    "chip": "Apple M4 Max",
+    "machine": "arm64",
+    "numpy_version": "2.5.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python_version": "3.12.12"
+  },
+  "selector_sha256": "bb285d99f26497bfc54d0a5feb49225f780b6c25a021a830d3dee40d919ada29",
+  "thresholds": [
+    {
+      "fft_from": 64,
+      "n": 32,
+      "tensor": "iso"
+    },
+    {
+      "fft_from": 16,
+      "n": 32,
+      "tensor": "full"
+    },
+    {
+      "fft_from": 4,
+      "n": 64,
+      "tensor": "iso"
+    },
+    {
+      "fft_from": 4,
+      "n": 64,
+      "tensor": "full"
+    }
+  ],
+  "training_sha256": "8159a4eae02e7d6e9b59b180c0d753eae29b8109c59c71c28c35625f651fb2e1"
+}

@@ -1,0 +1,104 @@
+{
+  "mode": "validation",
+  "seeds": [
+    51787,
+    93427
+  ],
+  "input_archives_sha256": [
+    "751837b5f2bb9194bab662ffa7291b5ffd0efcf5b0fa0a326c5db0198fe27c0d",
+    "579c1c52c734f8fe425ec2a0239736628a209ce8b87b21ac8fca14de8f9be0d1"
+  ],
+  "host": {
+    "chip": "Apple M4 Max",
+    "machine": "arm64",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "calling_threads": 1,
+    "python_version": "3.12.12",
+    "numpy_version": "2.5.5"
+  },
+  "source_evidence": {
+    "manifest_sha256": "06aad590aad72f691da23f83d30b7fd7afa42361baf2fa8351ba0fe022f6b5db",
+    "accuracy_sha256": "c6112a978ee0438ec6cdc77d8b2cb8f4011c2c845c0ba004f19b8c31cda52f2f",
+    "public_probe_sha256": "223701e3fb600a59a500c0b38e5f6512386f4f316febd5dc13a81152ab3557be",
+    "prd_sha256": "faf9c4cb967debdd22f42ede0f737cec2b1fc2ff61638149a0784cfe9c1a8327",
+    "phase": "holdout",
+    "selection_sha256": null,
+    "generated_source_sha256": "22f4262a7a79bbbd741eb667b74f4ede0fc80e79a81f93c2a92238a35f15655f"
+  },
+  "review_sha256": "cf29eb0a60b2b03924be7daa4834ede2fd3e817572366d5a8a7c8234cea0b05e",
+  "all_preflight_checks_verified": true,
+  "cases": [
+    {
+      "n": 32,
+      "tensor": "iso",
+      "steps": 2,
+      "preflight_verified": true
+    },
+    {
+      "n": 32,
+      "tensor": "iso",
+      "steps": 8,
+      "preflight_verified": true
+    },
+    {
+      "n": 32,
+      "tensor": "iso",
+      "steps": 32,
+      "preflight_verified": true
+    },
+    {
+      "n": 32,
+      "tensor": "full",
+      "steps": 2,
+      "preflight_verified": true
+    },
+    {
+      "n": 32,
+      "tensor": "full",
+      "steps": 8,
+      "preflight_verified": true
+    },
+    {
+      "n": 32,
+      "tensor": "full",
+      "steps": 32,
+      "preflight_verified": true
+    },
+    {
+      "n": 64,
+      "tensor": "iso",
+      "steps": 2,
+      "preflight_verified": true
+    },
+    {
+      "n": 64,
+      "tensor": "iso",
+      "steps": 8,
+      "preflight_verified": true
+    },
+    {
+      "n": 64,
+      "tensor": "iso",
+      "steps": 32,
+      "preflight_verified": true
+    },
+    {
+      "n": 64,
+      "tensor": "full",
+      "steps": 2,
+      "preflight_verified": true
+    },
+    {
+      "n": 64,
+      "tensor": "full",
+      "steps": 8,
+      "preflight_verified": true
+    },
+    {
+      "n": 64,
+      "tensor": "full",
+      "steps": 32,
+      "preflight_verified": true
+    }
+  ]
+}
