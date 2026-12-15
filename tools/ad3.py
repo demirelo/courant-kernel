@@ -47,10 +47,20 @@ class Stats(ct.Structure):
     ]
 
 
-def build(folder):
-    target = Path(folder) / "ad3.so"
+def build(folder, *, fused=False):
+    folder = Path(folder)
+    target = folder / ("ad3_fused.so" if fused else "ad3.so")
     sources = [ROOT / "solver" / name for name in ("ck_ad3.c", "ck_ad3_fourier.c")]
-    subprocess.run(["cc", *FLAGS, *(str(p) for p in sources), "-lm", "-o", str(target)], check=True)
+    extra_flags = []
+    if fused:
+        if __package__:
+            from .fuse_ad3 import render
+        else:
+            from fuse_ad3 import render
+        sources[0] = folder / "ck_ad3_fused.c"
+        sources[0].write_bytes(render().encode("utf-8"))
+        extra_flags = ["-I", str(ROOT / "solver")]
+    subprocess.run(["cc", *FLAGS, *extra_flags, *(str(p) for p in sources), "-lm", "-o", str(target)], check=True)
     lib = ct.CDLL(str(target.resolve()))
     lib.ck_ad3_solve.argtypes = [ct.POINTER(Config), ct.c_int, PTR, PTR, ct.POINTER(Stats)]
     lib.ck_ad3_solve.restype = ct.c_int
@@ -156,6 +166,7 @@ def main():
     inputs.add_argument("--input", type=Path, help="cubic [z,y,x] binary64 .npy field")
     inputs.add_argument("--demo", type=int, metavar="N", help="use a mixed periodic field")
     parser.add_argument("--policy", choices=POLICIES, default="auto")
+    parser.add_argument("--fused", action="store_true", help="fuse the updates of the direct backend")
     parser.add_argument("--steps", type=int, default=64)
     parser.add_argument("--dt", type=float, help="step size, defaults to half the spectral stability bound")
     parser.add_argument("--a", type=float, nargs=3, default=DEFAULT_A, metavar=("AX", "AY", "AZ"))
@@ -175,7 +186,9 @@ def main():
         if args.verify and cfg.steps * initial.size > MAX_VERIFY_WORK:
             raise ValueError(f"verification requires at most {MAX_VERIFY_WORK} cell steps")
         with tempfile.TemporaryDirectory() as scratch:
-            result, report = solve(build(scratch), initial, cfg, args.policy)
+            result, report = solve(build(scratch, fused=args.fused), initial, cfg, args.policy)
+        if args.fused:
+            report["fused_direct_build"] = True
         if args.verify:
             report["verification"] = verify(initial, result, cfg)
         message = json.dumps(report, indent=2, allow_nan=False)

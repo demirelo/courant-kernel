@@ -29,6 +29,26 @@ Read the [accuracy report](../benchmarks/lanyon/ad3/README.md) for the
 continuous solution tests. See the [timing study](../benchmarks/lanyon/ad3_time/README.md)
 and [attempt log](AD3-ATTEMPTS.md) for the matched local comparisons.
 
+## Try the fused direct solver
+
+```sh
+python3 tools/ad3.py --demo 32 --steps 4 --policy direct --fused --verify --out four.npy
+```
+
+The [generator](../tools/fuse_ad3.py) first checks the original source
+digest. It combines each stencil evaluation and its Runge–Kutta stage
+update in one loop. This avoids three extra passes through the grid per
+step. It preserves the arithmetic order and the three stage buffers. The
+`--fused` flag enables this implementation for direct execution, including
+fallback. It does not change the Fourier solver or the automatic threshold.
+Use `--policy fft` or `--policy direct` to choose the algorithm yourself.
+
+On Apple M4 Max, Clang emitted vector arithmetic for the isotropic stencil
+in both builds. For the full tensor, the original inner loop ran scalar
+arithmetic. The fused build uses two binary64 lanes for the full tensor
+in both the forward and blend stages. The [comparison plan](AD3-FUSED-PRD.md)
+specifies the selection test and the limits of its interpretation.
+
 ## What one step means
 
 The [native API](../solver/ck_ad3.h) takes a cubic grid on the periodic unit
