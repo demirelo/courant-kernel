@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 278 public theorems. The 20 statement bundles and their
-extensions cover 275. The worked example adds three. The contract checker
+The inventory covers 281 public theorems. The 21 statement bundles and their
+extensions cover 278. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -441,3 +441,15 @@ These statements assume admissible stage inputs. They do not bound
 the full polynomial between nodes, establish total variation decay,
 or certify the compiled solver or its roundoff.
 SHA-256 `f5addf93d1279f25e4d491cad025432050c6e5182c4bcedfd8a697c3e71bb7c7`.
+
+## R20 · Integrated Burgers flux
+
+The [R20 statements](../specs/R20-STATEMENTS-v1.txt) evaluate the
+weak volume integrals against the first two nonconstant Legendre
+test functions. The proof integrates a polynomial of degree at most
+five using its explicit primitive. With modes a, b and c, the two
+results are a² + b²/3 + c²/5 and 2ab + 4bc/5. Set c=0 and retain
+only the first result for degree one. The constant test function
+has derivative zero. These exact integrals do not establish that
+the generated floating-point code evaluates them without error.
+SHA-256 `9b17851b443c635d06a71b6df92d282fc9abe3a2bb4d821f83d233606ed1de76`.
