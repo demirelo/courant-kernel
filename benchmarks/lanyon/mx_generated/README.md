@@ -60,6 +60,44 @@ attempt rejected an edit to the generator during verification.
 The final replay used stable sources and rechecked every digest.
 The floating-point results apply to these runs.
 
+## Generated Maxwell results
+
+The generated operator took less time in all 192 pairs. Every run
+created a new plan and allocated new work buffers. On the 100²
+diagonal wave, generated CK took about 21.5 ms per solve. Handwritten
+CK took about 31.2 ms. The projected public C path took about 42.0 ms.
+On the 64² mixed wave, the corresponding times were about 5.7 ms,
+8.4 ms and 11.1 ms. The projected path includes CK's characteristic
+transform and calls to Lanyon’s public C functions.
+
+Each cell below gives the median paired ratio of baseline time to
+generated CK time, with a 95% bootstrap interval. Each process
+measured 24 pairs per condition, with 12 in each order.
+
+| Field | Baseline | Process 1 | Process 2 |
+|---|---|---:|---:|
+| Diagonal 100² | Handwritten CK | 1.4543 (1.4534–1.4556) | 1.4533 (1.4528–1.4538) |
+| Diagonal 100² | Projected public C | 1.9577 (1.9532–1.9608) | 1.9515 (1.9504–1.9553) |
+| Mixed 64² | Handwritten CK | 1.4633 (1.4592–1.4704) | 1.4623 (1.4601–1.4653) |
+| Mixed 64² | Projected public C | 1.9337 (1.9221–1.9387) | 1.9378 (1.9306–1.9404) |
+
+Both process intervals and all four order medians exceeded 1.02
+in each comparison. The test retained all 384 measured solves.
+The three implementations agreed on every field value in both
+fixtures. The mean absolute error in Ez against the analytic diagonal
+wave was 0.013718. A separate calculation reproduced every interval.
+
+These results cover one Apple M4 Max and one build. The operating
+system managed the CPU cores and hardware caches. The harness used
+the same input and output addresses within each pair, reset the
+buffers, and checked all six components after each solve. The
+comparison measures local solver execution. It cannot establish
+performance on Lanyon’s hosted generation tasks.
+
+Inspect the [frozen inputs and disassembly hashes](m4-max/freeze.json),
+[150 shifted checks](m4-max/preflight.json), [first process](m4-max/run-1.json),
+[second process](m4-max/run-2.json) and [four decisions](m4-max/paired.json).
+
 ## Reproduce
 
 Follow the [build and replay guide](../../../docs/REPLAY.md#generate-the-maxwell-operators).

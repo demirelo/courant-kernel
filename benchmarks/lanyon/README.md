@@ -16,6 +16,9 @@ in a shared driver. The six builds test reproducibility.
 The [Maxwell guide](../../docs/MAXWELL.md) separates exact conservation
 and characteristic variation results from a [binary64 replay](maxwell_trace/README.md)
 of every completed step on 13 native CK cases.
+The [generated Maxwell operators](mx_generated/README.md) use those
+same 13 cases. Their tests cover both Euler stages and compare
+the resulting fields with an independent Lean Float replay.
 
 The [Burgers proof](../../docs/BURGERS-VERIFY-PRD.md) covers variation,
 range and mass for the real finite-volume method. The [fraction

@@ -334,3 +334,14 @@ jobs:
           cmp .lake/demo.f64le .lake/pulse/trace-generated.f64le
           "$py" -B tools/compile_pulse.py verify .lake/pulse
           "$py" -B -m unittest discover -s benchmarks/lanyon/pulse -v
+      - name: Check synthesized Maxwell operators and replay both Euler stages
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/mx_generated
+          "$py" -B tools/mx_synthesis.py --check
+          "$py" -B tools/mx_emit_c.py --check
+          "$py" -B tools/mx_emit_lean.py --check
+          "$py" -B tools/test_mx_synthesis.py
+          "$py" -B tools/test_mx_emit_lean.py
+          "$py" -B -m unittest discover -s "$line" -v
+          "$py" -B "$line/verify.py" --cc clang --output .lake/maxwell-operators.json

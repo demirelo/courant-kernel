@@ -171,3 +171,20 @@ python3 tools/compile_pulse.py verify "$out/pulse"
 python3 tools/compile_pulse.py suite --output "$out/pulse-suite"
 python3 -B -m unittest discover -s benchmarks/lanyon/pulse -v
 ```
+
+## Generate the Maxwell operators
+
+After building the Lean modules, run these checks from the repository
+root. The [operator guide](../benchmarks/lanyon/mx_generated/README.md)
+explains how the graph determines the generated programs.
+
+```sh
+line=benchmarks/lanyon/mx_generated
+python3 -B tools/mx_synthesis.py --check
+python3 -B tools/mx_emit_c.py --check
+python3 -B tools/mx_emit_lean.py --check
+python3 -B tools/test_mx_synthesis.py
+python3 -B tools/test_mx_emit_lean.py
+python3 -B -m unittest discover -s "$line" -v
+python3 -B "$line/verify.py" --output "$out/maxwell-operators.json"
+```

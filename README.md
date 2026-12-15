@@ -61,6 +61,12 @@ compiled results with translated cell averages.
 
 ## Verify a Maxwell wave
 
+The [Maxwell generator](benchmarks/lanyon/mx_generated/README.md)
+derives characteristic waves from two physical flux matrices. It emits
+C and Lean from one graph. Lean proves that the resulting two-stage
+method equals the independent real update. The binary64 tests also
+check the intermediate fields before the final blend.
+
 The [Maxwell guide](docs/MAXWELL.md) follows both propagation directions
 from physical fluxes to the limited scalar waves. It also shows why a
 one-dimensional variation bound does not extend to arbitrary 2D fields.
@@ -303,7 +309,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R34Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R35Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 
