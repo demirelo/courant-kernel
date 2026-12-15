@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 305 public theorems. The 24 statement bundles and their
-extensions cover 302. The worked example adds three. The contract checker
+The inventory covers 316 public theorems. The 25 statement bundles and their
+extensions cover 313. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -496,3 +496,15 @@ The [two-dimensional counterexample](../tools/test_maxwell_line.py)
 shows why variation in one characteristic can grow in an unsplit solve.
 
 SHA-256 `0710f3d153898f2e3d2c6a1a44a2796d183182b93eed9afb802087069094a06c`.
+
+## R24 · The two-dimensional Maxwell step
+
+The [R24 statements](../specs/R24-STATEMENTS-v1.txt) cover the
+[unsplit plane update](../CourantKernel/MaxwellPlane.lean). Both spatial
+directions use the same stage input. Each of the six field components
+keeps its sum over the periodic grid. A field uniform in one direction
+stays uniform in that direction and evolves exactly by the other line
+update. The total variation bound applies to these embedded lines under
+the scalar CFL bound. These are exact arithmetic results.
+
+SHA-256 `04383e67b3c0c5d0f6bf6943f51dc18e43180fb5001c58967201f7ee750014c8`.

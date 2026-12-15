@@ -1,0 +1,49 @@
+namespace CourantKernel.MaxwellPlane
+open MaxwellLine (Axis Polarization Wave)
+
+theorem line_euler_longitudinal {G : PeriodicGrid} (axis : Axis) (scale : ℝ)
+    (u : MaxwellLine.State G) (j : G.Cell) :
+    MaxwellLine.longitudinal axis (MaxwellLine.euler axis scale u j) =
+      MaxwellLine.longitudinal axis (u j)
+
+theorem line_euler_component_sum {G : PeriodicGrid} (axis : Axis) (c : Component) (scale : ℝ)
+    (u : MaxwellLine.State G) :
+    GridOperator.mass (fun j => component c (MaxwellLine.euler axis scale u j)) =
+      GridOperator.mass (fun j => component c (u j))
+
+theorem euler_component_sum {G : PeriodicGrid} (c : Component) (scale : ℝ) (u : State G) :
+    componentSum c (euler scale u) = componentSum c u
+
+theorem ssprk2_component_sum {G : PeriodicGrid} (c : Component) (scale : ℝ) (u : State G) :
+    componentSum c (ssprk2 scale u) = componentSum c u
+
+theorem iterate_component_sum {G : PeriodicGrid} (c : Component) (scale : ℝ) (steps : ℕ)
+    (u : State G) :
+    componentSum c ((ssprk2 scale)^[steps] u) = componentSum c u
+
+theorem constantAcross_iff_embed {G : PeriodicGrid} (axis : Axis) (u : State G) :
+    ConstantAcross axis u ↔ ∃ line : MaxwellLine.State G, u = embed axis line
+
+theorem euler_embed {G : PeriodicGrid} (axis : Axis) (scale : ℝ) (u : MaxwellLine.State G) :
+    euler scale (embed axis u) = embed axis (MaxwellLine.euler axis scale u)
+
+theorem ssprk2_embed {G : PeriodicGrid} (axis : Axis) (scale : ℝ) (u : MaxwellLine.State G) :
+    ssprk2 scale (embed axis u) = embed axis (MaxwellLine.ssprk2 axis scale u)
+
+theorem iterate_embed {G : PeriodicGrid} (axis : Axis) (scale : ℝ) (steps : ℕ)
+    (u : MaxwellLine.State G) :
+    (ssprk2 scale)^[steps] (embed axis u) = embed axis ((MaxwellLine.ssprk2 axis scale)^[steps] u)
+
+theorem plan_cfl (wave : Wave) (scale : ℝ) (hscale : 0 ≤ scale)
+    (hsum : 2 * scale ≤ 2 / 5) :
+    Minmod.CFL (MaxwellLine.speed wave) scale 1
+
+theorem iterate_embed_characteristic_tvd {G : PeriodicGrid}
+    (axis : Axis) (pol : Polarization) (wave : Wave) (dt dx : ℝ)
+    (hCFL : Minmod.CFL (MaxwellLine.speed wave) dt dx) (steps : ℕ)
+    (u : MaxwellLine.State G) (j : G.Cell) :
+    PeriodicGrid.totalVariation
+        (MaxwellLine.projectState axis pol wave (slice axis ((ssprk2 (dt / dx))^[steps] (embed axis u)) j)) ≤
+      PeriodicGrid.totalVariation (MaxwellLine.projectState axis pol wave u)
+
+end CourantKernel.MaxwellPlane

@@ -29,6 +29,23 @@ increase. Each transverse component keeps its sum over a periodic line.
 The two fields along the direction of propagation keep their values in
 every cell.
 
+## What survives in two dimensions
+
+The [plane proof](../CourantKernel/MaxwellPlane.lean) covers the unsplit
+update on a periodic square grid. At each stage the solver computes both
+directional changes from the same input. It subtracts the x contribution
+first and the y contribution second. Each electric and magnetic component
+keeps its sum over the grid at every stage, through the final blend and
+after any number of steps. Conservation of these sums does not imply
+conservation of energy.
+
+If a field starts uniform in y, both stages preserve that property and the
+full update equals the x line update on each row. The same holds with x
+and y interchanged. For these fields the characteristic variation bound
+therefore applies to repeated two-dimensional steps. The scale lemma uses
+the real inequality 0 ≤ 2 Δt/Δx ≤ 2/5. The native binary64 planner and
+its rounding are separate from this theorem.
+
 ## A test that separates line evolution from two-dimensional evolution
 
 Use a periodic 4×4 grid and one time step of 1/32. Set
@@ -53,3 +70,19 @@ It leaves Ez − By exactly zero.
 lake build --wfail Tests.R23Signatures Tests.R23AxiomAudit
 python3 tools/test_maxwell_line.py
 ```
+
+## Compare C and Lean on finite inputs
+
+The [execution report](../benchmarks/lanyon/maxwell_trace/README.md)
+compares the C solver with a separate Lean Float implementation. It checks
+every component in each initial field and after every full step. All
+6,441,708 binary64 words in 317 frames from 13 cases matched, including
+signed zeros. The original diagonal wave accounts for 70 frames on a
+100×100 grid. The remaining cases exercise both wave directions,
+polarizations, periodic seams, mixed fields, dense data and signed zeros.
+The variable longitudinal fields test the stationary part of the discrete
+operator. They need not satisfy the source-free divergence constraints.
+
+The numerical replay checks a finite set of executions. Neither the real
+theorems nor this bit comparison verify an arbitrary compiled program.
+The [replay instructions](REPLAY.md) include the commands for both checks.

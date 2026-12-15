@@ -56,7 +56,7 @@ present and its relevant command has passed on the frozen tree.
    pass; the release tree contains no credentials, private paths, provider transcripts, or internal
    planning logs.
 
-CI checks the digests of all 24 bundles from R0 through R23. Lean checks
+CI checks the digests of all 25 bundles from R0 through R24. Lean checks
 the public signatures. The manifest checker compares the theorem names in
 the source with the names in the axiom audit.
 
