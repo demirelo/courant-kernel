@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Solve constant-tensor advection–diffusion on a periodic cubic grid."""
+
+import argparse
+import ctypes as ct
+import json
+import math
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+FLAGS = ["-std=c11", "-O3", "-fno-lto", "-fno-fast-math", "-ffp-contract=off", "-shared", "-fPIC"]
+PTR = ct.POINTER(ct.c_double)
+POLICIES = {"auto": 0, "direct": 1, "fft": 2}
+REASONS = (
+    "none", "forced policy", "FFT grid ineligible", "below FFT step threshold", "above FFT step threshold",
+    "FFT allocation failed", "FFT arithmetic failed",
+)
+ERRORS = (
+    "ok", "invalid parameters or time step", "size, step count or elapsed time overflows",
+    "symmetric tensor is outside the strict diagonal dominance margin",
+    "time step exceeds the stability bound", "FFT requires a power-of-two grid of width 8 or greater",
+    "allocation failed", "nonfinite result or input outside the numeric range", "work limit exceeded",
+)
+DEFAULT_A = (0.35, -0.20, 0.10)
+DEFAULT_D = (0.005, 0.001, -0.0008, 0.001, 0.007, 0.0012, -0.0008, 0.0012, 0.006)
+MAX_STEPS = 1 << 24
+MAX_VERIFY_WORK = 1 << 23
+
+
+class Config(ct.Structure):
+    _fields_ = [
+        ("n", ct.c_size_t), ("steps", ct.c_size_t), ("dt", ct.c_double),
+        ("a", ct.c_double * 3), ("D", ct.c_double * 9),
+    ]
+
+
+class Stats(ct.Structure):
+    _fields_ = [(key, ct.c_size_t) for key in (
+        "steps", "rhs_evaluations", "forward_ffts", "inverse_ffts", "powered_modes",
+    )] + [
+        ("dt", ct.c_double), ("auto_threshold", ct.c_double), ("executed", ct.c_int), ("reason", ct.c_int),
+    ]
+
+
+def build(folder):
+    target = Path(folder) / "ad3.so"
+    sources = [ROOT / "solver" / name for name in ("ck_ad3.c", "ck_ad3_fourier.c")]
+    subprocess.run(["cc", *FLAGS, *(str(p) for p in sources), "-lm", "-o", str(target)], check=True)
+    lib = ct.CDLL(str(target.resolve()))
+    lib.ck_ad3_solve.argtypes = [ct.POINTER(Config), ct.c_int, PTR, PTR, ct.POINTER(Stats)]
+    lib.ck_ad3_solve.restype = ct.c_int
+    return lib
+
+
+def make_config(initial, steps, dt, a, diffusion):
+    if initial.ndim != 3 or len(set(initial.shape)) != 1 or not 4 <= initial.shape[0] <= 256:
+        raise ValueError("use a cubic [z,y,x] field with 4 to 256 cells per side")
+    if initial.dtype.kind != "f" or initial.dtype.itemsize != 8:
+        raise ValueError("use a NumPy binary64 field")
+    if not 1 <= steps <= MAX_STEPS:
+        raise ValueError(f"use 1 to {MAX_STEPS} steps")
+    n = initial.shape[0]
+    if dt is None:
+        mixed = abs(diffusion[1] + diffusion[3]) + abs(diffusion[2] + diffusion[6]) + abs(diffusion[5] + diffusion[7])
+        rate = n * sum(map(abs, a)) + n * n * (4 * (diffusion[0] + diffusion[4] + diffusion[8]) + mixed)
+        if not math.isfinite(rate) or rate <= 0:
+            raise ValueError("cannot compute a default time step for these coefficients")
+        dt = 0.5 / rate
+    return Config(n, steps, dt, (ct.c_double * 3)(*a), (ct.c_double * 9)(*diffusion))
+
+
+def solve(lib, initial, cfg, policy):
+    if initial.shape != (cfg.n, cfg.n, cfg.n) or initial.dtype.kind != "f" or initial.dtype.itemsize != 8:
+        raise ValueError("the binary64 field must match the configured cube")
+    field = np.require(initial, dtype=np.float64, requirements=["C", "A"])
+    out = np.empty_like(field)
+    stats = Stats()
+    status = lib.ck_ad3_solve(ct.byref(cfg), POLICIES[policy], field.ctypes.data_as(PTR),
+                             out.ctypes.data_as(PTR), ct.byref(stats))
+    if status:
+        raise ValueError(ERRORS[status] if status < len(ERRORS) else f"unknown solver status {status}")
+    report = {key: getattr(stats, key) for key, _ in Stats._fields_ if key not in ("executed", "reason")}
+    before, after = float(field.mean()), float(out.mean())
+    report.update(
+        method=("none", "direct", "fft")[stats.executed], reason=REASONS[stats.reason],
+        final_time=stats.dt * stats.steps, shape=list(field.shape), a=list(cfg.a), tensor=list(cfg.D),
+        initial_mass=before, final_mass=after, absolute_mass_drift=abs(after - before),
+    )
+    return out, report
+
+
+def demo(n):
+    if not 4 <= n <= 256:
+        raise ValueError("use 4 to 256 cells per side")
+    centers = (np.arange(n) + 0.5) * (2 * np.pi / n)
+    x, y, z = centers[None, None, :], centers[None, :, None], centers[:, None, None]
+    return 0.12 + 0.32 * np.sin(x + 2 * y - z) + 0.19 * np.cos(3 * z - x) - 0.13 * np.sin(y + z)
+
+
+def numpy_reference(initial, cfg):
+    """Apply tensor differences via independent periodic array shifts."""
+    if cfg.steps * initial.size > MAX_VERIFY_WORK:
+        raise ValueError(f"verification requires at most {MAX_VERIFY_WORK} cell steps")
+    axes = (2, 1, 0)
+    n = cfg.n
+    D = np.array(cfg.D).reshape(3, 3)
+
+    def rhs(u):
+        delta = np.zeros_like(u)
+        for i, axis in enumerate(axes):
+            plus, minus = np.roll(u, -1, axis), np.roll(u, 1, axis)
+            delta += (cfg.dt * D[i, i] * n * n) * ((plus - u) + (minus - u))
+            delta -= (cfg.dt * cfg.a[i] * n / 2) * (plus - minus)
+            for j in range(i + 1, 3):
+                weight = cfg.dt * (D[i, j] + D[j, i]) * n * n / 4
+                if weight:
+                    difference = plus - minus
+                    delta += weight * (np.roll(difference, -1, axes[j]) - np.roll(difference, 1, axes[j]))
+        return delta
+
+    u = initial.copy()
+    with np.errstate(over="raise", invalid="raise"):
+        for _ in range(cfg.steps):
+            first = u + rhs(u)
+            second = 0.75 * u + 0.25 * (first + rhs(first))
+            u = u / 3 + (2 / 3) * (second + rhs(second))
+    return u
+
+
+def verify(initial, out, cfg):
+    expected = numpy_reference(initial, cfg)
+    discrepancy = float(np.max(np.abs(out - expected)))
+    tolerance = 1e-9 * max(1, float(np.max(np.abs(initial))))
+    if not discrepancy <= tolerance:
+        raise ValueError(f"verification failed with error {discrepancy:.6g} and tolerance {tolerance:.6g}")
+    return {"max_abs_difference": discrepancy, "tolerance": tolerance}
+
+
+def save_new(path, out):
+    if path.suffix != ".npy":
+        raise ValueError("use a .npy output path")
+    with tempfile.NamedTemporaryFile(dir=path.parent) as temporary:
+        np.save(temporary, out, allow_pickle=False)
+        temporary.flush()
+        os.link(temporary.name, path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--input", type=Path, help="cubic [z,y,x] binary64 .npy field")
+    inputs.add_argument("--demo", type=int, metavar="N", help="use a mixed periodic field")
+    parser.add_argument("--policy", choices=POLICIES, default="auto")
+    parser.add_argument("--steps", type=int, default=64)
+    parser.add_argument("--dt", type=float, help="step size, defaults to half the spectral stability bound")
+    parser.add_argument("--a", type=float, nargs=3, default=DEFAULT_A, metavar=("AX", "AY", "AZ"))
+    parser.add_argument("--tensor", "--D", type=float, nargs=9, default=DEFAULT_D, metavar="D",
+                        help="nine tensor entries in row-major x,y,z order")
+    parser.add_argument("--verify", action="store_true", help="check against the NumPy direct solver before writing")
+    parser.add_argument("--out", type=Path, required=True, help="new .npy output path")
+    args = parser.parse_args()
+    try:
+        if args.input is not None:
+            if args.input.suffix != ".npy":
+                raise ValueError("use a .npy input path")
+            initial = np.load(args.input, mmap_mode="r", allow_pickle=False)
+        else:
+            initial = demo(args.demo)
+        cfg = make_config(initial, args.steps, args.dt, args.a, args.tensor)
+        if args.verify and cfg.steps * initial.size > MAX_VERIFY_WORK:
+            raise ValueError(f"verification requires at most {MAX_VERIFY_WORK} cell steps")
+        with tempfile.TemporaryDirectory() as scratch:
+            result, report = solve(build(scratch), initial, cfg, args.policy)
+        if args.verify:
+            report["verification"] = verify(initial, result, cfg)
+        message = json.dumps(report, indent=2, allow_nan=False)
+        save_new(args.out, result)
+        print(message)
+    except (ValueError, TypeError, OSError, FloatingPointError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
