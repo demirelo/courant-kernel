@@ -154,3 +154,10 @@ jobs:
         run: |
           python3 benchmarks/lanyon/test_coverage.py
           python3 -B -m unittest discover -s benchmarks/lanyon/flux_audit -v
+      - name: Replay the complete DG solve decisions
+        run: |
+          python3 tools/test_dg_step_records.py
+          steps=benchmarks/lanyon/dg_steps
+          python3 "$steps/review.py" "$steps/timing-m4-max-1.json" "$steps/timing-m4-max-2.json" \
+            --output .lake/step-comparison.json
+          cmp "$steps/paired-m4-max.json" .lake/step-comparison.json

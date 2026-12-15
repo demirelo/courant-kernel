@@ -42,6 +42,16 @@ both pairs. After a limiter rewrite, the two ratios were 1.173× and
 1.063×. The gap changed with order. Two pairs on one machine do not
 establish a general speed advantage.
 
+In the [complete Burgers DG solves](dg_steps/README.md), a generated
+formula replaced volume quadrature. With the original 0.1 step target,
+the adapted public time divided by generated CK time had paired medians
+of 1.215× before the sine shock and 1.222× after it. Both sine tests ran without a limiter. Each comparison
+used 24 matched pairs at degree two and 128 cells. The largest final
+modal gap was below 9.0e−14 in those two cases. The limited pulse runs
+had different limiter counts. A separate trial with a target of 0.095
+failed the pre-shock error check on all three degree-two grids.
+We retained the original step rule.
+
 The [Burgers volume experiment](dg_synthesis/highres/README.md) uses
 different timing boundaries. It measures only the volume terms.
 After a 512 MiB sweep, the median of public Gauss time divided by

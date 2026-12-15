@@ -5,6 +5,9 @@ updates. It checks rational stencils, signed transport in two and three
 dimensions, and frozen convolutional models. It can also check the rounding
 of each product and sum from a C execution on supplied data.
 
+[Replay the studies](docs/REPLAY.md) to run the proofs, compute a new
+tracer solution, check the pinned sources or inspect the timing data.
+
 ## Check the solver comparisons
 
 The [benchmark index](benchmarks/lanyon/README.md) separates analytic
@@ -29,6 +32,9 @@ test reads the emitted C expressions and checks their rational forms in
 Lean. It also tests a changed constant and a misplaced product. The
 [numerical report](benchmarks/lanyon/dg_synthesis/README.md) checks the
 floating-point outputs and measures the cost of these terms alone.
+The separate [complete-solve study](benchmarks/lanyon/dg_steps/README.md)
+checks the same generated terms inside an adaptive DG solver. A proposed
+step change reduced retries but missed its accuracy requirement.
 
 ```sh
 lake build CourantKernel.ModalFlux
