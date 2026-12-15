@@ -1,0 +1,273 @@
+{
+  "archives": {
+    "euler_companion": {
+      "detail_sha256": "6e16bbb72e7f1cc25ed8c2b455569e8f69745cf3f61272314aa5dd08e4520382",
+      "directions": 2,
+      "faces": 96,
+      "files_sha256": {
+        "results.json": "365f17ceb2b6218800e8ebdf2acf0324ef0a5e9f7ec7e367713b80a99eea2f60",
+        "samples.json.gz": "68c415d5cc70f4939f001134b63050942e4a362f828bef393d1ed347322bc6f8"
+      },
+      "line_faces": 16,
+      "pair_faces": 80
+    },
+    "standard": {
+      "detail_sha256": "59ae44306bf60423324f1874655029ca689bbc05a527c1e4b828030f3e0567f0",
+      "directions": 70,
+      "faces": 4080,
+      "files_sha256": {
+        "results.json": "b23039c3a417cf725c34d36a6b340b386ba50939a599caefc9d9dde93e698fad",
+        "samples.json.gz": "b2a60d2138f836f6390c10bec2b33b578ec42731be84246cc9389831fd800118"
+      },
+      "line_faces": 1280,
+      "pair_faces": 2800
+    }
+  },
+  "controls": {
+    "degenerate": {
+      "certificate": {
+        "endpoint_accepted": [
+          true,
+          true
+        ],
+        "predecessor_endpoint_accepted": [
+          false,
+          false
+        ],
+        "predecessor_hex": "0x1.fffffffffffffp-1",
+        "predecessor_rejected": true,
+        "speed_hex": "0x1.0000000000000p+0"
+      },
+      "counts": {
+        "forced": {
+          "fallback": true,
+          "predicates": 146,
+          "steps": 4
+        },
+        "optimized": {
+          "fallback": false,
+          "predicates": 4,
+          "steps": 0
+        },
+        "oracle": {
+          "predicates": 134
+        }
+      }
+    },
+    "inadmissible": {
+      "forced": {
+        "message": "Gas density must be positive",
+        "type": "ValueError"
+      },
+      "optimized": {
+        "message": "Gas density must be positive",
+        "type": "ValueError"
+      },
+      "oracle": {
+        "message": "Gas density must be positive",
+        "type": "ValueError"
+      }
+    },
+    "near_parallel": {
+      "certificate": {
+        "endpoint_accepted": [
+          true,
+          true
+        ],
+        "predecessor_endpoint_accepted": [
+          false,
+          false
+        ],
+        "predecessor_hex": "0x1.00000000007ffp+0",
+        "predecessor_rejected": true,
+        "speed_hex": "0x1.0000000000800p+0"
+      },
+      "counts": {
+        "forced": {
+          "fallback": true,
+          "predicates": 146,
+          "steps": 4
+        },
+        "optimized": {
+          "fallback": false,
+          "predicates": 4,
+          "steps": 0
+        },
+        "oracle": {
+          "predicates": 134
+        }
+      }
+    },
+    "nonfinite_input": {
+      "forced": {
+        "message": "Physical flux arrays must contain finite binary64 values for all state fields",
+        "type": "ValueError"
+      },
+      "optimized": {
+        "message": "Physical flux arrays must contain finite binary64 values for all state fields",
+        "type": "ValueError"
+      },
+      "oracle": {
+        "message": "Physical flux arrays must contain finite binary64 values for all state fields",
+        "type": "ValueError"
+      }
+    },
+    "slow_branch": {
+      "certificate": {
+        "endpoint_accepted": [
+          true,
+          true
+        ],
+        "predecessor_endpoint_accepted": [
+          false,
+          false
+        ],
+        "predecessor_hex": "0x1.7ffffffffffffp+1",
+        "predecessor_rejected": true,
+        "speed_hex": "0x1.8000000000000p+1"
+      },
+      "counts": {
+        "forced": {
+          "fallback": true,
+          "predicates": 146,
+          "steps": 4
+        },
+        "optimized": {
+          "fallback": false,
+          "predicates": 4,
+          "steps": 0
+        },
+        "oracle": {
+          "predicates": 134
+        }
+      }
+    },
+    "speed_overflow": {
+      "forced": {
+        "message": "No finite binary64 value bounds both endpoint speeds",
+        "type": "OverflowError"
+      },
+      "optimized": {
+        "message": "No finite binary64 value bounds both endpoint speeds",
+        "type": "OverflowError"
+      },
+      "oracle": {
+        "message": "No finite binary64 value bounds both endpoint speeds",
+        "type": "OverflowError"
+      }
+    },
+    "split_overflow": {
+      "forced": {
+        "message": "Nonfinite LF arithmetic for field 'rho'",
+        "type": "OverflowError"
+      },
+      "optimized": {
+        "message": "Nonfinite LF arithmetic for field 'rho'",
+        "type": "OverflowError"
+      },
+      "oracle": {
+        "message": "Nonfinite LF arithmetic for field 'rho'",
+        "type": "OverflowError"
+      }
+    },
+    "subnormal": {
+      "certificate": {
+        "endpoint_accepted": [
+          true,
+          true
+        ],
+        "predecessor_endpoint_accepted": [
+          false,
+          false
+        ],
+        "predecessor_hex": "0x0.0p+0",
+        "predecessor_rejected": true,
+        "speed_hex": "0x0.0000000000001p-1022"
+      },
+      "counts": {
+        "forced": {
+          "fallback": true,
+          "predicates": 144,
+          "steps": 4
+        },
+        "optimized": {
+          "fallback": false,
+          "predicates": 4,
+          "steps": 1
+        },
+        "oracle": {
+          "predicates": 132
+        }
+      }
+    },
+    "wrong_certificate": {
+      "predecessor_rejected": false,
+      "rejected": true
+    },
+    "zero": {
+      "certificate": {
+        "endpoint_accepted": [
+          true,
+          true
+        ],
+        "predecessor_endpoint_accepted": null,
+        "predecessor_hex": null,
+        "predecessor_rejected": null,
+        "speed_hex": "0x0.0p+0"
+      },
+      "counts": {
+        "forced": {
+          "fallback": true,
+          "predicates": 14,
+          "steps": 4
+        },
+        "optimized": {
+          "fallback": false,
+          "predicates": 2,
+          "steps": 0
+        },
+        "oracle": {
+          "predicates": 2
+        }
+      }
+    }
+  },
+  "faces": 4176,
+  "format": 1,
+  "python_version": "3.12.12",
+  "sources": {
+    "benchmarks/lanyon/vector_fast/fast.py": "cb6ffbb689572498492c66adf2f648f2f24d544ba05f4db9312204dd3b6c1e0a",
+    "benchmarks/lanyon/vector_fast/inputs.py": "1f09afc285638438fd33dffd6e37d03900ac83e35a7482ea8249e12917cc94ed",
+    "benchmarks/lanyon/vector_fast/verify_fast.py": "f8c74f2cc9f68fdfb113c7ceb5408302d5d27e9be8708c46e47918c38b191553",
+    "benchmarks/lanyon/vector_lf/synthesis.py": "dfa991f478baa36b964984377580de0c1429fa15a339a705e531ce7c3cc95cde",
+    "docs/VECTOR-FAST-PRD.md": "a9ca250dd3c4ebd5a9f60401f93434ae22cbc18274a73dc66ab7a8d0215fe8a8"
+  },
+  "status": "pass",
+  "totals": {
+    "forced": {
+      "fallbacks": 4176,
+      "neighbor_steps": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 4176
+      },
+      "predicate_calls": 574474
+    },
+    "optimized": {
+      "fallbacks": 0,
+      "neighbor_steps": {
+        "0": 3730,
+        "1": 445,
+        "2": 1,
+        "3": 0,
+        "4": 0
+      },
+      "predicate_calls": 16182
+    },
+    "oracle": {
+      "predicate_calls": 524362
+    }
+  }
+}
