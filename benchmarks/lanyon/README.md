@@ -18,6 +18,11 @@ tests](burgers_exact/README.md) compare 15,500 small-grid solves per
 implementation. The [binary64 replay](burgers_trace/README.md) checks
 the original 16 CK schedules and nine additional cases.
 
+The [vector wave tests](vector_lf/README.md) check one periodic step
+and separate the physical flux, split and endpoint speed. The
+[Lean proof](../../CourantKernel/FastWave.lean) covers the real
+magnetosonic bound. The speed search uses exact fractions.
+
 ## Published benchmark problems
 
 | Problem | What CK checked | Remaining limit |

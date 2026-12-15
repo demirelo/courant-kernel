@@ -163,6 +163,36 @@ def fluctuation_axes(audit, pins, digest):
     return {name for _, name, _ in seen}, len(seen)
 
 
+def vector_waves(report, pins, digest):
+    """Render recorded failures even when the CK path passed."""
+    import gzip
+    if report["mismatches"] or report["sources"]["benchmarks/lanyon/upstream.json"] != digest:
+        raise ValueError("vector source or outcome mismatch")
+    payload = gzip.decompress((HERE / "vector_lf/samples.json.gz").read_bytes())
+    if hashlib.sha256(payload).hexdigest() != report["detail_sha256"]:
+        raise ValueError("vector evidence changed")
+    expected = {(repo, name, normal) for repo, config in pins.items()
+                if repo not in ("AdvectionDiffusion", "BurgersEquation")
+                for name in config["variants"] if name != "compressible_euler_2d" for normal in axes(name)}
+    labels = {}
+    for row in report["rows"]:
+        name = row["variant"]
+        expected.remove((row["repository"], name, row["axis"]))
+        if row["ck_pass"] != 40 or row["ck_step_pass"] != row["lines"] or not row["lines"]:
+            raise ValueError("incomplete vector check")
+        if row["raw_nonfinite"]:
+            label = "Raw NaN at rest"
+        elif row["speeds"].get("under"):
+            label = "Raw speed too low in some cases"
+        else:
+            label = "Raw speed matched"
+        if labels.setdefault(name, label) != label:
+            raise ValueError("vector directions need separate labels")
+    if expected or len(labels) != 29 or len(report["rows"]) != 70:
+        raise ValueError("missing vector direction")
+    return labels
+
+
 def render():
     source = (HERE/"upstream.json").read_bytes()
     pins = json.loads(source)
@@ -175,6 +205,7 @@ def render():
     diffusion, n_diff = diffusion_axes(diff, pins, inventory["manifest_sha256"])
     lf_report = json.loads((HERE/"lf_audit/results.json").read_text())
     lf, n_lf = fluctuation_axes(lf_report, pins, inventory["manifest_sha256"])
+    vector = vector_waves(json.loads((HERE/"vector_lf/results.json").read_text()), pins, inventory["manifest_sha256"])
     files = {(f["repository"],f["variant"],f["kind"]): f for f in inventory["files"]}
     lines = ["# Public component coverage", "",
              f"The [flux audit](flux_audit/README.md) checked {n_flux} directional formulas",
@@ -192,11 +223,15 @@ def render():
              f"The [wave audit](lf_audit/README.md) tested {n_lf} scalar directions",
              f"in {len(lf)} files. Every direction had a raw zero-speed failure.",
              "The separate guard passed. These are scalar convective components.",
-             "A dash in this column means the study did not test this interface.", "",
+             "The [vector audit](vector_lf/README.md) checked 70 more directions in",
+             "29 files. The CK split used the same physical fluxes. All 160 CK line",
+             "steps passed. The speed labels compare with endpoint magnitudes,",
+             "using the local convention for GR. A [separate audit](euler_waves/README.md)",
+             "tested both axes of the 2D Euler wave propagation interface.", "",
              "Each row has a C syntax check and a Lean source check. Lean source presence",
              "does not establish proof validity. The [inventory](CORPUS.md) records warnings.",
              "The [comparison index](README.md) explains outstanding differences.", "",
-             "| Repository | Component | C syntax | Lean file | Convective flux | Scalar diffusion | LF at zero speed | Additional numerical work |",
+             "| Repository | Component | C syntax | Lean file | Convective flux | Scalar diffusion | LF wave tests | Additional numerical work |",
              "|---|---|---|---|---|---|"]
     names = set()
     for repo, pin in pins.items():
@@ -217,7 +252,7 @@ def render():
                 ref = f"[{text}]({path}/README.md)"
             url = f"https://github.com/lanyonai/{repo}/blob/{pin['revision']}"
             label = ", ".join(axes(name))
-            wave_label = "Raw NaN, guard passed" if name in lf else "—"
+            wave_label = "Raw NaN, guard passed" if name in lf else vector.get(name, "[Separate Euler tests](euler_waves/README.md)")
             diff_label = label if name in diffusion else "—"
             if repo == "GeneralRelativisticMaxwell":
                 label += " (convention only)"

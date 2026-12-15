@@ -21,7 +21,9 @@ The [component inventory](benchmarks/lanyon/COVERAGE.md) separates
 checks of individual formulas from time-dependent experiments. The
 [scalar wave audit](benchmarks/lanyon/lf_audit/README.md) shows why
 a correct physical flux can still give a nonfinite update at zero
-wave speed. See the
+wave speed. The [vector tests](benchmarks/lanyon/vector_lf/README.md)
+check the smallest binary64 speed that bounds both endpoint spectra.
+See the
 [fixed-field Vlasov study](benchmarks/lanyon/vlasov/README.md) for
 six phase-space configurations, or the [MHD report](benchmarks/lanyon/mhd2/README.md)
 for an example that missed a numerical threshold.
@@ -250,7 +252,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R26Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R27Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 

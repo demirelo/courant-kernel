@@ -31,6 +31,15 @@ class CoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved raw flux"):
             self.count()
 
+    def test_vector_wave_coverage(self):
+        audit = json.loads((HERE / "vector_lf/results.json").read_bytes())
+        labels = ledger.vector_waves(audit, self.pins, self.digest)
+        self.assertEqual(len(labels), 29)
+        self.assertNotIn("compressible_euler_2d", labels)
+        audit["rows"].pop()
+        with self.assertRaisesRegex(ValueError, "missing vector direction"):
+            ledger.vector_waves(audit, self.pins, self.digest)
+
     def test_fluctuation_coverage(self):
         audit = json.loads((HERE / "lf_audit/results.json").read_bytes())
         scalar, directions = ledger.fluctuation_axes(audit, self.pins, self.digest)

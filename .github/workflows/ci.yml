@@ -210,6 +210,19 @@ jobs:
           export CK_PDE_CACHE=.lake/public-pde
           python3 -B benchmarks/lanyon/lf_audit/run.py --cache "$CK_PDE_CACHE" --out .lake/scalar-waves
           python3 -B -m unittest discover -s benchmarks/lanyon/lf_audit -v
+      - name: Check vector waves and exact speed certificates
+        run: |
+          folder=benchmarks/lanyon/vector_lf
+          python3 -B "$folder/vector_run.py" --cache .lake/public-pde --out .lake/vector-waves
+          python3 -B "$folder/replay.py"
+          python3 -B -m unittest discover -s "$folder" -v
+      - name: Check the separate 2D Euler wave interface
+        run: |
+          export CK_PDE_CACHE=.lake/public-pde
+          folder=benchmarks/lanyon/euler_waves
+          python3 -B "$folder/euler_audit.py" --cache "$CK_PDE_CACHE" --out .lake/euler-waves
+          python3 -B "$folder/euler_audit.py"
+          python3 -B -m unittest discover -s "$folder" -v
       - name: Check planar Burgers algebra, native steps and timing records
         run: |
           py=.lake/ad2-env/bin/python
