@@ -75,6 +75,18 @@ run the offline example with Python, NumPy and a C11 compiler.
 python3 tools/chebyshev.py --demo --verify --out shear.npy
 ```
 
+## Solve a 3D advection–diffusion problem
+
+Use the [3D solver](docs/AD3.md) for periodic tracer transport with constant
+velocity and a constant diffusion tensor. It can combine many time steps
+into one forward and one inverse Fourier transform. The Lean proof covers
+the discrete update in exact arithmetic. The [numerical checks](benchmarks/lanyon/ad3/README.md)
+also test convergence to an exact continuous solution.
+
+```sh
+python3 tools/ad3.py --demo 32 --steps 64 --verify --out field.npy
+```
+
 ## Solve a 2D advection–diffusion problem
 
 The [native solver](docs/AD2.md) advances a batch of tracer fields through

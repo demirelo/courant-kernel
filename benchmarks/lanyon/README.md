@@ -42,6 +42,12 @@ both pairs. After a limiter rewrite, the two ratios were 1.173× and
 1.063×. The gap changed with order. Two pairs on one machine do not
 establish a general speed advantage.
 
+The [3D advection–diffusion comparison](ad3_time/README.md) checks a
+different algorithm. CK combines the time steps in Fourier space. At 64
+steps, the public-derived direct solver took 4.75 to 38.56 times as long.
+At one step, the CK direct solver beat Fourier on all four inputs.
+Both direct routes use the same optimized update loop.
+
 In the [complete Burgers DG solves](dg_steps/README.md), a generated
 formula replaced volume quadrature. With the original 0.1 step target,
 the adapted public time divided by generated CK time had paired medians
@@ -77,6 +83,7 @@ numbers cannot predict complete solve times.
 |---|---|---|
 | [1D finite volume](fv/README.md) | Sine, diffusion and square pulse | Two-stage update. The pulse spreads more than the published figure. |
 | [1D discontinuous Galerkin](dg/README.md) | Periodic Gaussian on 12 and 32 cells | Degree 1 and 2. We inferred the Gaussian width. |
+| [3D advection–diffusion](ad3/README.md) | Both tensors met the convergence threshold with and without advection. | Local periodic centered scheme. The 12 lower-dimensional checks cover scalar faces only. |
 | [2D finite volume](fv2/README.md) | Rotating hump and Y-only Gaussian diffusion | The public validator rejects exactly zero X diffusion. The Y test compares arithmetic only. |
 | [2D discontinuous Galerkin](dg2/README.md) | Rotating hump on 16², 32² and 64² grids | Eight volume rows differed from the weak-form checks. The timed paths share CK volume terms and compare face components only. |
 | [Maxwell cavity](pec/README.md) | Gaussian reflected by conducting walls with eight fields | The 50² to 100² post-reflection order of 1.454 missed the preset 1.5 threshold. The timing gate remains closed. |

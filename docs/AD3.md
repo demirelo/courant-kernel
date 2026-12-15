@@ -7,6 +7,28 @@ step. The Fourier method transforms the field, combines all the steps for
 each spatial frequency, then transforms back. Either method accepts a dense
 tracer field. No assumptions about the active frequencies enter the solver.
 
+## Run the solver
+
+Use a C11 compiler, Python 3.11 or later and NumPy. Run from the repository
+root. Use a new output path for each run.
+
+```sh
+python3 tools/ad3.py --demo 32 --steps 64 --verify --out field.npy
+python3 tools/ad3.py --input field.npy --steps 16 --dt 0.001 --policy direct \
+  --a 0.25 -0.125 0 --tensor 0.01 0 0 0 0.01 0 0 0 0.01 --verify --out second.npy
+```
+
+The first command evolves a sample field. The second uses that field as a
+new initial condition with different physical coefficients. Replace the
+input with a cubic binary64 NumPy array. Supply nine tensor entries in row
+order. The JSON report gives the time step, final time, solver choice and
+change in mean. The optional NumPy check repeats the direct update and
+accepts up to 2²³ cell steps. It checks the discrete calculation.
+
+Read the [accuracy report](../benchmarks/lanyon/ad3/README.md) for the
+continuous solution tests. See the [timing study](../benchmarks/lanyon/ad3_time/README.md)
+and [attempt log](AD3-ATTEMPTS.md) for the matched local comparisons.
+
 ## What one step means
 
 The [native API](../solver/ck_ad3.h) takes a cubic grid on the periodic unit

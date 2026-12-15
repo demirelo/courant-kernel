@@ -24,3 +24,12 @@ An additional [regression test](../tools/test_ad3_impulse.py) constructs a
 numerical reference from a spatial impulse and NumPy transforms. For each
 of four widths it checks five signed random fields and one impulse on a
 periodic boundary. All 72 solves passed across the three execution policies.
+
+## First measured comparison
+
+We froze the solver, fixture and protocol in commit `75f2bc5` before
+collecting data. Both processes completed. The [paired replay](../benchmarks/lanyon/ad3_time/paired-m4-max.json)
+verified every one of the 1,152 timed calls. The [table](../benchmarks/lanyon/ad3_time/README.md)
+includes every comparison. Across the 16 cases, the Fourier method beat
+the optimized CK direct method in 11 cases and lost in five. The automatic
+policy would select the Fourier method in only four of the 16 cases.

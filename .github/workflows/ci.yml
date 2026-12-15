@@ -177,3 +177,14 @@ jobs:
             -lm -o .lake/burgers2-native
           .lake/burgers2-native
           "$py" -m unittest -v tools/test_tensor_records.py
+      - name: Verify 3D advection-diffusion and replay the paired timings
+        run: |
+          py=.lake/ad2-env/bin/python
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=off \
+            solver/ck_ad3.c solver/ck_ad3_fourier.c solver/test_ad3.c -lm -o .lake/test_ad3
+          .lake/test_ad3
+          "$py" -m unittest -v tools/test_ad3.py tools/test_ad3_impulse.py tools/test_ad3_records.py
+          printf '%s\n' '#!/bin/sh' 'exec clang -fPIC "$@"' > .lake/ad3-clang
+          chmod +x .lake/ad3-clang
+          "$py" benchmarks/lanyon/ad3/verify.py --cc .lake/ad3-clang --cache .lake/public-pde --timing-fixtures --results .lake/ad3.json

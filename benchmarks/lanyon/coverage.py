@@ -18,6 +18,8 @@ CASES = {
     "advection_diffusion_iso_1d": ("fv", "Sine with diffusion"),
     "advection_diffusion_iso_2d": ("../chebyshev", "CK variable-flow coefficient experiment"),
     "advection_diffusion_full_2d": ("fv2", "Y arithmetic only, validator excludes zero Dxx"),
+    "advection_diffusion_iso_3d": ("ad3", "Periodic isotropic diffusion with advection"),
+    "advection_diffusion_full_3d": ("ad3", "Periodic full tensor with advection"),
     "maxwell_2d": ("maxwell", "Plane wave with projected and original components"),
     "hyperbolic_maxwell_2d": ("pec", "Cavity pulse, one convergence gate failed"),
     **{f"es_vlasov_{x}x{v}v": ("vlasov", "Pinned flux probes and independent CK transport")

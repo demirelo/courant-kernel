@@ -31,6 +31,8 @@ and positions. They do not bound the rounding error of a complete solve.
 
 ```sh
 python3 tools/chebyshev.py --demo --verify --out "$out/shear.npy"
+python3 tools/ad3.py --demo 32 --steps 64 --verify --out "$out/tracer3.npy"
+python3 -m unittest -v tools/test_ad3.py tools/test_ad3_impulse.py
 ```
 
 The [variable-flow study](../benchmarks/chebyshev/README.md) explains the
@@ -59,6 +61,7 @@ scope of each result. An accepted C file can still fail a numerical test.
 burgers="$cache/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations"
 vlasov="$cache/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations"
 mhd="$cache/IdealMHD/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations"
+python3 "$suite/ad3/verify.py" --cache "$cache" --timing-fixtures --results "$out/ad3.json"
 python3 "$suite/burgers_dg/verify.py" --source-dir "$burgers" --output "$out/dg.json"
 python3 "$suite/dg_synthesis/verify.py" --source-dir "$burgers" --output "$out/generated.json"
 python3 "$suite/burgers2/verify.py" --output "$out/burgers2.json"
@@ -85,6 +88,7 @@ python3 "$dg/highres/compare.py" "$dg"/timing-m4-max-{1,2}.json \
 cmp "$dg/highres/four-run-m4-max.json" "$out/volume-comparison.json"
 python3 tools/test_dg_step_records.py
 python3 tools/test_tensor_records.py
+python3 tools/test_ad3_records.py
 steps="$suite/dg_steps"
 python3 "$steps/review.py" "$steps"/timing-m4-max-{1,2}.json --output "$out/step-comparison.json"
 cmp "$steps/paired-m4-max.json" "$out/step-comparison.json"
