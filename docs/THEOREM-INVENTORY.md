@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 271 public theorems. The 19 statement bundles and their
-extensions cover 268. The worked example adds three. The contract checker
+The inventory covers 278 public theorems. The 20 statement bundles and their
+extensions cover 275. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -424,3 +424,20 @@ Lean reported the same axiom set for all four statements with
 'CourantKernel.Phase.rk2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CourantKernel.Phase.continuous_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## R19 · Bounds on Burgers cell averages
+
+The [R19 statements](../specs/R19-STATEMENTS-v1.txt) cover the real
+Lax–Friedrichs flux of a nonnegative pulse. Simpson quadrature recovers
+the exact mean for degrees one and two. Scaling keeps selected nodes
+inside the unit interval. For a forward Euler stage, if all three nodes
+and both neighboring traces lie in [0,M], the new mean stays in [0,M]
+when M dt/dx ≤ 1/6. The scaled statement uses inputs normalized by M.
+The blend lemma covers convex combinations within the unit interval.
+Apply the stage result with M at most one for a limited pulse. If the
+polynomial speed estimate exceeds one, take M=1 for bounded nodes.
+
+These statements assume admissible stage inputs. They do not bound
+the full polynomial between nodes, establish total variation decay,
+or certify the compiled solver or its roundoff.
+SHA-256 `f5addf93d1279f25e4d491cad025432050c6e5182c4bcedfd8a697c3e71bb7c7`.

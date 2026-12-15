@@ -1,3 +1,4 @@
+import CourantKernel.BurgersDG
 import CourantKernel.Phase
 import CourantKernel.Walk
 import CourantKernel.Fluid
@@ -64,7 +65,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 271 :
+audit_axioms 278 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -336,5 +337,12 @@ audit_axioms 271 :
   CourantKernel.Phase.euler
   CourantKernel.Phase.rk2
   CourantKernel.Phase.continuous_energy
+  CourantKernel.BurgersDG.bounds
+  CourantKernel.BurgersDG.simpson
+  CourantKernel.BurgersDG.euler_mean
+  CourantKernel.BurgersDG.blend
+  CourantKernel.BurgersDG.rescale
+  CourantKernel.BurgersDG.quadratic
+  CourantKernel.BurgersDG.scaled_mean
 
 end CourantKernel
