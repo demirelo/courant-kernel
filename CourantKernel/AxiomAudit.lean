@@ -1,3 +1,4 @@
+import CourantKernel.BurgersCube
 import CourantKernel.MHDPlane
 import CourantKernel.FastWave
 import CourantKernel.BurgersPlane
@@ -74,7 +75,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 394 :
+audit_axioms 407 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -469,5 +470,18 @@ audit_axioms 394 :
   CourantKernel.MHD.rk_rotate
   CourantKernel.MHD.advance_rotate
   CourantKernel.MHD.half_turn_preserved
+  CourantKernel.BurgersCube.localSpeed_eq_zero_iff
+  CourantKernel.BurgersCube.guarded_public_waves_eq_native
+  CourantKernel.BurgersCube.euler_eq_mean
+  CourantKernel.BurgersCube.euler_inRange
+  CourantKernel.BurgersCube.ssprk2_inRange
+  CourantKernel.BurgersCube.advance_inRange
+  CourantKernel.BurgersCube.advance_bounded
+  CourantKernel.BurgersCube.euler_periodic_sum
+  CourantKernel.BurgersCube.ssprk2_periodic_sum
+  CourantKernel.BurgersCube.advance_periodic_mass
+  CourantKernel.BurgersCube.euler_reduce
+  CourantKernel.BurgersCube.ssprk2_reduce
+  CourantKernel.BurgersCube.advance_reduce
 
 end CourantKernel

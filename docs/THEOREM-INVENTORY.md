@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 394 public theorems. The 29 statement bundles and their
+The inventory covers 407 public theorems. The 30 statement bundles and their
 extensions cover 390. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -564,3 +564,16 @@ inputs remain symmetric in the real discrete method. These results
 give no estimate for asymmetric inputs or binary64 rounding.
 
 SHA-256 `b5429c328ec6f2de584eebb35680123184a17f388713191d5574f6ab7270a8be`.
+
+## R29 · Burgers flow on a periodic cube
+
+The [statements](../specs/R29-STATEMENTS-v1.txt) describe an unsplit
+[three-dimensional update](../CourantKernel/BurgersCube.lean).
+Its Euler stage averages three directional stages at triple scale.
+Each axis uses the guarded line fluctuation identity. The method
+preserves mass and the initial range when |u| ≤ M initially and
+each step has Δt/Δx ≥ 0 and 3 M Δt/Δx ≤ 1/3. Single-axis fields
+reduce to the line update. These results concern the real discrete
+method. They give no three-dimensional total variation bound.
+
+SHA-256 `eccf123d8c7e4fedcb5d373927f8e5ad79e0de5470b5f60ecf101826c045414c`.
