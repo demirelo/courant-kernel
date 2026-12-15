@@ -42,6 +42,11 @@ one-dimensional variation bound does not extend to arbitrary 2D fields.
 
 ## Verify Burgers flow through a shock
 
+The [periodic cube](benchmarks/lanyon/burgers_cube/README.md)
+extends the line update to three dimensions. Lean proves mass and
+range results. The tests compare complete solves with pinned
+public functions on 32³ and 64³ grids.
+
 The [line proof](CourantKernel/BurgersEvolution.lean) covers repeated
 steps with periodic or open boundaries. The [small-grid tests](benchmarks/lanyon/burgers_exact/README.md)
 compare both implementations with exact fractions. The [floating-point

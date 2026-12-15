@@ -82,6 +82,12 @@ functions took 1.28 times as long on 64² and 1.32 to 1.35 times as long
 on 128², by median paired ratio. The zero exterior of the square patch
 requires a guard in the public functions.
 
+The [3D finite-volume Burgers study](burgers_cube/README.md) uses
+a periodic cube. On smooth positive fields, the original public
+functions took 1.25 times as long as CK at 32³ and 1.16 times as
+long at 64³. The patch includes zero pairs and requires the guard.
+Both sizes passed all three decisions.
+
 The [2D Burgers study](burgers2_time/README.md) measured six smooth
 48² problems. Replacing adapted public faces with CK faces gave a
 paired median speedup of 1.16× at degree one and 1.43–1.44× at degree
@@ -146,7 +152,7 @@ scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.p
 ## Source inventory and outstanding work
 
 The [component table](COVERAGE.md) separates formula checks from
-the additional numerical studies for 27 components. The independent
+the additional numerical studies for 28 components. The independent
 [flux audit](flux_audit/README.md) covers 144 directions across 72
 pinned C files. The 132 nonrelativistic directions matched the stated
 convective formulas. The 12 relativistic directions matched a local

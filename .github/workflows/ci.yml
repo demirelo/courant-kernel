@@ -247,3 +247,22 @@ jobs:
           .lake/plane-test
           "$py" "$plane/verify.py" --source "$pin" --output .lake/burgers-plane.json
           python3 tools/test_burgers_plane_records.py
+      - name: Check periodic Burgers cubes and replay paired timing results
+        run: |
+          py=.lake/ad2-env/bin/python
+          cube=benchmarks/lanyon/burgers_cube
+          python3 tools/generate_burgers_cube.py --check
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            solver/burgers_cube.c "$cube/test_native.c" -lm -o .lake/cube-test
+          .lake/cube-test
+          pin="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_3d.c"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$cube" -DCK_BURGERS_CUBE_PIN="\"$pin\"" solver/burgers_cube.c \
+            "$cube/adapter.c" "$cube/test_wrappers.c" -lm -o .lake/cube-wrappers
+          .lake/cube-wrappers
+          "$py" -B -m unittest discover -s "$cube" -v
+          "$py" -B "$cube/verify.py" --output .lake/burgers-cube.json
+          "$py" -B "$cube/supplement.py" --source "$pin" --output .lake/cube-supplement.json
+          python3 tools/test_burgers_cube_records.py
