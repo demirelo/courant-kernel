@@ -34,6 +34,7 @@ does not measure the original algorithm.
 | [Maxwell cavity](pec/README.md) | Gaussian reflected by conducting walls with eight fields | The 50² to 100² post-reflection order of 1.454 missed the preset 1.5 threshold. The timing gate remains closed. |
 | [Third-order Maxwell cavity](cavity3/README.md) | Same Gaussian and walls plus a test of all eight fields | CK only. All 62 checks passed. The original failure remains in the row above. |
 | [1D ideal MHD](mhd1/README.md) | Brio–Wu shock tube on five grids through 16,384 cells | The pinned flux and limiter passed. Wave speeds differed on all 256 sampled interfaces. No speed ratio. |
+| [2D ideal MHD](mhd2/README.md) | Orszag–Tang on four grids to 1,024² | The finest grid missed the symmetry limit. A separate run with reflected initial averages preserved symmetry. Wave speed probes failed. |
 | [Steady variable flow](../chebyshev/README.md) | Vortex and shear with two sources of coefficients | CK-designed algorithm test. [Arnoldi trial](../krylov/README.md) retained separately. |
 
 ## Mathematical checks
@@ -62,7 +63,7 @@ the gkeyll fork are outside this inventory.
 Full coverage remains open. Examples include the [DG Burgers
 runs](https://lanyon.ai/research/burgers-equation/), the [Euler cylinder
 flows](https://lanyon.ai/research/euler-equations/), [relativistic
-Maxwell](https://lanyon.ai/research/gr-maxwell/), [ideal
+Maxwell](https://lanyon.ai/research/gr-maxwell/), [conducting cylinder in ideal
 MHD](https://lanyon.ai/research/ideal-mhd/), [electrostatic
 Vlasov](https://github.com/lanyonai/ElectrostaticVlasov), and the
 remaining multidimensional and diffusion variants. Use the linked

@@ -19,6 +19,7 @@ CASES = {
     "maxwell_2d": ("maxwell", "Plane wave with projected and original components"),
     "hyperbolic_maxwell_2d": ("pec", "Cavity pulse, one convergence gate failed"),
     "inviscid_burgers_1d": ("burgers", "Sine shock and open pulse"),
+    "hyperbolic_ideal_mhd_2d": ("mhd2", "Orszag–Tang, symmetry and wave speed failures"),
     "ideal_mhd_1d": ("mhd1", "Brio–Wu, wave speed probe failed"),
     "compressible_euler_2d": ("euler", "Four quadrants and thin grids"),
 }

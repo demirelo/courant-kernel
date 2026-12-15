@@ -129,3 +129,11 @@ jobs:
           "$py" benchmarks/lanyon/euler/run.py --checks-only
           "$py" benchmarks/lanyon/euler/audit.py
           "$py" benchmarks/lanyon/coverage.py
+      - name: Verify the third-order cavity and MHD components
+        run: |
+          py=.lake/ad2-env/bin/python
+          CC=clang "$py" benchmarks/lanyon/cavity3/verify.py --output .lake/cavity3-results.json
+          CC=clang "$py" benchmarks/lanyon/mhd1/run.py --quick --output .lake/ck-mhd1-check.json
+          clang -std=c11 -O3 -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            solver/mhd2_test.c -lm -o .lake/ck-mhd2-test
+          .lake/ck-mhd2-test
