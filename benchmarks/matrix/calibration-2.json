@@ -1,0 +1,388 @@
+{
+  "systems": [
+    {
+      "spec": {
+        "version": 1,
+        "matrices": [
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ]
+        ]
+      },
+      "generated_sha256": "73a5a5cc86700f1f36f33901db3ad56fc3be1801d84e00087959429295678049",
+      "cases": [
+        {
+          "k": [
+            1
+          ],
+          "vector": [
+            1,
+            -1
+          ],
+          "speed": 1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 0.0,
+              "initial_sha256": "be94fc6e0b30df4560fd2c18dd8df4f176ecab30c4800d4f9b78d9f2004d1b70",
+              "limited": 0.018581581129532534,
+              "centered": 0.003647202685847372,
+              "field_sha256": "fd7d21e44ca7c1e242f268b51bfee92a5d2e49091f92bf03e7f0633b948b2fdf"
+            },
+            {
+              "n": 64,
+              "mass_drift": 7.979727989493313e-17,
+              "initial_sha256": "cb571d2ff75eb2d5daf6261d01375598ac0dfd24e555972a8bba7d8c7db26c81",
+              "limited": 0.005455796848541647,
+              "centered": 0.0009057522049961815,
+              "field_sha256": "7c1c3bddafec1b38319d92d46183cfbba3aa883305275c7c16ad89ad0f5bd67c"
+            },
+            {
+              "n": 128,
+              "mass_drift": 5.204170427930421e-18,
+              "initial_sha256": "9d039e19ffdb0848e755ce3f6df8addddd4de81ebdcecb85e4a2e634412734e2",
+              "limited": 0.0015038403242121359,
+              "centered": 0.0002260358257927246,
+              "field_sha256": "5e17167ab81dbe86581fbf8fea15a9ad7ec852b8af3f0ed2dc26e266963a1773"
+            },
+            {
+              "n": 256,
+              "mass_drift": 1.9081958235744878e-17,
+              "initial_sha256": "d8d9b4422068039c8673c968ab510754e7a0079de18c35d3a35a4b6a4f56e469",
+              "limited": 0.00040245049662103607,
+              "centered": 5.6483088094977366e-05,
+              "field_sha256": "6eae722d7199f3ce84a9d3573f1369c4e503e8aeea59b70894e8e65184e37b7c"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.768011437195442,
+              1.8591385336412207,
+              1.9017681509765954
+            ],
+            "centered": [
+              2.0096020587901826,
+              2.0025649605577254,
+              2.000660580055632
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            1
+          ],
+          "vector": [
+            1,
+            1
+          ],
+          "speed": -1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 5.204170427930421e-17,
+              "initial_sha256": "863a49e611da616a8ca0d0c3d469348685c399cf3e8a3dd324a094bdb36c916e",
+              "limited": 0.018581581129532416,
+              "centered": 0.0036472026858472796,
+              "field_sha256": "55687d4d32b66737040eba48d22ac8fe766992fda78de181b963f2a63a44ed20"
+            },
+            {
+              "n": 64,
+              "mass_drift": 9.020562075079397e-17,
+              "initial_sha256": "dfa6587245f2c295d2f302f3616cb69c61a38d15d10304d09d15ab13f0f5614b",
+              "limited": 0.005455796848541635,
+              "centered": 0.000905752204996123,
+              "field_sha256": "411bfede6159368ec56d104bbc1d4a840e12b11d2f3b7e02e8cef14a3222cfd2"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.1275702593849246e-16,
+              "initial_sha256": "9ad4ceca70b8f52b04495a884a0e3d0ebf2acca0ca58bcfdea5a28891685cbbd",
+              "limited": 0.0015038403242121725,
+              "centered": 0.00022603582579272248,
+              "field_sha256": "a4e64c7ebbd3d5ab453778f47514bb8dc436c7625311fabc29364cdeeceb3055"
+            },
+            {
+              "n": 256,
+              "mass_drift": 5.724587470723463e-17,
+              "initial_sha256": "2474b1761db38f92cb9f30f21e60c46b800423896ecb15b45426d833260a34e0",
+              "limited": 0.0004024504966210724,
+              "centered": 5.64830880949771e-05,
+              "field_sha256": "8ff52256d5f215efc46c26bb47983e1b6e497086f5f2c61acb023de333cbe1b6"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954359,
+              1.8591385336411843,
+              1.9017681509764977
+            ],
+            "centered": [
+              2.0096020587902395,
+              2.002564960557647,
+              2.000660580055623
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "spec": {
+        "version": 1,
+        "matrices": [
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ]
+        ]
+      },
+      "generated_sha256": "482359b244680765b5cd98c8b15ad680aaf507ae50d2b90e9184a5e0ea364d3b",
+      "cases": [
+        {
+          "k": [
+            1,
+            1
+          ],
+          "vector": [
+            1,
+            -1
+          ],
+          "speed": 2,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 1.951563910473908e-18,
+              "initial_sha256": "25542a8323ee619260677e08cecc52d57b4b5bedf848553bd801ffa76a1a0982",
+              "limited": 0.0384983258405934,
+              "centered": 0.00958212967154708,
+              "field_sha256": "f6bb4b9be6bfaf2637ac487589596566e93445381c46a5d8e9b01bd62ff8b34d"
+            },
+            {
+              "n": 64,
+              "mass_drift": 1.5233040523421337e-17,
+              "initial_sha256": "ae4e696e16b7fdaa9944cfd4d08f6ee4365f6980347b8158ab02b05ac80633f6",
+              "limited": 0.011067900123044106,
+              "centered": 0.0024065981071141455,
+              "field_sha256": "a2a8f8db405e9d3e2a263af1ce90a5b48052861add3b1a23dbab181fd6f9a210"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.7753810574450135e-18,
+              "initial_sha256": "9da4742daf3fc04e0a1cf13c60a5ae414437e7ad470ddaebad7e33ef96514af0",
+              "limited": 0.0030910559252876803,
+              "centered": 0.0006022242345248819,
+              "field_sha256": "76552532699a472ca4050c5a55c58305149dcdce92530bf849e44ffbfa7ec3eb"
+            },
+            {
+              "n": 256,
+              "mass_drift": 3.8211350316535997e-17,
+              "initial_sha256": "0d2e47874bbe86b801ac7781a2d5b3cc80496597b8709b43c5a747566aa22094",
+              "limited": 0.000832533571034503,
+              "centered": 0.00015058821634547184,
+              "field_sha256": "15a213879738983289294dc147a366525152c8e5295bbb786b0d01fd6da57fcd"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7984141791304378,
+              1.8402098685376593,
+              1.8925194029405095
+            ],
+            "centered": [
+              1.9933510998312158,
+              1.9986225664097876,
+              1.9996918834000308
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "spec": {
+        "version": 1,
+        "matrices": [
+          [
+            [
+              0,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      "generated_sha256": "806baf4ca6c2f0e10e45790d7bf8b7216bb4250d42325be1bf568a46a76dca12",
+      "cases": [
+        {
+          "k": [
+            1,
+            0
+          ],
+          "vector": [
+            1,
+            -1
+          ],
+          "speed": 1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 0.0,
+              "initial_sha256": "08647e9b934b0dbc62f441fde577d437b8517901eaa86d1e8216ecf7dde33540",
+              "limited": 0.018581581129532614,
+              "centered": 0.003647202685847372,
+              "field_sha256": "51946761a9c79b933d613f73315e1e883d50856037291b4b39caad9c075dc846"
+            },
+            {
+              "n": 64,
+              "mass_drift": 1.2468324983583301e-18,
+              "initial_sha256": "1349ca6f5b3e274dadcaf83f7aaf2557c906a24aba752dec169d563257f00c57",
+              "limited": 0.005455796848541753,
+              "centered": 0.0009057522049961815,
+              "field_sha256": "7799074ba1df82fc0306322f39817a8f8f3cd6f83ffcac69a08df438110a6d6e"
+            },
+            {
+              "n": 128,
+              "mass_drift": 4.0657581468206416e-20,
+              "initial_sha256": "c3ed384e10ddb629935c1bf8557a8d7742a19e268946aebfa81b012149182d0d",
+              "limited": 0.0015038403242121237,
+              "centered": 0.0002260358257927246,
+              "field_sha256": "e563cb28e601a4dc4184f9606dab0aef00e2c7392bbdb51016de53c30a9ca6f2"
+            },
+            {
+              "n": 256,
+              "mass_drift": 7.453889935837843e-20,
+              "initial_sha256": "de3e51a7c40d5417e14d89590aad08dc6df72c6d08cfe0832f96f2d0ca454bae",
+              "limited": 0.000402450496621021,
+              "centered": 5.6483088094977366e-05,
+              "field_sha256": "7322146610ce898b2292abe8f2f132f61660558e664fa8ab4fd08f006c22ebab"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954199,
+              1.8591385336412616,
+              1.9017681509766362
+            ],
+            "centered": [
+              2.0096020587901826,
+              2.0025649605577254,
+              2.000660580055632
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            0,
+            1
+          ],
+          "vector": [
+            1,
+            1
+          ],
+          "speed": 1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 8.933825901280557e-16,
+              "initial_sha256": "c6060c6ba3ca765db355f316a6a86c657b91b93f27417a2c7fde09454c3a5228",
+              "limited": 0.018581581129532586,
+              "centered": 0.003647202685847372,
+              "field_sha256": "55173d9c00c640fe2c900a1cfa51523782961eb494b934a856370f509d126407"
+            },
+            {
+              "n": 64,
+              "mass_drift": 8.13921412906593e-15,
+              "initial_sha256": "0d9693bd279354969851bacc1a837700889074dfd4ff5988a80290fa734402cd",
+              "limited": 0.005455796848541814,
+              "centered": 0.0009057522049961815,
+              "field_sha256": "a5fc692e627b344033dca3163eb0d7d60d638265a706fd3ff41894e6fa95ea28"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.830266081921661e-14,
+              "initial_sha256": "6091c682e84545902db4e7d28caf604762a4ca20d2a95a9a4b716bc3de89b76c",
+              "limited": 0.0015038403242121768,
+              "centered": 0.0002260358257927246,
+              "field_sha256": "07e662493e6f27a26cc1d412d89f6108bf93068bd009a0bf82d8c5104bcddc8e"
+            },
+            {
+              "n": 256,
+              "mass_drift": 4.64537330585775e-14,
+              "initial_sha256": "f37d10e9106193ca0c57678041f34509a24b655e22f0315beabfe3a2387ada8e",
+              "limited": 0.00040245049662100533,
+              "centered": 5.6483088094977366e-05,
+              "field_sha256": "b987681383e55512907676102b4016d9deca1f1c482d989e0d5a52389db8fe67"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954012,
+              1.859138533641226,
+              1.9017681509767446
+            ],
+            "centered": [
+              2.0096020587901826,
+              2.0025649605577254,
+              2.000660580055632
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "python": "3.12.12",
+  "numpy": "2.5.5",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-shared",
+    "-fPIC"
+  ],
+  "clang": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "lean": "leanprover/lean4:v4.31.0"
+}

@@ -1,0 +1,624 @@
+{
+  "freeze_sha256": "ea5214430c1a3f880241a420d7d3b6aa071349596d24d9f8fc81f8856d5e33eb",
+  "sources_intact": true,
+  "systems": {
+    "acoustics": {
+      "spec": {
+        "version": 1,
+        "matrices": [
+          [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "generated_sha256": "37cd7d13cb1e478b809f506fbc07585761866fd13f44739955dc6510fa14c10d",
+      "cases": [
+        {
+          "k": [
+            1,
+            0
+          ],
+          "vector": [
+            1,
+            1,
+            0
+          ],
+          "speed": 1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 0.0,
+              "initial_sha256": "8d9d023f69ae106a673d52d7d2a0f32d4b59ea697d57fde723acede1f94e599f",
+              "limited": 0.018581581129532614,
+              "centered": 0.003647202685847372,
+              "field_sha256": "36ce3c1212feabdc8d4216ddfa229d4bb21a9f5af90ea152b09293f5659d3bbc"
+            },
+            {
+              "n": 64,
+              "mass_drift": 1.2468324983583301e-18,
+              "initial_sha256": "bec8383e467c5dd9120d24f8562ec0dbd33373ab892180eac174736ab778e616",
+              "limited": 0.005455796848541753,
+              "centered": 0.0009057522049961815,
+              "field_sha256": "c100fe83c6afa1bc5f532220453c8fa8510204eeddadcd81d572943a5cfadd8c"
+            },
+            {
+              "n": 128,
+              "mass_drift": 4.0657581468206416e-20,
+              "initial_sha256": "b21dbfdb7f937f25cce770744e2234460512725be5fed12de9e01d3e7daab146",
+              "limited": 0.0015038403242121237,
+              "centered": 0.0002260358257927246,
+              "field_sha256": "97e3ac934ef302b114a736b475c381fa684b000c100ab56f05a7cc7bfabeede0"
+            },
+            {
+              "n": 256,
+              "mass_drift": 7.453889935837843e-20,
+              "initial_sha256": "2b32c57797b0fa04693e7a6fa8a2f86bfe1edb8b464a75ef29a6d7d3be11c12b",
+              "limited": 0.000402450496621021,
+              "centered": 5.6483088094977366e-05,
+              "field_sha256": "cb290a0d56fa4050223a5f30e14122547964295eae7197b9f97fd8b4a5bbb5bc"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954199,
+              1.8591385336412616,
+              1.9017681509766362
+            ],
+            "centered": [
+              2.0096020587901826,
+              2.0025649605577254,
+              2.000660580055632
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            0,
+            1
+          ],
+          "vector": [
+            1,
+            0,
+            1
+          ],
+          "speed": 1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 8.933825901280557e-16,
+              "initial_sha256": "553901d5c3e815ef3fdd5ec7958ae39dcf3ad76e41b7b95d9666fd9dbc9dd37a",
+              "limited": 0.018581581129532586,
+              "centered": 0.003647202685847372,
+              "field_sha256": "204864233edca2c6a70133f68b6fc256d1e1541eeff300ce44b1fd9fa81ca53b"
+            },
+            {
+              "n": 64,
+              "mass_drift": 8.13921412906593e-15,
+              "initial_sha256": "471494d18c28bfcbd46153dbc34d1632237e2ac3d7e36e37794d6bf7f2111f29",
+              "limited": 0.005455796848541814,
+              "centered": 0.0009057522049961815,
+              "field_sha256": "f11ca23b77db52bb674e57d6ff87355f1b94ff41ec9fef16b6c75e4d78407b97"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.830266081921661e-14,
+              "initial_sha256": "e21f7460cc2b2cd2851c47be93934f6c122b5343abf7142b7a68c86d05b97e3d",
+              "limited": 0.0015038403242121768,
+              "centered": 0.0002260358257927246,
+              "field_sha256": "74cc700c422b211de1af576f1a41831790536fd19602748c2ef29f3940821547"
+            },
+            {
+              "n": 256,
+              "mass_drift": 4.64537330585775e-14,
+              "initial_sha256": "b3621b815dd6ccba0fa1a9464d2b30983ec26df9c0c5ce4ba9b8d86a09803c63",
+              "limited": 0.00040245049662100533,
+              "centered": 5.6483088094977366e-05,
+              "field_sha256": "fc8167929f8e1d384ff661004f386edd931471f5089d29eb97bd876d8df075ce"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954012,
+              1.859138533641226,
+              1.9017681509767446
+            ],
+            "centered": [
+              2.0096020587901826,
+              2.0025649605577254,
+              2.000660580055632
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            1,
+            1
+          ],
+          "vector": [
+            1.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ],
+          "speed": 1.4142135623730951,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 3.599551212651875e-17,
+              "initial_sha256": "843b750e043627aa67bb65b540cb56baa82aa3a702325fcda29b374b6db14415",
+              "limited": 0.027976813112774987,
+              "centered": 0.005827021953424249,
+              "field_sha256": "76e795221827bed16695782da7ed9502969fe61e86c0ea54cba6bbea8466eb82"
+            },
+            {
+              "n": 64,
+              "mass_drift": 2.564138137928218e-17,
+              "initial_sha256": "1f613d4786901b1addc5536f6702c52f80f0c5b93f98fc6b26e6a745ae6ac41d",
+              "limited": 0.008235496545095623,
+              "centered": 0.0014374776649506331,
+              "field_sha256": "3a10a9db23a46a2eb8a710197ed7466262f472034816ec74423c21996df6d191"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.428436362249652e-17,
+              "initial_sha256": "e75ce64f9a545f54e2b9847d4e3eb48cb4638f47a590755b6111e1ec815a805b",
+              "limited": 0.0022784476958514735,
+              "centered": 0.0003571520405828355,
+              "field_sha256": "9d56f935da02fbfbf34fa011fc05cc208d21a02051ae48f8bd8dcfba2225c884"
+            },
+            {
+              "n": 256,
+              "mass_drift": 2.017971293538645e-17,
+              "initial_sha256": "51e4f9e91e1052a435f597f118eed82311f8c0adbb747ad34be18e86ebae5610",
+              "limited": 0.0006091883333488532,
+              "centered": 8.900957246253986e-05,
+              "field_sha256": "a08a9a8c6bb9855a882ecca73444d0fbc1e29639c5a802ded15265627ccff442"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7643040894697526,
+              1.8538043850209105,
+              1.9030910344210739
+            ],
+            "centered": [
+              2.019219205962572,
+              2.008929270833841,
+              2.004505961161966
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            1,
+            0
+          ],
+          "vector": [
+            1,
+            -1,
+            0
+          ],
+          "speed": -1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 5.5402731014009277e-17,
+              "initial_sha256": "0fddf08556ba9c04a8aba42ac960e56b5e5a47cd1b9191a77f224b43369d7c04",
+              "limited": 0.018581581129532457,
+              "centered": 0.0036472026858472796,
+              "field_sha256": "c6d74062611bb84c1d0cb8b3aef85c97765f1ff8434a743ec7e49019534a3b58"
+            },
+            {
+              "n": 64,
+              "mass_drift": 1.1069704181077e-16,
+              "initial_sha256": "369338c152eea64df468397ded287daaa009405e27f1be91f5102e3d22bf1315",
+              "limited": 0.005455796848541737,
+              "centered": 0.000905752204996123,
+              "field_sha256": "524fac9eec89a7808d5b4a4b40bcffc7ce20a6c875bc67a2e0c4fca866f51d9c"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.1103585498967172e-16,
+              "initial_sha256": "6224852838aa16cc54771524a72b52eba916ab86b71143d10e3889a61cd31ee2",
+              "limited": 0.0015038403242121738,
+              "centered": 0.00022603582579272248,
+              "field_sha256": "760a4034a8afb5c7826ebd9c819a5baef930a4200834cc7017d9e424c14401e3"
+            },
+            {
+              "n": 256,
+              "mass_drift": 2.236166980751353e-19,
+              "initial_sha256": "e3f9fc1aeecb09c6d876640bafd96fa6f136d429f36d918b9652aa2755c002c3",
+              "limited": 0.000402450496621073,
+              "centered": 5.64830880949771e-05,
+              "field_sha256": "bdaeff62c41f9b6e6ea92f03cdcb985dfec17f0cffbef964f5f20fbb4ea85c51"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954119,
+              1.8591385336412092,
+              1.9017681509764977
+            ],
+            "centered": [
+              2.0096020587902395,
+              2.002564960557647,
+              2.000660580055623
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "stationary": {
+        "status": 0,
+        "initial_sha256": "7da88e2b5fe704b918a0bba5f615ded3a082bc27c7b576b26a0f388c68c3ebc3",
+        "field_sha256": "7da88e2b5fe704b918a0bba5f615ded3a082bc27c7b576b26a0f388c68c3ebc3",
+        "passed": true
+      },
+      "transform": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "theorems": 30,
+      "words": 1050
+    },
+    "permuted": {
+      "spec": {
+        "version": 1,
+        "matrices": [
+          [
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              -1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      "generated_sha256": "92d1992ba2ed9e214ee1f00013948192b9819b9234aef2791d0e2f3b407f2e94",
+      "cases": [
+        {
+          "k": [
+            1,
+            0
+          ],
+          "vector": [
+            1,
+            -1,
+            0
+          ],
+          "speed": 1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 0.0,
+              "initial_sha256": "0fddf08556ba9c04a8aba42ac960e56b5e5a47cd1b9191a77f224b43369d7c04",
+              "limited": 0.018581581129532614,
+              "centered": 0.003647202685847372,
+              "field_sha256": "dc3853418409e772f53e77ce26ac90d731397d79502a25078ccfca0b76120775"
+            },
+            {
+              "n": 64,
+              "mass_drift": 1.2468324983583301e-18,
+              "initial_sha256": "369338c152eea64df468397ded287daaa009405e27f1be91f5102e3d22bf1315",
+              "limited": 0.005455796848541753,
+              "centered": 0.0009057522049961815,
+              "field_sha256": "b6378f9cf0810264d752eea1f74eebcf2e50fc10c2580deb9408a373fd161598"
+            },
+            {
+              "n": 128,
+              "mass_drift": 4.0657581468206416e-20,
+              "initial_sha256": "6224852838aa16cc54771524a72b52eba916ab86b71143d10e3889a61cd31ee2",
+              "limited": 0.0015038403242121237,
+              "centered": 0.0002260358257927246,
+              "field_sha256": "12e5897ca8c2df6c93db0fe45fdcd051f30d4fc6bb9f87cc736e7e9a85f2bf04"
+            },
+            {
+              "n": 256,
+              "mass_drift": 7.453889935837843e-20,
+              "initial_sha256": "e3f9fc1aeecb09c6d876640bafd96fa6f136d429f36d918b9652aa2755c002c3",
+              "limited": 0.000402450496621021,
+              "centered": 5.6483088094977366e-05,
+              "field_sha256": "496a0022a722e3c9c28692add3b423485e2111f2fc2c566340e3ca304702ab2a"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954199,
+              1.8591385336412616,
+              1.9017681509766362
+            ],
+            "centered": [
+              2.0096020587901826,
+              2.0025649605577254,
+              2.000660580055632
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            0,
+            1
+          ],
+          "vector": [
+            0,
+            -1,
+            -1
+          ],
+          "speed": 1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 8.933825901280557e-16,
+              "initial_sha256": "31c7e552b93834b9350e48ee9a79c707fc36a90bbaba5a337a834dab2b6c65ee",
+              "limited": 0.018581581129532586,
+              "centered": 0.003647202685847372,
+              "field_sha256": "6fb89e884392fd4b5119bd254ce4ed448f5475a7c98f1e364d7dbd1b968b0f31"
+            },
+            {
+              "n": 64,
+              "mass_drift": 8.13921412906593e-15,
+              "initial_sha256": "befad7d42fb945d739627e5aab0dc6c147243c0497a9a92a1ecd0c27376192d6",
+              "limited": 0.005455796848541814,
+              "centered": 0.0009057522049961815,
+              "field_sha256": "540e2ce9427095674beb2978737e33003a69134c3535a58df6621a1336c6db2e"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.830266081921661e-14,
+              "initial_sha256": "072879958997a058ef7e52ee97f9ea63e1d784c41b0781f3eee38fe992d28472",
+              "limited": 0.0015038403242121768,
+              "centered": 0.0002260358257927246,
+              "field_sha256": "63c8b45c48a8f8134142c804de429adfd2e74e731ca4d6a5dbd998d630c8b061"
+            },
+            {
+              "n": 256,
+              "mass_drift": 4.64537330585775e-14,
+              "initial_sha256": "9403e579daa0643ad03c8ae895d68f4b190f7f5a1f2415145d3a9b23da796028",
+              "limited": 0.00040245049662100533,
+              "centered": 5.6483088094977366e-05,
+              "field_sha256": "418bc849701e6c42fde46145470cfe3fd5b8d3a399d3cdc30dadb98aa0d8fd07"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954012,
+              1.859138533641226,
+              1.9017681509767446
+            ],
+            "centered": [
+              2.0096020587901826,
+              2.0025649605577254,
+              2.000660580055632
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            1,
+            1
+          ],
+          "vector": [
+            0.7071067811865476,
+            -1.0,
+            -0.7071067811865476
+          ],
+          "speed": 1.4142135623730951,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 3.599551212651875e-17,
+              "initial_sha256": "fbc37b487a446b130c51a3827aef9b46dc7380eff31b8bdc1fefa23dc086b7c7",
+              "limited": 0.027976813112774987,
+              "centered": 0.005827021953424249,
+              "field_sha256": "d4dd705e700f8460a716f20e18c7e0d79b7a62af6a9b0e10726bf615de8585ed"
+            },
+            {
+              "n": 64,
+              "mass_drift": 2.564138137928218e-17,
+              "initial_sha256": "a6e5744a2d610554f03808b3364116a7ad296d6ac8fbb4bb21e28b6e0e50d18a",
+              "limited": 0.008235496545095623,
+              "centered": 0.0014374776649506331,
+              "field_sha256": "06efe8915562ea6a2cef0f0b1001418cf6ab7b25bf172937fff619b41e9bb66c"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.428436362249652e-17,
+              "initial_sha256": "1994550aea4ce7acb7f21803bd5f9cdce1cda4ff1978fd915bae3493896daca7",
+              "limited": 0.0022784476958514735,
+              "centered": 0.0003571520405828355,
+              "field_sha256": "ae9d2ca89e012463e313814873ac7b6adeb6004cacc71fff1b2cd0028ef8f560"
+            },
+            {
+              "n": 256,
+              "mass_drift": 2.017971293538645e-17,
+              "initial_sha256": "65fb8902538d9fe5c3ce4d181eb1f637539897c46e7f0e8661cde1ca7f38b41d",
+              "limited": 0.0006091883333488532,
+              "centered": 8.900957246253986e-05,
+              "field_sha256": "f7796cf6c164d9c22c3f1ecc48208d3062b3a02740bcdc288a205a5bd041c856"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7643040894697526,
+              1.8538043850209105,
+              1.9030910344210739
+            ],
+            "centered": [
+              2.019219205962572,
+              2.008929270833841,
+              2.004505961161966
+            ]
+          },
+          "passed": true
+        },
+        {
+          "k": [
+            1,
+            0
+          ],
+          "vector": [
+            -1,
+            -1,
+            0
+          ],
+          "speed": -1,
+          "errors": [
+            {
+              "n": 32,
+              "mass_drift": 5.5402731014009277e-17,
+              "initial_sha256": "609c2d5b588c37a6893bfbaf8af72894b8a43e3ca5b30b825938bd453414a545",
+              "limited": 0.018581581129532457,
+              "centered": 0.0036472026858472796,
+              "field_sha256": "6a4cee58a1d6d33048f9a09634181e8a780692eb51b2975588d2acf5c0e0d77a"
+            },
+            {
+              "n": 64,
+              "mass_drift": 1.1069704181077e-16,
+              "initial_sha256": "19d872a961a5f59c20391abffd0e8549cfec535d0bf6ca80ea1e687a1f10e335",
+              "limited": 0.005455796848541737,
+              "centered": 0.000905752204996123,
+              "field_sha256": "d4f6832e4a8451d624ac2f67074cacdd969f1790dad4d7140adfe94a4243397c"
+            },
+            {
+              "n": 128,
+              "mass_drift": 1.1103585498967172e-16,
+              "initial_sha256": "c63b2e681909fc3ff36d8c308c62f33bab5929a1738273264aa49989dbbcce43",
+              "limited": 0.0015038403242121738,
+              "centered": 0.00022603582579272248,
+              "field_sha256": "fdf21a7ab16b09f7db52baf1193a9bf81ab17e1546d0b81b68741ed839e8371c"
+            },
+            {
+              "n": 256,
+              "mass_drift": 2.236166980751353e-19,
+              "initial_sha256": "c635f796b105b2de60139b1f28402739eaf6ce32fbaae8f56fdb7ddff48d8fcd",
+              "limited": 0.000402450496621073,
+              "centered": 5.64830880949771e-05,
+              "field_sha256": "2496361fb8843fcf5eab6495a533873dfeac5f3431b2d98772e2db446fad4d4f"
+            }
+          ],
+          "orders": {
+            "limited": [
+              1.7680114371954119,
+              1.8591385336412092,
+              1.9017681509764977
+            ],
+            "centered": [
+              2.0096020587902395,
+              2.002564960557647,
+              2.000660580055623
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "stationary": {
+        "status": 0,
+        "initial_sha256": "7eb1b1392237e3444cb0c32ea917ca050891bc3d677b7cd4ebb7046fb201520e",
+        "field_sha256": "7eb1b1392237e3444cb0c32ea917ca050891bc3d677b7cd4ebb7046fb201520e",
+        "passed": true
+      },
+      "transform": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "theorems": 30,
+      "words": 1050
+    },
+    "synthetic": {
+      "passed": true,
+      "theorems": 30,
+      "words": 1750
+    }
+  },
+  "passed": true
+}

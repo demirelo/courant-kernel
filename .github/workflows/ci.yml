@@ -393,3 +393,16 @@ jobs:
           py=.lake/ad2-env/bin/python
           "$py" -B tools/check_wave_benchmarks.py --output .lake/wave-report
           "$py" -B -m unittest -v tools/test_wave_benchmarks.py
+      - name: Check the matrix compiler, Lean signatures and independent Float replay
+        run: |
+          py=.lake/ad2-env/bin/python
+          "$py" -B tools/test_linear_wave_compiler.py
+          "$py" -B tools/test_matrix_float.py
+          "$py" -B tools/test_matrix_accuracy.py
+          "$py" -B tools/matrix_accuracy.py --output .lake/matrix-calibration.json
+          "$py" -B tools/matrix_trial.py --output .lake/matrix-trial
+          for case in acoustics permuted synthetic; do
+            for artifact in input.json initial.f64le issued/waves.c issued/Waves.lean issued/InstanceSignatures.lean issued/graph.json; do
+              cmp ".lake/matrix-trial/$case/$artifact" "benchmarks/matrix/trial/$case/$artifact"
+            done
+          done

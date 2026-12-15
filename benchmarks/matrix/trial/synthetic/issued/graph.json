@@ -1,0 +1,3366 @@
+{
+  "axes": [
+    {
+      "blocks": [
+        {
+          "i": 0,
+          "j": 4,
+          "sign": 1
+        },
+        {
+          "i": 1,
+          "j": null,
+          "sign": 1
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "sign": -1
+        }
+      ],
+      "matrix": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "representation": {
+        "decode": [
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "-1"
+          ]
+        ],
+        "eigenvalues": [
+          1,
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "encode": [
+          [
+            "1/2",
+            "0",
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2",
+            "-1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "1/2",
+            "0",
+            "0",
+            "0",
+            "-1/2"
+          ]
+        ],
+        "negative": [
+          [
+            "1/2",
+            "0",
+            "0",
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "-1/2",
+            "0",
+            "0",
+            "0",
+            "1/2"
+          ]
+        ],
+        "positive": [
+          [
+            "1/2",
+            "0",
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/2",
+            "-1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "1/2",
+            "0",
+            "0",
+            "0",
+            "1/2"
+          ]
+        ],
+        "stationary": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "stages": [
+        {
+          "inputs": [
+            {
+              "name": "before_0",
+              "type": "scalar"
+            },
+            {
+              "name": "before_1",
+              "type": "scalar"
+            },
+            {
+              "name": "before_2",
+              "type": "scalar"
+            },
+            {
+              "name": "before_3",
+              "type": "scalar"
+            },
+            {
+              "name": "before_4",
+              "type": "scalar"
+            },
+            {
+              "name": "center_0",
+              "type": "scalar"
+            },
+            {
+              "name": "center_1",
+              "type": "scalar"
+            },
+            {
+              "name": "center_2",
+              "type": "scalar"
+            },
+            {
+              "name": "center_3",
+              "type": "scalar"
+            },
+            {
+              "name": "center_4",
+              "type": "scalar"
+            },
+            {
+              "name": "after_0",
+              "type": "scalar"
+            },
+            {
+              "name": "after_1",
+              "type": "scalar"
+            },
+            {
+              "name": "after_2",
+              "type": "scalar"
+            },
+            {
+              "name": "after_3",
+              "type": "scalar"
+            },
+            {
+              "name": "after_4",
+              "type": "scalar"
+            }
+          ],
+          "name": "reconstruct",
+          "nodes": [
+            {
+              "args": [
+                "1/2"
+              ],
+              "name": "v0",
+              "op": "const",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_0",
+                "center_4"
+              ],
+              "name": "v1",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v1"
+              ],
+              "name": "v2",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_0",
+                "before_4"
+              ],
+              "name": "v3",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v3"
+              ],
+              "name": "v4",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2",
+                "v4"
+              ],
+              "name": "v5",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_0",
+                "after_4"
+              ],
+              "name": "v6",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v6"
+              ],
+              "name": "v7",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v7",
+                "v2"
+              ],
+              "name": "v8",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v5",
+                "v8"
+              ],
+              "name": "v9",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v9"
+              ],
+              "name": "v10",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2",
+                "v10"
+              ],
+              "name": "v11",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_0",
+                "center_4"
+              ],
+              "name": "v12",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v12"
+              ],
+              "name": "v13",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_0",
+                "before_4"
+              ],
+              "name": "v14",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v14"
+              ],
+              "name": "v15",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v13",
+                "v15"
+              ],
+              "name": "v16",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_0",
+                "after_4"
+              ],
+              "name": "v17",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v17"
+              ],
+              "name": "v18",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v18",
+                "v13"
+              ],
+              "name": "v19",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v16",
+                "v19"
+              ],
+              "name": "v20",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v20"
+              ],
+              "name": "v21",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v13",
+                "v21"
+              ],
+              "name": "v22",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v11",
+                "v22"
+              ],
+              "name": "v23",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_1",
+                "before_1"
+              ],
+              "name": "v24",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_1",
+                "center_1"
+              ],
+              "name": "v25",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v24",
+                "v25"
+              ],
+              "name": "v26",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v26"
+              ],
+              "name": "v27",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_1",
+                "v27"
+              ],
+              "name": "v28",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_3"
+              ],
+              "name": "v29",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_2",
+                "v29"
+              ],
+              "name": "v30",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v30"
+              ],
+              "name": "v31",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_3"
+              ],
+              "name": "v32",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_2",
+                "v32"
+              ],
+              "name": "v33",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v33"
+              ],
+              "name": "v34",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v31",
+                "v34"
+              ],
+              "name": "v35",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_3"
+              ],
+              "name": "v36",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_2",
+                "v36"
+              ],
+              "name": "v37",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v37"
+              ],
+              "name": "v38",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v38",
+                "v31"
+              ],
+              "name": "v39",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v35",
+                "v39"
+              ],
+              "name": "v40",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v40"
+              ],
+              "name": "v41",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v31",
+                "v41"
+              ],
+              "name": "v42",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_2",
+                "v29"
+              ],
+              "name": "v43",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v43"
+              ],
+              "name": "v44",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_2",
+                "v32"
+              ],
+              "name": "v45",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v45"
+              ],
+              "name": "v46",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v44",
+                "v46"
+              ],
+              "name": "v47",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_2",
+                "v36"
+              ],
+              "name": "v48",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v48"
+              ],
+              "name": "v49",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v49",
+                "v44"
+              ],
+              "name": "v50",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v47",
+                "v50"
+              ],
+              "name": "v51",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v51"
+              ],
+              "name": "v52",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v44",
+                "v52"
+              ],
+              "name": "v53",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v42",
+                "v53"
+              ],
+              "name": "v54",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v42",
+                "v53"
+              ],
+              "name": "v55",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v55"
+              ],
+              "name": "v56",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v11",
+                "v22"
+              ],
+              "name": "v57",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2",
+                "v10"
+              ],
+              "name": "v58",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v13",
+                "v21"
+              ],
+              "name": "v59",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v58",
+                "v59"
+              ],
+              "name": "v60",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_1",
+                "v27"
+              ],
+              "name": "v61",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v31",
+                "v41"
+              ],
+              "name": "v62",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v44",
+                "v52"
+              ],
+              "name": "v63",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v62",
+                "v63"
+              ],
+              "name": "v64",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v62",
+                "v63"
+              ],
+              "name": "v65",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v65"
+              ],
+              "name": "v66",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v58",
+                "v59"
+              ],
+              "name": "v67",
+              "op": "sub",
+              "type": "scalar"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "lo_0",
+              "node": "v23"
+            },
+            {
+              "name": "lo_1",
+              "node": "v28"
+            },
+            {
+              "name": "lo_2",
+              "node": "v54"
+            },
+            {
+              "name": "lo_3",
+              "node": "v56"
+            },
+            {
+              "name": "lo_4",
+              "node": "v57"
+            },
+            {
+              "name": "hi_0",
+              "node": "v60"
+            },
+            {
+              "name": "hi_1",
+              "node": "v61"
+            },
+            {
+              "name": "hi_2",
+              "node": "v64"
+            },
+            {
+              "name": "hi_3",
+              "node": "v66"
+            },
+            {
+              "name": "hi_4",
+              "node": "v67"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "left_0",
+              "type": "scalar"
+            },
+            {
+              "name": "left_1",
+              "type": "scalar"
+            },
+            {
+              "name": "left_2",
+              "type": "scalar"
+            },
+            {
+              "name": "left_3",
+              "type": "scalar"
+            },
+            {
+              "name": "left_4",
+              "type": "scalar"
+            },
+            {
+              "name": "right_0",
+              "type": "scalar"
+            },
+            {
+              "name": "right_1",
+              "type": "scalar"
+            },
+            {
+              "name": "right_2",
+              "type": "scalar"
+            },
+            {
+              "name": "right_3",
+              "type": "scalar"
+            },
+            {
+              "name": "right_4",
+              "type": "scalar"
+            }
+          ],
+          "name": "waves",
+          "nodes": [
+            {
+              "args": [
+                "1/2"
+              ],
+              "name": "v0",
+              "op": "const",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_0",
+                "left_0"
+              ],
+              "name": "v1",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_4",
+                "left_4"
+              ],
+              "name": "v2",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v1",
+                "v2"
+              ],
+              "name": "v3",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v3"
+              ],
+              "name": "v4",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v4"
+              ],
+              "name": "v5",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "0"
+              ],
+              "name": "v6",
+              "op": "const",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_2",
+                "left_2"
+              ],
+              "name": "v7",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_3",
+                "left_3"
+              ],
+              "name": "v8",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v8"
+              ],
+              "name": "v9",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v7",
+                "v9"
+              ],
+              "name": "v10",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v10"
+              ],
+              "name": "v11",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v11"
+              ],
+              "name": "v12",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v1",
+                "v2"
+              ],
+              "name": "v13",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v13"
+              ],
+              "name": "v14",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_1",
+                "left_1"
+              ],
+              "name": "v15",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v7",
+                "v9"
+              ],
+              "name": "v16",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v16"
+              ],
+              "name": "v17",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v17"
+              ],
+              "name": "v18",
+              "op": "neg",
+              "type": "scalar"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "minus_0",
+              "node": "v5"
+            },
+            {
+              "name": "minus_1",
+              "node": "v6"
+            },
+            {
+              "name": "minus_2",
+              "node": "v12"
+            },
+            {
+              "name": "minus_3",
+              "node": "v12"
+            },
+            {
+              "name": "minus_4",
+              "node": "v4"
+            },
+            {
+              "name": "plus_0",
+              "node": "v14"
+            },
+            {
+              "name": "plus_1",
+              "node": "v15"
+            },
+            {
+              "name": "plus_2",
+              "node": "v17"
+            },
+            {
+              "name": "plus_3",
+              "node": "v18"
+            },
+            {
+              "name": "plus_4",
+              "node": "v14"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "lo_0",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_1",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_2",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_3",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_4",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_0",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_1",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_2",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_3",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_4",
+              "type": "scalar"
+            }
+          ],
+          "name": "internal",
+          "nodes": [
+            {
+              "args": [
+                "hi_4",
+                "lo_4"
+              ],
+              "name": "v0",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_1",
+                "lo_1"
+              ],
+              "name": "v1",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_3",
+                "lo_3"
+              ],
+              "name": "v2",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2"
+              ],
+              "name": "v3",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_2",
+                "lo_2"
+              ],
+              "name": "v4",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v4"
+              ],
+              "name": "v5",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_0",
+                "lo_0"
+              ],
+              "name": "v6",
+              "op": "sub",
+              "type": "scalar"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "internal_0",
+              "node": "v0"
+            },
+            {
+              "name": "internal_1",
+              "node": "v1"
+            },
+            {
+              "name": "internal_2",
+              "node": "v3"
+            },
+            {
+              "name": "internal_3",
+              "node": "v5"
+            },
+            {
+              "name": "internal_4",
+              "node": "v6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "i": 0,
+          "j": 1,
+          "sign": 1
+        },
+        {
+          "i": 2,
+          "j": null,
+          "sign": -1
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "sign": 1
+        }
+      ],
+      "matrix": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ],
+      "representation": {
+        "decode": [
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "-1"
+          ]
+        ],
+        "eigenvalues": [
+          1,
+          -1,
+          -1,
+          1,
+          -1
+        ],
+        "encode": [
+          [
+            "1/2",
+            "1/2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "-1/2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/2",
+            "-1/2"
+          ]
+        ],
+        "negative": [
+          [
+            "1/2",
+            "-1/2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1/2",
+            "1/2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/2",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "-1/2",
+            "1/2"
+          ]
+        ],
+        "positive": [
+          [
+            "1/2",
+            "1/2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "stationary": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "stages": [
+        {
+          "inputs": [
+            {
+              "name": "before_0",
+              "type": "scalar"
+            },
+            {
+              "name": "before_1",
+              "type": "scalar"
+            },
+            {
+              "name": "before_2",
+              "type": "scalar"
+            },
+            {
+              "name": "before_3",
+              "type": "scalar"
+            },
+            {
+              "name": "before_4",
+              "type": "scalar"
+            },
+            {
+              "name": "center_0",
+              "type": "scalar"
+            },
+            {
+              "name": "center_1",
+              "type": "scalar"
+            },
+            {
+              "name": "center_2",
+              "type": "scalar"
+            },
+            {
+              "name": "center_3",
+              "type": "scalar"
+            },
+            {
+              "name": "center_4",
+              "type": "scalar"
+            },
+            {
+              "name": "after_0",
+              "type": "scalar"
+            },
+            {
+              "name": "after_1",
+              "type": "scalar"
+            },
+            {
+              "name": "after_2",
+              "type": "scalar"
+            },
+            {
+              "name": "after_3",
+              "type": "scalar"
+            },
+            {
+              "name": "after_4",
+              "type": "scalar"
+            }
+          ],
+          "name": "reconstruct",
+          "nodes": [
+            {
+              "args": [
+                "1/2"
+              ],
+              "name": "v0",
+              "op": "const",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_0",
+                "center_1"
+              ],
+              "name": "v1",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v1"
+              ],
+              "name": "v2",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_0",
+                "before_1"
+              ],
+              "name": "v3",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v3"
+              ],
+              "name": "v4",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2",
+                "v4"
+              ],
+              "name": "v5",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_0",
+                "after_1"
+              ],
+              "name": "v6",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v6"
+              ],
+              "name": "v7",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v7",
+                "v2"
+              ],
+              "name": "v8",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v5",
+                "v8"
+              ],
+              "name": "v9",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v9"
+              ],
+              "name": "v10",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2",
+                "v10"
+              ],
+              "name": "v11",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_0",
+                "center_1"
+              ],
+              "name": "v12",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v12"
+              ],
+              "name": "v13",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_0",
+                "before_1"
+              ],
+              "name": "v14",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v14"
+              ],
+              "name": "v15",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v13",
+                "v15"
+              ],
+              "name": "v16",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_0",
+                "after_1"
+              ],
+              "name": "v17",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v17"
+              ],
+              "name": "v18",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v18",
+                "v13"
+              ],
+              "name": "v19",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v16",
+                "v19"
+              ],
+              "name": "v20",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v20"
+              ],
+              "name": "v21",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v13",
+                "v21"
+              ],
+              "name": "v22",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v11",
+                "v22"
+              ],
+              "name": "v23",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v11",
+                "v22"
+              ],
+              "name": "v24",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_2",
+                "before_2"
+              ],
+              "name": "v25",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_2",
+                "center_2"
+              ],
+              "name": "v26",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v25",
+                "v26"
+              ],
+              "name": "v27",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v27"
+              ],
+              "name": "v28",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_2",
+                "v28"
+              ],
+              "name": "v29",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_3",
+                "center_4"
+              ],
+              "name": "v30",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v30"
+              ],
+              "name": "v31",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_3",
+                "before_4"
+              ],
+              "name": "v32",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v32"
+              ],
+              "name": "v33",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v31",
+                "v33"
+              ],
+              "name": "v34",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_3",
+                "after_4"
+              ],
+              "name": "v35",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v35"
+              ],
+              "name": "v36",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v36",
+                "v31"
+              ],
+              "name": "v37",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v34",
+                "v37"
+              ],
+              "name": "v38",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v38"
+              ],
+              "name": "v39",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v31",
+                "v39"
+              ],
+              "name": "v40",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_3",
+                "center_4"
+              ],
+              "name": "v41",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v41"
+              ],
+              "name": "v42",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "before_3",
+                "before_4"
+              ],
+              "name": "v43",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v43"
+              ],
+              "name": "v44",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v42",
+                "v44"
+              ],
+              "name": "v45",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "after_3",
+                "after_4"
+              ],
+              "name": "v46",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v46"
+              ],
+              "name": "v47",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v47",
+                "v42"
+              ],
+              "name": "v48",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v45",
+                "v48"
+              ],
+              "name": "v49",
+              "op": "minmod",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v49"
+              ],
+              "name": "v50",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v42",
+                "v50"
+              ],
+              "name": "v51",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v40",
+                "v51"
+              ],
+              "name": "v52",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v40",
+                "v51"
+              ],
+              "name": "v53",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2",
+                "v10"
+              ],
+              "name": "v54",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v13",
+                "v21"
+              ],
+              "name": "v55",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v54",
+                "v55"
+              ],
+              "name": "v56",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v54",
+                "v55"
+              ],
+              "name": "v57",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "center_2",
+                "v28"
+              ],
+              "name": "v58",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v31",
+                "v39"
+              ],
+              "name": "v59",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v42",
+                "v50"
+              ],
+              "name": "v60",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v59",
+                "v60"
+              ],
+              "name": "v61",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v59",
+                "v60"
+              ],
+              "name": "v62",
+              "op": "sub",
+              "type": "scalar"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "lo_0",
+              "node": "v23"
+            },
+            {
+              "name": "lo_1",
+              "node": "v24"
+            },
+            {
+              "name": "lo_2",
+              "node": "v29"
+            },
+            {
+              "name": "lo_3",
+              "node": "v52"
+            },
+            {
+              "name": "lo_4",
+              "node": "v53"
+            },
+            {
+              "name": "hi_0",
+              "node": "v56"
+            },
+            {
+              "name": "hi_1",
+              "node": "v57"
+            },
+            {
+              "name": "hi_2",
+              "node": "v58"
+            },
+            {
+              "name": "hi_3",
+              "node": "v61"
+            },
+            {
+              "name": "hi_4",
+              "node": "v62"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "left_0",
+              "type": "scalar"
+            },
+            {
+              "name": "left_1",
+              "type": "scalar"
+            },
+            {
+              "name": "left_2",
+              "type": "scalar"
+            },
+            {
+              "name": "left_3",
+              "type": "scalar"
+            },
+            {
+              "name": "left_4",
+              "type": "scalar"
+            },
+            {
+              "name": "right_0",
+              "type": "scalar"
+            },
+            {
+              "name": "right_1",
+              "type": "scalar"
+            },
+            {
+              "name": "right_2",
+              "type": "scalar"
+            },
+            {
+              "name": "right_3",
+              "type": "scalar"
+            },
+            {
+              "name": "right_4",
+              "type": "scalar"
+            }
+          ],
+          "name": "waves",
+          "nodes": [
+            {
+              "args": [
+                "1/2"
+              ],
+              "name": "v0",
+              "op": "const",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_0",
+                "left_0"
+              ],
+              "name": "v1",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_1",
+                "left_1"
+              ],
+              "name": "v2",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v1",
+                "v2"
+              ],
+              "name": "v3",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v3"
+              ],
+              "name": "v4",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v4"
+              ],
+              "name": "v5",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_2",
+                "left_2"
+              ],
+              "name": "v6",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v6"
+              ],
+              "name": "v7",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_3",
+                "left_3"
+              ],
+              "name": "v8",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "right_4",
+                "left_4"
+              ],
+              "name": "v9",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v8",
+                "v9"
+              ],
+              "name": "v10",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v10"
+              ],
+              "name": "v11",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v11"
+              ],
+              "name": "v12",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v1",
+                "v2"
+              ],
+              "name": "v13",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v13"
+              ],
+              "name": "v14",
+              "op": "mul",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "0"
+              ],
+              "name": "v15",
+              "op": "const",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v8",
+                "v9"
+              ],
+              "name": "v16",
+              "op": "add",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v0",
+                "v16"
+              ],
+              "name": "v17",
+              "op": "mul",
+              "type": "scalar"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "minus_0",
+              "node": "v5"
+            },
+            {
+              "name": "minus_1",
+              "node": "v4"
+            },
+            {
+              "name": "minus_2",
+              "node": "v7"
+            },
+            {
+              "name": "minus_3",
+              "node": "v12"
+            },
+            {
+              "name": "minus_4",
+              "node": "v11"
+            },
+            {
+              "name": "plus_0",
+              "node": "v14"
+            },
+            {
+              "name": "plus_1",
+              "node": "v14"
+            },
+            {
+              "name": "plus_2",
+              "node": "v15"
+            },
+            {
+              "name": "plus_3",
+              "node": "v17"
+            },
+            {
+              "name": "plus_4",
+              "node": "v17"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "lo_0",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_1",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_2",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_3",
+              "type": "scalar"
+            },
+            {
+              "name": "lo_4",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_0",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_1",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_2",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_3",
+              "type": "scalar"
+            },
+            {
+              "name": "hi_4",
+              "type": "scalar"
+            }
+          ],
+          "name": "internal",
+          "nodes": [
+            {
+              "args": [
+                "hi_1",
+                "lo_1"
+              ],
+              "name": "v0",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_0",
+                "lo_0"
+              ],
+              "name": "v1",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_2",
+                "lo_2"
+              ],
+              "name": "v2",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "v2"
+              ],
+              "name": "v3",
+              "op": "neg",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_4",
+                "lo_4"
+              ],
+              "name": "v4",
+              "op": "sub",
+              "type": "scalar"
+            },
+            {
+              "args": [
+                "hi_3",
+                "lo_3"
+              ],
+              "name": "v5",
+              "op": "sub",
+              "type": "scalar"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "internal_0",
+              "node": "v0"
+            },
+            {
+              "name": "internal_1",
+              "node": "v1"
+            },
+            {
+              "name": "internal_2",
+              "node": "v3"
+            },
+            {
+              "name": "internal_3",
+              "node": "v4"
+            },
+            {
+              "name": "internal_4",
+              "node": "v5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "cost": 688,
+      "name": "expanded"
+    },
+    {
+      "cost": 215,
+      "name": "ordered_sharing"
+    }
+  ],
+  "layout": "y,x,component",
+  "selected": "ordered_sharing",
+  "spec": {
+    "matrices": [
+      [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    ]
+  },
+  "stages": [
+    {
+      "inputs": [
+        {
+          "name": "incoming_0",
+          "type": "scalar"
+        },
+        {
+          "name": "incoming_1",
+          "type": "scalar"
+        },
+        {
+          "name": "incoming_2",
+          "type": "scalar"
+        },
+        {
+          "name": "incoming_3",
+          "type": "scalar"
+        },
+        {
+          "name": "incoming_4",
+          "type": "scalar"
+        },
+        {
+          "name": "internal_0",
+          "type": "scalar"
+        },
+        {
+          "name": "internal_1",
+          "type": "scalar"
+        },
+        {
+          "name": "internal_2",
+          "type": "scalar"
+        },
+        {
+          "name": "internal_3",
+          "type": "scalar"
+        },
+        {
+          "name": "internal_4",
+          "type": "scalar"
+        },
+        {
+          "name": "outgoing_0",
+          "type": "scalar"
+        },
+        {
+          "name": "outgoing_1",
+          "type": "scalar"
+        },
+        {
+          "name": "outgoing_2",
+          "type": "scalar"
+        },
+        {
+          "name": "outgoing_3",
+          "type": "scalar"
+        },
+        {
+          "name": "outgoing_4",
+          "type": "scalar"
+        }
+      ],
+      "name": "directional",
+      "nodes": [
+        {
+          "args": [
+            "incoming_0",
+            "internal_0"
+          ],
+          "name": "v0",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v0",
+            "outgoing_0"
+          ],
+          "name": "v1",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "incoming_1",
+            "internal_1"
+          ],
+          "name": "v2",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v2",
+            "outgoing_1"
+          ],
+          "name": "v3",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "incoming_2",
+            "internal_2"
+          ],
+          "name": "v4",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v4",
+            "outgoing_2"
+          ],
+          "name": "v5",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "incoming_3",
+            "internal_3"
+          ],
+          "name": "v6",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v6",
+            "outgoing_3"
+          ],
+          "name": "v7",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "incoming_4",
+            "internal_4"
+          ],
+          "name": "v8",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v8",
+            "outgoing_4"
+          ],
+          "name": "v9",
+          "op": "add",
+          "type": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "change_0",
+          "node": "v1"
+        },
+        {
+          "name": "change_1",
+          "node": "v3"
+        },
+        {
+          "name": "change_2",
+          "node": "v5"
+        },
+        {
+          "name": "change_3",
+          "node": "v7"
+        },
+        {
+          "name": "change_4",
+          "node": "v9"
+        }
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "name": "base_0",
+          "type": "scalar"
+        },
+        {
+          "name": "base_1",
+          "type": "scalar"
+        },
+        {
+          "name": "base_2",
+          "type": "scalar"
+        },
+        {
+          "name": "base_3",
+          "type": "scalar"
+        },
+        {
+          "name": "base_4",
+          "type": "scalar"
+        },
+        {
+          "name": "change_x_0",
+          "type": "scalar"
+        },
+        {
+          "name": "change_x_1",
+          "type": "scalar"
+        },
+        {
+          "name": "change_x_2",
+          "type": "scalar"
+        },
+        {
+          "name": "change_x_3",
+          "type": "scalar"
+        },
+        {
+          "name": "change_x_4",
+          "type": "scalar"
+        },
+        {
+          "name": "scale_x",
+          "type": "scalar"
+        },
+        {
+          "name": "change_y_0",
+          "type": "scalar"
+        },
+        {
+          "name": "change_y_1",
+          "type": "scalar"
+        },
+        {
+          "name": "change_y_2",
+          "type": "scalar"
+        },
+        {
+          "name": "change_y_3",
+          "type": "scalar"
+        },
+        {
+          "name": "change_y_4",
+          "type": "scalar"
+        },
+        {
+          "name": "scale_y",
+          "type": "scalar"
+        }
+      ],
+      "name": "euler",
+      "nodes": [
+        {
+          "args": [
+            "scale_x",
+            "change_x_0"
+          ],
+          "name": "v0",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_y",
+            "change_y_0"
+          ],
+          "name": "v1",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v0",
+            "v1"
+          ],
+          "name": "v2",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_0",
+            "v2"
+          ],
+          "name": "v3",
+          "op": "sub",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_x",
+            "change_x_1"
+          ],
+          "name": "v4",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_y",
+            "change_y_1"
+          ],
+          "name": "v5",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v4",
+            "v5"
+          ],
+          "name": "v6",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_1",
+            "v6"
+          ],
+          "name": "v7",
+          "op": "sub",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_x",
+            "change_x_2"
+          ],
+          "name": "v8",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_y",
+            "change_y_2"
+          ],
+          "name": "v9",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v8",
+            "v9"
+          ],
+          "name": "v10",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_2",
+            "v10"
+          ],
+          "name": "v11",
+          "op": "sub",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_x",
+            "change_x_3"
+          ],
+          "name": "v12",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_y",
+            "change_y_3"
+          ],
+          "name": "v13",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v12",
+            "v13"
+          ],
+          "name": "v14",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_3",
+            "v14"
+          ],
+          "name": "v15",
+          "op": "sub",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_x",
+            "change_x_4"
+          ],
+          "name": "v16",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "scale_y",
+            "change_y_4"
+          ],
+          "name": "v17",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v16",
+            "v17"
+          ],
+          "name": "v18",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_4",
+            "v18"
+          ],
+          "name": "v19",
+          "op": "sub",
+          "type": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out_0",
+          "node": "v3"
+        },
+        {
+          "name": "out_1",
+          "node": "v7"
+        },
+        {
+          "name": "out_2",
+          "node": "v11"
+        },
+        {
+          "name": "out_3",
+          "node": "v15"
+        },
+        {
+          "name": "out_4",
+          "node": "v19"
+        }
+      ]
+    },
+    {
+      "inputs": [
+        {
+          "name": "base_0",
+          "type": "scalar"
+        },
+        {
+          "name": "base_1",
+          "type": "scalar"
+        },
+        {
+          "name": "base_2",
+          "type": "scalar"
+        },
+        {
+          "name": "base_3",
+          "type": "scalar"
+        },
+        {
+          "name": "base_4",
+          "type": "scalar"
+        },
+        {
+          "name": "second_0",
+          "type": "scalar"
+        },
+        {
+          "name": "second_1",
+          "type": "scalar"
+        },
+        {
+          "name": "second_2",
+          "type": "scalar"
+        },
+        {
+          "name": "second_3",
+          "type": "scalar"
+        },
+        {
+          "name": "second_4",
+          "type": "scalar"
+        }
+      ],
+      "name": "blend",
+      "nodes": [
+        {
+          "args": [
+            "1/2"
+          ],
+          "name": "v0",
+          "op": "const",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_0",
+            "second_0"
+          ],
+          "name": "v1",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v0",
+            "v1"
+          ],
+          "name": "v2",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_1",
+            "second_1"
+          ],
+          "name": "v3",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v0",
+            "v3"
+          ],
+          "name": "v4",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_2",
+            "second_2"
+          ],
+          "name": "v5",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v0",
+            "v5"
+          ],
+          "name": "v6",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_3",
+            "second_3"
+          ],
+          "name": "v7",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v0",
+            "v7"
+          ],
+          "name": "v8",
+          "op": "mul",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "base_4",
+            "second_4"
+          ],
+          "name": "v9",
+          "op": "add",
+          "type": "scalar"
+        },
+        {
+          "args": [
+            "v0",
+            "v9"
+          ],
+          "name": "v10",
+          "op": "mul",
+          "type": "scalar"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out_0",
+          "node": "v2"
+        },
+        {
+          "name": "out_1",
+          "node": "v4"
+        },
+        {
+          "name": "out_2",
+          "node": "v6"
+        },
+        {
+          "name": "out_3",
+          "node": "v8"
+        },
+        {
+          "name": "out_4",
+          "node": "v10"
+        }
+      ]
+    }
+  ],
+  "version": 1
+}

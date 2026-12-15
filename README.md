@@ -8,6 +8,14 @@ of each product and sum from a C execution on supplied data.
 [Replay the studies](docs/REPLAY.md) to run the proofs, compute a new
 tracer solution, check the pinned sources or inspect the timing data.
 
+## Generate a linear wave solver
+
+[Compile a signed matrix system](benchmarks/matrix/README.md) to C and Lean.
+The compiler accepts one or two periodic dimensions and up to six components.
+It checks signed singleton modes and disjoint coupled pairs on each axis.
+The real proofs cover the update and conservation. The independent Float
+replay compares the recorded stages with native C.
+
 ## Check the solver comparisons
 
 To check all four local studies, use Python 3.12 and NumPy from the

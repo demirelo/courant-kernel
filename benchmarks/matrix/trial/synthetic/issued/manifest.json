@@ -1,0 +1,318 @@
+{
+  "artifacts_sha256": {
+    "InstanceSignatures.lean": "29917171d10dfde1996458d5cc3db73d207c231126ebbb792a5c4200c569763f",
+    "Waves.lean": "a2922ba17a8266fccf06f46d4ffada73ad997c1d664cf8c04eea053d787c73d8",
+    "graph.json": "b2a948a5352cc4188a1b0df4c62eb62553919b51a483b7d399f8f6e84e11faac",
+    "spec.json": "659da42f77357156ac878d9791bbd5849eef05839ba7763c3f0b30b163172ce5",
+    "waves.c": "5d02b6713b37a534a0ec873c693dbccf647cb24ca5516c918617a715f8839d4e",
+    "waves.h": "b15584562542836ae0a09d1cf8f68a3f57d61667781039b54e55b6f1e5a9b579"
+  },
+  "backend": "signed-partial-permutation-waves",
+  "components": 5,
+  "dimensions": 2,
+  "graph_sha256": "b2a948a5352cc4188a1b0df4c62eb62553919b51a483b7d399f8f6e84e11faac",
+  "native": {
+    "constraints": "Periodic unit domain, nonnegative directional scales with exact sum at most 1/2.",
+    "dispatch": {
+      "axis_calls": {
+        "x": [
+          "lw_reconstruct_x(input + before, input + cell, input + after, lo + cell, hi + cell);",
+          "lw_waves_x(hi + cell, lo + after, minus + cell, plus + cell);",
+          "lw_internal_x(lo + cell, hi + cell, internal);",
+          "lw_directional(plus + before, internal, minus + cell, change + cell);"
+        ],
+        "y": [
+          "lw_reconstruct_y(input + before, input + cell, input + after, lo + cell, hi + cell);",
+          "lw_waves_y(hi + cell, lo + after, minus + cell, plus + cell);",
+          "lw_internal_y(lo + cell, hi + cell, internal);",
+          "lw_directional(plus + before, internal, minus + cell, change + cell);"
+        ]
+      },
+      "checked": true,
+      "euler_calls": [
+        "lw_axis_x(nx, ny, in, change_x, lo, hi, minus, plus);",
+        "lw_axis_y(nx, ny, in, change_y, lo, hi, minus, plus);",
+        "lw_euler(in + cell, change_x + cell, sx, change_y + cell, sy, out + cell);"
+      ],
+      "scope": "Reviewed C templates, actual source arguments and call order",
+      "ssprk2_calls": [
+        "status = lw_run_euler(nx, ny, values, sx, sy, state, first, space);",
+        "status = lw_run_euler(nx, ny, values, sx, sy, first, second, space);",
+        "lw_blend(state + cell, second + cell, state + cell);"
+      ],
+      "template_sha256": {
+        "axis.c.in": "a766df32d73269c43ea37af4b7525b666c80304aee889826ed2a8f863b0757e0",
+        "driver.c.in": "1908171f0a102743e274cf97be72b78c2a53b17c9c80346fe662876828130590"
+      }
+    },
+    "flags": [
+      "-std=c11",
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "symbols": [
+      "ck_linear_wave_euler",
+      "ck_linear_wave_solve"
+    ]
+  },
+  "proof": {
+    "artifact": "Waves.lean",
+    "ascriptions_checked": 30,
+    "axioms": {
+      "CourantKernel.MatrixWaveInstance.axis_x_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.axis_y_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.basis_x": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.basis_y": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.blend_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.canonical_basis_reconstruct_x": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.canonical_basis_reconstruct_y": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.canonical_rows_x": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.canonical_rows_y": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.coordinates_x_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.coordinates_y_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.cubic_x": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.cubic_y": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.directional_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.euler_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.euler_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.internal_x_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.internal_y_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.projectors_x": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.projectors_y": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.reconstruct_x_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.reconstruct_y_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.second_stage_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.signed_wave_sum_x": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.signed_wave_sum_y": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.step_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.step_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.update_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.waves_x_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CourantKernel.MatrixWaveInstance.waves_y_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "checked": true,
+    "dependency_build": [
+      "lake",
+      "build",
+      "--wfail",
+      "CourantKernel.MatrixWave",
+      "CourantKernel.AxiomAudit",
+      "Tests.R40Signatures"
+    ],
+    "flags": [
+      "-DwarningAsError=true"
+    ],
+    "signatures": "InstanceSignatures.lean"
+  },
+  "search": {
+    "candidates": [
+      {
+        "cost": 688,
+        "name": "expanded"
+      },
+      {
+        "cost": 215,
+        "name": "ordered_sharing"
+      }
+    ],
+    "cost": "Scalar arithmetic nodes per scalar graph traversal. Literals cost zero.",
+    "order_requirement": "Ordered scalar expression trees and canonical block coordinates.",
+    "selected": "ordered_sharing"
+  },
+  "source_sha256": {
+    "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+    "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+    "CourantKernel/AxiomAudit.lean": "2b1ffd6897795475e6da4da6a50422adf7a332f350c8d6f54f98f6c0fb0535d5",
+    "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+    "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+    "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+    "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+    "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+    "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+    "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+    "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+    "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+    "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+    "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+    "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+    "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+    "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+    "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+    "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+    "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+    "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+    "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+    "CourantKernel/GeneratedBurgers.lean": "d605bb44a2f16f7093d9dcd848bf81223289d6b6ee565aa9d16f91def0ac4273",
+    "CourantKernel/GeneratedBurgersWaves.lean": "88140605cf2b4066c9c9426f807a03ded059da475a91af0cefd692e98f9b1f30",
+    "CourantKernel/GeneratedEuler.lean": "4d27b7c2817e159ef7c84987fc16b606748a9eaa0c61eb93f8641e4bae1be8e0",
+    "CourantKernel/GeneratedEulerWaves.lean": "04b88532e60ed0364a7e3658249e6fc65f2f3c2466e48ac117e56d3898f4b966",
+    "CourantKernel/GeneratedMaxwell.lean": "e6e77dfc848ea46f3e25a15ecbb17af137dc950f55a60d6af4c74de34b839aea",
+    "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+    "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+    "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+    "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+    "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+    "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+    "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+    "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+    "CourantKernel/MatrixWave.lean": "c4e2a0b7efd05f51e76b2392d27279a9ee244b1243d864dc697094d401949786",
+    "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+    "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+    "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+    "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+    "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+    "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+    "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+    "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+    "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+    "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+    "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+    "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+    "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+    "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+    "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+    "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+    "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+    "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+    "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+    "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+    "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+    "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+    "Tests/R40Signatures.lean": "4cb988c1c36b21c4efa5a8019323dd0635bd39c46bfd9e099dc747e769166914",
+    "docs/MATRIX-WAVE-COMPILER.md": "61ceab945c53c0920fe6f8ef9b3fb6599fb66e395f85b3d754e6a312617f2c10",
+    "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+    "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+    "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+    "solver/linear_wave/axis.c.in": "a766df32d73269c43ea37af4b7525b666c80304aee889826ed2a8f863b0757e0",
+    "solver/linear_wave/driver.c.in": "1908171f0a102743e274cf97be72b78c2a53b17c9c80346fe662876828130590",
+    "specs/R40-STATEMENTS-v1.txt": "77a46db7b2951011cfbeffd61ed3209d26f44813893d7d63c662c9786ba3215b",
+    "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+    "tools/compile_waves.py": "3d699651352159659becfaba4e34d5c4ea1c2bfc8a02d3e1533aab015a4c992b",
+    "tools/linear_wave.py": "87294ccfb6187a638478c4663c1ba9d98e0288d1a10810d13bd241ad1a813c31",
+    "tools/linear_wave_c.py": "981d00ff865290f4174eadf3d629a3f26188906c00edc0e704ecc3867520fe55",
+    "tools/linear_wave_contract.py": "c3223be0f9d3fca251e15beada434a042baca8d76b8fec492db0a8ca919cd1ed",
+    "tools/linear_wave_lean.py": "531e16dc90e1ed58bd1e9b75b4bb5a57cb91a8a85ee120daf12c8c5f28cd32e7"
+  },
+  "version": 1
+}
