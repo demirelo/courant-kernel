@@ -1,3 +1,4 @@
+import CourantKernel.FastWave
 import CourantKernel.BurgersPlane
 import CourantKernel.BurgersEvolution
 import CourantKernel.MaxwellPlane
@@ -72,7 +73,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 370 :
+audit_axioms 376 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -443,5 +444,11 @@ audit_axioms 370 :
   CourantKernel.BurgersPlane.ssprk2_reduce_y
   CourantKernel.BurgersPlane.iterate_reduce_x
   CourantKernel.BurgersPlane.iterate_reduce_y
+  CourantKernel.FastWave.discriminant_nonneg
+  CourantKernel.FastWave.fastRoot_le_iff
+  CourantKernel.FastWave.endpointSpeed_le_iff
+  CourantKernel.FastWave.cleanedEndpointSpeed_le_iff
+  CourantKernel.FastWave.faceSpeed_le_iff
+  CourantKernel.FastWave.cleanedFaceSpeed_le_iff
 
 end CourantKernel

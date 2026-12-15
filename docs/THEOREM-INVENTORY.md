@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 370 public theorems. The 27 statement bundles and their
-extensions cover 367. The worked example adds three. The contract checker
+The inventory covers 376 public theorems. The 28 statement bundles and their
+extensions cover 373. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -537,3 +537,15 @@ constant along either axis evolve by the corresponding line solver.
 No general two-dimensional variation bound follows from this result.
 
 SHA-256 `a93b4537d0d8f103bd3b64d297165244ac49252af9f2fb4e6312975e98f0ef34`.
+
+## R27 · Fast magnetosonic speed
+
+The [R27 statements](../specs/R27-STATEMENTS-v1.txt) give necessary and
+sufficient conditions for a candidate to bound the given fast root.
+The [proof](../CourantKernel/FastWave.lean) covers both endpoints and
+the optional cleaning speed. The branch condition rejects the slow
+root even when it satisfies the polynomial. The proof assumes the
+endpoint formula. It does not establish an intermediate-state bound
+or certify floating-point programs.
+
+SHA-256 `6278313adce1a4181f3e55efa8f5e7f5ee6a891ba5b6ef29740be4fcf8014c4c`.

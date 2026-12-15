@@ -26,8 +26,8 @@ CI_WORKFLOW = REPOSITORY_ROOT / ".github" / "workflows" / "ci.yml"
 class AxiomManifestTests(unittest.TestCase):
     def test_current_repository_matches_manifest(self) -> None:
         self.assertEqual(verify_manifest(REPOSITORY_ROOT), [])
-        self.assertEqual(len(discover_public_theorems(REPOSITORY_ROOT)), 370)
-        self.assertEqual(len(manifest_declarations(REPOSITORY_ROOT)), 370)
+        self.assertEqual(len(discover_public_theorems(REPOSITORY_ROOT)), 376)
+        self.assertEqual(len(manifest_declarations(REPOSITORY_ROOT)), 376)
 
     def test_new_public_theorem_requires_manifest_entry(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
