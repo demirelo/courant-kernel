@@ -1,0 +1,136 @@
+{
+  "both_tested_perturbations_pass": true,
+  "build_sha256": "c1891eb1f33f54ccfe6b925ae55865bb70afc728d5d922f4bc23817458c2b8e9",
+  "components": [
+    "rho",
+    "mx",
+    "my",
+    "mz",
+    "Bx",
+    "By",
+    "Bz",
+    "E",
+    "psi"
+  ],
+  "density_restriction": [
+    {
+      "coarse": 128,
+      "density_l1": 0.010671848822505013,
+      "fine": 256
+    },
+    {
+      "coarse": 256,
+      "density_l1": 0.006881057438711007,
+      "fine": 512
+    },
+    {
+      "coarse": 512,
+      "density_l1": 0.003825229810194027,
+      "fine": 1024
+    }
+  ],
+  "density_restriction_decreases": true,
+  "designate_rounded_reference_input": true,
+  "final_time": 0.5,
+  "format": 1,
+  "grids": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "historical_primary": {
+    "gate_failures": [
+      "half-turn symmetry"
+    ],
+    "gates_pass": false,
+    "half_turn_max": 1.181209061673627e-07,
+    "n": 1024,
+    "sha256": "bfffa5394e3844afe0a27bab49225902e051ab7245cba3b7c73c37932e8a1b46"
+  },
+  "rounded": [
+    {
+      "gate_failures": [],
+      "gates_pass": true,
+      "n": 128,
+      "path": "rounded-128/record.json",
+      "predictions": {
+        "zero_final_half_turn": true,
+        "zero_initial_half_turn": true
+      },
+      "seed": null,
+      "sha256": "ad49eb8ecad4251941d0d36d77dd1dfb282b177c841a7d903a9586525d96d1eb"
+    },
+    {
+      "gate_failures": [],
+      "gates_pass": true,
+      "n": 256,
+      "path": "rounded-256/record.json",
+      "predictions": {
+        "zero_final_half_turn": true,
+        "zero_initial_half_turn": true
+      },
+      "seed": null,
+      "sha256": "dd6ee03f581a9ca44fa33353e068a1511b329f8afceaef13517e92a9b519f285"
+    },
+    {
+      "gate_failures": [],
+      "gates_pass": true,
+      "n": 512,
+      "path": "rounded-512/record.json",
+      "predictions": {
+        "zero_final_half_turn": true,
+        "zero_initial_half_turn": true
+      },
+      "seed": null,
+      "sha256": "da77abcc3288d7f0fc6a4001a9278ef9f96b7e85e68dbe97f4f079499d73a858"
+    },
+    {
+      "gate_failures": [],
+      "gates_pass": true,
+      "n": 1024,
+      "path": "rounded-1024/record.json",
+      "predictions": {
+        "zero_final_half_turn": true,
+        "zero_initial_half_turn": true
+      },
+      "seed": null,
+      "sha256": "cc4aba0bdfdf91af0f3cd0c3dad7163a1633357bcf37dd8d8d5ab76e388fb2fd"
+    }
+  ],
+  "rounded_gates_pass": true,
+  "seeds": [
+    2026121503,
+    2026121504
+  ],
+  "sensitivity": [
+    {
+      "gate_failures": [],
+      "gates_pass": true,
+      "n": 1024,
+      "path": "sensitivity-2026121503/record.json",
+      "predictions": {
+        "amplification_in_1e4_to_1e11": true,
+        "final_half_turn_above_1e-12": true,
+        "nonzero_initial_half_turn": true
+      },
+      "seed": 2026121503,
+      "sha256": "b24b5d9e0337bafadeb01d783f9782ef2c2300c58934f868b89e721a92766ac8"
+    },
+    {
+      "gate_failures": [],
+      "gates_pass": true,
+      "n": 1024,
+      "path": "sensitivity-2026121504/record.json",
+      "predictions": {
+        "amplification_in_1e4_to_1e11": true,
+        "final_half_turn_above_1e-12": true,
+        "nonzero_initial_half_turn": true
+      },
+      "seed": 2026121504,
+      "sha256": "0cb0ba97dde6a8f81fbbd43821a8425f5ad28ffaa55e550817089c685ad23bc2"
+    }
+  ],
+  "sensitivity_gates_pass": true,
+  "workers": 8
+}

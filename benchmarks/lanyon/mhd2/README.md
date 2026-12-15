@@ -30,6 +30,10 @@ The GLM diagnostic uses `R = (ψ_T − ψ_prev)/Δt + (c_h²/2)(D_h B_T + D_h B_
 
 The pressure slices at `y=0.3125` and `y=0.4277` use linear interpolation between cell centers. A position on a cell face averages the two neighboring values. The combined animation includes 31 saved states from the primary `1024²` run. It restricts each frame to `256²` by averaging conserved variables before it derives pressure. [Final density and pressure](orszag-tang-final.png) · [Pressure slices](orszag-tang-slices.png) · [Density and pressure animation](orszag-tang.mp4)
 
+The [independent rounding study](../mhd_rounding/README.md) examines
+how changes in the last bits of the initial state affect these results.
+It retains this original failure.
+
 ## Separate reflected-input diagnostic
 
 The direct initialization has a maximum half-turn defect of `3.90e−16`. To test whether the calculation amplifies that initial rounding difference, a second `1024²` run computes the same analytic averages on half of each axis, then obtains the other half from the odd parity of the sine and even parity of the sine squared. The two input arrays differ by at most `3.90e−16`. This diagnostic uses the same solver, step controls, and checks. It applies the reflection only during initialization.

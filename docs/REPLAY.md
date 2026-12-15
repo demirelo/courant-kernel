@@ -109,3 +109,18 @@ cmp "$steps/paired-m4-max.json" "$out/step-comparison.json"
 
 The [one-dimensional study](../benchmarks/lanyon/dg_steps/README.md)
 keeps the original step rule. A smaller target missed nine accuracy checks.
+
+## Check the vortex initial conditions and acceptance rules
+
+Use Python 3.12 for this study. The fast tests include a small native
+calculation, changes of one representable value, damaged records,
+and incomplete time histories.
+
+```sh
+python3 -m pip install 'python-flint==0.9.0'
+python3 -B -m unittest discover -s benchmarks/lanyon/mhd_rounding -v
+```
+
+The [rounding study](../benchmarks/lanyon/mhd_rounding/README.md)
+explains how to replay the saved output or repeat all six calculations.
+The full calculation uses eight work partitions on macOS.

@@ -28,7 +28,11 @@ all 4,176 recorded results and certificates.
 See the
 [fixed-field Vlasov study](benchmarks/lanyon/vlasov/README.md) for
 six phase-space configurations, or the [MHD report](benchmarks/lanyon/mhd2/README.md)
-for an example that missed a numerical threshold.
+for an example that missed a numerical threshold. The
+[follow-up study](benchmarks/lanyon/mhd_rounding/README.md) tests how
+rounding the initial cell averages affects the symmetry of a vortex.
+[Lean](CourantKernel/MHDPlane.lean) proves half-turn symmetry for
+the real discrete update with a prescribed sequence of step sizes.
 
 ## Verify a Maxwell wave
 

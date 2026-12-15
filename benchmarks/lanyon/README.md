@@ -113,7 +113,7 @@ numbers cannot predict complete solve times.
 | [Maxwell cavity](pec/README.md) | Gaussian reflected by conducting walls with eight fields | The 50² to 100² post-reflection order of 1.454 missed the preset 1.5 threshold. The timing gate remains closed. |
 | [Third-order Maxwell cavity](cavity3/README.md) | Same Gaussian and walls plus a test of all eight fields | CK only. All 62 checks passed. The original failure remains in the row above. |
 | [1D ideal MHD](mhd1/README.md) | Brio–Wu shock tube on five grids through 16,384 cells | The pinned flux and limiter passed. Wave speeds differed on all 256 sampled interfaces. No speed ratio. |
-| [2D ideal MHD](mhd2/README.md) | Orszag–Tang on four grids to 1,024² | The finest grid missed the symmetry limit. A separate run with reflected initial averages preserved symmetry. Wave speed probes failed. |
+| [2D ideal MHD](mhd2/README.md) | Orszag–Tang on four grids to 1,024² | The finest grid missed the symmetry limit. Separate runs with reflected averages and [independently rounded averages](mhd_rounding/README.md) preserved symmetry. Wave speed probes failed. |
 | [Burgers DG](burgers_dg/README.md) | Sine and open pulse, degrees one and two | The adapted interface evaluates zero flux on two zero states. The raw routines returned nonfinite fluctuations. |
 | [2D Burgers DG](burgers2/README.md) | Smooth waves on 12² to 48² grids. Both degrees met their convergence targets. | [Guarded faces](burgers2_probe/README.md) passed. One of eight degree-one volume rows and ten of eighteen degree-two rows disagreed with the exact weak form. |
 | [Synthesized DG terms](dg_synthesis/README.md) | Degree-one and degree-two weak volume integrals | The timing comparison covers only the volume calculation. |
