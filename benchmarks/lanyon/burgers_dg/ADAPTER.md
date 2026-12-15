@@ -34,3 +34,5 @@ trace and volume functions.
 The shared driver owns the boundary states, time integration and limiter.
 Both component paths use the same scheme and independent reference. The
 component experiment has no performance comparison.
+
+The [volume-only timing study](../dg_synthesis/README.md) compares the generated expressions with the two Gauss implementations separately.
