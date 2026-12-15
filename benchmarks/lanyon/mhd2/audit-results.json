@@ -1,0 +1,319 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-flto",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "small_case_checks": {
+    "native_probes": {
+      "x": {
+        "pairs": 256,
+        "native_lf_speed_scaled_max": 2.9473301559340573e-16,
+        "native_left_fluctuation_scaled_max": 1.1102230246251565e-15,
+        "native_right_fluctuation_scaled_max": 1.0547118733938987e-15,
+        "native_interface_speeds_above_cleaning": 63,
+        "zero_field_fast_case": {
+          "native_speed": 6.23606797749979,
+          "expected_speed": 6.23606797749979,
+          "flux_scaled_max": 0.0
+        }
+      },
+      "y": {
+        "pairs": 256,
+        "native_lf_speed_scaled_max": 2.413082499102112e-16,
+        "native_left_fluctuation_scaled_max": 1.1102230246251565e-15,
+        "native_right_fluctuation_scaled_max": 1.3322676295501878e-15,
+        "native_interface_speeds_above_cleaning": 68,
+        "zero_field_fast_case": {
+          "native_speed": 7.23606797749979,
+          "expected_speed": 7.23606797749979,
+          "flux_scaled_max": 0.0
+        }
+      }
+    },
+    "independent_step": {
+      "dt": 0.001,
+      "independent_step_scaled_max": 4.336808689942018e-19,
+      "conserved_mean_max_drift": 1.6429999721845333e-17,
+      "serial": {
+        "steps": 1,
+        "retries": 0,
+        "flattened": 2,
+        "workers": 1,
+        "min_density": 0.9854850848849827,
+        "min_pressure": 0.006666666666666673,
+        "max_stage_cfl": 0.040230022105646454,
+        "status": 0
+      },
+      "parallel": {
+        "steps": 1,
+        "retries": 0,
+        "flattened": 2,
+        "workers": 8,
+        "min_density": 0.9854850848849827,
+        "min_pressure": 0.006666666666666673,
+        "max_stage_cfl": 0.040230022105646454,
+        "status": 0
+      },
+      "independent": {
+        "stage_cfl": 0.040230022105646454,
+        "max_cfl": 0.040230022105646454,
+        "first_min_pressure": 0.03561111809045233,
+        "flattened": 2
+      }
+    },
+    "pressure_retry": {
+      "full_interval": 0.011666666666666665,
+      "rejected_attempts": [
+        {
+          "start": 0.0,
+          "dt": 0.011666666666666665,
+          "stage_cfl": 0.35,
+          "max_cfl": 0.35,
+          "first_min_pressure": 0.5462962962962964,
+          "flattened": 0,
+          "trigger": "second Euler positivity"
+        }
+      ],
+      "accepted_intervals": [
+        {
+          "time": 0.005833333333333333,
+          "dt": 0.005833333333333333,
+          "stage_cfl": 0.175,
+          "max_cfl": 0.175,
+          "first_min_pressure": 0.8865740740740741,
+          "flattened": 0
+        },
+        {
+          "time": 0.011666666666666665,
+          "dt": 0.005833333333333333,
+          "stage_cfl": 0.175,
+          "max_cfl": 0.175,
+          "first_min_pressure": 0.6160378161272851,
+          "flattened": 0
+        }
+      ],
+      "native": {
+        "steps": 2,
+        "retries": 1,
+        "flattened": 0,
+        "workers": 8,
+        "min_density": 0.9998486305260617,
+        "min_pressure": 0.2141266257986261,
+        "max_stage_cfl": 0.175,
+        "status": 0,
+        "accepted_times": [
+          0.0,
+          0.005833333333333333,
+          0.011666666666666665
+        ]
+      },
+      "independent_replay_scaled_max": 0.0
+    },
+    "cfl_retry": {
+      "full_interval": 0.011067971810589326,
+      "rejected_attempts": [
+        {
+          "start": 0.0,
+          "dt": 0.011067971810589326,
+          "stage_cfl": 0.45101160385020633,
+          "max_cfl": 0.45101160385020633,
+          "first_min_pressure": 0.6418500000000005,
+          "flattened": 0,
+          "trigger": "second-stage Courant sum"
+        },
+        {
+          "start": 0.005533985905294663,
+          "dt": 0.005533985905294663,
+          "stage_cfl": 0.21368952499128022,
+          "max_cfl": 0.21368952499128022,
+          "first_min_pressure": 1.4608838061408551,
+          "flattened": 0,
+          "trigger": "second Euler positivity"
+        },
+        {
+          "start": 0.008300978857941994,
+          "dt": 0.002766992952647332,
+          "stage_cfl": 0.10558812792348807,
+          "max_cfl": 0.10558812792348807,
+          "first_min_pressure": 1.642868629972311,
+          "flattened": 0,
+          "trigger": "second Euler positivity"
+        }
+      ],
+      "accepted_intervals": [
+        {
+          "time": 0.005533985905294663,
+          "dt": 0.005533985905294663,
+          "stage_cfl": 0.18249312886335514,
+          "max_cfl": 0.18249312886335514,
+          "first_min_pressure": 4.6604625,
+          "flattened": 0
+        },
+        {
+          "time": 0.008300978857941994,
+          "dt": 0.0027669929526473315,
+          "stage_cfl": 0.09510941390956695,
+          "max_cfl": 0.09510941390956695,
+          "first_min_pressure": 3.4003093759897443,
+          "flattened": 0
+        },
+        {
+          "time": 0.00968447533426566,
+          "dt": 0.001383496476323666,
+          "stage_cfl": 0.048758300909998095,
+          "max_cfl": 0.048758300909998095,
+          "first_min_pressure": 2.605021917504089,
+          "flattened": 0
+        },
+        {
+          "time": 0.011067971810589326,
+          "dt": 0.001383496476323666,
+          "stage_cfl": 0.052626338086496464,
+          "max_cfl": 0.052626338086496464,
+          "first_min_pressure": 1.6918205190856261,
+          "flattened": 0
+        }
+      ],
+      "native": {
+        "steps": 4,
+        "retries": 3,
+        "flattened": 0,
+        "workers": 8,
+        "min_density": 0.9985281046698079,
+        "min_pressure": 0.7034344449034927,
+        "max_stage_cfl": 0.18249312886335514,
+        "status": 0,
+        "accepted_times": [
+          0.0,
+          0.005533985905294663,
+          0.008300978857941994,
+          0.00968447533426566,
+          0.011067971810589326
+        ]
+      },
+      "independent_replay_scaled_max": 0.0
+    },
+    "retry_cap": {
+      "status": 5,
+      "steps": 0,
+      "retries": 12,
+      "last_retry_dt": 2.8483072916666664e-06,
+      "last_attempt": {
+        "trigger": "first Euler positivity",
+        "first_min_pressure": -15.901780057836461
+      },
+      "public": {
+        "steps": 177,
+        "retries": 0,
+        "flattened": 0,
+        "workers": 0,
+        "min_density": 0.0,
+        "min_pressure": 0.0,
+        "max_stage_cfl": 0.0,
+        "status": 5,
+        "output_unmodified": true,
+        "report_unmodified": true
+      }
+    },
+    "invalid_pressure": {
+      "zero_pressure": {
+        "steps": 177,
+        "retries": 0,
+        "flattened": 0,
+        "workers": 0,
+        "min_density": 0.0,
+        "min_pressure": 0.0,
+        "max_stage_cfl": 0.0,
+        "status": 3,
+        "output_unmodified": true,
+        "report_unmodified": true
+      },
+      "negative_pressure": {
+        "steps": 177,
+        "retries": 0,
+        "flattened": 0,
+        "workers": 0,
+        "min_density": 0.0,
+        "min_pressure": 0.0,
+        "max_stage_cfl": 0.0,
+        "status": 3,
+        "output_unmodified": true,
+        "report_unmodified": true
+      }
+    }
+  },
+  "archived_diagnostics": {
+    "frozen_sha256": "bfffa5394e3844afe0a27bab49225902e051ab7245cba3b7c73c37932e8a1b46",
+    "primary_gates_pass": false,
+    "glm_residual": "(psi_T - psi_prev)/dt + (c_h^2/2)*(D_h B_T + D_h B_prev)",
+    "diagnostic_scale": "c_h^2 * mean(abs(D_h B_T))",
+    "cases": [
+      {
+        "n": 128,
+        "psi_l1": 0.0017412238391324097,
+        "psi_linf": 0.0107948771014564,
+        "centered_div_b_l1": 0.027578833116845402,
+        "centered_div_b_linf": 0.42877177954321377,
+        "glm_last_dt": 6.510416668004115e-05,
+        "glm_centered_residual_l1": 0.22327142981213172,
+        "glm_centered_residual_linf": 3.8637586052147164,
+        "max_stage_cfl": 0.35,
+        "gate_failures": [],
+        "endpoint_glm_scale_l1": 0.2482094980516086,
+        "diagnostic_to_endpoint_scale": 0.8995281468467751
+      },
+      {
+        "n": 256,
+        "psi_l1": 0.0009194449473639565,
+        "psi_linf": 0.0070937721502969155,
+        "centered_div_b_l1": 0.02577752264810525,
+        "centered_div_b_linf": 1.0644448122300147,
+        "glm_last_dt": 6.510416665711505e-05,
+        "glm_centered_residual_l1": 0.1924343138274252,
+        "glm_centered_residual_linf": 9.030891669436182,
+        "max_stage_cfl": 0.35,
+        "gate_failures": [],
+        "endpoint_glm_scale_l1": 0.23199770383294727,
+        "diagnostic_to_endpoint_scale": 0.8294664587111166
+      },
+      {
+        "n": 512,
+        "psi_l1": 0.0004824443918232915,
+        "psi_linf": 0.0066631117063056505,
+        "centered_div_b_l1": 0.022808684067325672,
+        "centered_div_b_linf": 2.094394832042383,
+        "glm_last_dt": 6.510416664567975e-05,
+        "glm_centered_residual_l1": 0.16430406360879896,
+        "glm_centered_residual_linf": 20.32250613133609,
+        "max_stage_cfl": 0.35,
+        "gate_failures": [],
+        "endpoint_glm_scale_l1": 0.20527815660593104,
+        "diagnostic_to_endpoint_scale": 0.8003972089646666
+      },
+      {
+        "n": 1024,
+        "psi_l1": 0.0002423741880163877,
+        "psi_linf": 0.006598927815586944,
+        "centered_div_b_l1": 0.018884955496687922,
+        "centered_div_b_linf": 4.743921420335937,
+        "glm_last_dt": 2.466175734672227e-05,
+        "glm_centered_residual_l1": 0.13592619005296439,
+        "glm_centered_residual_linf": 46.068971195616086,
+        "max_stage_cfl": 0.35043266055701944,
+        "gate_failures": [
+          "half-turn symmetry"
+        ],
+        "endpoint_glm_scale_l1": 0.1699645994701913,
+        "diagnostic_to_endpoint_scale": 0.799732358836308
+      }
+    ]
+  }
+}
