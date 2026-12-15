@@ -1,0 +1,166 @@
+{
+  "cases": [
+    {
+      "case": "input",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        7,
+        5
+      ],
+      "initial_sha256": "8e34ec6579585fe7d45cbc6d3299171f05908303efc34253e0ec70e7b06ae6ed",
+      "lean_final_sha256": "99c51a61be3c6acb3700d0ccc446f014fed60857e4656b411388a455f4b774e9",
+      "lean_input_sha256": "ff593d4b834d92ebeb4ca22917be1fa875f6dfcaf33281d3ff21622c4526c684",
+      "lean_trace_sha256": "997eb305c9fce33178baf1778df6d4ecf034abd97e79dd9e53c41e848571df1f",
+      "matrices": [
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "37cd7d13cb1e478b809f506fbc07585761866fd13f44739955dc6510fa14c10d",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "e989eea3375e0745c6317847711a1e1d95c591293ddf241bae0f990da9ab1895",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "99c51a61be3c6acb3700d0ccc446f014fed60857e4656b411388a455f4b774e9",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "997eb305c9fce33178baf1778df6d4ecf034abd97e79dd9e53c41e848571df1f",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 105
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "0d8900fac4d678191000399a5ebf199165cbb57bdcbda182e7da7d5cb004d530",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 3
+    }
+  ],
+  "host": {
+    "machine": "arm64",
+    "python_version": "3.12.12",
+    "system": "Darwin"
+  },
+  "input": {
+    "kind": "binary64-file"
+  },
+  "lean_build": {
+    "c_source_sha256": "9ea5ae398d3fcc493edc651a4b77c19212231bdfeb4d7d47546d103cef451ec5",
+    "executable_sha256": "51b5415f366c173b20343c55c41a0e6003f7df8a60671492acb38519890f4abc",
+    "fp_flags": [
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "lean_flags": [
+      "-DwarningAsError=true"
+    ],
+    "lean_source_sha256": "cde2c71871833d6a48da4d9da3d7608a1c7849850cb9fdaa81ca4f6e7a08755d",
+    "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+    "targets": [
+      "arm64-apple-macosx99.0.0"
+    ],
+    "toolchain": "leanprover/lean4:v4.31.0",
+    "version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)"
+  },
+  "mutations": [],
+  "passed": true,
+  "schema_version": 1,
+  "sources_sha256": {
+    "Tests/MatrixWaveDeployment.lean": "cde2c71871833d6a48da4d9da3d7608a1c7849850cb9fdaa81ca4f6e7a08755d",
+    "docs/MATRIX-WAVE-COMPILER.md": "61ceab945c53c0920fe6f8ef9b3fb6599fb66e395f85b3d754e6a312617f2c10",
+    "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+    "solver/linear_wave/axis.c.in": "a766df32d73269c43ea37af4b7525b666c80304aee889826ed2a8f863b0757e0",
+    "solver/linear_wave/driver.c.in": "1908171f0a102743e274cf97be72b78c2a53b17c9c80346fe662876828130590",
+    "tools/linear_wave.py": "87294ccfb6187a638478c4663c1ba9d98e0288d1a10810d13bd241ad1a813c31",
+    "tools/linear_wave_c.py": "981d00ff865290f4174eadf3d629a3f26188906c00edc0e704ecc3867520fe55",
+    "tools/matrix_float.py": "98e43e61a5f0f1923c23f784e06a542231a1ff2f76a59a2f0243483172502da2",
+    "tools/test_matrix_float.py": "1491b6c7f678701154b37dae5ad41893f814854af7b9e7e5e84a4cf34c01e6e8"
+  }
+}
