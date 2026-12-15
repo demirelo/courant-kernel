@@ -1,0 +1,76 @@
+namespace CourantKernel.BurgersPlane
+open BurgersLine (Boundary)
+open scoped Classical
+
+theorem euler_eq_mean {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (scale : ℝ) (u : State G) (x y : G.Cell) :
+    euler boundaryX boundaryY scale u x y =
+      (1 / 2) * BurgersLine.euler boundaryX (2 * scale) (row u y) x +
+      (1 / 2) * BurgersLine.euler boundaryY (2 * scale) (column u x) y
+
+theorem localSpeed_eq_zero_iff (left right : ℝ) :
+    BurgersLine.localSpeed left right = 0 ↔ left = 0 ∧ right = 0
+
+theorem euler_inRange {G : PeriodicGrid} (boundaryX boundaryY : Boundary) {scale M lower upper : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : 2 * scale * M ≤ 1 / 3) (hu : bounded M u) (hrange : inRange lower upper u) :
+    inRange lower upper (euler boundaryX boundaryY scale u)
+
+theorem euler_bounded {G : PeriodicGrid} (boundaryX boundaryY : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : 2 * scale * M ≤ 1 / 3) (hu : bounded M u) :
+    bounded M (euler boundaryX boundaryY scale u)
+
+theorem ssprk2_inRange {G : PeriodicGrid} (boundaryX boundaryY : Boundary) {scale M lower upper : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : 2 * scale * M ≤ 1 / 3) (hu : bounded M u) (hrange : inRange lower upper u) :
+    inRange lower upper (ssprk2 boundaryX boundaryY scale u)
+
+theorem ssprk2_bounded {G : PeriodicGrid} (boundaryX boundaryY : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : 2 * scale * M ≤ 1 / 3) (hu : bounded M u) :
+    bounded M (ssprk2 boundaryX boundaryY scale u)
+
+theorem iterate_bounded {G : PeriodicGrid} (boundaryX boundaryY : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : 2 * scale * M ≤ 1 / 3) (hu : bounded M u) (steps : ℕ) :
+    bounded M (iterate boundaryX boundaryY scale steps u)
+
+theorem iterate_inRange {G : PeriodicGrid} (boundaryX boundaryY : Boundary) {scale M lower upper : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : 2 * scale * M ≤ 1 / 3) (hu : bounded M u)
+    (hrange : inRange lower upper u) (steps : ℕ) :
+    inRange lower upper (iterate boundaryX boundaryY scale steps u)
+
+theorem euler_mass_balance {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (dt dx : ℝ) (hdx : 0 < dx) (u : State G) :
+    mass dx (euler boundaryX boundaryY (dt / dx) u) = mass dx u + dx * dt * netTransfer boundaryX boundaryY u
+
+theorem ssprk2_mass_balance {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (dt dx : ℝ) (hdx : 0 < dx) (u : State G) :
+    mass dx (ssprk2 boundaryX boundaryY (dt / dx) u) = mass dx u + transferIncrement boundaryX boundaryY dt dx u
+
+theorem iterate_mass_balance {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (dt dx : ℝ) (hdx : 0 < dx) (u : State G) (steps : ℕ) :
+    mass dx (iterate boundaryX boundaryY (dt / dx) steps u) = mass dx u +
+      ∑ k ∈ Finset.range steps,
+        transferIncrement boundaryX boundaryY dt dx (iterate boundaryX boundaryY (dt / dx) k u)
+
+theorem euler_periodic_sum {G : PeriodicGrid} (scale : ℝ) (u : State G) :
+    (∑ y, ∑ x, euler .periodic .periodic scale u x y) = ∑ y, ∑ x, u x y
+
+theorem ssprk2_periodic_sum {G : PeriodicGrid} (scale : ℝ) (u : State G) :
+    (∑ y, ∑ x, ssprk2 .periodic .periodic scale u x y) = ∑ y, ∑ x, u x y
+
+theorem iterate_periodic_sum {G : PeriodicGrid} (scale : ℝ) (steps : ℕ) (u : State G) :
+    (∑ y, ∑ x, iterate .periodic .periodic scale steps u x y) = ∑ y, ∑ x, u x y
+
+theorem euler_reduce_x {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (scale : ℝ) (u : G.State) :
+    euler boundaryX boundaryY scale (liftX u) = liftX (BurgersLine.euler boundaryX scale u)
+
+theorem euler_reduce_y {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (scale : ℝ) (u : G.State) :
+    euler boundaryX boundaryY scale (liftY u) = liftY (BurgersLine.euler boundaryY scale u)
+
+theorem ssprk2_reduce_x {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (scale : ℝ) (u : G.State) :
+    ssprk2 boundaryX boundaryY scale (liftX u) = liftX (BurgersLine.ssprk2 boundaryX scale u)
+
+theorem ssprk2_reduce_y {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (scale : ℝ) (u : G.State) :
+    ssprk2 boundaryX boundaryY scale (liftY u) = liftY (BurgersLine.ssprk2 boundaryY scale u)
+
+theorem iterate_reduce_x {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (scale : ℝ) (steps : ℕ) (u : G.State) :
+    iterate boundaryX boundaryY scale steps (liftX u) = liftX (BurgersEvolution.iterate boundaryX scale steps u)
+
+theorem iterate_reduce_y {G : PeriodicGrid} (boundaryX boundaryY : Boundary) (scale : ℝ) (steps : ℕ) (u : G.State) :
+    iterate boundaryX boundaryY scale steps (liftY u) = liftY (BurgersEvolution.iterate boundaryY scale steps u)
+
+end CourantKernel.BurgersPlane

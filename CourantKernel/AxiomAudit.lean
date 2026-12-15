@@ -1,3 +1,4 @@
+import CourantKernel.BurgersPlane
 import CourantKernel.BurgersEvolution
 import CourantKernel.MaxwellPlane
 import CourantKernel.MaxwellLine
@@ -71,7 +72,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 350 :
+audit_axioms 370 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -422,5 +423,25 @@ audit_axioms 350 :
   CourantKernel.BurgersEvolution.iterate_mass_balance
   CourantKernel.BurgersEvolution.ssprk2_periodic_mass
   CourantKernel.BurgersEvolution.iterate_periodic_mass
+  CourantKernel.BurgersPlane.euler_eq_mean
+  CourantKernel.BurgersPlane.localSpeed_eq_zero_iff
+  CourantKernel.BurgersPlane.euler_inRange
+  CourantKernel.BurgersPlane.euler_bounded
+  CourantKernel.BurgersPlane.ssprk2_inRange
+  CourantKernel.BurgersPlane.ssprk2_bounded
+  CourantKernel.BurgersPlane.iterate_bounded
+  CourantKernel.BurgersPlane.iterate_inRange
+  CourantKernel.BurgersPlane.euler_mass_balance
+  CourantKernel.BurgersPlane.ssprk2_mass_balance
+  CourantKernel.BurgersPlane.iterate_mass_balance
+  CourantKernel.BurgersPlane.euler_periodic_sum
+  CourantKernel.BurgersPlane.ssprk2_periodic_sum
+  CourantKernel.BurgersPlane.iterate_periodic_sum
+  CourantKernel.BurgersPlane.euler_reduce_x
+  CourantKernel.BurgersPlane.euler_reduce_y
+  CourantKernel.BurgersPlane.ssprk2_reduce_x
+  CourantKernel.BurgersPlane.ssprk2_reduce_y
+  CourantKernel.BurgersPlane.iterate_reduce_x
+  CourantKernel.BurgersPlane.iterate_reduce_y
 
 end CourantKernel

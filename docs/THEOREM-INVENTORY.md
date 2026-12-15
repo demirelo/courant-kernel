@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 350 public theorems. The 26 statement bundles and their
-extensions cover 347. The worked example adds three. The contract checker
+The inventory covers 370 public theorems. The 27 statement bundles and their
+extensions cover 367. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -523,3 +523,17 @@ The results apply to real arithmetic. The [test plan](BURGERS-VERIFY-PRD.md)
 describes the separate checks on compiled code.
 
 SHA-256 `634978379fa984d0e070844b6b871d120a5e4eafdf2392e5971fdc7bcc3a2f38`.
+
+## R26 · Planar Burgers flow
+
+The [R26 statements](../specs/R26-STATEMENTS-v1.txt) cover the
+[unsplit plane update](../CourantKernel/BurgersPlane.lean). Each real
+Euler stage is the mean of two directional stages at twice the scale.
+With |u| ≤ M initially, a nonnegative scale and 2 M Δt/Δx ≤ 1/3,
+every complete step preserves the initial range. Each axis can have
+periodic or copied endpoints. The physical mass change accounts for
+both axes and both stages. Periodic fields keep their sum. Data
+constant along either axis evolve by the corresponding line solver.
+No general two-dimensional variation bound follows from this result.
+
+SHA-256 `a93b4537d0d8f103bd3b64d297165244ac49252af9f2fb4e6312975e98f0ef34`.
