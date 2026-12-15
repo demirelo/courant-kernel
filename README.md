@@ -1,7 +1,7 @@
 # Courant Kernel
 
-Courant Kernel is a Lean 4 verification framework for periodic numerical
-updates. It checks rational stencils, signed transport in two and three
+Courant Kernel is a Lean 4 verification framework for numerical
+updates with periodic or copied endpoints. It checks rational stencils, signed transport in two and three
 dimensions, and frozen convolutional models. It can also check the rounding
 of each product and sum from a C execution on supplied data.
 
@@ -37,6 +37,12 @@ compare both implementations with exact fractions. The [floating-point
 replay](benchmarks/lanyon/burgers_trace/README.md) compares every completed
 step on 25 cases. These checks apply to the discrete method. They do
 not establish convergence to the entropy solution.
+
+The [planar solver](benchmarks/lanyon/burgers_plane/README.md) uses the
+same line method on both axes. CK preserved the input range on the test
+cases and finished faster than the public component paths in all six
+local comparisons. See the [real proofs](CourantKernel/BurgersPlane.lean)
+for the time step condition, mass balance and reduction to a line.
 
 ## Generate and verify Burgers DG terms
 

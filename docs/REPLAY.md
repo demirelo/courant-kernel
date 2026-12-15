@@ -67,6 +67,11 @@ burgers="$cache/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/impleme
 vlasov="$cache/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations"
 mhd="$cache/IdealMHD/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations"
 python3 "$suite/ad3/verify.py" --cache "$cache" --timing-fixtures --results "$out/ad3.json"
+python3 tools/generate_burgers_plane.py --check
+python3 tools/synthesize_burgers_plane.py --pin "$burgers/inviscid_burgers_2d.c" --output "$out/plane-symbolic.json"
+cmp "$out/plane-symbolic.json" "$suite/burgers_plane/synthesis.json"
+python3 "$suite/burgers_plane/verify.py" --source "$burgers/inviscid_burgers_2d.c" --output "$out/plane.json"
+python3 tools/test_burgers_plane_records.py
 python3 "$suite/burgers_exact/run.py" --cache "$cache" --out "$out/burgers-exact.json"
 python3 "$suite/burgers_dg/verify.py" --source-dir "$burgers" --output "$out/dg.json"
 python3 "$suite/dg_synthesis/verify.py" --source-dir "$burgers" --output "$out/generated.json"

@@ -205,3 +205,19 @@ jobs:
           python3 tools/test_burgers_records.py
           "$py" benchmarks/lanyon/burgers_exact/run.py --cc cc --cache .lake/public-pde --out .lake/burgers-exact.json
           "$py" benchmarks/lanyon/burgers_trace/run.py --cc clang --output .lake/burgers-trace.json
+      - name: Check planar Burgers algebra, native steps and timing records
+        run: |
+          py=.lake/ad2-env/bin/python
+          plane=benchmarks/lanyon/burgers_plane
+          pin="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_2d.c"
+          CK_BURGERS_PLANE_PIN="$pin" python3 -B tools/test_synthesize_burgers_plane.py
+          python3 tools/generate_burgers_plane.py --check
+          python3 tools/synthesize_burgers_plane.py --pin "$pin" --output .lake/plane-symbolic.json
+          cmp .lake/plane-symbolic.json "$plane/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$plane" -DCK_BURGERS_PLANE_PIN="\"$pin\"" solver/burgers_plane.c \
+            "$plane/adapter.c" solver/burgers_plane_test.c -lm -o .lake/plane-test
+          .lake/plane-test
+          "$py" "$plane/verify.py" --source "$pin" --output .lake/burgers-plane.json
+          python3 tools/test_burgers_plane_records.py

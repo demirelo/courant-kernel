@@ -28,6 +28,7 @@ CASES = {
        for p in (1,2)},
     **{f"inviscid_burgers_2d_dg_p{p}": ("burgers2_probe", "Guarded faces, volume discrepancies")
        for p in (1,2)},
+    "inviscid_burgers_2d": ("burgers_plane", "Unsplit finite volume with periodic and copied endpoints"),
     "inviscid_burgers_1d": ("burgers", "Sine shock and open pulse"),
     "hyperbolic_ideal_mhd_2d": ("mhd2", "Orszag–Tang, symmetry and wave speed failures"),
     "ideal_mhd_1d": ("mhd1", "Brio–Wu, wave speed probe failed"),
