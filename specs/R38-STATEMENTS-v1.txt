@@ -1,0 +1,72 @@
+namespace CourantKernel.GeneratedEuler
+open scoped Classical
+
+theorem pressure_eq (q : State) : pressure q = referencePressure q
+
+theorem valid_iff (q : State) (p : ℝ) : valid q p ↔ 0 < q .rho ∧ 0 < p
+
+theorem rawTraces_eq (left center right : State) :
+    rawTraces left center right =
+      (fun k => (referenceTrace left center right k).1,
+       fun k => (referenceTrace left center right k).2)
+
+theorem physical_flux_eq (axis : Axis) (q : State) (p : ℝ) (k : Component) :
+    (physical axis q p).flux k = referenceFlux axis q p k
+
+theorem acoustic_radius_eq (v sound : ℝ) (hs : 0 ≤ sound) :
+    acousticRadius v sound = |v| + sound
+
+theorem physical_speed_eq (axis : Axis) (q : State) (p : ℝ) :
+    (physical axis q p).speed = referenceSpeed axis q p
+
+theorem face_speed_eq (left right : FaceState) (running : ℝ) :
+    faceSpeed left right running =
+      (max left.speed right.speed, max running (max left.speed right.speed))
+
+theorem laxFace_eq (left right : FaceState) (k : Component) :
+    laxFace left right k =
+      GeneratedBurgersWaves.sharedFlux (left.flux k) (right.flux k)
+        (right.conserved k - left.conserved k) (max left.speed right.speed)
+
+theorem flatten_iff (validLeft validRight : Prop) :
+    flatten validLeft validRight ↔ ¬ validLeft ∨ ¬ validRight
+
+theorem traces_eq (axis : Axis) (left center right : State) :
+    let lo := fun k => (referenceTrace left center right k).1
+    let hi := fun k => (referenceTrace left center right k).2
+    traces axis left center right =
+      if admissible lo ∧ admissible hi then
+        (physical axis lo (referencePressure lo), physical axis hi (referencePressure hi))
+      else
+        (physical axis center (referencePressure center), physical axis center (referencePressure center))
+
+theorem traces_admissible (axis : Axis) (left center right : State)
+    (hCenter : admissible center) :
+    admissible (traces axis left center right).1.conserved ∧
+      admissible (traces axis left center right).2.conserved
+
+theorem copied_traces (axis : Axis) (left center right : State) :
+    traces axis center center right =
+      (physical axis center (pressure center), physical axis center (pressure center)) ∧
+    traces axis left center center =
+      (physical axis center (pressure center), physical axis center (pressure center))
+
+theorem directional_rate_eq_waves (inverseWidth : ℝ) (cutWest cutEast : Prop)
+    (west centerLo centerHi east : FaceState) (k : Component)
+    (hWest : cutWest → west = centerLo) (hEast : cutEast → east = centerHi) :
+    directionalRate inverseWidth cutWest cutEast west centerLo centerHi east k =
+      waveRate inverseWidth cutWest cutEast west centerLo centerHi east k
+
+theorem sweep_traces_clamped (axis : Axis) (s : Stencil) :
+    sweepTraces axis s =
+      traces axis (if s.cutWest then s.center else s.before) s.center
+        (if s.cutEast then s.center else s.after)
+
+theorem stencil_rate_eq_waves (axis : Axis) (inverseWidth : ℝ) (s : Stencil) (k : Component) :
+    stencilRate axis inverseWidth s k = stencilWaveRate axis inverseWidth s k
+
+theorem planar_rate_eq_waves (nx ny : ℝ) (xStencil yStencil : Stencil) (k : Component) :
+    planarRate nx ny xStencil yStencil k =
+      stencilWaveRate .x nx xStencil k + stencilWaveRate .y ny yStencil k
+
+end CourantKernel.GeneratedEuler

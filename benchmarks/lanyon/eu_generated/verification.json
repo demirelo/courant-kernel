@@ -1,0 +1,2139 @@
+{
+  "schema": 1,
+  "passed": true,
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.12",
+    "numpy": "2.5.5"
+  },
+  "sources_sha256": {
+    "solver/euler.c": "cfd91de865c0e412cff72e98568b058d484caac39e9f918912faaf41f19974f9",
+    "solver/euler.h": "896e0116ffdbfb57defcc89544dca4556e61cffd0962321a8c2ad7500d4bd9a5",
+    "benchmarks/lanyon/euler/probe.c": "a0669f2f9fb77cefa94eccfb7a4696c6897bddfb7502b9e722490a18389cdb77",
+    "benchmarks/lanyon/euler/euler_pinned.inc": "ffcc8421da5e3f946c9d67720bfbe2440578c57728ac0db7cd6fabfc41fee955",
+    "benchmarks/lanyon/euler/run.py": "7c217cb6b75ff79328e9d9fdfe8e9a5443ba4e35b3664bcbf93896e226b8733b",
+    "benchmarks/lanyon/euler/optimized-paired-m4-max.json": "0e0a1f7494ae81b8863e1d79b01acf932281441b6b7279c38908d4d683a6a82e",
+    "CourantKernel/GeneratedBurgersWaves.lean": "88140605cf2b4066c9c9426f807a03ded059da475a91af0cefd692e98f9b1f30",
+    "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+    "CourantKernel/GeneratedEuler.lean": "4d27b7c2817e159ef7c84987fc16b606748a9eaa0c61eb93f8641e4bae1be8e0",
+    "tools/eu_emit_lean.py": "1915240cd6e813437ea71425b66ef343c174dd229f0adf56b38936ae2e33dd63",
+    "tools/bg_synthesis.py": "2f2fa23d02e3bf2e65e837d342b99217bae619bc68d468ca119bad7f68bd8e6c",
+    "benchmarks/lanyon/eu_generated/synthesis.json": "f53885c3b96384eaea831bb27f66410457afef8e422ba6513c4b26065e644c7e",
+    "benchmarks/lanyon/euler/reference.py": "5cbfe41986c1f12c8ee2d85ae76b15e9a48ec5ec8f0aa272cb8c68687994fd2f",
+    "benchmarks/lanyon/euler/verify.py": "311e3896a16e0d897d3036f2c41b9f6a1c7cfa7f087a233187cd42b735ab6536",
+    "docs/EULER-SYNTHESIS-PRD.md": "13e855ac7a2730d1304875710378c58cae510aa0ff36694e3a13d2d553b1ed9d",
+    "tools/eu_emit_c.py": "68a772f106b45c93a0413b6443ae4a5bfa770d688a50a2c22c217122ba4b92df",
+    "tools/eu_synthesis.py": "f5f485a698dfdbcd000824eeb869d8342ec2b36b7875b8e5732cf2f822c066bd",
+    "benchmarks/lanyon/eu_generated/generated.inc": "6c01165d2a9bd795fe07e1691dcbccc2287daeef453b9609dde66af63bf7c4c6",
+    "benchmarks/lanyon/eu_generated/capture.c": "c96a996586094691b63dcb46406176900a7493b9e5b570f7b14efd5f4713894d",
+    "Tests/EulerDeployment.lean": "e789fcfc417fd9fdcda07981e4c20f4882bc31bd71813958be23c5e24aa56f3b",
+    "benchmarks/lanyon/eu_generated/verify.py": "d540d6b5d0d8a4177fde3d7fb20dce19b20a9ce7b79942540b898f357f57b8bd",
+    "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+    "benchmarks/lanyon/bg_generated/verify.py": "3e3ceb8814dc726ff71ff752619e8c49e473ded34d747a4c5e8666a139f2179f",
+    "benchmarks/lanyon/burgers_trace/run.py": "93d258aa50dba91926fc1479e069893c3c55514f22696e7ff479982f04dc1376",
+    "benchmarks/lanyon/burgers_trace/records.py": "46f64e5963d8f2f76a6e210a55fa67e8b2ed3e1d653a1909024589397c3bd19a"
+  },
+  "graph_sha256": "0e2b6870b041d598760c9ea331f2a3a74de7ceed64290fa8aa3dc039c795d2d0",
+  "splice": {
+    "start": 826,
+    "stop": 3593,
+    "emitted_bytes": 5321,
+    "prefix_sha256": "218c9091d5d7dfaa2a28bbc838966e39d4b3bfc9b531f7759e4ead026209a8c7",
+    "suffix_sha256": "19255d33dd11504a2e746e22ee02332bc34eda7b5a48fa62745ffc13ad88f678",
+    "outside_bytes_identical": true
+  },
+  "build": {
+    "native": {
+      "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-I",
+        "solver",
+        "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/native/driver.c\"",
+        "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+        "-lm",
+        "-o",
+        "$BUILD/native/euler-capture.so"
+      ],
+      "actions": [
+        {
+          "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+          "target": "arm64-apple-macosx27.2.0",
+          "fp_contract": "off",
+          "unsafe_fp_options": [],
+          "fast_math_macro": false,
+          "finite_math_only": false
+        }
+      ],
+      "driver_sha256": "cfd91de865c0e412cff72e98568b058d484caac39e9f918912faaf41f19974f9",
+      "library_sha256": "5e26a58de1bf0df5ed8eacd382d3a420512cc0453549d9d1f8fc8cb9657ab7e8"
+    },
+    "generated": {
+      "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-I",
+        "solver",
+        "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/generated/driver.c\"",
+        "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+        "-lm",
+        "-o",
+        "$BUILD/generated/euler-capture.so"
+      ],
+      "actions": [
+        {
+          "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+          "target": "arm64-apple-macosx27.2.0",
+          "fp_contract": "off",
+          "unsafe_fp_options": [],
+          "fast_math_macro": false,
+          "finite_math_only": false
+        }
+      ],
+      "driver_sha256": "e2cb415354d19d732f527ff27a507e922cf6808cd37e627dbac16f8e11950b3c",
+      "library_sha256": "3468394b120ee5b713a25205c36d203fb4cde0163cb12ed860a2f98da54afe2a"
+    },
+    "lean": {
+      "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+      "c_compiler_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: $LEAN_PREFIX/bin",
+      "actions": [
+        {
+          "compiler": "$LEAN_PREFIX/bin/clang",
+          "target": "arm64-apple-macosx99.0.0",
+          "fp_contract": "off",
+          "unsafe_fp_options": [],
+          "fast_math_macro": false,
+          "finite_math_only": false
+        }
+      ],
+      "generation_command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-c",
+        "$BUILD/EulerDeployment.c",
+        "Tests/EulerDeployment.lean"
+      ],
+      "command": [
+        "leanc",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "$BUILD/EulerDeployment.c",
+        "-o",
+        "$BUILD/euler-deployment"
+      ],
+      "c_source_sha256": "38c62db93f6abfaf0c73d56f0b9d0df3942461958dd1b2a7c279eb79fe08e6cf",
+      "binary_sha256": "213c1484732f53b34469cf3aa4f7fd3fc5034fd51dfc9133c5089693ff3f99e1",
+      "toolchain": "leanprover/lean4:v4.31.0"
+    }
+  },
+  "component_input": {
+    "labels": [
+      "signed_zero",
+      "lo_invalid",
+      "hi_invalid",
+      "bounded_slopes",
+      "dyadic_00",
+      "dyadic_01",
+      "dyadic_02",
+      "dyadic_03",
+      "dyadic_04",
+      "dyadic_05",
+      "dyadic_06",
+      "dyadic_07",
+      "dyadic_08",
+      "dyadic_09",
+      "dyadic_10",
+      "dyadic_11",
+      "dyadic_12",
+      "dyadic_13",
+      "dyadic_14",
+      "dyadic_15",
+      "dyadic_16",
+      "dyadic_17",
+      "dyadic_18",
+      "dyadic_19",
+      "dyadic_20",
+      "dyadic_21",
+      "dyadic_22",
+      "dyadic_23",
+      "dyadic_24",
+      "dyadic_25",
+      "dyadic_26",
+      "dyadic_27",
+      "dyadic_28",
+      "dyadic_29",
+      "dyadic_30",
+      "dyadic_31",
+      "dyadic_32",
+      "dyadic_33",
+      "dyadic_34",
+      "dyadic_35",
+      "dyadic_36",
+      "dyadic_37",
+      "dyadic_38",
+      "dyadic_39",
+      "dyadic_40",
+      "dyadic_41",
+      "dyadic_42",
+      "dyadic_43",
+      "dyadic_44",
+      "dyadic_45",
+      "dyadic_46",
+      "dyadic_47",
+      "dyadic_48",
+      "dyadic_49",
+      "dyadic_50",
+      "dyadic_51",
+      "dyadic_52",
+      "dyadic_53",
+      "dyadic_54",
+      "dyadic_55",
+      "dyadic_56",
+      "dyadic_57",
+      "dyadic_58",
+      "dyadic_59",
+      "dyadic_60",
+      "dyadic_61",
+      "dyadic_62",
+      "dyadic_63",
+      "dyadic_64",
+      "dyadic_65",
+      "dyadic_66",
+      "dyadic_67",
+      "dyadic_68",
+      "dyadic_69",
+      "dyadic_70",
+      "dyadic_71",
+      "dyadic_72",
+      "dyadic_73",
+      "dyadic_74",
+      "dyadic_75",
+      "dyadic_76",
+      "dyadic_77",
+      "dyadic_78",
+      "dyadic_79",
+      "dyadic_80",
+      "dyadic_81",
+      "dyadic_82",
+      "dyadic_83",
+      "dyadic_84",
+      "dyadic_85",
+      "dyadic_86",
+      "dyadic_87",
+      "dyadic_88",
+      "dyadic_89",
+      "dyadic_90",
+      "dyadic_91",
+      "dyadic_92",
+      "dyadic_93",
+      "dyadic_94",
+      "dyadic_95"
+    ],
+    "sha256": "88ab30eaaaccf1b3e0a57f0600ce6dc25b675ce5df8ffdc2d5bb09f7bae64bd7",
+    "seed": 381025,
+    "guard_fixture_input_bits": [
+      [
+        [
+          "3ffc000000000000",
+          "bffc000000000000",
+          "3fd0000000000000",
+          "4006000000000000"
+        ],
+        [
+          "3fd0000000000000",
+          "bfc0000000000000",
+          "bff0000000000000",
+          "4009000000000000"
+        ],
+        [
+          "3ffc000000000000",
+          "3ffe000000000000",
+          "bfd8000000000000",
+          "4006000000000000"
+        ]
+      ],
+      [
+        [
+          "3fe8000000000000",
+          "3fc0000000000000",
+          "bfd8000000000000",
+          "4009000000000000"
+        ],
+        [
+          "3fe4000000000000",
+          "3ff6000000000000",
+          "3fe0000000000000",
+          "3ffc000000000000"
+        ],
+        [
+          "3ffe000000000000",
+          "3fe8000000000000",
+          "0000000000000000",
+          "3fe4000000000000"
+        ]
+      ]
+    ]
+  },
+  "minmax": {
+    "passed": true,
+    "input_bits": [
+      [
+        "0000000000000000",
+        "8000000000000000"
+      ],
+      [
+        "8000000000000000",
+        "0000000000000000"
+      ],
+      [
+        "8000000000000000",
+        "8000000000000000"
+      ],
+      [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      [
+        "bfe0000000000000",
+        "bfd0000000000000"
+      ],
+      [
+        "3fe8000000000000",
+        "3fe0000000000000"
+      ],
+      [
+        "bfe8000000000000",
+        "3fe0000000000000"
+      ],
+      [
+        "3fe0000000000000",
+        "bfe8000000000000"
+      ]
+    ],
+    "zero_output_bits": {
+      "lean": [
+        [
+          "8000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "8000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "8000000000000000",
+          "8000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      ],
+      "native": [
+        [
+          "8000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "8000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "8000000000000000",
+          "8000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      ],
+      "generated": [
+        [
+          "8000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "8000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "8000000000000000",
+          "8000000000000000",
+          "0000000000000000"
+        ],
+        [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ]
+      ]
+    },
+    "peers": {
+      "native": {
+        "words": 24,
+        "mismatches": 0,
+        "finite_mismatches": 0,
+        "zero_sign_differences": 0,
+        "nonfinite_words": 0,
+        "expected_sha256": "b9e08a82d6ac18344ad548d8acc15a7d054b9c92879c9329985a63ceee522a86",
+        "observed_sha256": "b9e08a82d6ac18344ad548d8acc15a7d054b9c92879c9329985a63ceee522a86"
+      },
+      "generated": {
+        "words": 24,
+        "mismatches": 0,
+        "finite_mismatches": 0,
+        "zero_sign_differences": 0,
+        "nonfinite_words": 0,
+        "expected_sha256": "b9e08a82d6ac18344ad548d8acc15a7d054b9c92879c9329985a63ceee522a86",
+        "observed_sha256": "b9e08a82d6ac18344ad548d8acc15a7d054b9c92879c9329985a63ceee522a86"
+      }
+    }
+  },
+  "components": {
+    "0": {
+      "passed": true,
+      "peers": {
+        "native": {
+          "words": 5700,
+          "mismatches": 0,
+          "finite_mismatches": 0,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+          "observed_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a"
+        },
+        "generated": {
+          "words": 5700,
+          "mismatches": 0,
+          "finite_mismatches": 0,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+          "observed_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a"
+        }
+      },
+      "statuses": {
+        "native": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "generated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard_witnesses": {
+        "signed_zero": [
+          1,
+          1,
+          0
+        ],
+        "lo_invalid": [
+          0,
+          1,
+          1
+        ],
+        "hi_invalid": [
+          1,
+          0,
+          1
+        ],
+        "bounded_slopes": [
+          1,
+          1,
+          0
+        ]
+      },
+      "guard_uses": 2,
+      "both_traces_equal_center": {
+        "lo_invalid": true,
+        "hi_invalid": true
+      }
+    },
+    "1": {
+      "passed": true,
+      "peers": {
+        "native": {
+          "words": 5700,
+          "mismatches": 0,
+          "finite_mismatches": 0,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+          "observed_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a"
+        },
+        "generated": {
+          "words": 5700,
+          "mismatches": 0,
+          "finite_mismatches": 0,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+          "observed_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a"
+        }
+      },
+      "statuses": {
+        "native": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "generated": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guard_witnesses": {
+        "signed_zero": [
+          1,
+          1,
+          0
+        ],
+        "lo_invalid": [
+          0,
+          1,
+          1
+        ],
+        "hi_invalid": [
+          1,
+          0,
+          1
+        ],
+        "bounded_slopes": [
+          1,
+          1,
+          0
+        ]
+      },
+      "guard_uses": 2,
+      "both_traces_equal_center": {
+        "lo_invalid": true,
+        "hi_invalid": true
+      }
+    }
+  },
+  "sweeps": [
+    {
+      "passed": true,
+      "fixture": "one_cell",
+      "nx": 1,
+      "ny": 1,
+      "initial_sha256": "3efca2bb35f38ab61573ff547d627e3f58e718ed56c744ea9cacff61c18010d9",
+      "peers": {
+        "native": {
+          "x": {
+            "words": 4,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+            "observed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+          },
+          "xy": {
+            "words": 4,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+            "observed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "e54e623ed349469bdaeab004faa342974ef8913f24995d9f6467e87a9a36ee89",
+            "observed_sha256": "e54e623ed349469bdaeab004faa342974ef8913f24995d9f6467e87a9a36ee89"
+          }
+        },
+        "generated": {
+          "x": {
+            "words": 4,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+            "observed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+          },
+          "xy": {
+            "words": 4,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+            "observed_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "e54e623ed349469bdaeab004faa342974ef8913f24995d9f6467e87a9a36ee89",
+            "observed_sha256": "e54e623ed349469bdaeab004faa342974ef8913f24995d9f6467e87a9a36ee89"
+          }
+        }
+      },
+      "boundary_cell_count": 1,
+      "stats_words": [
+        "3ff0292d9ead6890",
+        "3ff11a1e8f9e5981",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "flattened_after_x": 0,
+      "flattened_after_xy": 0
+    },
+    {
+      "passed": true,
+      "fixture": "thin_x",
+      "nx": 6,
+      "ny": 1,
+      "initial_sha256": "5409f0e7169d897ad7f176843bf618b866b164f5dad93c88f07f400b825e645a",
+      "peers": {
+        "native": {
+          "x": {
+            "words": 24,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc",
+            "observed_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc"
+          },
+          "xy": {
+            "words": 24,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc",
+            "observed_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "62714cceaeec04ef168f04f18ff0a0d8329127b9211ee4c2900b9deb2904ec39",
+            "observed_sha256": "62714cceaeec04ef168f04f18ff0a0d8329127b9211ee4c2900b9deb2904ec39"
+          }
+        },
+        "generated": {
+          "x": {
+            "words": 24,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc",
+            "observed_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc"
+          },
+          "xy": {
+            "words": 24,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc",
+            "observed_sha256": "8753510427b5665712bae7b9ca37e57ec01565abc2815480c747589d0235ebdc"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "62714cceaeec04ef168f04f18ff0a0d8329127b9211ee4c2900b9deb2904ec39",
+            "observed_sha256": "62714cceaeec04ef168f04f18ff0a0d8329127b9211ee4c2900b9deb2904ec39"
+          }
+        }
+      },
+      "boundary_cell_count": 6,
+      "stats_words": [
+        "3ff2d331fb965c58",
+        "3ff3d331fb965c58",
+        "0000000000000000",
+        "0000000000000000",
+        "bfd4000000000000",
+        "3fc1b0c30c30c308",
+        "bfa4000000000000",
+        "bfe5cd3280dee95c",
+        "0000000000000000",
+        "0000000000000000",
+        "bcb0000000000000",
+        "3cb0000000000000"
+      ],
+      "flattened_after_x": 0,
+      "flattened_after_xy": 0
+    },
+    {
+      "passed": true,
+      "fixture": "thin_y",
+      "nx": 1,
+      "ny": 3,
+      "initial_sha256": "e6035d2f6c5d73bfce1fb8103d26f5d7273f56c12275ece7dc1340f535aca03a",
+      "peers": {
+        "native": {
+          "x": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+            "observed_sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4"
+          },
+          "xy": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "6416cb0874fae4bea392154a86690d628fb1dfffcbbc0d23fb7101de65216d41",
+            "observed_sha256": "6416cb0874fae4bea392154a86690d628fb1dfffcbbc0d23fb7101de65216d41"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "7b36306d062f463a8d8b81291f3334cd89a2b486d3ad5195e323c99e90591328",
+            "observed_sha256": "7b36306d062f463a8d8b81291f3334cd89a2b486d3ad5195e323c99e90591328"
+          }
+        },
+        "generated": {
+          "x": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+            "observed_sha256": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4"
+          },
+          "xy": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "6416cb0874fae4bea392154a86690d628fb1dfffcbbc0d23fb7101de65216d41",
+            "observed_sha256": "6416cb0874fae4bea392154a86690d628fb1dfffcbbc0d23fb7101de65216d41"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "7b36306d062f463a8d8b81291f3334cd89a2b486d3ad5195e323c99e90591328",
+            "observed_sha256": "7b36306d062f463a8d8b81291f3334cd89a2b486d3ad5195e323c99e90591328"
+          }
+        }
+      },
+      "boundary_cell_count": 3,
+      "stats_words": [
+        "3ff3c650f6c7b769",
+        "3ff217288afd9c77",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "3fc0000000000000",
+        "bfa9435e50d79436",
+        "bfabcca4386e5370",
+        "3fd2be71051af6ac"
+      ],
+      "flattened_after_x": 0,
+      "flattened_after_xy": 0
+    },
+    {
+      "passed": true,
+      "fixture": "rectangular_dyadic",
+      "nx": 6,
+      "ny": 3,
+      "initial_sha256": "f62732481d204c4fb05e43ccc98681a38acae73bdb9258758164d0d1ab17b743",
+      "peers": {
+        "native": {
+          "x": {
+            "words": 72,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "3da2b31f9557d13c9726273f7ff173113bee60a6475c420708eb231b41aec928",
+            "observed_sha256": "3da2b31f9557d13c9726273f7ff173113bee60a6475c420708eb231b41aec928"
+          },
+          "xy": {
+            "words": 72,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "da0b3aae43285b79ef9a6c7ea7b522058f2d74dc4a754adfb80bf5ea2e553765",
+            "observed_sha256": "da0b3aae43285b79ef9a6c7ea7b522058f2d74dc4a754adfb80bf5ea2e553765"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "528db6a3add59250342abe5439d8dde1a2f136f26eed5102b620fcf537391e1e",
+            "observed_sha256": "528db6a3add59250342abe5439d8dde1a2f136f26eed5102b620fcf537391e1e"
+          }
+        },
+        "generated": {
+          "x": {
+            "words": 72,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "3da2b31f9557d13c9726273f7ff173113bee60a6475c420708eb231b41aec928",
+            "observed_sha256": "3da2b31f9557d13c9726273f7ff173113bee60a6475c420708eb231b41aec928"
+          },
+          "xy": {
+            "words": 72,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "da0b3aae43285b79ef9a6c7ea7b522058f2d74dc4a754adfb80bf5ea2e553765",
+            "observed_sha256": "da0b3aae43285b79ef9a6c7ea7b522058f2d74dc4a754adfb80bf5ea2e553765"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "528db6a3add59250342abe5439d8dde1a2f136f26eed5102b620fcf537391e1e",
+            "observed_sha256": "528db6a3add59250342abe5439d8dde1a2f136f26eed5102b620fcf537391e1e"
+          }
+        }
+      },
+      "boundary_cell_count": 14,
+      "stats_words": [
+        "3ff55fafc97c6606",
+        "3ff47c219098d7ce",
+        "0000000000000000",
+        "0000000000000000",
+        "bfee000000000000",
+        "3fe124bd203101ef",
+        "3fbed711c1d20294",
+        "c002aad64d7be171",
+        "3fea000000000000",
+        "bf810a4e86fa6fc3",
+        "bfc7c6d634d202a4",
+        "3ffbf6bb70d40520"
+      ],
+      "flattened_after_x": 0,
+      "flattened_after_xy": 0
+    },
+    {
+      "passed": true,
+      "fixture": "quadrant_8",
+      "nx": 8,
+      "ny": 8,
+      "initial_sha256": "55edfa1b9dfe39a6c6dfb0eaa8e094a35b7460cfcd06e1c24a2464710ea0b3e9",
+      "peers": {
+        "native": {
+          "x": {
+            "words": 256,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "e8c7625d9a82ea1fcb56ace10827a746a737573b523439209b283884b8fc8cfa",
+            "observed_sha256": "e8c7625d9a82ea1fcb56ace10827a746a737573b523439209b283884b8fc8cfa"
+          },
+          "xy": {
+            "words": 256,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "bbd3c207882db6f1d9813c094dafac716ded3812408630cb3ab24d42bb63afe9",
+            "observed_sha256": "bbd3c207882db6f1d9813c094dafac716ded3812408630cb3ab24d42bb63afe9"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "07d035c91dc73ba906005a0da07c36281c14d2c86d9878c8a1a4c4b65cbcbb68",
+            "observed_sha256": "07d035c91dc73ba906005a0da07c36281c14d2c86d9878c8a1a4c4b65cbcbb68"
+          }
+        },
+        "generated": {
+          "x": {
+            "words": 256,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "e8c7625d9a82ea1fcb56ace10827a746a737573b523439209b283884b8fc8cfa",
+            "observed_sha256": "e8c7625d9a82ea1fcb56ace10827a746a737573b523439209b283884b8fc8cfa"
+          },
+          "xy": {
+            "words": 256,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "bbd3c207882db6f1d9813c094dafac716ded3812408630cb3ab24d42bb63afe9",
+            "observed_sha256": "bbd3c207882db6f1d9813c094dafac716ded3812408630cb3ab24d42bb63afe9"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "07d035c91dc73ba906005a0da07c36281c14d2c86d9878c8a1a4c4b65cbcbb68",
+            "observed_sha256": "07d035c91dc73ba906005a0da07c36281c14d2c86d9878c8a1a4c4b65cbcbb68"
+          }
+        }
+      },
+      "boundary_cell_count": 28,
+      "stats_words": [
+        "4000c11226529d10",
+        "4000c11226529d10",
+        "0000000000000000",
+        "0000000000000000",
+        "40024282913f5805",
+        "bff45f93eb642488",
+        "3ff344b3c60d0c7a",
+        "40169cc3176745f6",
+        "40024282913f5805",
+        "3ff344b3c60d0c7a",
+        "bff45f93eb642485",
+        "40169cc3176745f6"
+      ],
+      "flattened_after_x": 0,
+      "flattened_after_xy": 0
+    },
+    {
+      "passed": true,
+      "fixture": "retry_and_flatten",
+      "nx": 4,
+      "ny": 3,
+      "initial_sha256": "90eff110763cf727d301ff799d191f8d625af3f30cc15444669697d5cf0933c6",
+      "peers": {
+        "native": {
+          "x": {
+            "words": 48,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "e17e98f8d2f2b154dc1b173a4ec5193d75e9f6f5ff38c20546e7110d41a77404",
+            "observed_sha256": "e17e98f8d2f2b154dc1b173a4ec5193d75e9f6f5ff38c20546e7110d41a77404"
+          },
+          "xy": {
+            "words": 48,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "a219b2c2c8f61d99082cdaf8c8d52a51030e6bac7deb56be168926b69a414e66",
+            "observed_sha256": "a219b2c2c8f61d99082cdaf8c8d52a51030e6bac7deb56be168926b69a414e66"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "0a6c99dcc91654cc9603df38ef2183ca59ae124c5969b7851015d4b5946c3812",
+            "observed_sha256": "0a6c99dcc91654cc9603df38ef2183ca59ae124c5969b7851015d4b5946c3812"
+          }
+        },
+        "generated": {
+          "x": {
+            "words": 48,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "e17e98f8d2f2b154dc1b173a4ec5193d75e9f6f5ff38c20546e7110d41a77404",
+            "observed_sha256": "e17e98f8d2f2b154dc1b173a4ec5193d75e9f6f5ff38c20546e7110d41a77404"
+          },
+          "xy": {
+            "words": 48,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "a219b2c2c8f61d99082cdaf8c8d52a51030e6bac7deb56be168926b69a414e66",
+            "observed_sha256": "a219b2c2c8f61d99082cdaf8c8d52a51030e6bac7deb56be168926b69a414e66"
+          },
+          "stats": {
+            "words": 12,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "0a6c99dcc91654cc9603df38ef2183ca59ae124c5969b7851015d4b5946c3812",
+            "observed_sha256": "0a6c99dcc91654cc9603df38ef2183ca59ae124c5969b7851015d4b5946c3812"
+          }
+        }
+      },
+      "boundary_cell_count": 10,
+      "stats_words": [
+        "40281742617e51f6",
+        "4027a97beab83d70",
+        "4010000000000000",
+        "4018000000000000",
+        "c0407bb739fb96a8",
+        "407a77a34834b79b",
+        "c05e4f4acb10df5b",
+        "c09feb882fb97b3d",
+        "4044344d5f5d4c25",
+        "c0417366de251101",
+        "406b87cd5114be08",
+        "40a7bbee0fbc902f"
+      ],
+      "flattened_after_x": 4,
+      "flattened_after_xy": 6
+    }
+  ],
+  "mutations": [
+    {
+      "kind": "pressure_axis",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/pressure_axis/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/pressure_axis/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "4b86af13aad3119fe366d95511621dbccc3232886557559a294e29f15a30a745",
+        "library_sha256": "2057558a052ecaf74f163249fecef87e59e3596155cf0971d851f3f22ae28f67"
+      },
+      "by_axis": [
+        {
+          "axis": 0,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 1200,
+            "finite_mismatches": 1200,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+            "observed_sha256": "de66a1894f39b18500fbb0b4a09acabe8266ad9563db760b7136e172a96a5402",
+            "first_mismatch": {
+              "index": [
+                0,
+                24
+              ],
+              "expected_bits": "3fd9999999999998",
+              "observed_bits": "0000000000000000",
+              "fixture": "signed_zero"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        },
+        {
+          "axis": 1,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 1200,
+            "finite_mismatches": 1200,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+            "observed_sha256": "a993da10803637e34d6ad7db7e81595fcfc061fe5f4fa14d19c4d33b20306ae5",
+            "first_mismatch": {
+              "index": [
+                0,
+                24
+              ],
+              "expected_bits": "8000000000000000",
+              "observed_bits": "3fd9999999999998",
+              "fixture": "signed_zero"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        }
+      ]
+    },
+    {
+      "kind": "transverse_flux",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/transverse_flux/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/transverse_flux/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "0a2fccf6628cafe46c6dbc82adb2ea4407ff0ba8ac152ca72fc58c6e0c82d988",
+        "library_sha256": "d3690dcc7658203d9910aefd39df2ea7b578c8c5c2a9215f25237fe70247cde8"
+      },
+      "by_axis": [
+        {
+          "axis": 0,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 0,
+            "finite_mismatches": 0,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 0,
+            "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+            "observed_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a"
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        },
+        {
+          "axis": 1,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 586,
+            "finite_mismatches": 586,
+            "zero_sign_differences": 15,
+            "nonfinite_words": 0,
+            "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+            "observed_sha256": "684a3e3a6919f0e5df9421dc47b9d89789ffed755ed5e512ea6e066a6b3b1e66",
+            "first_mismatch": {
+              "index": [
+                0,
+                24
+              ],
+              "expected_bits": "8000000000000000",
+              "observed_bits": "0000000000000000",
+              "fixture": "signed_zero"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        }
+      ]
+    },
+    {
+      "kind": "speed",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/speed/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/speed/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "d3fdcc6e16e102f48fe013cc0b9e99609cafa8643ab27c9a827644bd9fc69fc9",
+        "library_sha256": "451ead25aeac16ba448c1ab95c3eb06222c2618b14dfc583d5eaec642323d53c"
+      },
+      "by_axis": [
+        {
+          "axis": 0,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 1092,
+            "finite_mismatches": 1092,
+            "zero_sign_differences": 2,
+            "nonfinite_words": 0,
+            "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+            "observed_sha256": "32b96bc11a623122d714de69d68da11c31650d2284e5bc521d9a7527b49fd5bc",
+            "first_mismatch": {
+              "index": [
+                0,
+                27
+              ],
+              "expected_bits": "3fe7f254dab9cc39",
+              "observed_bits": "bfe7f254dab9cc39",
+              "fixture": "signed_zero"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        },
+        {
+          "axis": 1,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 1094,
+            "finite_mismatches": 1094,
+            "zero_sign_differences": 4,
+            "nonfinite_words": 0,
+            "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+            "observed_sha256": "5c233cf2d757b25e58bcae1018b80fe264e186398473ef58562046a58988c1ba",
+            "first_mismatch": {
+              "index": [
+                0,
+                27
+              ],
+              "expected_bits": "3fe7f254dab9cc39",
+              "observed_bits": "bfe7f254dab9cc39",
+              "fixture": "signed_zero"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        }
+      ]
+    },
+    {
+      "kind": "dissipation",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/dissipation/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/dissipation/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "b4ea86d57d02e4e839fd565f479b13ba586280e2211df07f96fc95f8651489e4",
+        "library_sha256": "97dd3b507d871061c4a42da932a8f5a73ab72b569f00536b3728f02bdc72e4a6"
+      },
+      "by_axis": [
+        {
+          "axis": 0,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 492,
+            "finite_mismatches": 492,
+            "zero_sign_differences": 2,
+            "nonfinite_words": 0,
+            "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+            "observed_sha256": "ca6f3f966fc5dd5dc65322d4d045df901fa725c2d60c48313ccaf17802262efb",
+            "first_mismatch": {
+              "index": [
+                1,
+                48
+              ],
+              "expected_bits": "bfe60bc90eecb798",
+              "observed_bits": "40177dd0e759eeb8",
+              "fixture": "lo_invalid"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        },
+        {
+          "axis": 1,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 494,
+            "finite_mismatches": 494,
+            "zero_sign_differences": 4,
+            "nonfinite_words": 0,
+            "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+            "observed_sha256": "eda8f8cbb1affb7f16e293de39d6b9e7ec6b782638f3e5a382685abe867e1148",
+            "first_mismatch": {
+              "index": [
+                0,
+                47
+              ],
+              "expected_bits": "8000000000000000",
+              "observed_bits": "0000000000000000",
+              "fixture": "signed_zero"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        }
+      ]
+    },
+    {
+      "kind": "limiter",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/limiter/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/limiter/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "4738ddea0679e1e88bf0aeb4021d12a2cbcaaf487bce013e692645f21ef71ce1",
+        "library_sha256": "c6f9e632f2ddf54c1c7f357c7186aa16940aed4e0d0b9d9d4d78aade4f536ea7"
+      },
+      "by_axis": [
+        {
+          "axis": 0,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 3011,
+            "finite_mismatches": 3010,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 1,
+            "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+            "observed_sha256": "fa8fb2403e69c276ff32468938f57e05febe2af878d32f41b82cc81c49165f74",
+            "first_mismatch": {
+              "index": [
+                1,
+                6
+              ],
+              "expected_bits": "3fd0000000000000",
+              "observed_bits": "3ff0000000000000",
+              "fixture": "lo_invalid"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        },
+        {
+          "axis": 1,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 3019,
+            "finite_mismatches": 3018,
+            "zero_sign_differences": 1,
+            "nonfinite_words": 1,
+            "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+            "observed_sha256": "36382e3abc5d8638105b77e5c15a46129c0cd2b2f62ad6f39dfc0f37878fdc84",
+            "first_mismatch": {
+              "index": [
+                1,
+                6
+              ],
+              "expected_bits": "3fd0000000000000",
+              "observed_bits": "3ff0000000000000",
+              "fixture": "lo_invalid"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 0
+        }
+      ]
+    },
+    {
+      "kind": "guard",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/guard/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/guard/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "5cf97818c0cd071995b636c7161b7d5e7be0a1cd26356cd0c3c0238c7208358e",
+        "library_sha256": "684a8e4de32ee355615f75c54819f7caa82035e7cdebab6e98fe2e10d17ec3fa"
+      },
+      "by_axis": [
+        {
+          "axis": 0,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 27,
+            "finite_mismatches": 25,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 2,
+            "expected_sha256": "8caf0c23d678dbd6730eb3685bb68a035e34c30c22dd4fd8eeaa575b55d6118a",
+            "observed_sha256": "20580d03e870b38d28b29aee4eefe1d856c4a6b161de3b1d8bea5d79625f0652",
+            "first_mismatch": {
+              "index": [
+                1,
+                18
+              ],
+              "expected_bits": "3ff0000000000000",
+              "observed_bits": "0000000000000000",
+              "fixture": "lo_invalid"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 2
+        },
+        {
+          "axis": 1,
+          "comparison": {
+            "words": 5700,
+            "mismatches": 26,
+            "finite_mismatches": 24,
+            "zero_sign_differences": 0,
+            "nonfinite_words": 2,
+            "expected_sha256": "fe13cafbfdefd8bc9c8178dee2e67cde116502789b83f5ba73b848066a596e6a",
+            "observed_sha256": "de7b364e489893ab5b401a5c8c29de39dfe15e08da578d3b66da1f98fe8d398f",
+            "first_mismatch": {
+              "index": [
+                1,
+                18
+              ],
+              "expected_bits": "3ff0000000000000",
+              "observed_bits": "0000000000000000",
+              "fixture": "lo_invalid"
+            }
+          },
+          "rejected_inputs": 0,
+          "guard_count_changes_on_witnesses": 2
+        }
+      ]
+    },
+    {
+      "kind": "cut",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/cut/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/cut/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "8e7f36f36329eb6fc0972e97e4ee800e4037cda4475ebd67123251ee7b5d7c81",
+        "library_sha256": "3c90b33f2c29f800973e0c84ece62be68b1e5e2c225026d4d6fe6c19e70a2d3f"
+      },
+      "comparisons": {
+        "x": {
+          "words": 72,
+          "mismatches": 3,
+          "finite_mismatches": 3,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "3da2b31f9557d13c9726273f7ff173113bee60a6475c420708eb231b41aec928",
+          "observed_sha256": "8c5df3a9aa04f073a2c93239586470f52f5a82138dc8af5f4142ec025e000678",
+          "first_mismatch": {
+            "index": [
+              0,
+              0,
+              1
+            ],
+            "expected_bits": "3fe022781af1ef26",
+            "observed_bits": "c011507dc96e8ee7"
+          }
+        },
+        "xy": {
+          "words": 72,
+          "mismatches": 3,
+          "finite_mismatches": 3,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "da0b3aae43285b79ef9a6c7ea7b522058f2d74dc4a754adfb80bf5ea2e553765",
+          "observed_sha256": "7c6d0f8ba4e9413b4a340c6c1994acc0fe8ccd4840fca1bd616a0d7a60bbc4e2",
+          "first_mismatch": {
+            "index": [
+              0,
+              0,
+              1
+            ],
+            "expected_bits": "3fd7308a07f270ed",
+            "observed_bits": "c011e1c42c4da5bd"
+          }
+        },
+        "stats": {
+          "words": 12,
+          "mismatches": 1,
+          "finite_mismatches": 1,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "528db6a3add59250342abe5439d8dde1a2f136f26eed5102b620fcf537391e1e",
+          "observed_sha256": "3a559264ea3b12d77cadc4ee5799ad42c78fd9d9ad73ee5735e6fe9667a969c1",
+          "first_mismatch": {
+            "index": [
+              5
+            ],
+            "expected_bits": "3fe124bd203101ef",
+            "observed_bits": "c000805794254660"
+          }
+        }
+      },
+      "only_first_column_x_momentum_changed": true
+    },
+    {
+      "kind": "sweep_sign",
+      "passed": true,
+      "build": {
+        "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+        "command": [
+          "clang",
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-fPIC",
+          "-shared",
+          "-I",
+          "solver",
+          "-DCK_EULER_CAPTURE_SOURCE=\"$BUILD/sweep_sign/driver.c\"",
+          "$REPO/benchmarks/lanyon/eu_generated/capture.c",
+          "-lm",
+          "-o",
+          "$BUILD/sweep_sign/euler-capture.so"
+        ],
+        "actions": [
+          {
+            "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "target": "arm64-apple-macosx27.2.0",
+            "fp_contract": "off",
+            "unsafe_fp_options": [],
+            "fast_math_macro": false,
+            "finite_math_only": false
+          }
+        ],
+        "driver_sha256": "97074f8269ee22726bfe63d26bdbbadc81317bd7d0160c27e75d9b0d1fb9ac4b",
+        "library_sha256": "d78b91366ac08387a5b7ef3811b7c16caeb137cc3879e368a18ffc65e7fd137a"
+      },
+      "comparisons": {
+        "x": {
+          "words": 72,
+          "mismatches": 60,
+          "finite_mismatches": 60,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "3da2b31f9557d13c9726273f7ff173113bee60a6475c420708eb231b41aec928",
+          "observed_sha256": "0c3ef47750ada2b6d08675150182024ff632b9dfd4344ac25c4206fbb956f6ae",
+          "first_mismatch": {
+            "index": [
+              0,
+              0,
+              0
+            ],
+            "expected_bits": "bfd0f0cd41a79d5f",
+            "observed_bits": "3fd0f0cd41a79d5f"
+          }
+        },
+        "xy": {
+          "words": 72,
+          "mismatches": 60,
+          "finite_mismatches": 60,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "da0b3aae43285b79ef9a6c7ea7b522058f2d74dc4a754adfb80bf5ea2e553765",
+          "observed_sha256": "e7027a1f24f73ec69429aceda120f38cc52bfc907414ab0c9d3e865b584c18d8",
+          "first_mismatch": {
+            "index": [
+              0,
+              0,
+              0
+            ],
+            "expected_bits": "bfc45ea8b2751331",
+            "observed_bits": "3fd7b2462a14b126"
+          }
+        },
+        "stats": {
+          "words": 12,
+          "mismatches": 0,
+          "finite_mismatches": 0,
+          "zero_sign_differences": 0,
+          "nonfinite_words": 0,
+          "expected_sha256": "528db6a3add59250342abe5439d8dde1a2f136f26eed5102b620fcf537391e1e",
+          "observed_sha256": "528db6a3add59250342abe5439d8dde1a2f136f26eed5102b620fcf537391e1e"
+        }
+      }
+    }
+  ]
+}

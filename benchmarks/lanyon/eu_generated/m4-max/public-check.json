@@ -1,0 +1,26 @@
+{
+  "steps": 7591,
+  "retries": 0,
+  "flattened": 0,
+  "workers": 8,
+  "min_density": 0.138,
+  "min_pressure": 0.028999999999999942,
+  "max_stage_cfl": 0.4003180899320511,
+  "boundary_change": [
+    0.575996948138223,
+    -0.13698913909270619,
+    -0.13698913909270624,
+    1.4915695736834498
+  ],
+  "balance_residual": [
+    -9.336975637097567e-14,
+    4.979350265443827e-14,
+    -4.7434278727109813e-14,
+    -5.81756864903582e-14
+  ],
+  "field_sha256": "e96ff535e056707a4b2539a43b126873030c3e642b7ebd9e87990f2c35c0be0d",
+  "report_sha256": "a4df438db2fa3160b1a6f00375588bc67197754ff92cc9698118a62f4812a966",
+  "rho_symmetry": 0.0,
+  "pressure_symmetry": 0.0,
+  "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+}

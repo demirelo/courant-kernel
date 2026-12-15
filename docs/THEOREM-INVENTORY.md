@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 522 public theorems. The repository includes 38 statement bundles.
+The inventory covers 538 public theorems. The repository includes 39 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -672,3 +672,16 @@ The two schedules agree on SSPRK2 evolution and boundary transfer over
 the reals, including repeated steps and mass balance.
 
 SHA-256 `dcf0bf938d97b840dac131527f5df5a95463789332c578b4af9a54b3d6e72969`.
+
+## R38 · Generated Euler components
+
+The [statements](../specs/R38-STATEMENTS-v1.txt) cover [ideal gas
+Euler](../CourantKernel/GeneratedEuler.lean) in both normal directions.
+They check conserved-variable reconstruction, pressure, velocity,
+physical fluxes, characteristic speeds and the local LF flux. If either
+trace is invalid, the guard uses the admissible center on both sides.
+The local rate equals the wave form, including copied boundaries and
+the sum of both directions. The proof does not cover global positivity
+or the adaptive time loop.
+
+SHA-256 `75a7367793aa04ceae6ecdc6fcc611226700969df8f1380a4a2b54e14b99145d`.
