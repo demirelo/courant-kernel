@@ -59,6 +59,17 @@ class Records(unittest.TestCase):
             with self.subTest(key=key), patch.object(archive, key, "0" * 64), self.assertRaises(ValueError):
                 archive.verify_revision(FOLDER, p.sources(), freeze)
 
+    def test_portable_source_pins(self):
+        import pulse_archive as archive
+
+        freeze = p.read(FOLDER / "freeze.json")
+        for key in archive.PORTABLE:
+            with self.subTest(key=key):
+                sources = p.sources()
+                sources[key] = "0" * 64
+                with self.assertRaisesRegex(ValueError, "unreviewed signed-zero change"):
+                    archive.verify_revision(FOLDER, sources, freeze)
+
     def test_bad_fields(self):
         freeze = p.read(FOLDER / "freeze.json")
         inputs, tables = p.catalogs(FOLDER, freeze)

@@ -165,3 +165,15 @@ distinct endpoint once per method and velocity. Replay reconstructs
 every ordered batch and checks hashes of input and output fields,
 all 512 plan records, statuses and normalized kernel addresses.
 The procedure retains every observation and stops on failure.
+
+## Signed zero and historical timings
+
+The live generator and wave1 now choose the negative sign for the minimum
+of opposite zeros and the positive sign for the maximum. Linux C libraries
+can return a different sign for these ties. The binary64 replay checks
+the sign bit in both plans.
+
+The published measurements use velocities +1 and −1 and predate this
+change. The m4-max directory retains the original emitter, wave1 source
+and replay checker as text. Replay verifies the old and current digests
+separately. The recorded times apply to the original build only.

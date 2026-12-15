@@ -15,6 +15,12 @@ def _expr(node):
         return _C_LITERALS[node.args[0]]
     if node.op in _INFIX:
         return f"{args[0]} {_INFIX[node.op]} {args[1]}"
+    # Match the Lean Float rule for equal operands, including opposite zeros.
+    if node.op in ("fmin", "fmax"):
+        a, b = args
+        op = "<" if node.op == "fmin" else ">"
+        tie = f"signbit({a}) ? {a} : {b}" if op == "<" else f"signbit({a}) ? {b} : {a}"
+        return f"{a} {op} {b} ? {a} : ({b} {op} {a} ? {b} : ({tie}))"
     if node.op in _LIBRARY:
         return f"{_LIBRARY[node.op]}({', '.join(args)})"
     if node.op == "select":

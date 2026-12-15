@@ -307,10 +307,14 @@ def check_reproduction(folder, data, record):
         )
         expected.remove(key)
     require(not expected, "missing reproduction")
+    from pulse_archive import FREEZE
     manifest = builds[0]["manifest"]
     for name in ("pulse_graph", "pulse_c", "pulse_lean", "pulse_verification", "compile_pulse"):
         path = "tools/" + name + ".py"
-        require(manifest["sources"][path] == sha(ROOT / path), "unrelated generator")
+        source = ROOT / path
+        if name == "pulse_c" and (folder / "freeze.json").is_file() and sha(folder / "freeze.json") == FREEZE:
+            source = folder / "pulse_c.py.txt"
+        require(manifest["sources"][path] == sha(source), "unrelated generator")
     baseline = manifest["reproducible_artifacts"]
     for build in [*builds, suite]:
         audit_build(build, build is suite)

@@ -91,8 +91,9 @@ ck_wave1_status wave1_create(const ck_wave1_config *cfg, ck_wave1_plan **out, wa
     p->info = (ck_wave1_info){(size_t)steps, dx, dt};
     p->n = n;
     p->velocity = cfg->velocity;
-    p->positive_speed = fmax(cfg->velocity, 0.0);
-    p->negative_speed = fmin(cfg->velocity, 0.0);
+    /* C fmin/fmax need not preserve the requested sign on zero ties. */
+    p->positive_speed = signbit(cfg->velocity) ? 0.0 : cfg->velocity;
+    p->negative_speed = signbit(cfg->velocity) ? cfg->velocity : 0.0;
     p->scale = scale;
     p->predictor = 1.0 - cfl;
     p->update = update;

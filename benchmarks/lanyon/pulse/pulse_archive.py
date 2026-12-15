@@ -1,4 +1,4 @@
-"""Pin the original campaign and the sole reporting correction separately."""
+"""Pin the original campaign and the later reporting and signed-zero corrections separately."""
 
 from pulse_protocol import HERE, require, sha, read
 
@@ -11,6 +11,13 @@ RUNS = (
 )
 
 
+PORTABLE = {
+    "tools/pulse_c.py": ("pulse_c.py.txt", "89dcd62242ac707db034e71119b30be82d0ffc4da405a42c67fcca1e22945d52"),
+    "solver/wave1.c": ("wave1.c.txt", "6e7422e83cb4cd20b046377f5677a33e8b975a02dd915b93f70a6c6d46c21695"),
+    "benchmarks/lanyon/pulse/pulse_machine.py": ("pulse_machine.py.txt", "f2b4335d388c802763cdf0b4239b7226d9b4246bb6ac996919027d469661e038"),
+}
+
+
 def verify_revision(folder, current, freeze):
     """Permit only this fully identified, completed historical run for offline replay."""
     path = folder / "freeze.json"
@@ -21,3 +28,10 @@ def verify_revision(folder, current, freeze):
     require(current[key] == CORRECTED, "unreviewed reporting change")
     require(sha(HERE / "m4-max/pulse_protocol.py.txt") == ORIGINAL, "original protocol drift")
     current[key] = ORIGINAL
+    # Only the historical source bytes may satisfy the original freeze.
+    # Separately pin the current implementation so later edits fail closed.
+    for name, (archive, portable) in PORTABLE.items():
+        require(current[name] == portable, "unreviewed signed-zero change")
+        original = sha(HERE / "m4-max" / archive)
+        require(original == freeze["sources"][name], "original pulse source drift")
+        current[name] = original
