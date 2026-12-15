@@ -1,0 +1,376 @@
+{
+  "architecture": "arm64",
+  "binary64": {
+    "contraction": "off",
+    "fast_math": false,
+    "float_eval_method": 0,
+    "mantissa_bits": 53,
+    "max_exponent": 1024,
+    "min_exponent": -1021,
+    "radix": 2,
+    "rounding": "FE_TONEAREST",
+    "sizeof_double": 8
+  },
+  "compiler": [
+    "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+    "Target: arm64-apple-darwin27.2.0",
+    "Thread model: posix",
+    "InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+  ],
+  "include_sets": [
+    {
+      "direct_includes": [
+        "math.h",
+        "stdlib.h",
+        "stdbool.h",
+        "float.h",
+        "fenv.h"
+      ],
+      "header_dependencies": [
+        {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_float.h",
+          "sha256": "423f74269d269d1bea5661517bb2685d670ff2acd4158a885d4780dd3b8bc0c8"
+        },
+        {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/__float_header_macro.h",
+          "sha256": "7ee2302b023d41fd787a326059980800594c6e2cbac134b3167947d0025a72d7"
+        },
+        {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/float.h",
+          "sha256": "e01d54aa02c8268038e34e98b1c8e87b0b71b6a0a3a23efec84a33fd5c42867f"
+        },
+        {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/ptrcheck.h",
+          "sha256": "ac60d1e96ac17d789d1879b968d391dfbfa222f12213ba95f14592453eebe338"
+        },
+        {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/stdbool.h",
+          "sha256": "48655faf4ebd4ca0af26a1ee8e3e16f8dc68385c9cd550ffb3629320681305b3"
+        },
+        {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/stdint.h",
+          "sha256": "f43783466c93f77a6464274ebf18f9e4cc46f0d90770ddee2993c6cf39f7514f"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json",
+          "sha256": "82165b15ee21419d4cffaba8895797391b908ac9499ba70f561f3e1bd16758d6"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h",
+          "sha256": "d39d74d343b5f3dc147525c5f4ba99c1ae9133bccc57eb6205a74d0ba99d92cb"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h",
+          "sha256": "e6af434988fdfb150c1eaa593ad9c421c3c2dabdb1cb1908e123baa305f16619"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h",
+          "sha256": "4c15ffce0467946a20beaa2eb25eba2cbe1788c620aaeb2516c39436a88fe276"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h",
+          "sha256": "ac777f1ab509ef2851de9bfa718a159b8eacb140aa8b6c3b0105b34d5b413b60"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_abort.h",
+          "sha256": "ad37627745fd324a640fa93c5f9909250c036d577457090a1e72ee939cd7fc7b"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_bounds.h",
+          "sha256": "3d9f049f5fac54421170fa34a845b244dce7b83a3c68ddd589909df759854700"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdlib.h",
+          "sha256": "19041cffa8a37743cc48561f75eccd96917125a7dc4d785a78049972ab1a911c"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types.h",
+          "sha256": "532c4b0f11274f6b10875db65e154e6cedaa20fdd189f5f40a8780c9a4c39449"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_intmax_t.h",
+          "sha256": "215f90a4efdca4991735be55a1ff701964dde07d8b4a8382ec8ed41ecbf5f115"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint16_t.h",
+          "sha256": "adf29323b0ecb87cbc43ac3ff25c096de7a214ceb90007c2828616151c66ad37"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint32_t.h",
+          "sha256": "951131475ec815813c8ff40d5e875029cd968334fd3a42d5a65fbe7851d1718c"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint64_t.h",
+          "sha256": "a5692cddb9c42d1b55ebcd6fa445b212c4b0c46db4583aaf3293ed6386d3d0d6"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uint8_t.h",
+          "sha256": "0a5c0353c8410f5e502db7971d987ac83a9ec3148905f10984c78152f541de68"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_types/_uintmax_t.h",
+          "sha256": "0b154b16a3945edff78f00321d90a662d522e197c08e7de3b68f0ea44ae0d042"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/alloca.h",
+          "sha256": "5e956d0cffbf6d069d2cc9cee52686e1e7b73e3e2939cfb3fd3a7ca096bd8980"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_endian.h",
+          "sha256": "488530aceccfa1f364f2850a5f2956e22436db8b12b33d2a41567c4ac9d60788"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_mcontext.h",
+          "sha256": "6af56aec1a82613dbd54b09d95eaf96fa7b9443a4cf4c7e9ba689f6de6047186"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/_types.h",
+          "sha256": "4f0bde85f9a41cc7d30fff22ebd7e8f4eb206a55a926eda012a2e7481e3524fa"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/endian.h",
+          "sha256": "60bd5d1363d89d52e5cfc95b83a35d392a8315835f9d60089d4e05b8f4d1cc68"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/signal.h",
+          "sha256": "de0bc923b92bd88f3bd8bcd38b20f8123277732d7d3309cb2a5bdc60bb4dd8c6"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/arm/types.h",
+          "sha256": "b9eccd5a3feb3a62e22e42936656c8822e7e3e8708d759b1512deee05f682f0d"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/fenv.h",
+          "sha256": "810c6384b279de3c3f49889bcec98dccec98062fc6757d4ab42b1e6e9aa61292"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/float.h",
+          "sha256": "4346c126d6f51ea8b63ea394f609f2474b26fdb9257c65cf3d2b43aaef36cd3e"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/libkern/_OSByteOrder.h",
+          "sha256": "f0febaef6f9ec75339ebdd896dab2a6d1a1934628d76098f165f1db1b4b74c14"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/libkern/arm/_OSByteOrder.h",
+          "sha256": "7c686aa04afa38a20a0163eccca9941aeb8328779884c2603d8a9a773896a677"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/mach/arm/_structs.h",
+          "sha256": "30e201a2bf77b2b09163250db64760f303903590904a3daabd9b96cbcba19b7e"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/mach/machine/_structs.h",
+          "sha256": "410350f04225bf139bd89f1a99418a55734e4ab2101bb93dc301f790a130f59c"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_endian.h",
+          "sha256": "17eb7d38845502ce04aac3ab709dffeb4ec253781051b5d7894703e9786730de"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_mcontext.h",
+          "sha256": "9d3425653d2a1623d785dee4601c3c00e05f4797d7e840b00f17d529f8c6c51e"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/_types.h",
+          "sha256": "f27264f8fdec9f164b4fc2b556f666ed7c5c0e5b88fd9f23db0b731ffa6cf864"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/endian.h",
+          "sha256": "37f9e1c8599a729e605477a5b6a77cea727fa66816e4585d0dd32e3ba377f450"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/signal.h",
+          "sha256": "09b1798034cf3b5217df3e415d6053df9c2e16b858036fc11888e63f4493f53f"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/machine/types.h",
+          "sha256": "76e7c59451d996fe674a6fc7e518366609a95875c9b9aec9fd590a3ac138dddd"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc/_malloc.h",
+          "sha256": "582378b3f3074aa1aa831dd0c378d4dc71cfdd77d1840ca6291fca5a85f95abe"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc/_malloc_type.h",
+          "sha256": "637f4e32fed7f9005738b465b124f388458270855001d68ec3ce92e643171cae"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/malloc/_ptrcheck.h",
+          "sha256": "d3c4e809117b24467e9313cc348c0495aad8780cea6bf58177743b9be09c3591"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/math.h",
+          "sha256": "29257328cdb3459ed98ac8ff2d1feae14e5c7caaf3f90d62dd24c22849c75b00"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdint.h",
+          "sha256": "9d070aad02d9f2ba1f2248d093b4194b62cf8d363778c737d1110f4736e5ed3c"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdlib.h",
+          "sha256": "7995a2df951dd1fdbd9fd4ec38900b79ef1797655ff239728fdbac56bb9bd7ff"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/__endian.h",
+          "sha256": "8697850f0ec13e9082081e9b8dda8f94053970f3546e4a8d42738b16400eac91"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_endian.h",
+          "sha256": "fcb57b694d555b2a8646e35bc68cc6864deecbc8d5528cd40bf764b1ff14d3fd"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_posix_availability.h",
+          "sha256": "452bff9ae32655a49b65802e29b21c67a546be1446553f908ef9850a694746bd"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_pthread/_pthread_attr_t.h",
+          "sha256": "987973d4e4f0c84a929fb1288755637453d88bf1410b778f81b2550ea4ad211c"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_pthread/_pthread_types.h",
+          "sha256": "741433612525badf767d48b1924d4c7ba564ccc5c1bab5cb7045c238850fa86b"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_symbol_aliasing.h",
+          "sha256": "1fca032431f48bfd19173b325f49fe413c072d6bb0e033b6f4421a4577cc5abe"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types.h",
+          "sha256": "863c4f07045775002b63b7e616742d9f746e4a02da4441442d8fe1138bbd0ff9"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_ct_rune_t.h",
+          "sha256": "17b8b91c92c4929111a4e854a38a04c3d07fe0da2a31f3692e1407db6a69de63"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_dev_t.h",
+          "sha256": "4ba3d19759544b9f7bf424d2a16a518ff586e31ed968d525440e678cfbb07a5d"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_id_t.h",
+          "sha256": "fb7255c9872e2a805c206796326e21d47146e22c93c09752126d7166bdaba5e5"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int16_t.h",
+          "sha256": "e40d40ad59c6dc98577b2c7cfdba1121ebfee17b29e093cbd10b7936df496d8e"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int32_t.h",
+          "sha256": "77127195e57f1690402377ddd72e3dcda684ddf591346f08ef4772dddcbbc281"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int64_t.h",
+          "sha256": "a2427b34e5e83996bd28d83cec920cf3b82a366af90e767234557bd11fa33a18"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_int8_t.h",
+          "sha256": "607f6beede0251eb801e763493df26fd45d46eb951e4ff9cac17f1ac951b8cc0"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_intptr_t.h",
+          "sha256": "b2a7ba9b9b2d357d75e59114874658f893b23ea6d1357815b027d8189075daba"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_mode_t.h",
+          "sha256": "7c4261bde41387fc23aefe5dee1e6298ae6b6f5592bca51947fdd9736e0640a6"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_null.h",
+          "sha256": "3e021525d2a711070e9c78ea2791e020ef6105c51121d8496d617f89a83d2f92"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_pid_t.h",
+          "sha256": "052a6dbbec8e30623c2d33dd373992f6c5d0c57c57ed4949d2b48c4ab0976487"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_rune_t.h",
+          "sha256": "36cd7e6c6ce34e125b4c52f005262d38eba8ef8486c7cac7adedcc5d37cc3b49"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_sigaltstack.h",
+          "sha256": "2bc87d34186fe6524fe89fa1e2d878462c6688134d03880b8bfa1486db297687"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_sigset_t.h",
+          "sha256": "df99c73ecdbde1fcb3a4a22169871e036240452472b8ea70f287456d42593972"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_size_t.h",
+          "sha256": "3e1bcf6c23ad00e0fe2b5a4683e687299baf51cf26b0a4ebc73db6140378acc2"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_timeval.h",
+          "sha256": "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int16_t.h",
+          "sha256": "9dabbd8280c28416a5ba115355678d2540588df1a7251bd9b4a13e30c309a71b"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int32_t.h",
+          "sha256": "196cba7a865c086bba457758d3b2605a4c1299c54a758366b7d420a585895f1d"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int64_t.h",
+          "sha256": "d096eee54a5acc2c3cd5cf71256d69198ada8f8d82cdb0a717bc8ed65650ad93"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_u_int8_t.h",
+          "sha256": "7505dbbdf3ecca2b8e585871ad81c0e67a3cb63c97c47abe73fe262e071a3ebb"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_ucontext.h",
+          "sha256": "d67fecbd5fba1fc876b41b0a69ff080e3d47c9884f3ea4012f8a334ffda62681"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_uid_t.h",
+          "sha256": "d2140a65a17943a857381757c0b73a920f35ade41dc9809437c168be457c276a"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_uintptr_t.h",
+          "sha256": "f435cf25e4f06dace9c1884c066392bafd204c6d71f16696e71acde5912bc81f"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/_types/_wchar_t.h",
+          "sha256": "f0c3da0beecb5feb19ddede0ea9d5fbb9274e7b1de1b7cb91f64196ac1395008"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/appleapiopts.h",
+          "sha256": "efd9793f56c08917cf1ddf5108b78240ede88a5bbc8977d6fdaf1684b6b01c1c"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h",
+          "sha256": "ac1a889ee7e6f3025e01be9981d26751489b9e63e926035201cae07ab9e6576f"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/resource.h",
+          "sha256": "1067178025c5fd88c9a1b8206a07c2695ef94dd471fe2783f06c512995382961"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/signal.h",
+          "sha256": "46001a703a66591b9adc873dcdfe4a545bb26cd5fc52b31ede9e0cda9ddbac7a"
+        },
+        {
+          "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/wait.h",
+          "sha256": "59742f1ebee76c58ce7c36a44f4ee7cbf4faa6edfaad7a32208190e193d76bf6"
+        }
+      ],
+      "macro_count": 2824,
+      "macro_sha256": "734de903b974239e2b40f3553ffd9a63a7e590df0780d37aacee045aab100e63"
+    }
+  ],
+  "link_flags": [
+    "-dynamiclib",
+    "-lm"
+  ],
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "preprocess_and_compile_flags": [
+    "-std=c11",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fPIC"
+  ],
+  "target": "arm64-apple-darwin27.2.0"
+}

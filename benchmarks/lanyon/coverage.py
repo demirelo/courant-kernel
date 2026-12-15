@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import re
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -18,11 +20,63 @@ CASES = {
     "advection_diffusion_full_2d": ("fv2", "Y arithmetic only, validator excludes zero Dxx"),
     "maxwell_2d": ("maxwell", "Plane wave with projected and original components"),
     "hyperbolic_maxwell_2d": ("pec", "Cavity pulse, one convergence gate failed"),
+    **{f"es_vlasov_{x}x{v}v": ("vlasov", "Pinned flux probes and independent CK transport")
+       for v in range(1,4) for x in range(1,v+1)},
+    **{f"inviscid_burgers_1d_dg_p{p}": ("burgers_dg", "Sine and pulse, zero-speed guard")
+       for p in (1,2)},
     "inviscid_burgers_1d": ("burgers", "Sine shock and open pulse"),
     "hyperbolic_ideal_mhd_2d": ("mhd2", "Orszag–Tang, symmetry and wave speed failures"),
     "ideal_mhd_1d": ("mhd1", "Brio–Wu, wave speed probe failed"),
     "compressible_euler_2d": ("euler", "Four quadrants and thin grids"),
 }
+
+
+def axes(name):
+    phase = re.fullmatch(r"es_vlasov_([123])x([123])v", name)
+    if phase:
+        nx, nv = map(int, phase.groups())
+        return tuple("xyz"[:nx]) + tuple("v" + a for a in "xyz"[:nv])
+    dim = re.search(r"_([123])d(?:_|$)", name)
+    if not dim:
+        raise ValueError(f"unknown axes for {name}")
+    return tuple("xyz"[:int(dim[1])])
+
+
+def raw_fluxes(audit, pins, digest):
+    """Check archived evidence against the inventory independently of the parser."""
+    if audit["manifest_sha256"] != digest:
+        raise ValueError("flux manifest changed")
+    provenance = (HERE/"flux_audit/compiler-provenance.json").read_bytes()
+    if audit["compiler_provenance_sha256"] != hashlib.sha256(provenance).hexdigest():
+        raise ValueError("flux compiler provenance changed")
+    expected = {(repo, name, axis): (pin["revision"], pair["C"])
+                for repo, pin in pins.items() for name, pair in pin["variants"].items()
+                for axis in axes(name)}
+    seen = set()
+    for row in audit["rows"]:
+        key = row["repository"], row["variant"], row["axis"]
+        if key not in expected or key in seen:
+            raise ValueError(f"unexpected flux evidence for {key}")
+        seen.add(key)
+        revision, blob = expected[key]
+        if (row["revision"] != revision or row["git_blob_sha1"] != blob
+                or row["observed_git_blob_sha1"] != blob):
+            raise ValueError(f"incorrect flux pin for {key}")
+        numeric = row["compiled"]
+        gr = key[0] == "GeneralRelativisticMaxwell"
+        if (row["status"] != ("convention_match" if gr else "pass")
+                or gr != (row["claim_scope"] == "gr_convention_only")
+                or numeric["missing_sign_coverage"]
+                or row["exact"]["status"] != "equal"
+                or row["exact"]["source_minus_reference"]
+                or numeric["status"] != "equal_within_tolerance"
+                or numeric["mismatches"] or numeric["exclusions"]
+                or numeric["credited_samples"] != 40 or numeric["requested_samples"] != 40
+                or not 0 <= Fraction(numeric["worst_term_scaled_error"]["value"]) <= Fraction(1, 10**12)):
+            raise ValueError(f"unresolved raw flux check for {key}")
+    if seen != set(expected):
+        raise ValueError("missing flux evidence")
+    return len(seen)
 
 
 def render():
@@ -31,14 +85,23 @@ def render():
     inventory = json.loads((HERE/"inventory-check.json").read_text())
     if hashlib.sha256(source).hexdigest()!=inventory["manifest_sha256"]:
         raise ValueError("pinned inventory changed")
+    audit = json.loads((HERE/"flux_audit/results.json").read_text())
+    n_flux = raw_fluxes(audit, pins, inventory["manifest_sha256"])
     files = {(f["repository"],f["variant"],f["kind"]): f for f in inventory["files"]}
     lines = ["# Public component coverage", "",
-             "A linked experiment uses part of a public C implementation in a local driver.",
+             f"The [flux audit](flux_audit/README.md) checked {n_flux} directional formulas",
+             f"and {40*n_flux:,} compiled samples. Each flux entry lists the axes checked.",
+             "For 12 relativistic Maxwell directions the match covers only a local",
+             "[formula convention](../../docs/GR-FLUX-CHECK.md). A longitudinal speed",
+             "differs from the published spectrum. The other 132 directions match the",
+             "specified convective fluxes. Only the final column counts extra experiments.",
+             "A raw flux match gives",
+             "no evidence about the full solver, diffusion, limiters or speed.", "",
              "Each row has a C syntax check and a Lean source check. Lean source presence",
              "does not establish proof validity. The [inventory](CORPUS.md) records warnings.",
              "The [comparison index](README.md) explains outstanding differences.", "",
-             "| Repository | Component | C syntax | Lean file | Local numerical work |",
-             "|---|---|---|---|---|"]
+             "| Repository | Component | C syntax | Lean file | Raw flux | Additional numerical work |",
+             "|---|---|---|---|---|---|"]
     names = set()
     for repo, pin in pins.items():
         for name, blobs in pin["variants"].items():
@@ -50,18 +113,21 @@ def render():
                 if f["revision"]!=pin["revision"] or f["git_blob_sha1"]!=blobs[lang]:
                     raise ValueError("wrong pin")
             ok = files[repo,name,"C"]["c_syntax"]["returncode"]==0
-            ref = "No run"
+            ref = "No additional run"
             if name in CASES:
                 path,text = CASES[name]
                 if not (HERE/path/"README.md").is_file():
                     raise ValueError("missing numerical report")
                 ref = f"[{text}]({path}/README.md)"
             url = f"https://github.com/lanyonai/{repo}/blob/{pin['revision']}"
+            label = ", ".join(axes(name))
+            if repo == "GeneralRelativisticMaxwell":
+                label += " (convention only)"
             lines.append(f"| {repo} | [`{name}`]({url}/implementations/{name}.c) | "
-                         f"{'Accepted' if ok else 'Failed'} | [Present]({url}/proofs/{name}.lean) | {ref} |")
+                         f"{'Accepted' if ok else 'Failed'} | [Present]({url}/proofs/{name}.lean) | {label} | {ref} |")
     if len(files)!=len(inventory["files"]) or len(files)!=2*len(names) or CASES.keys()-names:
         raise ValueError("inventory mismatch")
-    lines.insert(2,f"Local numerical work touches {len(CASES)} of {len(names)} component pairs.\n")
+    lines.insert(2,f"Additional numerical work touches {len(CASES)} of {len(names)} component pairs.\n")
     return "\n".join(lines)+"\n"
 
 

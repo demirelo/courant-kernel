@@ -44,7 +44,7 @@ The separate component check calls the public flux at `χ=1`, multiplies only th
 
 ## Focused native checks
 
-The supplemental face tests recover the signed fluctuations as `F̂ − F_L` and `F_R − F̂` from the production numerical face flux `F̂`. Across 256 pairs per axis, the maximum scaled errors were `2.95e−16` for the speed and `1.34e−15` for the signed fluctuations. A separate zero-magnetic-field and zero-`ψ` case checked the ordinary flux and speeds of `6.23607` and `7.23607` on the two axes.
+The supplemental face tests recover the signed fluctuations as `F̂ − F_L` and `F_R − F̂` from the production numerical face flux `F̂`. Across 256 pairs per axis, the maximum scaled errors were `2.95e−16` for the speed and `1.33e−15` for the signed fluctuations. A separate zero-magnetic-field and zero-`ψ` case checked the ordinary flux and speeds of `6.23607` and `7.23607` on the two axes.
 
 A `5²` periodic case exercised two slope flattenings in one SSPRK2 step. The one- and eight-partition fields agreed bitwise and matched an independent NumPy update within `4.34e−19` in scaled maximum error. Another `5²` case recovered from a nonpositive second Euler state and completed in two half steps. A separate case had a positive first Euler state but a second-stage Courant sum of `0.451012`. It retried and accepted four steps in total, matching the independent replay exactly. A stronger test reached the 12-retry limit with no accepted steps. The public API left its output and report intact at that limit and on zero- or negative-pressure input. [Supplemental checks and diagnostic scales](audit-results.json)
 
