@@ -1,3 +1,5 @@
+import CourantKernel.GeneratedBurgersWaves
+import CourantKernel.GeneratedBurgers
 import CourantKernel.GeneratedMaxwell
 import CourantKernel.Pulse
 import CourantKernel.ViscousGrids
@@ -81,7 +83,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 497 :
+audit_axioms 522 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -579,5 +581,30 @@ audit_axioms 497 :
   CourantKernel.GeneratedMaxwell.ssprk2_eq
   CourantKernel.GeneratedMaxwell.iterate_component_sum
   CourantKernel.GeneratedMaxwell.iterate_embed_characteristic_tvd
+  CourantKernel.GeneratedBurgers.reconstruct_eq
+  CourantKernel.GeneratedBurgers.faceFlux_eq
+  CourantKernel.GeneratedBurgers.faceFlux_entropy
+  CourantKernel.GeneratedBurgers.cut_face_eq
+  CourantKernel.GeneratedBurgers.transfer_eq
+  CourantKernel.GeneratedBurgers.euler_eq
+  CourantKernel.GeneratedBurgers.ssprk2_eq
+  CourantKernel.GeneratedBurgers.euler_mass_balance
+  CourantKernel.GeneratedBurgers.ssprk2_mass_balance
+  CourantKernel.GeneratedBurgers.iterate_mass_balance
+  CourantKernel.GeneratedBurgers.iterate_inRange
+  CourantKernel.GeneratedBurgers.iterate_tvd
+  CourantKernel.GeneratedBurgersWaves.wave_flux_difference
+  CourantKernel.GeneratedBurgersWaves.open_cut
+  CourantKernel.GeneratedBurgersWaves.wave_flux_difference_with_cuts
+  CourantKernel.GeneratedBurgersWaves.reconstruct_eq
+  CourantKernel.GeneratedBurgersWaves.waves_eq
+  CourantKernel.GeneratedBurgersWaves.copied_endpoints
+  CourantKernel.GeneratedBurgersWaves.cut_waves_eq_zero
+  CourantKernel.GeneratedBurgersWaves.transfer_eq
+  CourantKernel.GeneratedBurgersWaves.euler_eq
+  CourantKernel.GeneratedBurgersWaves.ssprk2_eq
+  CourantKernel.GeneratedBurgersWaves.transferIncrement_eq_shared
+  CourantKernel.GeneratedBurgersWaves.iterate_eq_shared
+  CourantKernel.GeneratedBurgersWaves.iterate_mass_balance
 
 end CourantKernel

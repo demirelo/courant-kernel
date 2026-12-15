@@ -1,0 +1,187 @@
+{
+  "sources": {
+    "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+    "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+    "CourantKernel/GeneratedBurgers.lean": "d605bb44a2f16f7093d9dcd848bf81223289d6b6ee565aa9d16f91def0ac4273",
+    "CourantKernel/GeneratedBurgersWaves.lean": "88140605cf2b4066c9c9426f807a03ded059da475a91af0cefd692e98f9b1f30",
+    "Tests/BurgersDeployment.lean": "8943cdb9a0a9104a04279f576f4eb178531f27c90e063f5558ca4a92876c8803",
+    "Tests/BurgersWavesDeployment.lean": "b62525363fc8602430f4572d7cc35b30489f7d2dc1edd056886d935523145a71",
+    "Tests/R36Signatures.lean": "7f5d30776b9733e50751ff0f645b053ea0ca7310f3ff999a63594251d270348c",
+    "Tests/R37Signatures.lean": "0adf8b48d99c60fc2832a01b1d903331657d58c1136e44c8c60a71872aea5381",
+    "benchmarks/lanyon/bg_generated/bg_audit.py": "6799d4f2f86d9a8557ea6d50513ea04392db6703220923cfd551d3660ffb3578",
+    "benchmarks/lanyon/bg_generated/bg_live.py": "a78e09f7b3325200173d8660f050684362df709f44617be0d74f11cf674f203b",
+    "benchmarks/lanyon/bg_generated/bg_protocol.py": "4f7e3fed587609309e7d949f63e6f0e074db3c1d8370ac205e0775805d53126f",
+    "benchmarks/lanyon/bg_generated/capture.c": "2dba7ccaf6ac555f2dded1d9e3a67e4cc66819836ac0c66d349ff2e8b1bad498",
+    "benchmarks/lanyon/bg_generated/dyadic.json": "274beceb56a3dd1078ae2d4ae14b1ee724192fa1bfc08d456c1d167dcd0f550b",
+    "benchmarks/lanyon/bg_generated/dyadic.py": "4c509ca3f818266dfea7c202f604048ffed0b2c1c0debcc1b92e8b7b1ab42d69",
+    "benchmarks/lanyon/bg_generated/generated.c": "9a5033cbf0e42cee111aa4cff2cfe33f4dbb9243c714cac415374684dce565cc",
+    "benchmarks/lanyon/bg_generated/measure.py": "ff3ae5cbea9b73c56a8f1b58f83ee4b995cb94902389718dc650edb980733d9a",
+    "benchmarks/lanyon/bg_generated/synthesis.json": "0a8d78b50a242c610165aab28083aae62cd65734fe10be94f9ebf90efbe2dd76",
+    "benchmarks/lanyon/bg_generated/test_bg_protocol.py": "b412babf9ae4dba5f766c5ec66e672f1769813a248c830414a74758887c57bf0",
+    "benchmarks/lanyon/bg_generated/test_synthesis.py": "6a015c4faf38dc976b584c6eda770519158076670e8e9863ef146c1e8ea704e7",
+    "benchmarks/lanyon/bg_generated/test_verify.py": "60ddd93f64eda4a0347ce453d1a87c07af2c115e8326e1b75f304856b5f6c84b",
+    "benchmarks/lanyon/bg_generated/timing.c": "d64e95f9f55e38c017df036c824f9d62f5f4a41153fe46b0e74cd721399ced1a",
+    "benchmarks/lanyon/bg_generated/verification.json": "08db0d66916d533ff5f90524984b6066584e91a9fa5e08b3532ec8fd557108fd",
+    "benchmarks/lanyon/bg_generated/verify.py": "3e3ceb8814dc726ff71ff752619e8c49e473ded34d747a4c5e8666a139f2179f",
+    "benchmarks/lanyon/burgers/adapter.c": "6270a9bc247e51c9064e36192fc13348042b91c4a0534780c43c309c6d3b9a3b",
+    "benchmarks/lanyon/burgers/run.py": "357b5629621cbfef4c37502a9579ddaf780d9d79464505bc7d83f19b3be6a242",
+    "benchmarks/lanyon/burgers_plane/analysis.py": "98d69c25c08c35920caa82ee29d2663254252dd85ca7be73a2e94dbd60cf01eb",
+    "benchmarks/lanyon/bw_generated/capture.c": "22bd542a3ad3ac6f475636c25dd5fc2565c3f440e5df2af52b8c60ef0e987a12",
+    "benchmarks/lanyon/bw_generated/generated.c": "3d6f5c9fe7e27d4b616cadd97b2acded2bd4c4dad5a08dacf1f311e9cdf8b48d",
+    "benchmarks/lanyon/bw_generated/synthesis.json": "3492831f53d13994b786fa767015038156474b9ac4497fa2d22bb37cb449581d",
+    "benchmarks/lanyon/bw_generated/test_synthesis.py": "896765abf623370b56961fb87c05dd6032704372d5cd63bb0bf34de572e703d4",
+    "benchmarks/lanyon/bw_generated/test_verify.py": "25a35d6cd1dd929652bae76bbc2e22bcfa43f18aa5ac656c70d1af3ab308ffcb",
+    "benchmarks/lanyon/bw_generated/test_wave_study.py": "c913fbb05ca430b9d0863f63ad9d41e99e2938d070e7a0824742cd9ea6d5655e",
+    "benchmarks/lanyon/bw_generated/verification.json": "732ce3fecc622b80dfd187e1e8405f582940f114ad0c4b50dc8d2c5d405b142d",
+    "benchmarks/lanyon/bw_generated/verify.py": "15e38bec9bfbcde0baf5ad14bfa4a1a3de26cb6b6b9b3df698e855e8ec7bf9e4",
+    "benchmarks/lanyon/bw_generated/wave_study.py": "d7cec336e6b7704f909c0e95be034afcf7d5d0e93f5a7b459861cb273b35d1eb",
+    "benchmarks/lanyon/fv/run.py": "6e564124c0894e6fbdb5ab1206513b7d42029d3529438ca40a2c7423bff39287",
+    "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+    "benchmarks/lanyon/wave1/run.py": "49a76acbc1086d2812a529acee4398f66bb8e9468117df9808987498cdbd4319",
+    "docs/BURGERS-PLANE-PRD.md": "71cb66639084d4ae1cf5812e031ec7e9b8236fe130f9c9dbf7188ef8188934ea",
+    "docs/BURGERS-PRD.md": "1bc041905c4dcd8cdf04952a1c2465a51f84670b8accaa511f2587904694b95a",
+    "docs/BURGERS-SYNTHESIS-PRD.md": "3be681ae1eec334cb4f299969846d8af393a8638387ffb1f2d674e1a79f2c762",
+    "docs/BURGERS-WAVE-SYNTHESIS.md": "365374e8546ec3a762b03dd1f962d719d1094f502fcc85b88370d297a7363120",
+    "docs/MAXWELL-GENERATED-TIMING.md": "35f136966e9b954e0bfba7539955c88a8793d8ab9e0663cd6f4f5577d8a1131c",
+    "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+    "solver/burgers.c": "2cd3908d1179647e6836a239d63e42e7d1df9b158e25a5e8ec5b3d59083b2401",
+    "solver/burgers.h": "f114e0630c0db2941bbb19771c6c5d1d5328bed8c7aba6f69ab823d3e43a7396",
+    "solver/burgers_internal.h": "be53ba94ec02373ab86f40a191e8c392c0600926a3d348e99abf9aaeafabb022",
+    "solver/burgers_spatial.h": "7e0ccc4662276006295fd357fe0450fed1b781c14305d6f7c9a539a058dc53e9",
+    "specs/R36-STATEMENTS-v1.txt": "e520d565c0fda862e25f2f1ab297c499a8c3761c4d9898646208d952442e0b16",
+    "specs/R37-STATEMENTS-v1.txt": "dcf0bf938d97b840dac131527f5df5a95463789332c578b4af9a54b3d6e72969",
+    "tools/bg_emit_c.py": "4dae7f55538cbc28a7dd187c01f4bd3499707cfa604c5f57eb71173fe37513ab",
+    "tools/bg_emit_lean.py": "f5754eb7654edda4addbc573d4493a1cce5809b65a7c9ef6af53b54c965d3b1b",
+    "tools/bg_synthesis.py": "2f2fa23d02e3bf2e65e837d342b99217bae619bc68d468ca119bad7f68bd8e6c",
+    "tools/bw_emit_c.py": "c5427993ac8d1c30143af5937f77cb0b44f8a4d08b17ba6b23fdef7c75d6ba3a",
+    "tools/bw_emit_lean.py": "de2e3bc1ada279fc62505b191e908f166b95e614a0b59a817e9eaddda4978951",
+    "tools/bw_synthesis.py": "bb44fc3467bd8db56481ff3bbd4a643cd2a31ca7791b1fc50b024659a671121f"
+  },
+  "build": {
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Wl,-install_name,@rpath/field.dylib",
+      "-Isolver",
+      "-isystem",
+      "$BUILD/public",
+      "solver/burgers.c",
+      "benchmarks/lanyon/burgers/adapter.c",
+      "benchmarks/lanyon/bg_generated/generated.c",
+      "benchmarks/lanyon/bw_generated/generated.c",
+      "benchmarks/lanyon/bg_generated/timing.c",
+      "-lm",
+      "-o",
+      "$BUILD/field.dylib"
+    ],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "library_sha256": "091d8152cc7ae171ac4d20ab69ec6b74fe78c601fdf7261ee94467a84e088eca",
+    "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+    "git_blob": "65d41a190456f818357605918dd62dd8d69457a4",
+    "source_sha256": "f045ea7f2355527cf8c3f38f5d922c3b120d9a586959ab8d31e6d3f416789f43"
+  },
+  "assembly": {
+    "addresses": {
+      "generated": 6136,
+      "native": 960,
+      "adapted": 3588,
+      "shared": 5060
+    },
+    "kernels": {
+      "generated": {
+        "instructions": 304,
+        "backedges": 13,
+        "vector_sites": 36,
+        "normalized_sha256": "bc4bc3250cc1b46383811810a2eabbbcdafc7cf5f2f5d99214487e4fb1fbb496"
+      },
+      "native": {
+        "instructions": 305,
+        "backedges": 13,
+        "vector_sites": 36,
+        "normalized_sha256": "f6e731d08f668eecb7725b8dc8a5f706e0e7dc38540a8b19a069bbef6605fe22"
+      },
+      "adapted": {
+        "instructions": 368,
+        "backedges": 14,
+        "vector_sites": 59,
+        "normalized_sha256": "4fde6204ce6c5c4c4d14d67b842b7548a9efa5e283f188666cf382002f5242b5"
+      },
+      "shared": {
+        "instructions": 269,
+        "backedges": 10,
+        "vector_sites": 36,
+        "normalized_sha256": "0069553217865dd131d5d9e9949078ab399893ec8cd58657def027b60b79f3e4"
+      }
+    },
+    "identity": {
+      "native": false,
+      "adapted": false,
+      "shared": false
+    },
+    "merged": {
+      "native": false,
+      "adapted": false,
+      "shared": false
+    }
+  },
+  "gaps": {
+    "sine_pre_shock": 1.2212453270876722e-15,
+    "sine_shocked": 7.66053886991358e-15,
+    "pulse_shock_before_fan": 2.3592239273284576e-15,
+    "pulse_shock_after_fan": 8.520961713998076e-15
+  },
+  "control": {
+    "calls_rejected": true,
+    "assembly_rejected": true,
+    "source_sha256": "e11bef4b767841cba7d5c4b428873592e04bfa1e93751fdc8c13ed731a897f53",
+    "assembly_sha256": "f2c810021657a59da0fccc60198e064c3b9bd6abc8ad178e10bcbf22a10b1558"
+  },
+  "host": {
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "cpu": "Apple M4 Max",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "threads": 1,
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "numpy": "2.5.5",
+    "python": "3.12.12"
+  },
+  "records": {
+    "adapted-pulse_shock_after_fan.f64": "456dab270aaef6ea8d9b69dbf80bb81455d2f69b693da297efd867ef489b7839",
+    "adapted-pulse_shock_before_fan.f64": "7d45e6f3d1c8df0fa165115c3761d74bd116ffd83ab9efe56fb6becdf1da8eae",
+    "adapted-sine_pre_shock.f64": "ef6d2c6a080228fda1d6b6cc9ea7832dd3816fccd52c7e06e6777582be1e38de",
+    "adapted-sine_shocked.f64": "49649b91af2f403d4a6cdf5ff63e77cd4048fdb810982e9edaaa48676d28a2e2",
+    "field.s": "a3fd865ea126548470b425d47390b7409c65cb1b85f6ae03cdf3add6cbfa6870",
+    "generated-pulse_shock_after_fan.f64": "b49be5b86e617fda104120403b33a9680b2f02516f9b80a4b1ba0b0dfe222325",
+    "generated-pulse_shock_before_fan.f64": "c2209c8a2803bf10969003a917c9512ed1936111c516bbdaa4a5fc9b3a598e8e",
+    "generated-sine_pre_shock.f64": "33d3ee98c0b8fbab4acefb9a28b4c6af39d8027c036775093c0efa9fbdcecf8c",
+    "generated-sine_shocked.f64": "f4eebadbcf135c239e2a757a8f15093150e2e493a81e0101b6a443a014b74b2d",
+    "initial-pulse_shock_after_fan.f64": "ef5d45c5ecb32da1fd4947791a63aad72701b13913f6f4805413df6d2decdbc6",
+    "initial-pulse_shock_before_fan.f64": "ef5d45c5ecb32da1fd4947791a63aad72701b13913f6f4805413df6d2decdbc6",
+    "initial-sine_pre_shock.f64": "0edc1e22627c66802354e32ba9456361fda2e4c004e3afa64866ba3966f7e152",
+    "initial-sine_shocked.f64": "0edc1e22627c66802354e32ba9456361fda2e4c004e3afa64866ba3966f7e152",
+    "native-pulse_shock_after_fan.f64": "b49be5b86e617fda104120403b33a9680b2f02516f9b80a4b1ba0b0dfe222325",
+    "native-pulse_shock_before_fan.f64": "c2209c8a2803bf10969003a917c9512ed1936111c516bbdaa4a5fc9b3a598e8e",
+    "native-sine_pre_shock.f64": "33d3ee98c0b8fbab4acefb9a28b4c6af39d8027c036775093c0efa9fbdcecf8c",
+    "native-sine_shocked.f64": "f4eebadbcf135c239e2a757a8f15093150e2e493a81e0101b6a443a014b74b2d",
+    "preflight.json": "aefb94950479683e16c34e75559bf46f735f6ddcf777bfeee0b8ccd7c5c458a9",
+    "shared-pulse_shock_after_fan.f64": "1a1c6db49c64c03c0af076f4eb06dcd8279b3519573b5b37ed32fec943886b1d",
+    "shared-pulse_shock_before_fan.f64": "04a92058ff8eabef76c083cec951084ebb622184244e9ae36cf83d8a027e583d",
+    "shared-sine_pre_shock.f64": "bdc78c4f91b33f15eb6e02aa576ae25a2ed743229ceb48ff7d1ea85f14bf5778",
+    "shared-sine_shocked.f64": "f3a4bb520de1e19547122b066a199a7bcc60c249629af1448dc375572b172d7b"
+  }
+}

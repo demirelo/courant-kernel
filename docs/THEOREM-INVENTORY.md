@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 497 public theorems. The repository includes 36 statement bundles.
+The inventory covers 522 public theorems. The repository includes 38 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -649,3 +649,26 @@ preserve every component sum. The characteristic variation result
 applies to fields that repeat the same line under the stated step bound.
 
 SHA-256 `dd584fe9801ee18ab2ebb337b3f3816bfca951e0036688aae763b4f4878587d4`.
+
+## R36 · Synthesized Burgers operator
+
+The [statements](../specs/R36-STATEMENTS-v1.txt) cover the [generated
+real update](../CourantKernel/GeneratedBurgers.lean). Lean checks reconstruction,
+face flux, endpoint treatment, boundary transfer, both Euler stages and
+the full SSPRK2 update. It proves mass balance and transfers the range and
+total variation bounds to repeated steps under the stated assumptions.
+The quadratic entropy inequality applies at each two-state interface.
+
+SHA-256 `e520d565c0fda862e25f2f1ab297c499a8c3761c4d9898646208d952442e0b16`.
+
+## R37 · Explicit Burgers waves
+
+The [statements](../specs/R37-STATEMENTS-v1.txt) cover the [wave
+update](../CourantKernel/GeneratedBurgersWaves.lean). An algebraic identity
+connects signed waves and the shared flux for arbitrary physical flux
+values, jumps and speeds. At an open cut it requires matching ghost
+states and fluxes. The generated Burgers update satisfies these conditions.
+The two schedules agree on SSPRK2 evolution and boundary transfer over
+the reals, including repeated steps and mass balance.
+
+SHA-256 `dcf0bf938d97b840dac131527f5df5a95463789332c578b4af9a54b3d6e72969`.
