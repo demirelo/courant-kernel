@@ -1,3 +1,4 @@
+import CourantKernel.TensorStep
 import CourantKernel.TensorFlux
 import CourantKernel.ModalFlux
 import CourantKernel.BurgersDG
@@ -67,7 +68,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 286 :
+audit_axioms 300 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -354,5 +355,19 @@ audit_axioms 286 :
   CourantKernel.TensorFlux.triple_integral
   CourantKernel.TensorFlux.weak_volume
   CourantKernel.TensorFlux.merged_volume
+  CourantKernel.TensorStep.contractive
+  CourantKernel.TensorStep.dissipative
+  CourantKernel.TensorStep.trig_bound
+  CourantKernel.TensorStep.mixed
+  CourantKernel.TensorStep.skew_cancel
+  CourantKernel.TensorStep.directional
+  CourantKernel.TensorStep.face_row
+  CourantKernel.TensorStep.symbol_phase
+  CourantKernel.TensorStep.symbol_bound
+  CourantKernel.TensorStep.stable_mode
+  CourantKernel.TensorStep.diagonal
+  CourantKernel.TensorStep.diagonal_step
+  CourantKernel.TensorStep.synthesize_eq
+  CourantKernel.TensorStep.mass
 
 end CourantKernel

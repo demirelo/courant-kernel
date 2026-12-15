@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 286 public theorems. The 22 statement bundles and their
-extensions cover 283. The worked example adds three. The contract checker
+The inventory covers 300 public theorems. The 23 statement bundles and their
+extensions cover 297. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -467,3 +467,17 @@ the merged binary64 literals in both generated kernels. The proof applies
 to real arithmetic. It does not verify floating-point accumulation,
 time integration or the compiler.
 SHA-256 `97e73607e592fc8c17f3061c1ea92b3bde2c8be18b3884568a162d084c982fdd`.
+
+## R22 · Three-dimensional discrete Fourier evolution
+
+The [R22 statements](../specs/R22-STATEMENTS-v1.txt) show how a centered
+face flux on a periodic grid gives a 19-point stencil. Opposite
+off-diagonal entries of the diffusion tensor enter as a sum. The proof
+evaluates the Fourier symbol and bounds it for a diagonally dominant
+symmetric part and a bounded time step. For each character with the
+specified phases, the cubic SSPRK3 response has magnitude at most one.
+The reconstruction theorem equates K updates with raising each mode
+response to the Kth power. The final theorem proves conservation of the
+sum over the grid. These results hold in exact complex arithmetic.
+It does not give a rounding bound for the FFT or a continuum error bound.
+SHA-256 `f93b4a0844bb5e2a16695125b53b9eb3c19b574913dcad4e4a7da4ff822a309c`.
