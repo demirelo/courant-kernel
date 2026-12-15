@@ -1,3 +1,4 @@
+import CourantKernel.MatrixWave
 import CourantKernel.GeneratedEulerWaves
 import CourantKernel.GeneratedEuler
 import CourantKernel.GeneratedBurgersWaves
@@ -85,7 +86,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 550 :
+audit_axioms 560 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -636,5 +637,15 @@ audit_axioms 550 :
   CourantKernel.GeneratedEulerWaves.stencil_rate_eq_conservative
   CourantKernel.GeneratedEulerWaves.singleton_rate_zero
   CourantKernel.GeneratedEulerWaves.planar_rate_eq_conservative
+  CourantKernel.MatrixWave.projection_partition
+  CourantKernel.MatrixWave.flux_projection_difference
+  CourantKernel.MatrixWave.strict_minmod_eq
+  CourantKernel.MatrixWave.reconstruct_eq_canonical_basis
+  CourantKernel.MatrixWave.signed_wave_sum
+  CourantKernel.MatrixWave.line_change_sum_zero
+  CourantKernel.MatrixWave.line_euler_sum
+  CourantKernel.MatrixWave.plane_euler_sum
+  CourantKernel.MatrixWave.line_step_sum
+  CourantKernel.MatrixWave.plane_step_sum
 
 end CourantKernel

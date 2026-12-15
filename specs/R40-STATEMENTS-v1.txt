@@ -1,0 +1,44 @@
+namespace CourantKernel.MatrixWave
+open scoped BigOperators Classical
+
+theorem projection_partition {n : ℕ} (A : FluxMatrix n) :
+    minusProjection A + zeroProjection A + plusProjection A = 1
+
+theorem flux_projection_difference {n : ℕ} (A : FluxMatrix n) :
+    plusProjection A - minusProjection A = A
+
+theorem strict_minmod_eq (a b : ℝ) : strictMinmod a b = Minmod.sourceMinmod a b
+
+theorem reconstruct_eq_canonical_basis {n : ℕ} (A encode decode : FluxMatrix n)
+    (rows : Fin n → BlockRow n) (hRows : CanonicalRows A rows)
+    (hEncode : encode.mulVec = blockEncode rows) (hDecode : decode.mulVec = blockDecode rows) :
+    reconstruct rows = reconstructInBasis encode decode
+
+theorem signed_wave_sum {n : ℕ} (A : FluxMatrix n) (left right : Field n) (k : Fin n) :
+    (waves A left right).1 k + (waves A left right).2 k =
+      A.mulVec (difference right left) k
+
+theorem line_change_sum_zero {G : PeriodicGrid} {n : ℕ}
+    (A : FluxMatrix n) (rows : Fin n → BlockRow n) (u : Line G n) (k : Fin n) :
+    (∑ j, lineChange (referenceAxis A rows) u j k) = 0
+
+theorem line_euler_sum {G : PeriodicGrid} {n : ℕ}
+    (A : FluxMatrix n) (rows : Fin n → BlockRow n) (scale : ℝ) (u : Line G n) (k : Fin n) :
+    lineSum (lineEuler (referenceAxis A rows) lineUpdate scale u) k = lineSum u k
+
+theorem plane_euler_sum {Gx Gy : PeriodicGrid} {n : ℕ}
+    (Ax Ay : FluxMatrix n) (rx ry : Fin n → BlockRow n)
+    (sx sy : ℝ) (u : Plane Gx Gy n) (k : Fin n) :
+    planeSum (planeEuler (referenceAxis Ax rx) (referenceAxis Ay ry) planeUpdate sx sy u) k = planeSum u k
+
+theorem line_step_sum {G : PeriodicGrid} {n : ℕ}
+    (A : FluxMatrix n) (rows : Fin n → BlockRow n) (scale : ℝ) (u : Line G n) (k : Fin n) :
+    lineSum (lineStep (lineEuler (referenceAxis A rows) lineUpdate scale) blend u) k = lineSum u k
+
+theorem plane_step_sum {Gx Gy : PeriodicGrid} {n : ℕ}
+    (Ax Ay : FluxMatrix n) (rx ry : Fin n → BlockRow n)
+    (sx sy : ℝ) (u : Plane Gx Gy n) (k : Fin n) :
+    planeSum (planeStep (planeEuler (referenceAxis Ax rx) (referenceAxis Ay ry) planeUpdate sx sy)
+      blend u) k = planeSum u k
+
+end CourantKernel.MatrixWave

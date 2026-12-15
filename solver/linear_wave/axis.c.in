@@ -1,0 +1,29 @@
+/* Trace and wave storage belongs to one Euler stage. */
+static void lw_axis_@AXIS@(size_t nx, size_t ny, const double *input, double *change,
+                       double *lo, double *hi, double *minus, double *plus)
+{
+    for (size_t y = 0; y < ny; ++y) {
+        for (size_t x = 0; x < nx; ++x) {
+            const size_t cell = @CELL@;
+            const size_t before = @BEFORE@;
+            const size_t after = @AFTER@;
+            lw_reconstruct_@AXIS@(input + before, input + cell, input + after, lo + cell, hi + cell);
+        }
+    }
+    for (size_t y = 0; y < ny; ++y) {
+        for (size_t x = 0; x < nx; ++x) {
+            const size_t cell = @CELL@;
+            const size_t after = @AFTER@;
+            lw_waves_@AXIS@(hi + cell, lo + after, minus + cell, plus + cell);
+        }
+    }
+    for (size_t y = 0; y < ny; ++y) {
+        for (size_t x = 0; x < nx; ++x) {
+            const size_t cell = @CELL@;
+            const size_t before = @BEFORE@;
+            double internal[LW_COMPONENTS];
+            lw_internal_@AXIS@(lo + cell, hi + cell, internal);
+            lw_directional(plus + before, internal, minus + cell, change + cell);
+        }
+    }
+}

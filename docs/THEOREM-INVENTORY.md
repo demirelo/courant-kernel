@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 550 public theorems. The repository includes 40 statement bundles.
+The inventory covers 560 public theorems. The repository includes 41 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -696,3 +696,16 @@ slopes, and a singleton line has zero rate. The exact-real rate identity
 also covers the x sweep followed by the y contribution.
 
 SHA-256 `a0df6f0e1d4faa8793a063c29c5ceacbc4d1857b52e15539234d879b2d2cb78e`.
+
+## R40 · Matrix-wave reference
+
+The [statements](../specs/R40-STATEMENTS-v1.txt) cover the [generic real
+reference](../CourantKernel/MatrixWave.lean). Lean checks the polynomial
+projection partition, the signed flux difference, and the strict
+minmod rule. Each emitted instance checks its characteristic basis,
+reconstructed traces, signed waves, internal flux change, and
+both stages against the reference. On periodic lines and rectangular
+planes, each Euler stage and the complete SSPRK2 step preserve every
+conserved component sum.
+
+SHA-256 `77a46db7b2951011cfbeffd61ed3209d26f44813893d7d63c662c9786ba3215b`.

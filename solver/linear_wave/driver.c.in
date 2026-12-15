@@ -1,0 +1,122 @@
+static int lw_finite(const double *field, size_t values)
+{
+    for (size_t i = 0; i < values; ++i) {
+        if (!isfinite(field[i])) {
+            return CK_LINEAR_WAVE_NONFINITE;
+        }
+    }
+    return CK_LINEAR_WAVE_OK;
+}
+
+static int lw_plan(size_t nx, size_t ny, double sx, double sy,
+                   const double *in, double *out, size_t *values)
+{
+    if (nx == 0 || ny == 0 || !in || !out ||
+        !(sx >= 0.0 && sy >= 0.0 && sx <= 0.5 && sy <= 0.5) ||
+        (LW_DIMENSIONS == 1 && (ny != 1 || sy != 0.0)) ||
+        nx > SIZE_MAX / sizeof(double) / LW_BUFFERS / LW_COMPONENTS / ny) {
+        return CK_LINEAR_WAVE_INVALID;
+    }
+    const double large = sx > sy ? sx : sy;
+    const double small = sx > sy ? sy : sx;
+    /* 0.5 - large is exact when large is at least 0.25. */
+    if (large >= 0.25 && small > (0.5 - large)) {
+        return CK_LINEAR_WAVE_INVALID;
+    }
+    *values = nx * ny * LW_COMPONENTS;
+    return lw_finite(in, *values);
+}
+
+static int lw_run_euler(size_t nx, size_t ny, size_t values, double sx, double sy,
+                        const double *in, double *out, double *workspace)
+{
+    double *lo = workspace;
+    double *hi = lo + values;
+    double *minus = hi + values;
+    double *plus = minus + values;
+    double *change_x = plus + values;
+    @AXIS_ALLOC@
+    lw_axis_x(nx, ny, in, change_x, lo, hi, minus, plus);
+    @AXIS_CALL@
+    for (size_t cell = 0; cell < values; cell += LW_COMPONENTS) {
+        lw_euler(in + cell, change_x + cell, sx@Y_EULER_ARGS@, out + cell);
+    }
+    return lw_finite(out, values);
+}
+
+int ck_linear_wave_euler(size_t nx, size_t ny, double sx, double sy, const double *in, double *out)
+{
+    size_t values;
+    const int plan = lw_plan(nx, ny, sx, sy, in, out, &values);
+    if (plan != CK_LINEAR_WAVE_OK) {
+        return plan;
+    }
+    double *work = malloc(LW_BUFFERS * values * sizeof(double));
+    if (!work) {
+        return CK_LINEAR_WAVE_ALLOC;
+    }
+    const int status = lw_run_euler(nx, ny, values, sx, sy, in, work, work + values);
+    if (status == CK_LINEAR_WAVE_OK) {
+        memcpy(out, work, values * sizeof(double));
+    }
+    free(work);
+    return status;
+}
+
+static int lw_observe(ck_linear_wave_observer observer, size_t step, unsigned phase,
+                      const double *u, size_t values, void *context)
+{
+    return observer && observer(step, phase, u, values, context) ? CK_LINEAR_WAVE_ABORT : CK_LINEAR_WAVE_OK;
+}
+
+int ck_linear_wave_solve(size_t nx, size_t ny, size_t steps, double sx, double sy,
+                         const double *in, double *out,
+                         ck_linear_wave_observer observer, void *context)
+{
+    size_t values;
+    int status = lw_plan(nx, ny, sx, sy, in, out, &values);
+    if (status != CK_LINEAR_WAVE_OK) {
+        return status;
+    }
+    double *work = malloc(LW_BUFFERS * values * sizeof(double));
+    if (!work) {
+        return CK_LINEAR_WAVE_ALLOC;
+    }
+    double *state = work;
+    double *first = state + values;
+    double *second = first + values;
+    double *space = second + values;
+    memcpy(state, in, values * sizeof(double));
+    status = lw_observe(observer, 0, 0, state, values, context);
+    for (size_t k = 0; k < steps && status == CK_LINEAR_WAVE_OK; ++k) {
+        const size_t step = k + 1;
+        status = lw_run_euler(nx, ny, values, sx, sy, state, first, space);
+        if (status != CK_LINEAR_WAVE_OK) {
+            break;
+        }
+        status = lw_observe(observer, step, 1, first, values, context);
+        if (status != CK_LINEAR_WAVE_OK) {
+            break;
+        }
+        status = lw_run_euler(nx, ny, values, sx, sy, first, second, space);
+        if (status != CK_LINEAR_WAVE_OK) {
+            break;
+        }
+        status = lw_observe(observer, step, 2, second, values, context);
+        if (status != CK_LINEAR_WAVE_OK) {
+            break;
+        }
+        for (size_t cell = 0; cell < values; cell += LW_COMPONENTS) {
+            lw_blend(state + cell, second + cell, state + cell);
+        }
+        status = lw_finite(state, values);
+        if (status == CK_LINEAR_WAVE_OK) {
+            status = lw_observe(observer, step, 3, state, values, context);
+        }
+    }
+    if (status == CK_LINEAR_WAVE_OK) {
+        memcpy(out, state, values * sizeof(double));
+    }
+    free(work);
+    return status;
+}

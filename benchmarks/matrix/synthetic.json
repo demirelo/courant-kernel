@@ -1,0 +1,2756 @@
+{
+  "cases": [
+    {
+      "case": "signed-diagonal",
+      "components": 3,
+      "dimensions": 1,
+      "grid": [
+        9,
+        1
+      ],
+      "initial_sha256": "b90af300a3b0c4c0e6befe837766d8e7d1140001c5e60712ce3134556609c96e",
+      "lean_final_sha256": "a87f2cb6e689f699fa62e0692fcf1d16d1614973f8372cc8f4d8ff9742d13005",
+      "lean_input_sha256": "23fb2ed8c5157b1b1906af3057aa980d93b53d14b9c131285c923ca27b81decd",
+      "lean_trace_sha256": "70681772ec6c90e5d38db003813d844a9ebcaa5207ba79a59cf8490404785555",
+      "matrices": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "942c19e40d9000f4e3bbef5e10b29f9b3ac0e2fe9184012bc7e2b871fff31df4",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "228f900ec402b662081f2a2d33d48e9e1b6e1c79ef5cef9dc2c19c6087f55e82",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "a87f2cb6e689f699fa62e0692fcf1d16d1614973f8372cc8f4d8ff9742d13005",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "70681772ec6c90e5d38db003813d844a9ebcaa5207ba79a59cf8490404785555",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 81
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 81
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 27
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 81
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "1410613b23d06b80936f33488843f565617d90f4aa7fd68e34c04d0d1c40b728",
+      "stationary": {
+        "components": [
+          2
+        ],
+        "nonzero_initial_words_checked": 9
+      },
+      "steps": 3
+    },
+    {
+      "case": "signed-pair",
+      "components": 3,
+      "dimensions": 1,
+      "grid": [
+        11,
+        1
+      ],
+      "initial_sha256": "7873bfbddf5b0b1b317d120dc0f2a1b8a518640a78b047cc2554e7234aef2b1c",
+      "lean_final_sha256": "3ac7aae8c0f82e53730429b4cb7cd18efd4ff8891c4ea5696ca7ea5fa469c2df",
+      "lean_input_sha256": "628e4ab01f4f5bdc17df12edfa787d6aea454438c9f150e4b1778efd84290cf6",
+      "lean_trace_sha256": "c37310508bc3f98f34526b4b836ee3708850b52f20258b686d4c6d3c98ae4e2e",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "6a5d4d17ac3ad3c0cc6557fa2c25cd2735236abc40bc528e52e9bef0548eb643",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "caa447a8cffc8ef3c3952516a477f4b2c7bd35384b78dbd1bf1e0bb29e0d5246",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "3ac7aae8c0f82e53730429b4cb7cd18efd4ff8891c4ea5696ca7ea5fa469c2df",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "c37310508bc3f98f34526b4b836ee3708850b52f20258b686d4c6d3c98ae4e2e",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 4,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 132
+        },
+        "euler2": {
+          "first": null,
+          "frames": 4,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 132
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 33
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 4,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 132
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "818a9bd9a75d7317902979c69e52f5c9b7c10252ca7944df5ddca60cb908c885",
+      "stationary": {
+        "components": [
+          2
+        ],
+        "nonzero_initial_words_checked": 11
+      },
+      "steps": 4
+    },
+    {
+      "case": "commuting-pairs",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        7,
+        5
+      ],
+      "initial_sha256": "1a307b6380afd1566afc91b5ac1d07c866722ebaf9b1a07095c0a77c0b9fc6d3",
+      "lean_final_sha256": "b7795d6365b557c56410cf433eda5b10bf6e5d1bdd1ef4e5e1a4212e738475e5",
+      "lean_input_sha256": "e587b0a1f68f93e415ce1cbc90bce1b7117b09086fbc5fabc539699250aebc39",
+      "lean_trace_sha256": "9949a8cdfbac6d92ee23dab771e19d7a14361863d9da490e142e5564ee498acf",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "459a122aeaf7e18283cc3d720c76ad1262666fdeed65845a1eace350948429c5",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "7ca5f2976a48004dd6151252df9ed3cf2ad47e3feda59ec8bde8b84f5ff4971b",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "b7795d6365b557c56410cf433eda5b10bf6e5d1bdd1ef4e5e1a4212e738475e5",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "9949a8cdfbac6d92ee23dab771e19d7a14361863d9da490e142e5564ee498acf",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 105
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "1b62ed95d1f32ebd8698df809ad34c20dd7fd8df86d30e6b17ac3560a8202725",
+      "stationary": {
+        "components": [
+          2
+        ],
+        "nonzero_initial_words_checked": 35
+      },
+      "steps": 3
+    },
+    {
+      "case": "noncommuting",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        7,
+        5
+      ],
+      "initial_sha256": "227da8c96afbba750d5035de94837d635f4a79be649a9288a341d8d0eeef377b",
+      "lean_final_sha256": "e53c677142d3af4e8b26f0d529f2b096c759b8f13e7e3ddece17241fc3a4063a",
+      "lean_input_sha256": "4c455d6350b775431e11ce1c2ee86a783c654f4ed5defb822d91bdc33dd7dae5",
+      "lean_trace_sha256": "10b7b9fe8c5d6f5f214265c0433608a2229487f76d9c5999f31a84da740e8dfa",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "cada04d2bb4a7b43a81f643bd1b3230afdf1144a3fc93c3526e54bf7711bd382",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "e53c677142d3af4e8b26f0d529f2b096c759b8f13e7e3ddece17241fc3a4063a",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "10b7b9fe8c5d6f5f214265c0433608a2229487f76d9c5999f31a84da740e8dfa",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 105
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 315
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 3
+    },
+    {
+      "case": "full-mantissa-unequal",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        11,
+        7
+      ],
+      "initial_sha256": "6cc46c6b6ee8d2f1c5b3fcecc08c1e8bffeebdb3b8276c0d1a0c10d948c248d1",
+      "lean_final_sha256": "eaeee6a2dcb84a3b4b7905fde118c1592678bfbad4741e1d03d9771fb16a0b28",
+      "lean_input_sha256": "cb37eb3736d7fb73a0de93d66f1ea7fbe453ef81cf1644ef3f59f4338d2e574b",
+      "lean_trace_sha256": "f810b0bb3e7951d400eb1a615db42ef91b868674fb9b7d3a31fe17af65beae74",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "a7e2f5667aeb8918e5f9087d839aa85b327a255414b3975dcbb07a9a6b3355ed",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "eaeee6a2dcb84a3b4b7905fde118c1592678bfbad4741e1d03d9771fb16a0b28",
+      "native_scale_bits": [
+        "3fcae147ae147ae1",
+        "3fc5c28f5c28f5c3"
+      ],
+      "native_trace_sha256": "f810b0bb3e7951d400eb1a615db42ef91b868674fb9b7d3a31fe17af65beae74",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 4,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 924
+        },
+        "euler2": {
+          "first": null,
+          "frames": 4,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 924
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 231
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 4,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 924
+        }
+      },
+      "scale_bits": [
+        "3fcae147ae147ae1",
+        "3fc5c28f5c28f5c3"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 4
+    },
+    {
+      "case": "permuted-signs",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        5,
+        4
+      ],
+      "initial_sha256": "a7591dd4f6d0d30ee55f0a1691fe4ea8a6385fd02857fe7dba709957bdc81dcc",
+      "lean_final_sha256": "95913edfc6f25a07d0f970090efed2f6326c44e4698f0e732d528edbe60fff92",
+      "lean_input_sha256": "92b54b33ee4955df58054b33e117f83365ffeb153c84908e28ab577069ef0dc5",
+      "lean_trace_sha256": "47c60d894f62d68aaf157e6e1a9b8b9bf71c06842cfa134527a8315941e240b5",
+      "matrices": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "2f86d1ee6a1856b26bb7e1e6e03bcc18084983363a8761fc0a3fc9bdad0689b6",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "76d22ff61f5f15ec6b1bf45d80bf6d8bf2bd5f4e79d2b5ce9eab05b7e63dfe7b",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "95913edfc6f25a07d0f970090efed2f6326c44e4698f0e732d528edbe60fff92",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "47c60d894f62d68aaf157e6e1a9b8b9bf71c06842cfa134527a8315941e240b5",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 180
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 180
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 60
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 180
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "020ae260fe8611bc776df0861d35cd236f9c9565c87b83005c615ee7a7e668d6",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 3
+    },
+    {
+      "case": "equal-speed-singles",
+      "components": 4,
+      "dimensions": 1,
+      "grid": [
+        13,
+        1
+      ],
+      "initial_sha256": "3db1a69f43341baf33218ca6439fa3b2b0f845cc8c5e4cd7aadaf9f2c9c7985c",
+      "lean_final_sha256": "79713c844ace036c70f67bd984299c31ac4555530555f34c7cef9e30fde069dd",
+      "lean_input_sha256": "5936deec33bf3b6e4b1ac750fc46e6168270a97855d78f43ac651f5f0ea62af4",
+      "lean_trace_sha256": "0296359e2948cbe477e7c06e0cfdc0a457c6f278a21668266633fd8d893adfe6",
+      "matrices": [
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "a1f437fbf2519e00648956affe399a67697219925a0aba523ebf36f1f96f06b6",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "b00ec8da4c3bd9ca468f247081385fbe7abb99674d3b216e6a70bf291bcc1729",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "79713c844ace036c70f67bd984299c31ac4555530555f34c7cef9e30fde069dd",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "0296359e2948cbe477e7c06e0cfdc0a457c6f278a21668266633fd8d893adfe6",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 156
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 156
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 52
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 156
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "ff6df9ec55ae87acb1c7d29ffa0c3c98692870fa0e899f915fdff74aeff36be2",
+      "stationary": {
+        "components": [
+          3
+        ],
+        "nonzero_initial_words_checked": 13
+      },
+      "steps": 3
+    },
+    {
+      "case": "equal-speed-pairs",
+      "components": 4,
+      "dimensions": 1,
+      "grid": [
+        13,
+        1
+      ],
+      "initial_sha256": "477f6a1a5a6ab5f03c4f5fa87cdac52301195ac3401131104eb51470488fb2e4",
+      "lean_final_sha256": "f61563905ecfbc61bfef43714d3ef082077bcb88909d6847ef7281720aa64174",
+      "lean_input_sha256": "c470c6fa5fc8119dab23ee73f3f948b8cef6d0d566a6881e0f1f3b3970b56f9a",
+      "lean_trace_sha256": "c2f6ba83bfb3e520e11a7b54000c1211318d124f0f928d760a4c982774bdbec5",
+      "matrices": [
+        [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            -1,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "0fd2dcb6ca42247f419577092bfb74ddefbd08729c4af57e08fd13acd66c9da2",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "9ea9ad48b1366c0e80e8aa0c94e2d2f2d9b5d1c6d5b53e2c4162395bb4950357",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "f61563905ecfbc61bfef43714d3ef082077bcb88909d6847ef7281720aa64174",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "c2f6ba83bfb3e520e11a7b54000c1211318d124f0f928d760a4c982774bdbec5",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 156
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 156
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 52
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 156
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "007f469ea8482a3db5c36288c70908aa9e9b2ae1eec3bea44647a6afd250252f",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 3
+    },
+    {
+      "case": "singleton-line",
+      "components": 3,
+      "dimensions": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "initial_sha256": "e5b991af699636277e4c3dd95eabf886884b1ddacddb03fa62d5d47b984b767c",
+      "lean_final_sha256": "e5b991af699636277e4c3dd95eabf886884b1ddacddb03fa62d5d47b984b767c",
+      "lean_input_sha256": "dd82e84a4e644b6d69b6a73a056cefc08648ca3174e58a261fbb4fa87c36b0e1",
+      "lean_trace_sha256": "fab13a6d1df640ba9877d795b71bf80a11024b55288da62b762df1fc59384954",
+      "matrices": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "942c19e40d9000f4e3bbef5e10b29f9b3ac0e2fe9184012bc7e2b871fff31df4",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "6ecf4375e2e277cac177eebd8103bc15c49fc420b92b3d33398fa3ce56015a8d",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "e5b991af699636277e4c3dd95eabf886884b1ddacddb03fa62d5d47b984b767c",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "fab13a6d1df640ba9877d795b71bf80a11024b55288da62b762df1fc59384954",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 2,
+          "words": 6
+        },
+        "euler2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 2,
+          "words": 6
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 1,
+          "words": 3
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 2,
+          "words": 6
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "1410613b23d06b80936f33488843f565617d90f4aa7fd68e34c04d0d1c40b728",
+      "stationary": {
+        "components": [
+          2
+        ],
+        "nonzero_initial_words_checked": 1
+      },
+      "steps": 2
+    },
+    {
+      "case": "singleton-x",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        1,
+        6
+      ],
+      "initial_sha256": "8fd5d3b4c2b889e88b978dcfe8766b8732770ed3078bee29bba3ab250134adaf",
+      "lean_final_sha256": "a2090c969b002974b97de723b3c147e0dd540a0de2c25d8a4ced739fa900348b",
+      "lean_input_sha256": "7a3372a91405991bbd85dff2897d391f6ee60f67d7e7bb3b4570187adb4fbdb7",
+      "lean_trace_sha256": "e3f718bb489d396a1960d8327781ad6a014f01c590e59d20ae19c690adcb48c0",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "b5f044d9498bbd2a63028c3b66d30bc3770fca2c10057c895f48a4fd279f7367",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "a2090c969b002974b97de723b3c147e0dd540a0de2c25d8a4ced739fa900348b",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "e3f718bb489d396a1960d8327781ad6a014f01c590e59d20ae19c690adcb48c0",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 36
+        },
+        "euler2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 36
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 18
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 36
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 2
+    },
+    {
+      "case": "singleton-y",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        6,
+        1
+      ],
+      "initial_sha256": "19f8bd2a73f1f368f769690799efc0b082ca80b146a681dc92908c3a87e8ac5c",
+      "lean_final_sha256": "2670ebea0377b8a5872d9b395716cbf4b08948b90cd9fad818ad4cbccc6c9209",
+      "lean_input_sha256": "0c8d592e178c346870cf0f61f2946ac37a97a2d92cde33d78ff27bee974baa54",
+      "lean_trace_sha256": "f5c9894facef7feb1082db0e06e06bc53f75cf17fbcb30450e1af057525975ad",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "d8b6c4e36b9b46e3504f1a52a55b7fa2b1d1342f5316705d0ae38facf00fd349",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "2670ebea0377b8a5872d9b395716cbf4b08948b90cd9fad818ad4cbccc6c9209",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "f5c9894facef7feb1082db0e06e06bc53f75cf17fbcb30450e1af057525975ad",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 36
+        },
+        "euler2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 36
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 18
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 36
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 2
+    },
+    {
+      "case": "positive-y-singleton-mode",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        2,
+        7
+      ],
+      "initial_sha256": "d98216fbf3765a93ffa04cd2d4dd013d86c3f87d5836836e89121254c96e4641",
+      "lean_final_sha256": "811c301e96f5699ffe4b8c64716fdb2bc42a4bb2b74387347134b18a64c2c774",
+      "lean_input_sha256": "ff3655d0cd78141629c084f86a13ae4f8ce0f5ebfc28143dc405fb1d312e389f",
+      "lean_trace_sha256": "c27db2e40e5254818feb4230aa551ff228546c8bc438833f533237e8750fbf5a",
+      "matrices": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "4518e8a0a4000a6caee7c62f7616a70700f89d79d7f46fed4600e8d9beefd99b",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "f7809f1e5b5a63bc3b0b55b6766614f27743f464c1dbb397e62ee36566db65ec",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "811c301e96f5699ffe4b8c64716fdb2bc42a4bb2b74387347134b18a64c2c774",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "c27db2e40e5254818feb4230aa551ff228546c8bc438833f533237e8750fbf5a",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 126
+        },
+        "euler2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 126
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 42
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 3,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 126
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "cb3ff175b27f77c0cc7afe78f367a9a7b5a5ce55c5571398014ac0dda8f9bbb6",
+      "stationary": {
+        "components": [
+          2
+        ],
+        "nonzero_initial_words_checked": 14
+      },
+      "steps": 3
+    },
+    {
+      "case": "singleton-cell",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        1,
+        1
+      ],
+      "initial_sha256": "c20d4e11a0060f5420a465565c9f93f18868c522e307bb12458529766550284b",
+      "lean_final_sha256": "c20d4e11a0060f5420a465565c9f93f18868c522e307bb12458529766550284b",
+      "lean_input_sha256": "ae10a5fa3ed60a7674c1810434402b1945dad8b514f539bec1fd7e4bb128c6c5",
+      "lean_trace_sha256": "8fd6130c1e0f3d0973b2932800c02e0a531d9258f82f7514791d5ba09975a548",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "b78aedf3e6e22276f2b044e07dc518018fbad5b7423f2d61bc4af3f15cb3f3c8",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "c20d4e11a0060f5420a465565c9f93f18868c522e307bb12458529766550284b",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "8fd6130c1e0f3d0973b2932800c02e0a531d9258f82f7514791d5ba09975a548",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 4,
+          "words": 6
+        },
+        "euler2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 4,
+          "words": 6
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 2,
+          "words": 3
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 4,
+          "words": 6
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 2
+    },
+    {
+      "case": "signed-zeros",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        4,
+        3
+      ],
+      "initial_sha256": "addd1dc395fe343196d339d1f8ea54117b34e8af79a549225832b2455812e8fc",
+      "lean_final_sha256": "c619e486e6e7219e24bc2f96a1a30ae07a35f97afe0419b0f257cfd879d6801d",
+      "lean_input_sha256": "2855c89a07e373a1957d3a0c64d882847209c918f56d5c97bea40d01313e0f4d",
+      "lean_trace_sha256": "a7b344052d25e0cd404f718c2153759c9cb0177259a929e4d71236e91266bae5",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "21f9401f909f46da17afeb9b59b841675a14a260a9cd0c76c5c6b05225c58af7",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "c619e486e6e7219e24bc2f96a1a30ae07a35f97afe0419b0f257cfd879d6801d",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "a7b344052d25e0cd404f718c2153759c9cb0177259a929e4d71236e91266bae5",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 9,
+          "words": 72
+        },
+        "euler2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 6,
+          "words": 72
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 9,
+          "words": 36
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 2,
+          "mismatches": 0,
+          "negative_zero_words": 6,
+          "words": 72
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "stationary": {
+        "components": [],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 2
+    },
+    {
+      "case": "zero-steps",
+      "components": 3,
+      "dimensions": 1,
+      "grid": [
+        1,
+        1
+      ],
+      "initial_sha256": "43b16ccebe02a5d42ffa92fbc6a72b88e0d2ea1617b3dfb7452ed596a3333d9a",
+      "lean_final_sha256": "43b16ccebe02a5d42ffa92fbc6a72b88e0d2ea1617b3dfb7452ed596a3333d9a",
+      "lean_input_sha256": "89e2217ee2c3914e78d48f292921a7a5bad0342cbdf095c8ca7fbbe17758091d",
+      "lean_trace_sha256": "43b16ccebe02a5d42ffa92fbc6a72b88e0d2ea1617b3dfb7452ed596a3333d9a",
+      "matrices": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 0,
+      "mutation": null,
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "942c19e40d9000f4e3bbef5e10b29f9b3ac0e2fe9184012bc7e2b871fff31df4",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "8e06fab5531a571bda1f7d215578c87b9c1b4a1b60373613208834bd9daa9d6c",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "43b16ccebe02a5d42ffa92fbc6a72b88e0d2ea1617b3dfb7452ed596a3333d9a",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "43b16ccebe02a5d42ffa92fbc6a72b88e0d2ea1617b3dfb7452ed596a3333d9a",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": null,
+          "frames": 0,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 0
+        },
+        "euler2": {
+          "first": null,
+          "frames": 0,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 0
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 1,
+          "words": 3
+        },
+        "ssprk2": {
+          "first": null,
+          "frames": 0,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 0
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "1410613b23d06b80936f33488843f565617d90f4aa7fd68e34c04d0d1c40b728",
+      "stationary": {
+        "components": [
+          2
+        ],
+        "nonzero_initial_words_checked": 0
+      },
+      "steps": 0
+    }
+  ],
+  "host": {
+    "machine": "arm64",
+    "python_version": "3.12.12",
+    "system": "Darwin"
+  },
+  "input": {
+    "kind": "synthetic-suite"
+  },
+  "lean_build": {
+    "c_source_sha256": "9ea5ae398d3fcc493edc651a4b77c19212231bdfeb4d7d47546d103cef451ec5",
+    "executable_sha256": "51b5415f366c173b20343c55c41a0e6003f7df8a60671492acb38519890f4abc",
+    "fp_flags": [
+      "-O3",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "lean_flags": [
+      "-DwarningAsError=true"
+    ],
+    "lean_source_sha256": "cde2c71871833d6a48da4d9da3d7608a1c7849850cb9fdaa81ca4f6e7a08755d",
+    "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+    "targets": [
+      "arm64-apple-macosx99.0.0"
+    ],
+    "toolchain": "leanprover/lean4:v4.31.0",
+    "version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)"
+  },
+  "mutations": [
+    {
+      "case": "signed-pair",
+      "components": 3,
+      "dimensions": 1,
+      "grid": [
+        11,
+        1
+      ],
+      "initial_sha256": "7873bfbddf5b0b1b317d120dc0f2a1b8a518640a78b047cc2554e7234aef2b1c",
+      "lean_final_sha256": "3ac7aae8c0f82e53730429b4cb7cd18efd4ff8891c4ea5696ca7ea5fa469c2df",
+      "lean_input_sha256": "628e4ab01f4f5bdc17df12edfa787d6aea454438c9f150e4b1778efd84290cf6",
+      "lean_trace_sha256": "c37310508bc3f98f34526b4b836ee3708850b52f20258b686d4c6d3c98ae4e2e",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 253,
+      "mutation": "sign",
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "beeaea8aecc4f9ff3cec678b0b92dcd43e5017a24d943df324f9f88d5e62f051",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "2e72bf9587a9ff6a81716209c88d56709aac7f57bb6548b8a9db09c93fad65de",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "c93cc5fc9ccd4469df2d560cb3ed1a1c6870adc98cc21454601c9d13141cb8c1",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "4606ddbcf87bfb2ace0a32763276e9ab40c6be2d1c0ae0ddb0e25e8169deb9b7",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": {
+            "index": 0,
+            "lean_bits": "bff1b00000000000",
+            "native_bits": "bffdf00000000000",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 77,
+          "negative_zero_words": 0,
+          "words": 132
+        },
+        "euler2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "bfea780000000000",
+            "native_bits": "c000e20000000000",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 88,
+          "negative_zero_words": 0,
+          "words": 132
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 33
+        },
+        "ssprk2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "bff31e0000000000",
+            "native_bits": "bffd620000000000",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 88,
+          "negative_zero_words": 0,
+          "words": 132
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "818a9bd9a75d7317902979c69e52f5c9b7c10252ca7944df5ddca60cb908c885",
+      "steps": 4
+    },
+    {
+      "case": "signed-pair",
+      "components": 3,
+      "dimensions": 1,
+      "grid": [
+        11,
+        1
+      ],
+      "initial_sha256": "7873bfbddf5b0b1b317d120dc0f2a1b8a518640a78b047cc2554e7234aef2b1c",
+      "lean_final_sha256": "3ac7aae8c0f82e53730429b4cb7cd18efd4ff8891c4ea5696ca7ea5fa469c2df",
+      "lean_input_sha256": "628e4ab01f4f5bdc17df12edfa787d6aea454438c9f150e4b1778efd84290cf6",
+      "lean_trace_sha256": "c37310508bc3f98f34526b4b836ee3708850b52f20258b686d4c6d3c98ae4e2e",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 238,
+      "mutation": "internal",
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "547bfa34c7e9b899366159877707a2986876bd0dd20a8a2239f022d1cba3efcd",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "3a2d51cf7f5709801ac1a96c08045e6bbbc13f4b0768440c1d814e790327014d",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "6d90508865434f2262dcc81d27ad5b7dd797a172dbbdcefc9675744f92c39f57",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "2aad5603ee22f43515b0b68dd13413a55a31c748fc275830c20b703b9a4271f8",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": {
+            "index": 6,
+            "lean_bits": "3fd2a00000000000",
+            "native_bits": "3fc1c00000000000",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 74,
+          "negative_zero_words": 0,
+          "words": 132
+        },
+        "euler2": {
+          "first": {
+            "index": 6,
+            "lean_bits": "3fe08e0000000000",
+            "native_bits": "3fd31c0000000000",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 82,
+          "negative_zero_words": 0,
+          "words": 132
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 33
+        },
+        "ssprk2": {
+          "first": {
+            "index": 6,
+            "lean_bits": "3fd08e0000000000",
+            "native_bits": "3fc31c0000000000",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 82,
+          "negative_zero_words": 0,
+          "words": 132
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "818a9bd9a75d7317902979c69e52f5c9b7c10252ca7944df5ddca60cb908c885",
+      "steps": 4
+    },
+    {
+      "case": "noncommuting",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        7,
+        5
+      ],
+      "initial_sha256": "227da8c96afbba750d5035de94837d635f4a79be649a9288a341d8d0eeef377b",
+      "lean_final_sha256": "e53c677142d3af4e8b26f0d529f2b096c759b8f13e7e3ddece17241fc3a4063a",
+      "lean_input_sha256": "4c455d6350b775431e11ce1c2ee86a783c654f4ed5defb822d91bdc33dd7dae5",
+      "lean_trace_sha256": "10b7b9fe8c5d6f5f214265c0433608a2229487f76d9c5999f31a84da740e8dfa",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 945,
+      "mutation": "direction",
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "e7e5c50fb552eb5f8ddf6e11cf31137a696de7c5e64481d3c2db8dfe30931116",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "5dc72cbc02bbeed215f1dcaa6211e9a00857598fb43004ee00d908ae741ef201",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "c7676ab1183bee44b970b60fa17eb8c090adbf23b14273bf737d48c0d30b7bdc",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "d12d9cd5866483acd722fc0948de5222c8987be530861e627257f275b9f48402",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": {
+            "index": 0,
+            "lean_bits": "3fe1600000000000",
+            "native_bits": "3fb3000000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 315,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "euler2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "3fdcdc0000000000",
+            "native_bits": "3fb8200000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 315,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 105
+        },
+        "ssprk2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "3fc4dc0000000000",
+            "native_bits": "bf8f800000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 315,
+          "negative_zero_words": 0,
+          "words": 315
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "steps": 3
+    },
+    {
+      "case": "equal-speed-singles",
+      "components": 4,
+      "dimensions": 1,
+      "grid": [
+        13,
+        1
+      ],
+      "initial_sha256": "3db1a69f43341baf33218ca6439fa3b2b0f845cc8c5e4cd7aadaf9f2c9c7985c",
+      "lean_final_sha256": "79713c844ace036c70f67bd984299c31ac4555530555f34c7cef9e30fde069dd",
+      "lean_input_sha256": "5936deec33bf3b6e4b1ac750fc46e6168270a97855d78f43ac651f5f0ea62af4",
+      "lean_trace_sha256": "0296359e2948cbe477e7c06e0cfdc0a457c6f278a21668266633fd8d893adfe6",
+      "matrices": [
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 218,
+      "mutation": "mixed",
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "2c3b26e5697351247d6944abb0996c066956d58e4752f880f50b93fd96cf53c6",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "6ff028c19a219befb083760a0961498df022b7a98e7d1fde491b17f7c618514c",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "bcc1fb1fac2877f494a049d9e62b44a4fed7584d283e3cea81e209f85b85b5d0",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "native_trace_sha256": "9e786017f96dd82636a67245041f0e7d9d48b027f213548148868bc8a746c724",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": {
+            "index": 2,
+            "lean_bits": "bfde400000000000",
+            "native_bits": "bfdb800000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 66,
+          "negative_zero_words": 0,
+          "words": 156
+        },
+        "euler2": {
+          "first": {
+            "index": 2,
+            "lean_bits": "bfd7700000000000",
+            "native_bits": "bfd5400000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 76,
+          "negative_zero_words": 0,
+          "words": 156
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 52
+        },
+        "ssprk2": {
+          "first": {
+            "index": 2,
+            "lean_bits": "bfdcb80000000000",
+            "native_bits": "bfdba00000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 76,
+          "negative_zero_words": 0,
+          "words": 156
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "0000000000000000"
+      ],
+      "spec_sha256": "ff6df9ec55ae87acb1c7d29ffa0c3c98692870fa0e899f915fdff74aeff36be2",
+      "steps": 3
+    },
+    {
+      "case": "full-mantissa-unequal",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        11,
+        7
+      ],
+      "initial_sha256": "6cc46c6b6ee8d2f1c5b3fcecc08c1e8bffeebdb3b8276c0d1a0c10d948c248d1",
+      "lean_final_sha256": "eaeee6a2dcb84a3b4b7905fde118c1592678bfbad4741e1d03d9771fb16a0b28",
+      "lean_input_sha256": "cb37eb3736d7fb73a0de93d66f1ea7fbe453ef81cf1644ef3f59f4338d2e574b",
+      "lean_trace_sha256": "f810b0bb3e7951d400eb1a615db42ef91b868674fb9b7d3a31fe17af65beae74",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 797,
+      "mutation": "order",
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "a30f73c62b4af4abe6b005dc92d0aba60af509509d379889320848bccc39d192",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "0483df4983c973dfd3fd31b140870b06dc83c7f7dabbc76cdd77f32a0c84bde5",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "7abf01196dec79c4918aaa9feaee0a85eb11316638d94879b300ba65fd384da3",
+      "native_scale_bits": [
+        "3fcae147ae147ae1",
+        "3fc5c28f5c28f5c3"
+      ],
+      "native_trace_sha256": "750f23199d978bd992414c62d6c6a11242681260c65b53351b96236c9e5e80f4",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": {
+            "index": 24,
+            "lean_bits": "3fc3c9ba5f54bac0",
+            "native_bits": "3fc3c9ba5f54bac2",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 227,
+          "negative_zero_words": 0,
+          "words": 924
+        },
+        "euler2": {
+          "first": {
+            "index": 3,
+            "lean_bits": "3f7b6095d2bc80c0",
+            "native_bits": "3f7b6095d2bc8100",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 315,
+          "negative_zero_words": 0,
+          "words": 924
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 231
+        },
+        "ssprk2": {
+          "first": {
+            "index": 3,
+            "lean_bits": "bfd0f2b89045d78e",
+            "native_bits": "bfd0f2b89045d78d",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 255,
+          "negative_zero_words": 0,
+          "words": 924
+        }
+      },
+      "scale_bits": [
+        "3fcae147ae147ae1",
+        "3fc5c28f5c28f5c3"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "steps": 4
+    },
+    {
+      "case": "noncommuting",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        7,
+        5
+      ],
+      "initial_sha256": "227da8c96afbba750d5035de94837d635f4a79be649a9288a341d8d0eeef377b",
+      "lean_final_sha256": "e53c677142d3af4e8b26f0d529f2b096c759b8f13e7e3ddece17241fc3a4063a",
+      "lean_input_sha256": "4c455d6350b775431e11ce1c2ee86a783c654f4ed5defb822d91bdc33dd7dae5",
+      "lean_trace_sha256": "10b7b9fe8c5d6f5f214265c0433608a2229487f76d9c5999f31a84da740e8dfa",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 909,
+      "mutation": "left_right",
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "d0a3bc596ac1c66f0bdb9577d0852c85bf501d72ba3d21e5d5cdca8120099f71",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "577b54ec087f728c9c2f4b6555d9ee04e1d300f475e543b74c81baad5a77f45c",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "909e566c981440b173860490b56db0bd2c60ac3d6c0392da58935a78c2012484",
+      "native_scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "native_trace_sha256": "ea0d356260e0d9b7b6f10ec91dc387d2cb76b1762c0ac964ae2bace6c304c754",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": {
+            "index": 0,
+            "lean_bits": "3fe1600000000000",
+            "native_bits": "bfd4800000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 279,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "euler2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "3fdcdc0000000000",
+            "native_bits": "bfda580000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 315,
+          "negative_zero_words": 0,
+          "words": 315
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 105
+        },
+        "ssprk2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "3fc4dc0000000000",
+            "native_bits": "bfd12c0000000000",
+            "step": 1
+          },
+          "frames": 3,
+          "mismatches": 315,
+          "negative_zero_words": 0,
+          "words": 315
+        }
+      },
+      "scale_bits": [
+        "3fd0000000000000",
+        "3fd0000000000000"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "steps": 3
+    },
+    {
+      "case": "full-mantissa-unequal",
+      "components": 3,
+      "dimensions": 2,
+      "grid": [
+        11,
+        7
+      ],
+      "initial_sha256": "6cc46c6b6ee8d2f1c5b3fcecc08c1e8bffeebdb3b8276c0d1a0c10d948c248d1",
+      "lean_final_sha256": "eaeee6a2dcb84a3b4b7905fde118c1592678bfbad4741e1d03d9771fb16a0b28",
+      "lean_input_sha256": "cb37eb3736d7fb73a0de93d66f1ea7fbe453ef81cf1644ef3f59f4338d2e574b",
+      "lean_trace_sha256": "f810b0bb3e7951d400eb1a615db42ef91b868674fb9b7d3a31fe17af65beae74",
+      "matrices": [
+        [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "mismatched_words": 2772,
+      "mutation": "scale_swap",
+      "native_build": {
+        "c_flags": [
+          "-std=c11",
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror"
+        ],
+        "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+        "fp_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_sha256": "6aac248e6bfbc0c42ab8fddbbe3dc0801a333f2a2024565ad8248b9648251ae3",
+        "targets": [
+          "arm64-apple-macosx27.2.0"
+        ],
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "native_final_sha256": "1add36102ffee03635aa313ca84d06aa4865d1e53a622bf58d35e565c621f337",
+      "native_scale_bits": [
+        "3fc5c28f5c28f5c3",
+        "3fcae147ae147ae1"
+      ],
+      "native_trace_sha256": "ac83fd0808903739be3c1b93ba0ed7529281c8e839a9e4bfb3640ea0447e6589",
+      "passed": true,
+      "phases": {
+        "euler1": {
+          "first": {
+            "index": 0,
+            "lean_bits": "c0122fef3886d03c",
+            "native_bits": "c0117a083ec006a2",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 924,
+          "negative_zero_words": 0,
+          "words": 924
+        },
+        "euler2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "c0097f4b402a49ac",
+            "native_bits": "c0076b493356748c",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 924,
+          "negative_zero_words": 0,
+          "words": 924
+        },
+        "initial": {
+          "first": null,
+          "frames": 1,
+          "mismatches": 0,
+          "negative_zero_words": 0,
+          "words": 231
+        },
+        "ssprk2": {
+          "first": {
+            "index": 0,
+            "lean_bits": "c0134d245db72126",
+            "native_bits": "c012c823da822bde",
+            "step": 1
+          },
+          "frames": 4,
+          "mismatches": 924,
+          "negative_zero_words": 0,
+          "words": 924
+        }
+      },
+      "scale_bits": [
+        "3fcae147ae147ae1",
+        "3fc5c28f5c28f5c3"
+      ],
+      "spec_sha256": "6303a3c4c1e50f9cf19ce9ad090b77ca982bdffdb420b8c49852d37c56b9008e",
+      "steps": 4
+    }
+  ],
+  "passed": true,
+  "scale_gate": {
+    "checks": [
+      {
+        "accepted": true,
+        "case": "exact_limit",
+        "exact_sum": "1/2",
+        "passed": true,
+        "rounded_sum": 0.5,
+        "scale_bits": [
+          "3fd0000000000000",
+          "3fd0000000000000"
+        ]
+      },
+      {
+        "accepted": true,
+        "case": "exact_limit_negative_zero",
+        "exact_sum": "1/2",
+        "passed": true,
+        "rounded_sum": 0.5,
+        "scale_bits": [
+          "3fe0000000000000",
+          "8000000000000000"
+        ]
+      },
+      {
+        "accepted": true,
+        "case": "just_below_limit",
+        "exact_sum": "18014398509481983/36028797018963968",
+        "passed": true,
+        "rounded_sum": 0.5,
+        "scale_bits": [
+          "3fd0000000000000",
+          "3fcfffffffffffff"
+        ]
+      },
+      {
+        "accepted": false,
+        "case": "normal_excess_rounded_to_limit",
+        "exact_sum": "9007199254740993/18014398509481984",
+        "passed": true,
+        "rounded_sum": 0.5,
+        "scale_bits": [
+          "3fd0000000000001",
+          "3fd0000000000000"
+        ]
+      },
+      {
+        "accepted": false,
+        "case": "subnormal_excess_rounded_to_limit",
+        "exact_sum": "101201126653655309176247673359458653524778324882071059178450679013715169783997673445980191850718562247593538932158405955694904368692896738433506699970369254960758712138283180682233453871046608170619883839236372534281003741712346349309051677824579778170405028256179384776166707307615251266093163754323003131653853870546747393/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+        "passed": true,
+        "rounded_sum": 0.5,
+        "scale_bits": [
+          "3fe0000000000000",
+          "0000000000000001"
+        ]
+      }
+    ],
+    "native_build": {
+      "c_flags": [
+        "-std=c11",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror"
+      ],
+      "c_source_sha256": "c3c690e9d89fb7bfc1543a595d13dc996d79859188c3f87d092564b2cb48ae80",
+      "fp_flags": [
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off"
+      ],
+      "library_sha256": "ceaf1140a5d38db8d4d835c25a8e9225fcc7953a1fbc4da58eb03b7b4e256765",
+      "targets": [
+        "arm64-apple-macosx27.2.0"
+      ],
+      "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+    }
+  },
+  "schema_version": 1,
+  "sources_sha256": {
+    "Tests/MatrixWaveDeployment.lean": "cde2c71871833d6a48da4d9da3d7608a1c7849850cb9fdaa81ca4f6e7a08755d",
+    "docs/MATRIX-WAVE-COMPILER.md": "61ceab945c53c0920fe6f8ef9b3fb6599fb66e395f85b3d754e6a312617f2c10",
+    "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+    "solver/linear_wave/axis.c.in": "a766df32d73269c43ea37af4b7525b666c80304aee889826ed2a8f863b0757e0",
+    "solver/linear_wave/driver.c.in": "1908171f0a102743e274cf97be72b78c2a53b17c9c80346fe662876828130590",
+    "tools/linear_wave.py": "87294ccfb6187a638478c4663c1ba9d98e0288d1a10810d13bd241ad1a813c31",
+    "tools/linear_wave_c.py": "981d00ff865290f4174eadf3d629a3f26188906c00edc0e704ecc3867520fe55",
+    "tools/matrix_float.py": "98e43e61a5f0f1923c23f784e06a542231a1ff2f76a59a2f0243483172502da2",
+    "tools/test_matrix_float.py": "1491b6c7f678701154b37dae5ad41893f814854af7b9e7e5e84a4cf34c01e6e8"
+  },
+  "stationary_nonzero_words": 83
+}
