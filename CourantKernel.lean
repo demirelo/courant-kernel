@@ -18,4 +18,5 @@ import CourantKernel.Refinement
 import CourantKernel.FloatBridge
 import CourantKernel.FloatBridgeMultiStep
 import CourantKernel.TotalError
+import CourantKernel.GeneratedEulerWaves
 import CourantKernel.AxiomAudit

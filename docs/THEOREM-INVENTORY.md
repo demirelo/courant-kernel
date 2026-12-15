@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 538 public theorems. The repository includes 39 statement bundles.
+The inventory covers 550 public theorems. The repository includes 40 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -685,3 +685,14 @@ the sum of both directions. The proof does not cover global positivity
 or the adaptive time loop.
 
 SHA-256 `75a7367793aa04ceae6ecdc6fcc611226700969df8f1380a4a2b54e14b99145d`.
+
+## R39 · Explicit Euler waves
+
+The [statements](../specs/R39-STATEMENTS-v1.txt) cover the [generated
+wave rates](../CourantKernel/GeneratedEulerWaves.lean). Lean checks both
+signed waves, the internal flux change, the carry and the directional
+rate against the R38 conservative flux. Copied ghosts give zero endpoint
+slopes, and a singleton line has zero rate. The exact-real rate identity
+also covers the x sweep followed by the y contribution.
+
+SHA-256 `a0df6f0e1d4faa8793a063c29c5ceacbc4d1857b52e15539234d879b2d2cb78e`.

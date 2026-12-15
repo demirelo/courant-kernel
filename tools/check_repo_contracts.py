@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Attest the SHA-256 identities of the frozen R0-R38 statement bundles."""
+"""Attest the SHA-256 identities of the frozen R0-R39 statement bundles."""
 
 from __future__ import annotations
 
@@ -88,6 +88,8 @@ FROZEN_BUNDLES: Mapping[str, str] = {
         "dcf0bf938d97b840dac131527f5df5a95463789332c578b4af9a54b3d6e72969",
     "specs/R38-STATEMENTS-v1.txt":
         "75a7367793aa04ceae6ecdc6fcc611226700969df8f1380a4a2b54e14b99145d",
+    "specs/R39-STATEMENTS-v1.txt":
+        "a0df6f0e1d4faa8793a063c29c5ceacbc4d1857b52e15539234d879b2d2cb78e",
 }
 
 
@@ -113,7 +115,7 @@ def verify_contracts(root: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Verify the frozen R0-R38 statement-bundle SHA-256 digests."
+        description="Verify the frozen R0-R39 statement-bundle SHA-256 digests."
     )
     parser.add_argument(
         "--root",
