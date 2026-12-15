@@ -27,6 +27,7 @@ NUMERICS = HERE.parent / "burgers2"
 FREEZE = HERE / "frozen-manifest.json"
 FLAGS = ("-std=c11", "-O3", "-mcpu=apple-m4", "-fno-lto", "-ffp-contract=off", "-fno-fast-math", "-fPIC")
 STRICT = ("-Wall", "-Wextra", "-Wpedantic", "-Werror")
+PUBLIC_DIAGNOSTICS = ("-Wno-gnu-empty-struct", "-Wno-strict-prototypes", "-Wno-unused-parameter", "-Wno-unused-variable")
 PROVIDERS = {"generated": 0, "gauss": 1, "public_faces": 2}
 PROBLEMS = tuple((degree, name) for degree in (1, 2)
                  for name in ("single_mode", "signed_mixed", "stationary_transverse"))
@@ -70,7 +71,8 @@ def field_digest(array):
 def frozen_manifest():
     data = FREEZE.read_bytes()
     manifest = json.loads(data)
-    require(manifest["format"] == "ck-burgers2-timing-freeze-v1" and manifest["flags"] == list(FLAGS + STRICT),
+    require(manifest["format"] == "ck-burgers2-timing-freeze-v2" and manifest["flags"] == list(FLAGS + STRICT)
+            and manifest["public_diagnostic_flags"] == list(PUBLIC_DIAGNOSTICS),
             "Frozen format or compiler flags differ from the runner")
     for name, expected in manifest["files"].items():
         require(sha((ROOT / name).read_bytes()) == expected, f"Frozen timing source changed: {name}")
@@ -158,15 +160,16 @@ def build(tmp, args, probe, manifest):
 
     def obj(name, source, *options):
         target = tmp / f"{name}.o"
-        run(*FLAGS, *STRICT, "-I", ROOT / "solver", "-I", PROBE, "-isystem", tmp,
+        run(*FLAGS, *STRICT, "-I", ROOT / "solver", "-I", PROBE,
             *options, "-c", source, "-o", target)
         return target
 
     objects = [obj("solver", ROOT / "solver/burgers2.c"), obj("volume", ROOT / "solver/burgers2_volume.c"),
                obj("dispatch", HERE / "driver.c"), obj("clock", HERE / "timer.c")]
     for degree, pin in pins.items():
-        objects.append(obj(f"public_p{degree}", PROBE / "public_adapter.c", f"-DCK_BURGERS2_PUBLIC_ORDER={degree}",
-                           f'-DCK_BURGERS2_PIN="{pin["path"]}"'))
+        objects.append(obj(f"public_p{degree}", PROBE / "public_adapter.c", *PUBLIC_DIAGNOSTICS,
+                           f"-DCK_BURGERS2_PUBLIC_ORDER={degree}",
+                           f'-DCK_BURGERS2_PIN="{tmp / pin["path"]}"'))
     reverse = args.seed == SEEDS[1]
     if reverse:
         objects.reverse()
@@ -189,7 +192,8 @@ def build(tmp, args, probe, manifest):
     lib.ck_burgers2_time_dispatch.restype = ct.c_int
     diagnostic.ck_burgers2_count_dispatch.argtypes = lib.ck_burgers2_time_dispatch.argtypes + [ct.POINTER(Counts)]
     diagnostic.ck_burgers2_count_dispatch.restype = ct.c_int
-    record = {"pins": pins, "compiler": release, "flags": list(FLAGS + STRICT), "commands": commands,
+    record = {"pins": pins, "compiler": release, "flags": list(FLAGS + STRICT),
+              "public_diagnostic_flags": list(PUBLIC_DIAGNOSTICS), "commands": commands,
               "sources": source_record,
               "link_order": [path.name for path in objects], "reverse_link_order": reverse,
               "validation_only_link_order": [path.name for path in counter_objects], "common_callback_pointer_gate": True}
@@ -363,7 +367,7 @@ def main():
     project = runpy.run_path(str(NUMERICS / "reference.py"))["modal_projection"]
     rng = np.random.default_rng(args.seed)
     with tempfile.TemporaryDirectory(prefix="ck-burgers2-time-") as tmp:
-        lib, diagnostic, build_record = build(Path(tmp), args, probe, manifest)
+        lib, diagnostic, build_record = build(Path(tmp).resolve(), args, probe, manifest)
         clock = calibrate(lib)
         order = PROBLEMS[::-1] if args.seed == SEEDS[1] else PROBLEMS
         rows, jobs = [], []
@@ -379,20 +383,23 @@ def main():
             jobs.append((cfg, initial, providers, case))
         preflight_pass = all(case["accuracy"]["pass"] and case["input_unchanged"] and case["available_comparisons_pass"]
                              and all(check["pass"] for check in case["counted_validation"].values()) for case in rows)
-        if not args.check_only and clock["pass"] and preflight_pass:
-            # Run all warm-ups even if one fails. Keep the measured path entirely uninstrumented.
-            warmup_pass = all([warmup_case(lib, *job) for job in jobs])
-            if warmup_pass:
+        # Run all warm-ups even if one fails. Keep the measured path entirely uninstrumented.
+        warmup_pass = all([warmup_case(lib, *job) for job in jobs])
+        preflight_pass = preflight_pass and warmup_pass and clock["pass"]
+        if preflight_pass:
+            if args.check_only:
+                print(f"Verified {len(rows)} preflight cases", flush=True)
+            else:
                 for cfg, initial, providers, case in jobs:
                     time_case(lib, cfg, initial, providers, rng, clock, case)
                     print(f"p{case['degree']} {case['name']} completed {len(case['blocks'])} blocks", flush=True)
-        elif args.check_only:
-            print(f"Verified {len(rows)} preflight cases" if preflight_pass else "Preflight failed", flush=True)
+        else:
+            print("Preflight failed", flush=True)
     report = {"seed": args.seed, "started_utc": start, "finished_utc": utc(), "process_id": os.getpid(),
               "mode": "validation" if args.check_only else ("timing" if any(case["blocks"] for case in rows)
                                                              else "timing-preflight-failed"),
               "clock": clock, "build": build_record,
-              "host": {"chip": machine, "platform": platform.platform(), "calling_threads": 1},
+              "host": {"chip": machine, "machine": platform.machine(), "platform": platform.platform(), "calling_threads": 1},
               "evidence": evidence_digests(manifest, manifest_sha),
               "cases": rows}
     require(frozen_manifest()[1] == manifest_sha, "Timing freeze changed during run")

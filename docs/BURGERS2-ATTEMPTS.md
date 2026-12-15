@@ -14,6 +14,13 @@ take 30, 60 and 120 steps on the three grids.
 - After review we skipped identically zero derivative terms in the Gauss path. We also precomputed the Gauss weight products and applied the same non-aliasing declarations to both kernels. This avoids extra floating-point work in the baseline. We repeated the accuracy checks before timing.
 - The initial timing harness checked two runs against one another. Review identified the need to bind the results to specific sources, check the actual calls and rederive eligibility from the measurements. We added these checks before collecting timings. Validation counters run outside the measured library.
 
+The first two preflights in commit `aadb402` used opposite link orders.
+Both passed, with zero timed blocks. Review identified a possible
+source-name collision in the compiler search path. Neither source name
+existed in the searched project directories. For the second preflight
+we use absolute paths to the verified copies and check the dry run
+before collecting timings.
+
 ## Timing policy
 
 Run seed 79193 first and 83527 second. Retain both records and report

@@ -46,7 +46,8 @@ def verify_clock(clock):
 
 def verify_build(build, seed, manifest):
     require(build["compiler"] == manifest["compiler"] and "clang version" in build["compiler"].lower()
-            and build["flags"] == manifest["flags"], "Compiler or exact flags differ from the freeze")
+            and build["flags"] == manifest["flags"] and build["public_diagnostic_flags"] == manifest["public_diagnostic_flags"],
+            "Compiler or exact flags differ from the freeze")
     require(build["sources"] == build_sources(), "Archived source digests differ")
     require(build["common_callback_pointer_gate"] is True, "Common callback pointer gate failed")
     require(build["pins"] == manifest["pins"], "Pinned source and component eligibility differ from the freeze")
@@ -63,11 +64,12 @@ def verify_build(build, seed, manifest):
     compile_sources = [("solver", "solver/burgers2.c", []), ("volume", "solver/burgers2_volume.c", []),
                        ("dispatch", f"{timing}/driver.c", []), ("clock", f"{timing}/timer.c", [])]
     for degree, pin in manifest["pins"].items():
-        extra = [f"-DCK_BURGERS2_PUBLIC_ORDER={degree}", f'-DCK_BURGERS2_PIN="{pin["path"]}"']
+        extra = [*manifest["public_diagnostic_flags"], f"-DCK_BURGERS2_PUBLIC_ORDER={degree}",
+                 f'-DCK_BURGERS2_PIN="$BUILD/{pin["path"]}"']
         compile_sources.append((f"public_p{degree}", f"{probe}/public_adapter.c", extra))
     compile_sources.append(("counter", f"{timing}/counter.c", []))
     compile_commands = [row[1:] for row in commands if "-c" in row]
-    require(compile_commands == [[*manifest["flags"], "-I", "solver", "-I", probe, "-isystem", "$BUILD",
+    require(compile_commands == [[*manifest["flags"], "-I", "solver", "-I", probe,
                                   *extra, "-c", source, "-o", f"$BUILD/{target}.o"]
                                  for target, source, extra in compile_sources], "Object compile flags or sources changed")
     links = [row[1:] for row in commands if "-dynamiclib" in row]
@@ -77,12 +79,12 @@ def verify_build(build, seed, manifest):
             "Measured or validation-only linked inputs differ from the plan")
 
 
-def read_run(path, manifest, manifest_sha):
+def read_run(path, manifest, manifest_sha, mode):
     data = path.read_bytes()
     report = json.loads(data)
-    require(report["mode"] == "timing", f"Invalid run mode in {path}")
+    require(report["mode"] == mode, f"Invalid run mode in {path}")
     require(report["host"]["chip"] == "Apple M4 Max" and report["host"]["calling_threads"] == 1
-            and report["host"]["platform"].endswith("arm64-arm-64bit"), f"Wrong host or thread policy in {path}")
+            and report["host"]["machine"] == "arm64", f"Wrong host or thread policy in {path}")
     require(report["evidence"] == evidence_digests(manifest, manifest_sha) and report["seed"] in SEEDS,
             "Run does not match the frozen evidence or seeds")
     verify_clock(report["clock"])
@@ -98,7 +100,7 @@ def digest_valid(digest):
     return isinstance(digest, str) and len(digest) == 64 and all(char in "0123456789abcdef" for char in digest)
 
 
-def verify_case(case, clock, rng, study, pins):
+def verify_case(case, clock, rng, study, pins, check_only):
     require((case["nx"], case["ny"], case["time"]) == (GRID, GRID, FINAL_TIME), "Wrong timed grid or final time")
     cfg = Config(GRID, GRID, case["degree"], FINAL_TIME)
     expected_providers = list(PROVIDERS) if pins[str(cfg.degree)]["adapted_faces_eligible"] else ["generated", "gauss"]
@@ -130,6 +132,9 @@ def verify_case(case, clock, rng, study, pins):
             require(recorded == {"eligible": False, "available": False, "reason": "adapted public face component gate failed"},
                     "An unavailable public component was marked eligible")
     require(case["available_comparisons_pass"] is True, "An available preflight comparison failed")
+    if check_only:
+        require(case["blocks"] == [], "A validation-only archive contains timed blocks")
+        return
     orders = [list(order) for order in balanced_orders(providers, rng)]
     require([block["order"] for block in case["blocks"]] == orders, "Timed order differs from the frozen seed")
     for number, block in enumerate(case["blocks"], 1):
@@ -160,11 +165,13 @@ def main():
     parser.add_argument("run1", type=Path)
     parser.add_argument("run2", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--check-only", action="store_true", help="review two validation-only archives")
     args = parser.parse_args()
     require(not args.output.exists(), f"Archive already exists: {args.output}")
     manifest, manifest_sha = frozen_manifest()
     study = json.loads((ROOT / manifest["accuracy"]).read_bytes())
-    (a, sha_a), (b, sha_b) = (read_run(path, manifest, manifest_sha) for path in (args.run1, args.run2))
+    mode = "validation" if args.check_only else "timing"
+    (a, sha_a), (b, sha_b) = (read_run(path, manifest, manifest_sha, mode) for path in (args.run1, args.run2))
     require((a["seed"], b["seed"]) == SEEDS and a["process_id"] != b["process_id"], "Expected distinct protocol processes")
     timestamps = [datetime.fromisoformat(run[mark]) for run in (a, b) for mark in ("started_utc", "finished_utc")]
     require(all(time.utcoffset() is not None for time in timestamps) and timestamps == sorted(timestamps)
@@ -177,19 +184,24 @@ def main():
     for run in (a, b):
         rng = np.random.default_rng(run["seed"])
         for case in run["cases"]:
-            verify_case(case, run["clock"], rng, study, manifest["pins"])
+            verify_case(case, run["clock"], rng, study, manifest["pins"], args.check_only)
     cases = []
     for first, second in zip(a["cases"], reversed(b["cases"])):
         for key in ("initial_sha256", "validation", "providers", "counted_validation", "warmup", "pairs"):
             require(first[key] == second[key], f"Complete-solve preflight changed with link order: {key}")
+        if args.check_only:
+            cases.append({"degree": first["degree"], "name": first["name"], "preflight_verified": True})
+            continue
         comparisons = {name: decision(first, second, name, a["seed"], b["seed"]) for name in PAIR_LABELS}
         times = [{name: timing_stats([block["calls"][name]["elapsed_ns"] for block in case["blocks"]])
                   for name in case["providers"]} for case in (first, second)]
         cases.append({"degree": first["degree"], "name": first["name"], "times_ns": times,
                       "timed_calls_verified": True, "comparisons": comparisons})
-    report = {"input_archives_sha256": [sha_a, sha_b], "host": a["host"], "source_evidence": a["evidence"],
+    report = {"mode": mode, "input_archives_sha256": [sha_a, sha_b], "host": a["host"], "source_evidence": a["evidence"],
               "review_sha256": sha(Path(__file__).read_bytes()),
-              "seeds": SEEDS, "cases": cases, "all_timed_calls_verified": True}
+              "seeds": SEEDS, "cases": cases, "all_preflight_checks_verified": True}
+    if not args.check_only:
+        report["all_timed_calls_verified"] = True
     with args.output.open("x") as output:
         output.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
     return 0

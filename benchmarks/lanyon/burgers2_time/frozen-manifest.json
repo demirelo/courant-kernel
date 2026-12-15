@@ -1,5 +1,5 @@
 {
-  "format": "ck-burgers2-timing-freeze-v1",
+  "format": "ck-burgers2-timing-freeze-v2",
   "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
   "flags": [
     "-std=c11",
@@ -48,8 +48,8 @@
     "benchmarks/lanyon/burgers2_time/counter.c": "bece45af12b1d7e6ec6b28441f6c0221f5ca13133688a2c724ebae53bfe5117d",
     "benchmarks/lanyon/burgers2_time/driver.c": "f07b253ae18c93c94e26ac804147c58db2a78e8f28a991f79d7ebbf3bc6cd0b8",
     "benchmarks/lanyon/burgers2_time/protocol.py": "1bb5bf87c44589b3679c389f2c9af8248787c5a3056c493424fbef05b7237aad",
-    "benchmarks/lanyon/burgers2_time/review.py": "27df028c0a92fd082a44ed84e66fde0a4bfea978d33d2dd51fa264b6c85d7f77",
-    "benchmarks/lanyon/burgers2_time/run.py": "494ca82a3480c87146f3efdb9958b7fb24dff3a463fdeb4f58a32226f783a43e",
+    "benchmarks/lanyon/burgers2_time/review.py": "7f882e39dbb3696048f0244bf65e626071a60cde4b4af2836ac8189c0f315517",
+    "benchmarks/lanyon/burgers2_time/run.py": "38f64f4e3845fcd92cebd3c94203c598606b4b3a1cb817fe33f7ed0ae4c75d09",
     "benchmarks/lanyon/burgers2_time/timer.c": "1016c8cef1ac333eaebca37f1cae975d47faf310e1c6e7600097b009eba47ca7",
     "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
     "docs/BURGERS2-PRD.md": "fbb47776e24e2674b5312f5c2320203f33cf7891cea617235cf3a6b8d0ff2a00",
@@ -61,5 +61,11 @@
     "solver/burgers2_volume_generated.h": "fa0a4f39ca12c4b425879bdd7058e62ff76cb7b82f230cbb0e2ccf2b740f04cb",
     "tools/synthesize_burgers.py": "813a73ecc16c24a93e537a526937ab8a8b298aca0a13a236f310c799c63cdda9",
     "tools/synthesize_burgers2.py": "fe888fc19db7588a59e112381fd4dada707919f33f36c6251ba93d0b689ea450"
-  }
+  },
+  "public_diagnostic_flags": [
+    "-Wno-gnu-empty-struct",
+    "-Wno-strict-prototypes",
+    "-Wno-unused-parameter",
+    "-Wno-unused-variable"
+  ]
 }
