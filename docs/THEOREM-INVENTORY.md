@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 427 public theorems. The repository includes 31 statement bundles.
+The inventory covers 450 public theorems. The repository includes 32 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -588,3 +588,16 @@ fluxes preserve total mass. A zero velocity gives the identity.
 These results concern the discrete method in real arithmetic.
 
 SHA-256 `c90f4fc81de28f017954185cbd0a776e95f013161b19c0ccdade1d6bbca8964b`.
+
+## R31 · Viscous Burgers flow on a periodic line
+
+The [statements](../specs/R31-STATEMENTS-v1.txt) connect the
+[centered viscous flux](../CourantKernel/ViscousLine.lean) with a
+weighted average of an inviscid stage and the two neighboring values.
+With positive viscosity ν and spacing Δx, assume |u| ≤ M initially,
+Δt ≥ 0 and 3 M Δt/Δx + 2 ν Δt/Δx² ≤ 1. The real method preserves
+the initial range and does not increase total variation. Periodic mass
+stays constant through Euler stages and repeated SSPRK2 steps.
+The grid may have only one or two cells.
+
+SHA-256 `22ffac65cef0ac4e4678ea540ba75b2da4f88629ce8d8220169f2d88e65428e3`.

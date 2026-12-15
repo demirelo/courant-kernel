@@ -1,3 +1,4 @@
+import CourantKernel.ViscousLine
 import CourantKernel.AdvectionCube
 import CourantKernel.BurgersCube
 import CourantKernel.MHDPlane
@@ -76,7 +77,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 427 :
+audit_axioms 450 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -504,5 +505,28 @@ audit_axioms 427 :
   CourantKernel.AdvectionCube.euler_periodic_sum
   CourantKernel.AdvectionCube.ssprk2_periodic_sum
   CourantKernel.AdvectionCube.advance_periodic_mass
+  CourantKernel.ViscousLine.lf_split_general
+  CourantKernel.ViscousLine.pinned_speed_bounds
+  CourantKernel.ViscousLine.zero_pair_denominator
+  CourantKernel.ViscousLine.zero_pair_fluctuations
+  CourantKernel.ViscousLine.guarded_public_waves_eq_native
+  CourantKernel.ViscousLine.pinned_reconstructed_split
+  CourantKernel.ViscousLine.centered_flux_eq_gradient
+  CourantKernel.ViscousLine.euler_eq_flux_difference
+  CourantKernel.ViscousLine.euler_eq_add_average
+  CourantKernel.ViscousLine.euler_eq_blend
+  CourantKernel.ViscousLine.euler_zero_diffusion_weight
+  CourantKernel.ViscousLine.diffusionWeight_bounds
+  CourantKernel.ViscousLine.inviscid_blend_cfl
+  CourantKernel.ViscousLine.euler_pure_averaging
+  CourantKernel.ViscousLine.euler_inRange
+  CourantKernel.ViscousLine.euler_tvd
+  CourantKernel.ViscousLine.euler_periodic_mass
+  CourantKernel.ViscousLine.ssprk2_inRange
+  CourantKernel.ViscousLine.ssprk2_tvd
+  CourantKernel.ViscousLine.ssprk2_periodic_mass
+  CourantKernel.ViscousLine.iterate_inRange
+  CourantKernel.ViscousLine.iterate_tvd
+  CourantKernel.ViscousLine.iterate_periodic_mass
 
 end CourantKernel
