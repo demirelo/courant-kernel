@@ -284,7 +284,7 @@ def check_plan(test, r):
             "scale": p["scale"],
             "predictor": p["predictor"],
             "c": abs(v) * p["scale"],
-            "positive_speed": max(v, 0.0),
+            "positive_speed": max(0.0, v),
             "negative_speed": min(v, 0.0),
         }.items()
     }

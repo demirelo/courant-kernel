@@ -144,6 +144,8 @@ class Protocol(unittest.TestCase):
             "costs",
             "proof",
             "mutation",
+            "flip_reference",
+            "refresh_command",
             "empty",
             "bits",
             "axiom",
@@ -162,9 +164,15 @@ class Protocol(unittest.TestCase):
                 )
             elif mode == "bits":
                 accuracy[0]["plan"]["scale"] = -0.0
-            elif mode == "mutation":
+            elif mode == "refresh_command":
+                for item in [*altered["builds"], altered["suite"]]:
+                    item["manifest"]["toolchain"]["refresh_command"] = ["true"]
+            elif mode in ("mutation", "flip_reference"):
                 suite = altered["suite"]
-                suite["data"]["mutations"]["slope"]["rejected"] = False
+                if mode == "mutation":
+                    suite["data"]["mutations"]["slope"]["rejected"] = False
+                else:
+                    suite["data"]["mutations"]["stored_bit"]["references"]["lean"]["rejected"] = False
                 entry = suite["manifest"]
                 for key in ("artifacts", "reproducible_artifacts"):
                     entry[key]["suite.json"] = machine.hash_json(suite["data"])
@@ -181,6 +189,19 @@ class Protocol(unittest.TestCase):
                 altered["builds"][1]["costs"] = {}
             with self.subTest(mode=mode), self.assertRaises(ValueError):
                 machine.check_reproduction(FOLDER, accuracy, altered)
+
+    def test_negative_zero(self):
+        cases = p.read(FOLDER / "reproducibility.json")["suite"]["data"]["cases"]
+        r = next(c for c in cases if c["name"] == "zero_velocity")
+        q = next(c for c in p.read(FOLDER / "accuracy.json") if c["name"] == "zero_velocity")
+        r["velocity"] = -0.0
+        r["plan_bits"]["negative_speed"] = 1 << 63
+        machine.check_plan(q, r)
+        for key in ("negative_speed", "positive_speed"):
+            r["plan_bits"][key] ^= 1 << 63
+            with self.assertRaisesRegex(ValueError, "plan bits"):
+                machine.check_plan(q, r)
+            r["plan_bits"][key] ^= 1 << 63
 
     def test_identity_uses_relative_branch_addresses(self):
         def loop(pc, reg="x0", delta=0):

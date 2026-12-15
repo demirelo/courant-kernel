@@ -133,7 +133,7 @@
     "benchmarks/lanyon/pulse/batch.c": "5e9f956857521a95355eb137b0ba2adfa778fba8434783876fd4a3456cbbad8b",
     "benchmarks/lanyon/pulse/pulse_native.py": "67ceef53b69d0cb5361b22e63209f1e67c460ab3a352ff366c0b7358b13e7785",
     "benchmarks/lanyon/pulse/pulse_measure.py": "b519865db7fc5aa7104700f4cb4097a71603fb2afb0fb8a9d251aa7a778f8c81",
-    "benchmarks/lanyon/pulse/pulse_machine.py": "2951046b1898272e6f37226ebe1f107604c87d20276892aca5aad5832de78dee",
+    "benchmarks/lanyon/pulse/pulse_machine.py": "4d870b27d509db4b4a4504ecb89e8385bf129ecd3ba06c6d64596ced2b7b8662",
     "benchmarks/lanyon/pulse/pulse_protocol.py": "52b1786852b047a42ef88b7a318fd931a7c8b4358b29f7c45adb70c7119fe5af",
     "benchmarks/lanyon/pulse/reproduce.py": "45087233892530cd90f2ddc900193d1f34e867b7d43c278668f7c40952d99915",
     "benchmarks/lanyon/burgers_plane/analysis.py": "98d69c25c08c35920caa82ee29d2663254252dd85ca7be73a2e94dbd60cf01eb",
