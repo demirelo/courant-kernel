@@ -69,3 +69,18 @@ translation path, and tuning against the measured trials. Use distinct
 random streams for each process and interval. Publish each result,
 including losses and inconclusive runs. Limit comparisons to local
 components in the common driver.
+
+## Decision before measurement
+
+Apple Clang at the original settings emitted two calls to `_bzero`
+in each guarded sweep. In untimed diagnostics, suppressing that
+optimization still moved the guard outside the wave loop. Preventing
+that motion also removed vector divisions on the guarded path alone.
+Keep the original settings on all translation units and at link time.
+Collect all 300 correctness records. Withhold the four comparisons
+with a stationary axis. Time only the eight cases with all components
+nonzero against the original public functions. Keep the shared driver,
+dispatch code, stages and sweeps in the assembly record. Check
+per-axis counts in a separate instrumented build and compare its
+field hashes with those from the timed image. Check every scratch
+field by calling the actual sweep symbols in that image.

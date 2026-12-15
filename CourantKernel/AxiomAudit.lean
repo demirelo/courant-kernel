@@ -1,3 +1,4 @@
+import CourantKernel.AdvectionCube
 import CourantKernel.BurgersCube
 import CourantKernel.MHDPlane
 import CourantKernel.FastWave
@@ -75,7 +76,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 407 :
+audit_axioms 427 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -483,5 +484,25 @@ audit_axioms 407 :
   CourantKernel.BurgersCube.euler_reduce
   CourantKernel.BurgersCube.ssprk2_reduce
   CourantKernel.BurgersCube.advance_reduce
+  CourantKernel.AdvectionCube.speedDenominator_eq_zero_iff
+  CourantKernel.AdvectionCube.fluctuations_zero
+  CourantKernel.AdvectionCube.guarded_public_waves_eq_native
+  CourantKernel.AdvectionCube.cellFluxChange_eq_slope
+  CourantKernel.AdvectionCube.lineChange_eq_fluxDifference
+  CourantKernel.AdvectionCube.speedSum_eq_zero_iff
+  CourantKernel.AdvectionCube.weights_form_convex_combination
+  CourantKernel.AdvectionCube.line_courant_eq
+  CourantKernel.AdvectionCube.weightedLine_eq_zero
+  CourantKernel.AdvectionCube.euler_eq_weighted_lines
+  CourantKernel.AdvectionCube.euler_zero
+  CourantKernel.AdvectionCube.ssprk2_zero
+  CourantKernel.AdvectionCube.advance_zero
+  CourantKernel.AdvectionCube.euler_inRange
+  CourantKernel.AdvectionCube.ssprk2_inRange
+  CourantKernel.AdvectionCube.advance_inRange
+  CourantKernel.AdvectionCube.advance_inRange_of_physical_steps
+  CourantKernel.AdvectionCube.euler_periodic_sum
+  CourantKernel.AdvectionCube.ssprk2_periodic_sum
+  CourantKernel.AdvectionCube.advance_periodic_mass
 
 end CourantKernel

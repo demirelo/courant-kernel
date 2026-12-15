@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 407 public theorems. The 30 statement bundles and their
-extensions cover 390. The worked example adds three. The contract checker
+The inventory covers 427 public theorems. The repository includes 31 statement bundles.
+The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -577,3 +577,14 @@ reduce to the line update. These results concern the real discrete
 method. They give no three-dimensional total variation bound.
 
 SHA-256 `eccf123d8c7e4fedcb5d373927f8e5ad79e0de5470b5f60ecf101826c045414c`.
+
+## R30 · Signed transport on a periodic cube
+
+The [statements](../specs/R30-STATEMENTS-v1.txt) cover a
+[three-dimensional update](../CourantKernel/AdvectionCube.lean)
+with constant signed velocity. A convex combination of line steps
+preserves the initial range for a Courant sum at most 1/3. Periodic
+fluxes preserve total mass. A zero velocity gives the identity.
+These results concern the discrete method in real arithmetic.
+
+SHA-256 `c90f4fc81de28f017954185cbd0a776e95f013161b19c0ccdade1d6bbca8964b`.

@@ -1,0 +1,187 @@
+{
+  "candidates": [
+    "0.0",
+    "speed",
+    "fmin(0.0, speed)",
+    "fmax(0.0, speed)",
+    "fabs(speed)"
+  ],
+  "directions": {
+    "x": {
+      "fluctuations": {
+        "minus": {
+          "expression": "fmin(0.0, speed) * (right - left)",
+          "factor": "fmin(0.0, speed)",
+          "negative_speed": [
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "-1"
+            ],
+            [
+              [
+                1,
+                0,
+                1
+              ],
+              "1"
+            ]
+          ],
+          "positive_speed": [],
+          "zero_speed": "0"
+        },
+        "plus": {
+          "expression": "fmax(0.0, speed) * (right - left)",
+          "factor": "fmax(0.0, speed)",
+          "negative_speed": [],
+          "positive_speed": [
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "1"
+            ],
+            [
+              [
+                1,
+                0,
+                1
+              ],
+              "-1"
+            ]
+          ],
+          "zero_speed": "0"
+        }
+      },
+      "reconstruction_and_flux_checked": true
+    },
+    "y": {
+      "fluctuations": {
+        "minus": {
+          "expression": "fmin(0.0, speed) * (right - left)",
+          "factor": "fmin(0.0, speed)",
+          "negative_speed": [
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "-1"
+            ],
+            [
+              [
+                1,
+                0,
+                1
+              ],
+              "1"
+            ]
+          ],
+          "positive_speed": [],
+          "zero_speed": "0"
+        },
+        "plus": {
+          "expression": "fmax(0.0, speed) * (right - left)",
+          "factor": "fmax(0.0, speed)",
+          "negative_speed": [],
+          "positive_speed": [
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "1"
+            ],
+            [
+              [
+                1,
+                0,
+                1
+              ],
+              "-1"
+            ]
+          ],
+          "zero_speed": "0"
+        }
+      },
+      "reconstruction_and_flux_checked": true
+    },
+    "z": {
+      "fluctuations": {
+        "minus": {
+          "expression": "fmin(0.0, speed) * (right - left)",
+          "factor": "fmin(0.0, speed)",
+          "negative_speed": [
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "-1"
+            ],
+            [
+              [
+                1,
+                0,
+                1
+              ],
+              "1"
+            ]
+          ],
+          "positive_speed": [],
+          "zero_speed": "0"
+        },
+        "plus": {
+          "expression": "fmax(0.0, speed) * (right - left)",
+          "factor": "fmax(0.0, speed)",
+          "negative_speed": [],
+          "positive_speed": [
+            [
+              [
+                0,
+                1,
+                1
+              ],
+              "1"
+            ],
+            [
+              [
+                1,
+                0,
+                1
+              ],
+              "-1"
+            ]
+          ],
+          "zero_speed": "0"
+        }
+      },
+      "reconstruction_and_flux_checked": true
+    }
+  },
+  "nonzero_speed_domain": "a = \u00b1A, A > 0",
+  "pin_blob": "df5d9b5e72769d1a61a92f2f4cf839d5f808f2a6",
+  "pin_revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+  "pin_sha256": "dfa08ec36cbbecbea0b53e02d4984bdd9a92a968ad4448a6f8db44fe1623c4a3",
+  "polynomial_variable_order": [
+    "left",
+    "right",
+    "A"
+  ],
+  "scope": "R30 exact real component expressions and source bindings",
+  "source_sha256": {
+    "benchmarks/lanyon/advection_cube/adapter.c": "f47b8485daaab8e405a93aff7b85c51c7fee7d9148ab335a7eb46b540d377c2c",
+    "solver/advection_cube.c": "436ad06686d496802db25c5464573a0f62f30b866972675e9e62af45dce571d0",
+    "solver/advection_cube_generated.h": "3bb58aa4bd8efccbd659629aab41e3f1af41745f11536e4e06a8bebdd8837fa7",
+    "solver/advection_cube_spatial.inc": "a5e455b9508ba5a1c58306ff3f3f53755c464d43e64f8ae43d1e6cd60a3a6f56"
+  },
+  "zero_speed_domain": "a = 0, pinned denominator zero, public adapter returns zeros"
+}

@@ -1,0 +1,745 @@
+{
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "build": {
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/advection-cube.dylib",
+      "-DCK_AC_COUNT",
+      "-I",
+      "solver",
+      "-DCK_ADVECTION_CUBE_PIN=\"$BUILD/linear_advection_3d.c\"",
+      "solver/advection_cube.c",
+      "benchmarks/lanyon/advection_cube/adapter.c",
+      "-lm",
+      "-o",
+      "$BUILD/advection-cube.dylib"
+    ],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "flags": [
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/advection-cube.dylib",
+      "-DCK_AC_COUNT"
+    ],
+    "library_sha256": "95e46efe6dd3374315ed58a0646c9166f22891921ceffd9c6b5192659eba5dca",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "public_pin": {
+      "denominator_sites": [
+        302,
+        304,
+        324,
+        326,
+        346,
+        348
+      ],
+      "git_blob_sha1": "df5d9b5e72769d1a61a92f2f4cf839d5f808f2a6",
+      "path": "implementations/linear_advection_3d.c",
+      "repository": "lanyonai/AdvectionDiffusion",
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "sha256": "dfa08ec36cbbecbea0b53e02d4984bdd9a92a968ad4448a6f8db44fe1623c4a3"
+    },
+    "sources_sha256": {
+      "benchmarks/lanyon/advection_cube/adapter.c": "f47b8485daaab8e405a93aff7b85c51c7fee7d9148ab335a7eb46b540d377c2c",
+      "benchmarks/lanyon/advection_cube/adapter.h": "e69c953afc9042b406d8aa6bbcf837654954cca0fe328b18697378f7676bdf8c",
+      "benchmarks/lanyon/advection_cube/native.py": "df2d5673d25820afccd0323fdb2c380a37bf1cc6ac3f9acb0a11c2af3b831ae0",
+      "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+      "docs/ADVECTION-CUBE-PRD.md": "b7c10f8ebd261c6441c402d21214b3f9acf1e60e78abe662b2cb119e94e40a57",
+      "solver/advection_cube.c": "436ad06686d496802db25c5464573a0f62f30b866972675e9e62af45dce571d0",
+      "solver/advection_cube.h": "cc9f81d6a0058c62bf2d3d22966e2d66c327f3b2412819b91810d2549371fe95",
+      "solver/advection_cube_generated.h": "3bb58aa4bd8efccbd659629aab41e3f1af41745f11536e4e06a8bebdd8837fa7",
+      "solver/advection_cube_internal.h": "2121a41efc2608222fa91a1362f38302307b6e1ad9937e9a5e025506401528ee",
+      "solver/advection_cube_spatial.inc": "a5e455b9508ba5a1c58306ff3f3f53755c464d43e64f8ae43d1e6cd60a3a6f56",
+      "solver/burgers_cube_generated.h": "8c68167d4f85af886e8ffd5261c1e21f7615cd66bca3823a1b9c2d3391690468",
+      "solver/burgers_cube_spatial.inc": "3d83a188d93ca3dfa502c690386bca76b69de43c8b870456c1399dbb3024993f",
+      "tools/generate_burgers_cube.py": "70b722c566cbd3e105530c8884705b98159e3b54d6241e370327fae9243119b1",
+      "tools/generate_transport_cube.py": "e595ee8b88d53d36d210adbec0f075c21a59f882a9adc60f4f9d5e7d3f368b42"
+    },
+    "target": "arm64-apple-macosx27.2.0"
+  },
+  "columns": [
+    "entries",
+    "reconstructions",
+    "waves",
+    "updates"
+  ],
+  "count_program_sha256": "5c9b46b61787e48da59ad0fbc7c758d33e380e1cf9dbcdf9844a8fcfe90b6ba4",
+  "format": 1,
+  "generator": "signed dyadic linear-index field",
+  "pass": true,
+  "rows": [
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "38bb0712c28b80b14a02064a56d80e45dfb89e27e2fe067292dd9bd9f9c0095b",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        -0.5,
+        0.25
+      ]
+    },
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "38bb0712c28b80b14a02064a56d80e45dfb89e27e2fe067292dd9bd9f9c0095b",
+      "pass": true,
+      "provider": "guarded",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        -0.5,
+        0.25
+      ]
+    },
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "38bb0712c28b80b14a02064a56d80e45dfb89e27e2fe067292dd9bd9f9c0095b",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        -0.5,
+        0.25
+      ]
+    },
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "f0b34da69cc25789a52d030a0069d8ed1503015f390be6a2afecd25c5edd755a",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        -1.0,
+        0.5,
+        -0.25
+      ]
+    },
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "f0b34da69cc25789a52d030a0069d8ed1503015f390be6a2afecd25c5edd755a",
+      "pass": true,
+      "provider": "guarded",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        -1.0,
+        0.5,
+        -0.25
+      ]
+    },
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "f0b34da69cc25789a52d030a0069d8ed1503015f390be6a2afecd25c5edd755a",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        -1.0,
+        0.5,
+        -0.25
+      ]
+    },
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "1ef7bad4972e915dfac035fd3c97a8c4ebd6b2ddbecbe36d75cfd370028d6133",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "accepted_steps": 32,
+      "expected_per_axis": [
+        64,
+        2097152,
+        2097152,
+        2097152
+      ],
+      "initial_sha256": "a1b2533607bff53452e98546fa2464749ee3bc6ec464eca4634da1904cb69390",
+      "n": 32,
+      "observed_by_axis": [
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ],
+        [
+          64,
+          2097152,
+          2097152,
+          2097152
+        ]
+      ],
+      "output_sha256": "1ef7bad4972e915dfac035fd3c97a8c4ebd6b2ddbecbe36d75cfd370028d6133",
+      "pass": true,
+      "provider": "guarded",
+      "rhs_evaluations": 64,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "0905c68b7f448a97077cfed38fb58c75ca511a888ef71e1a6a705aade17ecca3",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        -0.5,
+        0.25
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "0905c68b7f448a97077cfed38fb58c75ca511a888ef71e1a6a705aade17ecca3",
+      "pass": true,
+      "provider": "guarded",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        -0.5,
+        0.25
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "0905c68b7f448a97077cfed38fb58c75ca511a888ef71e1a6a705aade17ecca3",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        -0.5,
+        0.25
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "5ed271cd406ae65d50f8cf8096f44da2b7683442603f5358171ce4e55e7ede8e",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        -1.0,
+        0.5,
+        -0.25
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "5ed271cd406ae65d50f8cf8096f44da2b7683442603f5358171ce4e55e7ede8e",
+      "pass": true,
+      "provider": "guarded",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        -1.0,
+        0.5,
+        -0.25
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "5ed271cd406ae65d50f8cf8096f44da2b7683442603f5358171ce4e55e7ede8e",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        -1.0,
+        0.5,
+        -0.25
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "2c0ed41987a640d6dfaf95bedb2dbb8033b366bd3d61129e352aef5f3cc0fe76",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "accepted_steps": 64,
+      "expected_per_axis": [
+        128,
+        33554432,
+        33554432,
+        33554432
+      ],
+      "initial_sha256": "587266fe0ca4affde67576bf76435449345be47bdd4be65e29009b819ce1a40c",
+      "n": 64,
+      "observed_by_axis": [
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ],
+        [
+          128,
+          33554432,
+          33554432,
+          33554432
+        ]
+      ],
+      "output_sha256": "2c0ed41987a640d6dfaf95bedb2dbb8033b366bd3d61129e352aef5f3cc0fe76",
+      "pass": true,
+      "provider": "guarded",
+      "rhs_evaluations": 128,
+      "solve_status": 0,
+      "velocity": [
+        1.0,
+        0.0,
+        -0.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+namespace CourantKernel.AdvectionCube
+
+open BurgersCube (Axis State line inRange mass)
+open scoped BigOperators
+
+theorem speedDenominator_eq_zero_iff (a : ℝ) : |a| = 0 ↔ a = 0
+
+theorem fluctuations_zero (left right : ℝ) :
+    fluctuationMinus 0 left right = 0 ∧ fluctuationPlus 0 left right = 0
+
+theorem guarded_public_waves_eq_native (a : Velocity) (axis : Axis) (left right : ℝ) :
+    guardedPublicMinus (a axis) left right = fluctuationMinus (a axis) left right ∧
+    guardedPublicPlus (a axis) left right = fluctuationPlus (a axis) left right
+
+theorem cellFluxChange_eq_slope {G : PeriodicGrid} (a : ℝ) (u : G.State) (j : G.Cell) :
+    a * Minmod.rightReconstruction u j - a * Minmod.leftReconstruction u j = a * Minmod.slope u j
+
+theorem lineChange_eq_fluxDifference {G : PeriodicGrid} (a : ℝ) (u : G.State) (j : G.Cell) :
+    lineChange a u j = Minmod.numericalFlux a u j - Minmod.numericalFlux a u (j - 1)
+
+theorem speedSum_eq_zero_iff (a : Velocity) : speedSum a = 0 ↔ ∀ axis, a axis = 0
+
+theorem weights_form_convex_combination (a : Velocity) (hs : 0 < speedSum a) :
+    (∀ axis, 0 ≤ weight a axis) ∧ weight a .x + weight a .y + weight a .z = 1
+
+theorem line_courant_eq (a : Velocity) (axis : Axis) (scale : ℝ) :
+    SignedUpwind.courant (direction (a axis)) (speedSum a * scale) 1 = speedSum a * scale
+
+theorem weightedLine_eq_zero {G : PeriodicGrid} (a : Velocity) (axis : Axis) (scale : ℝ)
+    (u : G.State) (j : G.Cell) (ha : a axis = 0) :
+    weight a axis = 0 ∧ weightedLine a axis scale u j = 0
+
+theorem euler_eq_weighted_lines {G : PeriodicGrid} (a : Velocity) (scale : ℝ) (u : State G)
+    (x y z : G.Cell) (hs : 0 < speedSum a) :
+    euler a scale u x y z =
+      weightedLine a .x scale (line .x u y z) x +
+      weightedLine a .y scale (line .y u x z) y +
+      weightedLine a .z scale (line .z u x y) z
+
+theorem euler_zero {G : PeriodicGrid} (a : Velocity) (scale : ℝ) (u : State G) (hs : speedSum a = 0) :
+    euler a scale u = u
+
+theorem ssprk2_zero {G : PeriodicGrid} (a : Velocity) (scale : ℝ) (u : State G) (hs : speedSum a = 0) :
+    ssprk2 a scale u = u
+
+theorem advance_zero {G : PeriodicGrid} (a : Velocity) (scales : List ℝ) (u : State G) (hs : speedSum a = 0) :
+    advance a scales u = u
+
+theorem euler_inRange {G : PeriodicGrid} (a : Velocity) {scale lo hi : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : speedSum a * scale ≤ 1 / 3) (hu : inRange lo hi u) :
+    inRange lo hi (euler a scale u)
+
+theorem ssprk2_inRange {G : PeriodicGrid} (a : Velocity) {scale lo hi : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : speedSum a * scale ≤ 1 / 3) (hu : inRange lo hi u) :
+    inRange lo hi (ssprk2 a scale u)
+
+theorem advance_inRange {G : PeriodicGrid} (a : Velocity) {lo hi : ℝ} {u : State G} (scales : List ℝ)
+    (hscales : ∀ scale ∈ scales, 0 ≤ scale ∧ speedSum a * scale ≤ 1 / 3) (hu : inRange lo hi u) :
+    inRange lo hi (advance a scales u)
+
+theorem advance_inRange_of_physical_steps {G : PeriodicGrid} (a : Velocity) {dx lo hi : ℝ}
+    {u : State G} (steps : List ℝ) (hdx : 0 < dx)
+    (hsteps : ∀ dt ∈ steps, 0 ≤ dt ∧ speedSum a * dt / dx ≤ 1 / 3)
+    (hu : inRange lo hi u) :
+    inRange lo hi (advance a (steps.map (· / dx)) u)
+
+theorem euler_periodic_sum {G : PeriodicGrid} (a : Velocity) (scale : ℝ) (u : State G) :
+    (∑ z, ∑ y, ∑ x, euler a scale u x y z) = ∑ z, ∑ y, ∑ x, u x y z
+
+theorem ssprk2_periodic_sum {G : PeriodicGrid} (a : Velocity) (scale : ℝ) (u : State G) :
+    (∑ z, ∑ y, ∑ x, ssprk2 a scale u x y z) = ∑ z, ∑ y, ∑ x, u x y z
+
+theorem advance_periodic_mass {G : PeriodicGrid} (a : Velocity) (dx : ℝ) (scales : List ℝ) (u : State G) :
+    mass dx (advance a scales u) = mass dx u
+
+end CourantKernel.AdvectionCube
