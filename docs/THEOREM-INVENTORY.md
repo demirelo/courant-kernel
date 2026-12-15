@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 490 public theorems. The repository includes 35 statement bundles.
+The inventory covers 497 public theorems. The repository includes 36 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -638,3 +638,14 @@ variation under the real Courant condition. The executable field
 comparisons cover only the checked binary64 traces.
 
 SHA-256 `85c03e816e27a81846c50d3f46703202db5d3cf5bcf06b30c013d5e313607f90`.
+
+## R35 · Synthesized Maxwell operators
+
+The [statements](../specs/R35-STATEMENTS-v1.txt) cover the [generated
+real operator](../CourantKernel/GeneratedMaxwell.lean). Lean checks
+reconstruction, signed fluctuations and the within-cell flux change,
+then proves the full Euler and SSPRK2 identities. Repeated steps
+preserve every component sum. The characteristic variation result
+applies to fields that repeat the same line under the stated step bound.
+
+SHA-256 `dd584fe9801ee18ab2ebb337b3f3816bfca951e0036688aae763b4f4878587d4`.

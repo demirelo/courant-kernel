@@ -23,7 +23,7 @@ CI_WORKFLOW = REPOSITORY_ROOT / ".github" / "workflows" / "ci.yml"
 class ContractAttestationTests(unittest.TestCase):
     def test_current_repository_matches_every_frozen_bundle(self) -> None:
         self.assertEqual(verify_contracts(REPOSITORY_ROOT), [])
-        self.assertEqual(len(FROZEN_BUNDLES), 35)
+        self.assertEqual(len(FROZEN_BUNDLES), 36)
 
     def test_changed_bundle_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
