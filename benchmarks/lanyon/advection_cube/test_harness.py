@@ -50,8 +50,25 @@ class HarnessTests(unittest.TestCase):
         self.assertTrue(all(x["velocity"] == "partial" for x in analysis.WITHHELD))
         self.assertTrue(all(x[-1] == "raw" for x in analysis.CONDITIONS))
 
+    def test_only_plain_entry_points(self):
+        import native
+
+        machine.check_providers(native.PROVIDERS)
+        for symbol in ("ck_advection_cube_generated_solve", "ck_advection_cube_solve_observed"):
+            with self.assertRaises(ValueError):
+                machine.check_providers({**native.PROVIDERS, "generated": symbol})
+        with self.assertRaises(ValueError):
+            machine.check_providers(native.OBSERVED_PROVIDERS)
+
     def test_primary_branch_gates(self):
-        for op in ("fcmp d0, d1", "fccmp d0, d1, #0, eq", "mov.d x0, v0[1]", "umov x8, v2.d[1]"):
+        for op in (
+            "fcmp d0, d1",
+            "fccmp d0, d1, #0, eq",
+            "mov.d x0, v0[1]",
+            "umov x8, v2.d[1]",
+            "umov.b w0, v2[1]",
+            "smov.s x8, v0[1]",
+        ):
             with self.subTest(op=op), self.assertRaisesRegex(ValueError, "floating bits"):
                 machine.inspect_text(example().replace("nop", op, 1), include_driver=False)
         with self.assertRaisesRegex(ValueError, "loop structures"):

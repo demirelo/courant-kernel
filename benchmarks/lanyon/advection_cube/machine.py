@@ -21,6 +21,18 @@ METHODS = ("generated", "public_raw", "public_guarded")
 AUDITED_LISTING = "5dc019fd538dbc813ada94c616caabec677754723a989aeadeb4ddd5d812e02e"
 
 
+def check_providers(mapping):
+    require(
+        mapping
+        == {
+            "generated": PREFIX[1:] + "solve",
+            "raw": PREFIX[1:] + "public_raw_solve",
+            "guarded": PREFIX[1:] + "public_guarded_solve",
+        },
+        "unaudited solver entry",
+    )
+
+
 def dispatch(blocks):
     # Validate the arm64 calling sequence seen in the pre-timing audit.
     # The shared driver takes the stage address in x7. Its two Euler calls
@@ -87,7 +99,7 @@ def inspect_text(text, *, include_driver=True):
                 # Only the excluded guarded routine may use a bulk fill.
                 if method != "public_guarded":
                     require(
-                        not re.search(r"\b(?:fmov|[us]mov|mov(?:\.[a-z0-9]+)?)\s+[wx][0-9]+,\s*[vdsqh]", body)
+                        not re.search(r"\b(?:fmov|[us]?mov)(?:\.[a-z0-9]+)?\s+[wx][0-9]+,\s*[vdsqh]", body)
                         and not any(op.startswith(("fcmp", "fccmp", "fcm", "fcvt")) for op in ops),
                         "review integer test on floating bits",
                     )

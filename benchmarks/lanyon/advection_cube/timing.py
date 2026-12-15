@@ -155,6 +155,7 @@ def prepare(folder, source):
 def solve(lib, method, initial, field, out, row, key):
     cfg = native.config(initial.shape[0], SPEEDS[row["velocity"]])
     stats = native.Stats()
+    machine.check_providers(native.PROVIDERS)
     function = getattr(lib, native.PROVIDERS[method])
     args = (ct.byref(cfg), native.pointer(field), native.pointer(out), ct.byref(stats), native.Observer(), None)
     # Condition the same pages in the same order. No method retains a pointer or plan.
