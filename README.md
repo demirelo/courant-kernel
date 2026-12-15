@@ -42,6 +42,19 @@ python3 tools/synthesize_burgers.py --check
 python3 -m unittest -v tools/test_burgers_volume.py
 ```
 
+The [two-dimensional solver](benchmarks/lanyon/burgers2/README.md) advances smooth periodic
+waves before shock formation. Its [generator](tools/synthesize_burgers2.py)
+uses the tensor product of exact moments. The [proof](CourantKernel/TensorFlux.lean)
+reduces the real integral to those moments. A separate test checks all
+890 coefficient positions against the generated C source. The
+[public component checks](benchmarks/lanyon/burgers2_probe/README.md)
+explain why the comparison uses only the adapted faces.
+
+```sh
+lake build CourantKernel.TensorFlux
+python3 -m unittest -v tools/test_tensor_flux.py
+```
+
 ## Synthesize a final-time solver
 
 [Generate a plan](docs/SYNTHESIS.md) for a periodic 2D advection–diffusion
@@ -197,7 +210,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R20Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R21Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 

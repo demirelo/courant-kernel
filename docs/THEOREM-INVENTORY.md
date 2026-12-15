@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 281 public theorems. The 21 statement bundles and their
-extensions cover 278. The worked example adds three. The contract checker
+The inventory covers 286 public theorems. The 22 statement bundles and their
+extensions cover 283. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -453,3 +453,17 @@ only the first result for degree one. The constant test function
 has derivative zero. These exact integrals do not establish that
 the generated floating-point code evaluates them without error.
 SHA-256 `9b17851b443c635d06a71b6df92d282fc9abe3a2bb4d821f83d233606ed1de76`.
+
+## R21 · Tensor Burgers flux
+
+The [R21 statements](../specs/R21-STATEMENTS-v1.txt) prove the derivative
+formula and exact triple integrals for rational quadratics. They include
+the sixth moment that occurs in the transverse direction. For an arbitrary
+finite expansion with real amplitudes, the weak integral of the quadratic
+flux factors into an ordered sum of products of these one-dimensional
+moments. The last theorem proves that merging the two orders of each
+off-diagonal pair preserves the integral. The code check evaluates the rational factors in Lean and checks
+the merged binary64 literals in both generated kernels. The proof applies
+to real arithmetic. It does not verify floating-point accumulation,
+time integration or the compiler.
+SHA-256 `97e73607e592fc8c17f3061c1ea92b3bde2c8be18b3884568a162d084c982fdd`.

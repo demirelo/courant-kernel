@@ -1,136 +1,92 @@
-# Lanyon comparison index
+# Replay the scientific checks
 
-Lanyon publishes [linear](https://lanyon.ai/research/linear-benchmarking/)
-and [nonlinear](https://lanyon.ai/research/nonlinear-benchmarking/)
-generation benchmarks. Both score generated work from prompts. The tasks
-include code generation, proof checks, cost and a grading panel. We have
-no comparable hosted generation or panel results. The times here measure
-local CPU execution. They answer a narrower question. What changes when
-CK replaces public numerical components in the same driver?
+Run the commands from the repository root in one Bash session. Install
+[Lean via elan](https://lean-lang.org/install/), Clang, Python 3.11 or later
+and NumPy. The first build needs the pinned Lean toolchain and Mathlib.
+The source inventory needs network access on the first run. Use a new
+output directory each time to keep earlier results.
 
-## Published benchmark problems
-
-| Problem | What CK checked | Remaining limit |
-|---|---|---|
-| [1D pulse](wave1/README.md) | Two circuits, 64 cells. Peak 0.998959. Mean absolute error 0.048223. | The hosted driver and raw field are missing. |
-| [2D Maxwell](maxwell/README.md) | Diagonal wave, 100². Mean absolute electric field error 0.013718. Refinement and both polarizations. | Characteristic limiting changes the method. We tested the original componentwise path separately. |
-| [Burgers](burgers/README.md) | Sine shock and open pulse. Mean absolute errors below 0.0075 at 128 cells. | We chose the grid, step rule and output times for these finite-volume tests. |
-| [Euler](euler/README.md) | Four quadrants, 800² at t=0.8. Positive density and pressure. Two additional 1D Riemann problems. | The 2D check uses refinement. The initial CK solver lost both comparisons. The branch-free solver won both with the original CK output bits. |
-
-Every timed path starts from the prescribed initial state and computes the
-requested field. Each report specifies the plan and cache conditions,
-input reuse, integration, timing boundaries and controller policy. Adapter
-costs count toward the adapted method. A result for a modified adapter
-does not measure the original algorithm.
-
-## Local execution times
-
-Each ratio divides the elapsed time with the adapted public components
-by CK time on the same Apple M4 Max. Larger than one favors CK.
-A reused plan still computes a new solution. The reports document
-the arithmetic, integration and adapter costs for each comparison.
-
-| Test | Fresh plan | Reused plan | Interpretation |
-|---|---:|---:|---|
-| [1D pulse](wave1/README.md) | 2.81× | 2.82× | Same predictor with a different reconstruction and fluctuation implementation |
-| [Maxwell](maxwell/README.md) | 1.357× | 1.354× | Both paths apply characteristic projection |
-| [Burgers](burgers/README.md) | 1.416–1.423× | 1.416–1.423× | Range of paired medians across four conditions |
-
-The [Euler trial](euler/README.md) compared complete 800² solves in
-both execution orders. The original native version took longer in
-both pairs. After a limiter rewrite, the two ratios were 1.173× and
-1.063×. The gap changed with order. Two pairs on one machine do not
-establish a general speed advantage.
-
-In the [complete Burgers DG solves](dg_steps/README.md), a generated
-formula replaced volume quadrature. With the original 0.1 step target,
-the adapted public time divided by generated CK time had paired medians
-of 1.215× before the sine shock and 1.222× after it. Each comparison
-used 24 matched pairs at degree two and 128 cells. The largest final
-modal gap was below 9.0e−14 in those two cases. The limited pulse runs
-had different limiter counts. A separate trial with a target of 0.095
-failed the pre-shock error check on all three degree-two grids.
-We retained the original step rule.
-
-The [Burgers volume experiment](dg_synthesis/highres/README.md) uses
-different timing boundaries. It measures only the volume terms.
-After a 512 MiB sweep, the median of public Gauss time divided by
-generated CK time was 1.23× for degree one and 1.50× for degree two.
-All 48 pairs per degree favored the generated code. The small batches
-gave inconclusive results under the combined two-tick rule. These
-numbers cannot predict complete solve times.
-
-## Additional numerical tests
-
-| Public example | Evidence | Scope |
-|---|---|---|
-| [1D finite volume](fv/README.md) | Sine, diffusion and square pulse | Two-stage update. The pulse spreads more than the published figure. |
-| [1D discontinuous Galerkin](dg/README.md) | Periodic Gaussian on 12 and 32 cells | Degree 1 and 2. We inferred the Gaussian width. |
-| [2D finite volume](fv2/README.md) | Rotating hump and Y-only Gaussian diffusion | The public validator rejects exactly zero X diffusion. The Y test compares arithmetic only. |
-| [2D discontinuous Galerkin](dg2/README.md) | Rotating hump on 16², 32² and 64² grids | Eight volume rows differed from the weak-form checks. The timed paths share CK volume terms and compare face components only. |
-| [Maxwell cavity](pec/README.md) | Gaussian reflected by conducting walls with eight fields | The 50² to 100² post-reflection order of 1.454 missed the preset 1.5 threshold. The timing gate remains closed. |
-| [Third-order Maxwell cavity](cavity3/README.md) | Same Gaussian and walls plus a test of all eight fields | CK only. All 62 checks passed. The original failure remains in the row above. |
-| [1D ideal MHD](mhd1/README.md) | Brio–Wu shock tube on five grids through 16,384 cells | The pinned flux and limiter passed. Wave speeds differed on all 256 sampled interfaces. No speed ratio. |
-| [2D ideal MHD](mhd2/README.md) | Orszag–Tang on four grids to 1,024² | The finest grid missed the symmetry limit. A separate run with reflected initial averages preserved symmetry. Wave speed probes failed. |
-| [Burgers DG](burgers_dg/README.md) | Sine and open pulse, degrees one and two | The adapted interface evaluates zero flux on two zero states. The raw routines returned nonfinite fluctuations. |
-| [Synthesized DG terms](dg_synthesis/README.md) | Degree-one and degree-two weak volume integrals | The timing comparison covers only the volume calculation. |
-| [Fixed electrostatic Vlasov](vlasov/README.md) | 18 transport cases across six variants, plus a double well | Only raw fluxes use public code. The double well uses local parameters. |
-| [Steady variable flow](../chebyshev/README.md) | Vortex and shear with two sources of coefficients | CK-designed algorithm test. [Arnoldi trial](../krylov/README.md) retained separately. |
-
-## Mathematical checks
-
-[WaveFV](../../CourantKernel/WaveFV.lean) proves total variation
-diminution for two-stage real pure advection with Courant number ≤ 2/3.
-[LimitedWave](../../CourantKernel/LimitedWave.lean) proves the single-stage
-result up to one, and conservation. [WaveSystems](../../CourantKernel/WaveSystems.lean)
-connects the real step-count inequalities and the finite-volume flux
-identities. It covers periodic component balance, the scalar Burgers shock
-speed, transverse Maxwell eigenmodes and the two-stage balance formula.
-[Phase](../../CourantKernel/Phase.lean) bounds the scalar real upwind
-update in a single cell given admissible neighboring data and stage
-traces. It also checks energy conservation along an exact double-well
-characteristic. [BurgersDG](../../CourantKernel/BurgersDG.lean) proves
-a cell-average bound under nodal and time-step assumptions.
-[ModalFlux](../../CourantKernel/ModalFlux.lean) evaluates the exact
-weak volume integrals for the same polynomial basis.
-
-No theorem here proves full nonlinear solver correctness or general
-floating-point stability. The C and Lean Float comparison checks 43,534
-scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.py`.
-
-## Source inventory and outstanding work
-
-The [component table](COVERAGE.md) separates formula checks from
-the additional numerical studies for 22 components. The independent
-[flux audit](flux_audit/README.md) covers 144 directions across 72
-pinned C files. The 132 nonrelativistic directions matched the stated
-convective formulas. The 12 relativistic directions matched a local
-formula convention. A [longitudinal test](../../docs/GR-FLUX-CHECK.md)
-found an eigenvalue of 1/2 where the published spectrum gives 1/4.
-The cause remains open.
-
-The [corpus report](CORPUS.md) records 72 C and Lean pairs in seven
-repositories. The [pinned index](upstream.json) identifies both files
-in each pair. Compilation and file presence do not imply numerical
-coverage. The seven repositories provide more variants than the four
-benchmark problems above. The separate LanyonScripts repository and
-the gkeyll fork are outside this inventory.
-
-Full coverage remains open. Examples include the [Euler cylinder
-flows](https://lanyon.ai/research/euler-equations/), [relativistic
-Maxwell](https://lanyon.ai/research/gr-maxwell/), [conducting cylinder in ideal
-MHD](https://lanyon.ai/research/ideal-mhd/), and the
-remaining multidimensional and diffusion variants. Use the linked
-reports to distinguish reproduced settings from local assumptions.
-
-## Recalculate the complete DG solve comparisons
+## Check the proofs and generated expressions
 
 ```sh
-python3 tools/test_dg_step_records.py
-steps=benchmarks/lanyon/dg_steps
-python3 "$steps/review.py" "$steps/timing-m4-max-1.json" "$steps/timing-m4-max-2.json" \
-  --output .lake/replay/step-comparison.json
-cmp "$steps/paired-m4-max.json" .lake/replay/step-comparison.json
+set -e
+export CC=clang
+lake exe cache get
+lake build --wfail CourantKernel Tests
+python3 -m venv .lake/replay-env
+source .lake/replay-env/bin/activate
+python3 -m pip install 'numpy>=1.26,<3'
+out=$(mktemp -d .lake/replay.XXXXXXXX)
+python3 tools/check_repo_contracts.py
+python3 tools/check_axiom_manifest.py
+python3 tools/check_methodology_events.py
+python3 -m unittest -v tools/test_burgers_volume.py tools/test_tensor_flux.py
 ```
 
-This checks the saved [complete-solve comparisons](../benchmarks/lanyon/dg_steps/README.md), including the exclusion of the inaccurate trial. The trial itself returns a failure status because the smaller step target missed nine declared accuracy controls. The main solver keeps the original rule.
+The [theorem inventory](THEOREM-INVENTORY.md) lists the guarantees.
+The generated terms use exact integrals. The tests check source literals
+and positions. They do not bound the rounding error of a complete solve.
+
+## Compute a tracer field
+
+```sh
+python3 tools/chebyshev.py --demo --verify --out "$out/shear.npy"
+```
+
+The [variable-flow study](../benchmarks/chebyshev/README.md) explains the
+residual bound and fallback. For a constant flow, try the
+[Fourier solver](SYNTHESIS.md).
+
+## Check the public sources and fluxes
+
+```sh
+cache=.lake/public-pde
+suite=benchmarks/lanyon
+python3 "$suite/inventory.py" --cache "$cache" --check-c --out "$out/inventory.json"
+python3 "$suite/flux_audit/run.py" --cache "$cache" --results "$out/flux.json" --provenance "$out/compiler.json"
+python3 "$suite/test_coverage.py"
+python3 -m unittest discover -s "$suite/flux_audit" -v
+```
+
+Add `--offline` to the inventory command when the cache holds all 144 files.
+Check the [component table](../benchmarks/lanyon/COVERAGE.md) for the
+scope of each result. An accepted C file can still fail a numerical test.
+
+## Recompute the numerical checks
+
+```sh
+burgers="$cache/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations"
+vlasov="$cache/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations"
+mhd="$cache/IdealMHD/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations"
+python3 "$suite/burgers_dg/verify.py" --source-dir "$burgers" --output "$out/dg.json"
+python3 "$suite/dg_synthesis/verify.py" --source-dir "$burgers" --output "$out/generated.json"
+python3 "$suite/burgers2/verify.py" --output "$out/burgers2.json"
+python3 "$suite/burgers2_probe/run.py" --cache "$cache" --results "$out/face-probes.json"
+python3 "$suite/vlasov/run.py" --source-dir "$vlasov" --output "$out/vlasov.json"
+python3 "$suite/vlasov/failure_test.py" --source-dir "$vlasov" --output "$out/failures.json"
+python3 "$suite/cavity3/verify.py" --output "$out/cavity.json"
+python3 "$suite/mhd1/run.py" --quick --source "$mhd/ideal_mhd_1d.c" --output "$out/brio.json"
+python3 "$suite/mhd2/audit.py" --output "$out/vortex.json"
+```
+
+Some programs record disagreements as data. Read each report before
+interpreting a successful exit. The [comparison index](../benchmarks/lanyon/README.md)
+lists failed controls and the differences from the public examples.
+
+## Recalculate the timing decisions
+
+These commands check archived observations. They do not repeat the timings.
+
+```sh
+dg="$suite/dg_synthesis"
+python3 "$dg/highres/compare.py" "$dg"/timing-m4-max-{1,2}.json \
+  "$dg"/highres/timing-m4-max-{1,2}.json --output "$out/volume-comparison.json"
+cmp "$dg/highres/four-run-m4-max.json" "$out/volume-comparison.json"
+python3 tools/test_dg_step_records.py
+steps="$suite/dg_steps"
+python3 "$steps/review.py" "$steps"/timing-m4-max-{1,2}.json --output "$out/step-comparison.json"
+cmp "$steps/paired-m4-max.json" "$out/step-comparison.json"
+```
+
+The [one-dimensional study](../benchmarks/lanyon/dg_steps/README.md)
+keeps the original step rule. A smaller target missed nine accuracy checks.

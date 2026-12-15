@@ -73,6 +73,7 @@ numbers cannot predict complete solve times.
 | [1D ideal MHD](mhd1/README.md) | Brio–Wu shock tube on five grids through 16,384 cells | The pinned flux and limiter passed. Wave speeds differed on all 256 sampled interfaces. No speed ratio. |
 | [2D ideal MHD](mhd2/README.md) | Orszag–Tang on four grids to 1,024² | The finest grid missed the symmetry limit. A separate run with reflected initial averages preserved symmetry. Wave speed probes failed. |
 | [Burgers DG](burgers_dg/README.md) | Sine and open pulse, degrees one and two | The adapted interface evaluates zero flux on two zero states. The raw routines returned nonfinite fluctuations. |
+| [2D Burgers DG](burgers2/README.md) | Smooth waves on 12² to 48² grids. Both degrees met their convergence targets. | [Guarded faces](burgers2_probe/README.md) passed. One of eight degree-one volume rows and ten of eighteen degree-two rows disagreed with the exact weak form. |
 | [Synthesized DG terms](dg_synthesis/README.md) | Degree-one and degree-two weak volume integrals | The timing comparison covers only the volume calculation. |
 | [Fixed electrostatic Vlasov](vlasov/README.md) | 18 transport cases across six variants, plus a double well | Only raw fluxes use public code. The double well uses local parameters. |
 | [Steady variable flow](../chebyshev/README.md) | Vortex and shear with two sources of coefficients | CK-designed algorithm test. [Arnoldi trial](../krylov/README.md) retained separately. |
@@ -93,6 +94,8 @@ characteristic. [BurgersDG](../../CourantKernel/BurgersDG.lean) proves
 a cell-average bound under nodal and time-step assumptions.
 [ModalFlux](../../CourantKernel/ModalFlux.lean) evaluates the exact
 weak volume integrals for the same polynomial basis.
+[TensorFlux](../../CourantKernel/TensorFlux.lean) proves the two-dimensional
+integral identity for arbitrary finite sums of products of quadratics.
 
 No theorem here proves full nonlinear solver correctness or general
 floating-point stability. The C and Lean Float comparison checks 43,534
@@ -101,7 +104,7 @@ scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.p
 ## Source inventory and outstanding work
 
 The [component table](COVERAGE.md) separates formula checks from
-the additional numerical studies for 22 components. The independent
+the additional numerical studies for 24 components. The independent
 [flux audit](flux_audit/README.md) covers 144 directions across 72
 pinned C files. The 132 nonrelativistic directions matched the stated
 convective formulas. The 12 relativistic directions matched a local

@@ -1,0 +1,2136 @@
+{
+  "adapter_header_sha256": "600e889d7b94c28b27c75f836ab48a374edede2fa1598a8c509ce7077ac2f508",
+  "adapter_sha256": "0422a5db79b9a73e4b6f89478e5b668c11b4bd240cefca0187df4dfddb8750a5",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-fno-lto",
+    "-ffp-contract=off",
+    "-fno-fast-math"
+  ],
+  "format": 1,
+  "manifest_sha256": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+  "pins": [
+    {
+      "degree": 1,
+      "face_adapter_compatible": true,
+      "git_blob_sha1": "1cecec56777bcfe00ed090afedcb68fe0dfca4ff",
+      "modal_state_count": 268,
+      "mode_convention": "x-fast i+(p+1)j for P_i(xi)*P_j(eta)",
+      "observed_git_blob_sha1": "1cecec56777bcfe00ed090afedcb68fe0dfca4ff",
+      "point_and_trace": {
+        "point_transposition_witness": {
+          "eta": "-1/2",
+          "expected": "1/4",
+          "q_1": 1,
+          "raw": -0.5,
+          "xi": "1/4"
+        },
+        "raw_point": {
+          "failures": 783,
+          "first_failure": {
+            "actual": "-0x1.0000000000000p-1",
+            "expected": "0.25",
+            "sample": [
+              "mode_1",
+              0.25,
+              -0.5
+            ]
+          },
+          "status": "mismatch",
+          "tests": 804,
+          "worst_absolute": 1.736328125,
+          "worst_scaled": 0.875
+        },
+        "traces": {
+          "x_+1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 1876,
+            "worst_absolute": 4.440892098500626e-16,
+            "worst_scaled": 1.9334496211159188e-16
+          },
+          "x_-1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 1876,
+            "worst_absolute": 4.440892098500626e-16,
+            "worst_scaled": 1.8219044506669235e-16
+          },
+          "y_+1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 1876,
+            "worst_absolute": 4.440892098500626e-16,
+            "worst_scaled": 2.0157240730782984e-16
+          },
+          "y_-1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 1876,
+            "worst_absolute": 4.440892098500626e-16,
+            "worst_scaled": 2.022897468356157e-16
+          }
+        },
+        "transposed_point": {
+          "failures": 0,
+          "first_failure": null,
+          "status": "pass",
+          "tests": 804,
+          "worst_absolute": 0.0,
+          "worst_scaled": 0.0
+        }
+      },
+      "random_state_count": 256,
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "riemann_and_face": {
+        "composed_trace_and_flux": {
+          "failures": 0,
+          "first_failure": null,
+          "status": "pass",
+          "tests": 2144,
+          "worst_absolute": 2.6645352591003757e-15,
+          "worst_scaled": 4.662282208242615e-16
+        },
+        "exact_zero_guard_ok": true,
+        "guarded_flux": {
+          "failures": 0,
+          "first_failure": null,
+          "status": "pass",
+          "tests": 534,
+          "worst_absolute": 1.1102230246251565e-16,
+          "worst_scaled": 1.1102230246251565e-16
+        },
+        "raw_nonzero_defined_fields": {
+          "x_fluctuation_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "x_fluctuation_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 5.551115123125783e-17,
+            "worst_scaled": 5.551115123125783e-17
+          },
+          "x_physical_left": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_physical_right": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_speed_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_speed_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_wave_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "x_wave_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "y_fluctuation_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "y_fluctuation_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 5.551115123125783e-17,
+            "worst_scaled": 5.551115123125783e-17
+          },
+          "y_physical_left": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_physical_right": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_speed_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_speed_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_wave_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "y_wave_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          }
+        },
+        "raw_riemann_compatible": false,
+        "raw_simultaneous_zero": [
+          {
+            "axis": "x",
+            "guarded": 0.0,
+            "raw": {
+              "fluctuation_minus": "nan",
+              "fluctuation_plus": "nan",
+              "physical_left": "0x0.0p+0",
+              "physical_right": "0x0.0p+0",
+              "speed_minus": "-0x0.0p+0",
+              "speed_plus": "0x0.0p+0",
+              "wave_minus": "nan",
+              "wave_plus": "nan"
+            }
+          },
+          {
+            "axis": "y",
+            "guarded": 0.0,
+            "raw": {
+              "fluctuation_minus": "nan",
+              "fluctuation_plus": "nan",
+              "physical_left": "0x0.0p+0",
+              "physical_right": "0x0.0p+0",
+              "speed_minus": "-0x0.0p+0",
+              "speed_plus": "0x0.0p+0",
+              "wave_minus": "nan",
+              "wave_plus": "nan"
+            }
+          }
+        ]
+      },
+      "source_url": "https://raw.githubusercontent.com/lanyonai/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_2d_dg_p1.c",
+      "variant": "inviscid_burgers_2d_dg_p1",
+      "volume": {
+        "constant_weak_residual_by_axis": {
+          "-0.75": [
+            0.0,
+            0.0
+          ],
+          "0.0": [
+            0.0,
+            0.0
+          ],
+          "1.0": [
+            0.0,
+            0.0
+          ]
+        },
+        "rows": [
+          {
+            "axis": "x",
+            "mode": [
+              0,
+              0
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 0,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              1,
+              0
+            ],
+            "nominal_fitted_factor": "1",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.438658061829409e-16
+            },
+            "ordinal": 1,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.583274282176583e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 4.2177834368817187e-16
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 267,
+              "first_failure": {
+                "actual": "0x1.2000000000000p+0",
+                "expected": "0.0",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 268,
+              "worst_absolute": 2.989637586805556,
+              "worst_scaled": 2.989637586805556
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.551115123125783e-16
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              0,
+              1
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 2,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 267,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "1.125",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 268,
+              "worst_absolute": 2.989637586805556,
+              "worst_scaled": 1.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              1,
+              1
+            ],
+            "nominal_fitted_factor": "1",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 5.539016554360931e-16
+            },
+            "ordinal": 3,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 4.4078709245895423e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 4.440892098500626e-16,
+              "worst_scaled": 4.3060347134908857e-16
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 259,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "1.3333333333333337",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 268,
+              "worst_absolute": 2.667317708333334,
+              "worst_scaled": 1.7499946272765157
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 5.551115123125783e-16,
+              "worst_scaled": 5.551115123125783e-16
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              0,
+              0
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 0,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              1,
+              0
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 1,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 267,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "1.125",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 268,
+              "worst_absolute": 2.989637586805556,
+              "worst_scaled": 1.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              0,
+              1
+            ],
+            "nominal_fitted_factor": "1",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.438658061829409e-16
+            },
+            "ordinal": 2,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.583274282176583e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 4.2177834368817187e-16
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 267,
+              "first_failure": {
+                "actual": "0x1.2000000000000p+0",
+                "expected": "0.0",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 268,
+              "worst_absolute": 2.989637586805556,
+              "worst_scaled": 2.989637586805556
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.551115123125783e-16
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              1,
+              1
+            ],
+            "nominal_fitted_factor": null,
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.858222564914379e-16
+            },
+            "ordinal": 3,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 4.4078709245895423e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 259,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "1.3333333333333337",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 268,
+              "worst_absolute": 2.667317708333334,
+              "worst_scaled": 1.7499946272765157
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 268,
+              "worst_absolute": 4.440892098500626e-16,
+              "worst_scaled": 4.3060347134908857e-16
+            },
+            "raw_vs_weak": {
+              "failures": 259,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "4/3",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 268,
+              "worst_absolute": 2.667317708333334,
+              "worst_scaled": 1.7835795360499211
+            }
+          }
+        ],
+        "witnesses": [
+          {
+            "axis": "y",
+            "case": "y_mixed_uses_wrong_coordinate",
+            "exact_weak": "4/3",
+            "mode": [
+              1,
+              1
+            ],
+            "nominal_gauss": "4/3",
+            "public": 0.0,
+            "public_hex": "0x0.0p+0",
+            "unit_input_indices": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "volume_compatible": false
+    },
+    {
+      "degree": 2,
+      "face_adapter_compatible": true,
+      "git_blob_sha1": "c9149cee33f87da9220f22e69303ad53d54246ec",
+      "modal_state_count": 303,
+      "mode_convention": "x-fast i+(p+1)j for P_i(xi)*P_j(eta)",
+      "observed_git_blob_sha1": "c9149cee33f87da9220f22e69303ad53d54246ec",
+      "point_and_trace": {
+        "point_transposition_witness": {
+          "eta": "-1/2",
+          "expected": "1/4",
+          "q_1": 1,
+          "raw": -0.5,
+          "xi": "1/4"
+        },
+        "raw_point": {
+          "failures": 876,
+          "first_failure": {
+            "actual": "-0x1.0000000000000p-1",
+            "expected": "0.25",
+            "sample": [
+              "mode_1",
+              0.25,
+              -0.5
+            ]
+          },
+          "status": "mismatch",
+          "tests": 909,
+          "worst_absolute": 3.3104610443115234,
+          "worst_scaled": 1.095703125
+        },
+        "traces": {
+          "x_+1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 2121,
+            "worst_absolute": 8.881784197001252e-16,
+            "worst_scaled": 1.417541617476509e-16
+          },
+          "x_-1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 2121,
+            "worst_absolute": 4.440892098500626e-16,
+            "worst_scaled": 1.254821608406358e-16
+          },
+          "y_+1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 2121,
+            "worst_absolute": 8.881784197001252e-16,
+            "worst_scaled": 1.5178483006891325e-16
+          },
+          "y_-1": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 2121,
+            "worst_absolute": 8.881784197001252e-16,
+            "worst_scaled": 1.7517232314578742e-16
+          }
+        },
+        "transposed_point": {
+          "failures": 0,
+          "first_failure": null,
+          "status": "pass",
+          "tests": 909,
+          "worst_absolute": 0.0,
+          "worst_scaled": 0.0
+        }
+      },
+      "random_state_count": 256,
+      "repository": "BurgersEquation",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "riemann_and_face": {
+        "composed_trace_and_flux": {
+          "failures": 0,
+          "first_failure": null,
+          "status": "pass",
+          "tests": 2424,
+          "worst_absolute": 5.329070518200751e-15,
+          "worst_scaled": 1.5563517956331826e-16
+        },
+        "exact_zero_guard_ok": true,
+        "guarded_flux": {
+          "failures": 0,
+          "first_failure": null,
+          "status": "pass",
+          "tests": 534,
+          "worst_absolute": 5.551115123125783e-17,
+          "worst_scaled": 5.551115123125783e-17
+        },
+        "raw_nonzero_defined_fields": {
+          "x_fluctuation_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 5.551115123125783e-17,
+            "worst_scaled": 5.551115123125783e-17
+          },
+          "x_fluctuation_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 5.551115123125783e-17,
+            "worst_scaled": 5.551115123125783e-17
+          },
+          "x_physical_left": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_physical_right": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_speed_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_speed_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "x_wave_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "x_wave_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "y_fluctuation_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 5.551115123125783e-17,
+            "worst_scaled": 5.551115123125783e-17
+          },
+          "y_fluctuation_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 5.551115123125783e-17,
+            "worst_scaled": 5.551115123125783e-17
+          },
+          "y_physical_left": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_physical_right": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_speed_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_speed_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 267,
+            "worst_absolute": 0.0,
+            "worst_scaled": 0.0
+          },
+          "y_wave_minus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          },
+          "y_wave_plus": {
+            "failures": 0,
+            "first_failure": null,
+            "status": "pass",
+            "tests": 266,
+            "worst_absolute": 1.1102230246251565e-16,
+            "worst_scaled": 1.1102230246251565e-16
+          }
+        },
+        "raw_riemann_compatible": false,
+        "raw_simultaneous_zero": [
+          {
+            "axis": "x",
+            "guarded": 0.0,
+            "raw": {
+              "fluctuation_minus": "nan",
+              "fluctuation_plus": "nan",
+              "physical_left": "0x0.0p+0",
+              "physical_right": "0x0.0p+0",
+              "speed_minus": "-0x0.0p+0",
+              "speed_plus": "0x0.0p+0",
+              "wave_minus": "nan",
+              "wave_plus": "nan"
+            }
+          },
+          {
+            "axis": "y",
+            "guarded": 0.0,
+            "raw": {
+              "fluctuation_minus": "nan",
+              "fluctuation_plus": "nan",
+              "physical_left": "0x0.0p+0",
+              "physical_right": "0x0.0p+0",
+              "speed_minus": "-0x0.0p+0",
+              "speed_plus": "0x0.0p+0",
+              "wave_minus": "nan",
+              "wave_plus": "nan"
+            }
+          }
+        ]
+      },
+      "source_url": "https://raw.githubusercontent.com/lanyonai/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_2d_dg_p2.c",
+      "variant": "inviscid_burgers_2d_dg_p2",
+      "volume": {
+        "constant_weak_residual_by_axis": {
+          "-0.75": [
+            0.0,
+            0.0
+          ],
+          "0.0": [
+            0.0,
+            0.0
+          ],
+          "1.0": [
+            5.551115123125783e-17,
+            5.551115123125783e-17
+          ]
+        },
+        "rows": [
+          {
+            "axis": "x",
+            "mode": [
+              0,
+              0
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 0,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              1,
+              0
+            ],
+            "nominal_fitted_factor": "1",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 4.3065710991942137e-16
+            },
+            "ordinal": 1,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.3322676295501878e-15,
+              "worst_scaled": 5.772693494523132e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 3.763140872511442e-16
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 302,
+              "first_failure": {
+                "actual": "0x1.2000000000000p+0",
+                "expected": "0.0",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.325591362847222,
+              "worst_scaled": 3.325591362847222
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 3.707363347936119e-16
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              2,
+              0
+            ],
+            "nominal_fitted_factor": "5/3",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.3322676295501878e-15,
+              "worst_scaled": 5.927072887720911e-16
+            },
+            "ordinal": 2,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.7763568394002505e-15,
+              "worst_scaled": 4.445016014852861e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.aaaaaaaaaaaabp+2",
+                "expected": "4.000000000000001",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 2.977500000000002,
+              "worst_scaled": 0.6539631632188793
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.aaaaaaaaaaaabp+2",
+                "expected": "0.0",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 7.443750000000002,
+              "worst_scaled": 7.443750000000002
+            },
+            "raw_vs_weak": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.aaaaaaaaaaaabp+2",
+                "expected": "4",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 2.9775000000000027,
+              "worst_scaled": 0.601422472406052
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              0,
+              1
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 3,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 302,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "1.125",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.3255913628472222,
+              "worst_scaled": 1.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              1,
+              1
+            ],
+            "nominal_fitted_factor": "5/3",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 4.440892098500626e-16,
+              "worst_scaled": 4.440892098500626e-16
+            },
+            "ordinal": 4,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 4.455287637188676e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.1c71c71c71c72p+1",
+                "expected": "1.3333333333333335",
+                "sample": "pair_0_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 1.1788541666666665,
+              "worst_scaled": 0.6454972243679027
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 268,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "1.3333333333333335",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.8255805121527784,
+              "worst_scaled": 2.6018250868055555
+            },
+            "raw_vs_weak": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.1c71c71c71c72p+1",
+                "expected": "4/3",
+                "sample": "pair_0_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 1.1788541666666668,
+              "worst_scaled": 0.6106925325900209
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              2,
+              1
+            ],
+            "nominal_fitted_factor": "25/9",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.1102230246251565e-15,
+              "worst_scaled": 6.555606937983937e-16
+            },
+            "ordinal": 5,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.3322676295501878e-15,
+              "worst_scaled": 5.24448555038715e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 264,
+              "first_failure": {
+                "actual": "0x1.da12f684bda14p+1",
+                "expected": "1.3333333333333341",
+                "sample": "pair_0_4"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 4.394004629629629,
+              "worst_scaled": 1.7777777777777768
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 295,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "0.2666666666666667",
+                "sample": "mode_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 7.3780944733796305,
+              "worst_scaled": 7.207282299958704
+            },
+            "raw_vs_weak": {
+              "failures": 264,
+              "first_failure": {
+                "actual": "0x1.da12f684bda14p+1",
+                "expected": "4/3",
+                "sample": "pair_0_4"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 4.39400462962963,
+              "worst_scaled": 1.5741650171126216
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              0,
+              2
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 6,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "4.000000000000001",
+                "sample": "pair_0_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 5.304843750000001,
+              "worst_scaled": 0.9775074911166542
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              1,
+              2
+            ],
+            "nominal_fitted_factor": "1",
+            "nominal_vs_weak": {
+              "failures": 280,
+              "first_failure": {
+                "actual": "-0x1.47ae147ae1477p-5",
+                "expected": "4/35",
+                "sample": "mode_6"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.2137073102678571,
+              "worst_scaled": 0.2137073102678571
+            },
+            "ordinal": 7,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 5.117000586611384e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 3.3306690738754696e-16,
+              "worst_scaled": 3.3306690738754696e-16
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 295,
+              "first_failure": {
+                "actual": "0x1.1111111111112p-2",
+                "expected": "0.0",
+                "sample": "mode_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.0613725585937512,
+              "worst_scaled": 1.3794467042434726
+            },
+            "raw_vs_weak": {
+              "failures": 280,
+              "first_failure": {
+                "actual": "-0x1.47ae147ae1478p-5",
+                "expected": "4/35",
+                "sample": "mode_6"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.2137073102678571,
+              "worst_scaled": 0.2137073102678571
+            }
+          },
+          {
+            "axis": "x",
+            "mode": [
+              2,
+              2
+            ],
+            "nominal_fitted_factor": "5/3",
+            "nominal_vs_weak": {
+              "failures": 258,
+              "first_failure": {
+                "actual": "-0x1.47ae147ae1477p-4",
+                "expected": "8/35",
+                "sample": "pair_6_7"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.3588197544642856,
+              "worst_scaled": 0.3085714285714285
+            },
+            "ordinal": 8,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 4.824904845408559e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 264,
+              "first_failure": {
+                "actual": "0x1.5555555555556p+0",
+                "expected": "0.8000000000000002",
+                "sample": "pair_0_7"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.9146605902777778,
+              "worst_scaled": 0.5699899484689259
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 272,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "0.8000000000000002",
+                "sample": "pair_0_5"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 2.7144707031250004,
+              "worst_scaled": 2.634498480585336
+            },
+            "raw_vs_weak": {
+              "failures": 264,
+              "first_failure": {
+                "actual": "0x1.5555555555556p+0",
+                "expected": "4/5",
+                "sample": "pair_0_7"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 1.1922377232142853,
+              "worst_scaled": 0.8813807245502644
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              0,
+              0
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 0,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              1,
+              0
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 1,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 302,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "1.125",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.3255913628472222,
+              "worst_scaled": 1.0
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              2,
+              0
+            ],
+            "nominal_fitted_factor": "inactive",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "ordinal": 2,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "4.000000000000001",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 4.4662500000000005,
+              "worst_scaled": 0.9809447448283196
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 0.0,
+              "worst_scaled": 0.0
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              0,
+              1
+            ],
+            "nominal_fitted_factor": "1",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 4.3065710991942137e-16
+            },
+            "ordinal": 3,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.3322676295501878e-15,
+              "worst_scaled": 5.772693494523132e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 3.763140872511442e-16
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 302,
+              "first_failure": {
+                "actual": "0x1.2000000000000p+0",
+                "expected": "0.0",
+                "sample": "negative_constant"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.325591362847222,
+              "worst_scaled": 3.325591362847222
+            },
+            "raw_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 4.2100807556825754e-16
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              1,
+              1
+            ],
+            "nominal_fitted_factor": "5/3",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 4.440892098500626e-16,
+              "worst_scaled": 4.440892098500626e-16
+            },
+            "ordinal": 4,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 4.469607794977726e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.1c71c71c71c72p+1",
+                "expected": "1.3333333333333335",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.9924999999999999,
+              "worst_scaled": 0.6457456853618428
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 268,
+              "first_failure": {
+                "actual": "0x1.1c71c71c71c72p+1",
+                "expected": "0.0",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.832101779513889,
+              "worst_scaled": 2.7685029658564826
+            },
+            "raw_vs_weak": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.1c71c71c71c72p+1",
+                "expected": "4/3",
+                "sample": "pair_0_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.9925000000000002,
+              "worst_scaled": 0.601422472406052
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              2,
+              1
+            ],
+            "nominal_fitted_factor": "1",
+            "nominal_vs_weak": {
+              "failures": 280,
+              "first_failure": {
+                "actual": "-0x1.47ae147ae1477p-5",
+                "expected": "4/35",
+                "sample": "mode_2"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.2243803710937499,
+              "worst_scaled": 0.2243803710937499
+            },
+            "ordinal": 5,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 6.661338147750939e-16,
+              "worst_scaled": 4.573889644026364e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 3.3306690738754696e-16,
+              "worst_scaled": 2.564202561080242e-16
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 295,
+              "first_failure": {
+                "actual": "0x1.1111111111112p-2",
+                "expected": "0.0",
+                "sample": "mode_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 2.984089843750001,
+              "worst_scaled": 1.3830376411014322
+            },
+            "raw_vs_weak": {
+              "failures": 280,
+              "first_failure": {
+                "actual": "-0x1.47ae147ae1478p-5",
+                "expected": "4/35",
+                "sample": "mode_2"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.22438037109374998,
+              "worst_scaled": 0.22438037109374998
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              0,
+              2
+            ],
+            "nominal_fitted_factor": "5/3",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.3322676295501878e-15,
+              "worst_scaled": 4.4078709245895413e-16
+            },
+            "ordinal": 6,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 2.6645352591003757e-15,
+              "worst_scaled": 4.4078709245895413e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.aaaaaaaaaaaabp+2",
+                "expected": "4.000000000000001",
+                "sample": "pair_0_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.5365625000000014,
+              "worst_scaled": 0.6516716607444365
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.aaaaaaaaaaaabp+2",
+                "expected": "0.0",
+                "sample": "pair_0_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 8.841406250000002,
+              "worst_scaled": 8.841406250000002
+            },
+            "raw_vs_weak": {
+              "failures": 262,
+              "first_failure": {
+                "actual": "0x1.aaaaaaaaaaaabp+2",
+                "expected": "4",
+                "sample": "pair_0_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.5365625000000023,
+              "worst_scaled": 0.6106925325900211
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              1,
+              2
+            ],
+            "nominal_fitted_factor": "25/9",
+            "nominal_vs_weak": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.1102230246251565e-15,
+              "worst_scaled": 6.555606937983936e-16
+            },
+            "ordinal": 7,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 1.3322676295501878e-15,
+              "worst_scaled": 5.244485550387149e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 264,
+              "first_failure": {
+                "actual": "0x1.da12f684bda14p+1",
+                "expected": "1.3333333333333341",
+                "sample": "pair_0_4"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 4.394004629629629,
+              "worst_scaled": 1.7777777777777768
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 295,
+              "first_failure": {
+                "actual": "0x0.0p+0",
+                "expected": "0.2666666666666667",
+                "sample": "mode_3"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 7.45537718822338,
+              "worst_scaled": 7.34438173931954
+            },
+            "raw_vs_weak": {
+              "failures": 264,
+              "first_failure": {
+                "actual": "0x1.da12f684bda14p+1",
+                "expected": "4/3",
+                "sample": "pair_0_4"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 4.39400462962963,
+              "worst_scaled": 1.5741650171126216
+            }
+          },
+          {
+            "axis": "y",
+            "mode": [
+              2,
+              2
+            ],
+            "nominal_fitted_factor": null,
+            "nominal_vs_weak": {
+              "failures": 256,
+              "first_failure": {
+                "actual": "-0x1.47ae147ae1477p-4",
+                "expected": "8/35",
+                "sample": "pair_2_5"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 0.36441713169642864,
+              "worst_scaled": 0.36441713169642864
+            },
+            "ordinal": 8,
+            "overintegrated_vs_rational": {
+              "failures": 0,
+              "first_failure": null,
+              "status": "pass",
+              "tests": 303,
+              "worst_absolute": 8.881784197001252e-16,
+              "worst_scaled": 5.01668349782348e-16
+            },
+            "raw_vs_nominal_gauss": {
+              "failures": 292,
+              "first_failure": {
+                "actual": "0x1.25c5e0a41f5d7p-2",
+                "expected": "0.0",
+                "sample": "mode_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 2.3061896545715586,
+              "worst_scaled": 2.3061896545715586
+            },
+            "raw_vs_other_axis_gauss": {
+              "failures": 292,
+              "first_failure": {
+                "actual": "0x1.25c5e0a41f5d7p-2",
+                "expected": "0.0",
+                "sample": "mode_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 3.062157329763323,
+              "worst_scaled": 2.6376082957357467
+            },
+            "raw_vs_weak": {
+              "failures": 292,
+              "first_failure": {
+                "actual": "0x1.25c5e0a41f5d7p-2",
+                "expected": "0",
+                "sample": "mode_1"
+              },
+              "status": "mismatch",
+              "tests": 303,
+              "worst_absolute": 2.263582235345508,
+              "worst_scaled": 1.8498332417417054
+            }
+          }
+        ],
+        "witnesses": [
+          {
+            "axis": "x",
+            "case": "x_normal_quadratic_weight",
+            "exact_weak": "4",
+            "mode": [
+              2,
+              0
+            ],
+            "nominal_gauss": "4",
+            "public": 6.666666666666667,
+            "public_hex": "0x1.aaaaaaaaaaaabp+2",
+            "unit_input_indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "axis": "x",
+            "case": "x_tangential_linear_weight",
+            "exact_weak": "4/3",
+            "mode": [
+              1,
+              1
+            ],
+            "nominal_gauss": "4/3",
+            "public": 2.2222222222222223,
+            "public_hex": "0x1.1c71c71c71c72p+1",
+            "unit_input_indices": [
+              0,
+              3
+            ]
+          },
+          {
+            "axis": "x",
+            "case": "x_tangential_degree_six_alias",
+            "exact_weak": "4/35",
+            "mode": [
+              1,
+              2
+            ],
+            "nominal_gauss": "-1/25",
+            "public": -0.03999999999999998,
+            "public_hex": "-0x1.47ae147ae1478p-5",
+            "unit_input_indices": [
+              6
+            ]
+          },
+          {
+            "axis": "y",
+            "case": "y_tangential_degree_six_alias",
+            "exact_weak": "4/35",
+            "mode": [
+              2,
+              1
+            ],
+            "nominal_gauss": "-1/25",
+            "public": -0.03999999999999998,
+            "public_hex": "-0x1.47ae147ae1478p-5",
+            "unit_input_indices": [
+              2
+            ]
+          },
+          {
+            "axis": "y",
+            "case": "y_quadratic_tangent_wrong_node",
+            "exact_weak": "0",
+            "mode": [
+              2,
+              2
+            ],
+            "nominal_gauss": "0",
+            "pin_formula": "2/9*sqrt(5/3)",
+            "public": 0.2868876552746235,
+            "public_hex": "0x1.25c5e0a41f5d7p-2",
+            "unit_input_indices": [
+              1
+            ]
+          }
+        ],
+        "y_quadratic_tangent_wrong_node": {
+          "comparison": "raw vs (5/3)*GL3_y22 + (4/9)*(5/3)*sqrt(5/3)*(F(-s,0)-F(0,-s))",
+          "failures": 0,
+          "first_failure": null,
+          "s": "sqrt(3/5)",
+          "status": "pass",
+          "tests": 303,
+          "worst_absolute": 9.992007221626409e-16,
+          "worst_scaled": 3.7971907198266083e-16
+        }
+      },
+      "volume_compatible": false
+    }
+  ],
+  "tolerance": 1e-12
+}
