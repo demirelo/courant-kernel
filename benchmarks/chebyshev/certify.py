@@ -1,6 +1,7 @@
 """Reproduce one timed input, export its full basis and check two enclosures."""
 import argparse
 import json
+import sys
 import tempfile
 from pathlib import Path
 
@@ -52,7 +53,15 @@ if __name__=="__main__":
     p.add_argument("--out",type=Path,required=True)
     args=p.parse_args()
     with tempfile.TemporaryDirectory() as td:
-        run.build(Path(td),args.source)
+        # compare.c includes string.h before matched.c selects the POSIX API.
+        # Set it before any libc headers for the strict C11 Linux replay.
+        flags = run.ad2.FLAGS
+        try:
+            if sys.platform.startswith("linux"):
+                run.ad2.FLAGS = [*flags, "-D_POSIX_C_SOURCE=200809L"]
+            run.build(Path(td),args.source)
+        finally:
+            run.ad2.FLAGS = flags
         data=example(run.load(Path(td)),args.provider,args.shear,
                      json.loads(args.trial.read_text()) if args.trial else None)
         with args.out.open("xb") as stream:
