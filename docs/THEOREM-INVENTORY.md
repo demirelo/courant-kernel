@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 376 public theorems. The 28 statement bundles and their
-extensions cover 373. The worked example adds three. The contract checker
+The inventory covers 394 public theorems. The 29 statement bundles and their
+extensions cover 390. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -549,3 +549,18 @@ endpoint formula. It does not establish an intermediate-state bound
 or certify floating-point programs.
 
 SHA-256 `6278313adce1a4181f3e55efa8f5e7f5ee6a891ba5b6ef29740be4fcf8014c4c`.
+
+## R28 · Half-turn symmetry in planar MHD
+
+The [R28 statements](../specs/R28-STATEMENTS-v1.txt) connect the
+[physical wave speeds](../CourantKernel/MHDFlux.lean) to R27.
+They also show how a half turn acts on the nine conserved fields.
+It swaps the [limited traces](../CourantKernel/MHDTraces.lean),
+including the case when a cell reverts to constant traces. Both traces remain
+admissible if the center cell is admissible. The
+[planar update](../CourantKernel/MHDPlane.lean) commutes with the
+rotation through any supplied list of step scales. Hence symmetric
+inputs remain symmetric in the real discrete method. These results
+give no estimate for asymmetric inputs or binary64 rounding.
+
+SHA-256 `b5429c328ec6f2de584eebb35680123184a17f388713191d5574f6ab7270a8be`.

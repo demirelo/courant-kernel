@@ -1,3 +1,4 @@
+import CourantKernel.MHDPlane
 import CourantKernel.FastWave
 import CourantKernel.BurgersPlane
 import CourantKernel.BurgersEvolution
@@ -73,7 +74,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 376 :
+audit_axioms 394 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -450,5 +451,23 @@ audit_axioms 376 :
   CourantKernel.FastWave.cleanedEndpointSpeed_le_iff
   CourantKernel.FastWave.faceSpeed_le_iff
   CourantKernel.FastWave.cleanedFaceSpeed_le_iff
+  CourantKernel.MHD.turn_turn
+  CourantKernel.MHD.pressure_turn
+  CourantKernel.MHD.admissible_turn
+  CourantKernel.MHD.speed_turn
+  CourantKernel.MHD.flux_turn
+  CourantKernel.MHD.face_turn
+  CourantKernel.MHD.endpoint_admissible
+  CourantKernel.MHD.speed_eq_max_endpoint
+  CourantKernel.MHD.faceSpeed_le_iff
+  CourantKernel.MHD.traces_ok
+  CourantKernel.MHD.traces_turn
+  CourantKernel.MHD.rotate_rotate
+  CourantKernel.MHD.boundary_turn
+  CourantKernel.MHD.balance_turn
+  CourantKernel.MHD.euler_rotate
+  CourantKernel.MHD.rk_rotate
+  CourantKernel.MHD.advance_rotate
+  CourantKernel.MHD.half_turn_preserved
 
 end CourantKernel
