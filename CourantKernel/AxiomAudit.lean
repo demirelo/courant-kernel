@@ -1,3 +1,4 @@
+import CourantKernel.Phase
 import CourantKernel.Walk
 import CourantKernel.Fluid
 import CourantKernel.WaveSystems
@@ -63,7 +64,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 267 :
+audit_axioms 271 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -331,5 +332,9 @@ audit_axioms 267 :
   CourantKernel.Fluid.discriminant
   CourantKernel.Fluid.fast_root
   CourantKernel.Fluid.fast_bounds
+  CourantKernel.Phase.traces
+  CourantKernel.Phase.euler
+  CourantKernel.Phase.rk2
+  CourantKernel.Phase.continuous_energy
 
 end CourantKernel

@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 267 public theorems. The 18 statement bundles and their
-extensions cover 264. The worked example adds three. The contract checker
+The inventory covers 271 public theorems. The 19 statement bundles and their
+extensions cover 268. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -403,3 +403,24 @@ equivalence, kinetic and magnetic convexity, positive pressure under
 averaging, and the fast magnetosonic root. They require admissible
 states. They do not prove that a numerical stage always produces one.
 SHA-256 `94584214562c88b9fa7a0f6a8883d7804513acd49a012fb071a3eedfb5b975b4`.
+
+## R18 · Phase-space transport
+
+The [R18 statements](../specs/R18-STATEMENTS-v1.txt) give trace bounds and
+nonnegativity for a real upwind Euler stage and SSPRK2. Each axis must
+have the same velocity at both faces of the cell, with nonnegative
+inflow traces and neighboring means. The sum of directional Courant
+numbers must be at most one half. A separate continuous derivative
+identity applies to the double-well characteristics. Discrete energy
+drift and floating-point positivity still require numerical checks.
+SHA-256 `0030c42388c75a6cb44e6edd4a010cd788333fc0a8b3a6b872fa4f311ec64d3b`.
+
+Lean reported the same axiom set for all four statements with
+`#print axioms` after importing `CourantKernel.Phase`.
+
+```text
+'CourantKernel.Phase.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CourantKernel.Phase.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CourantKernel.Phase.rk2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CourantKernel.Phase.continuous_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
