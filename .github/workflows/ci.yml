@@ -266,3 +266,21 @@ jobs:
           "$py" -B "$cube/verify.py" --output .lake/burgers-cube.json
           "$py" -B "$cube/supplement.py" --source "$pin" --output .lake/cube-supplement.json
           python3 tools/test_burgers_cube_records.py
+      - name: Verify the signed transport generator, cube solver and archived timings
+        run: |
+          py=.lake/ad2-env/bin/python
+          cube=benchmarks/lanyon/advection_cube
+          pin="$PWD/.lake/public-pde/AdvectionDiffusion/71d2724e9d5bee03913a5a0fd151255f0478feed/implementations/linear_advection_3d.c"
+          python3 -B tools/generate_transport_cube.py --flux burgers --check
+          python3 -B tools/generate_transport_cube.py --flux advection --check
+          CK_ADVECTION_CUBE_PIN="$pin" "$py" -B tools/test_synthesize_advection_cube.py
+          "$py" -B tools/synthesize_advection_cube.py --pin "$pin" --output .lake/transport-symbolic.json
+          cmp .lake/transport-symbolic.json "$cube/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$cube" -DCK_ADVECTION_CUBE_PIN="\"$pin\"" solver/advection_cube.c \
+            "$cube/adapter.c" "$cube/test_native.c" -lm -o .lake/advection-cube-test
+          .lake/advection-cube-test
+          "$py" -B -m unittest discover -s "$cube" -v
+          "$py" -B "$cube/verify.py" --source "$pin" --output .lake/advection-cube.json
+          "$py" -B tools/test_advection_cube_records.py

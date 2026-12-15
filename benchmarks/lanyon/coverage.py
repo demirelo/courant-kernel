@@ -14,6 +14,7 @@ CASES = {
     "linear_advection_1d_dg_p1": ("dg", "Gaussian, inferred width"),
     "linear_advection_1d_dg_p2": ("dg", "Gaussian, inferred width"),
     "linear_advection_2d": ("fv2", "Rigid rotation"),
+    "linear_advection_3d": ("advection_cube", "Signed periodic transport and analytic translation"),
     "linear_advection_2d_dg_p2": ("dg2", "Faces only, volume probe failed"),
     "advection_diffusion_iso_1d": ("fv", "Sine with diffusion"),
     "advection_diffusion_iso_2d": ("../chebyshev", "CK variable-flow coefficient experiment"),

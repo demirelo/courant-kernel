@@ -1,0 +1,326 @@
+{
+  "unique_inputs_including_warmup": 100,
+  "timed_solves": 768,
+  "ratio": "public_ns / ck_ns per pair",
+  "margin": 1.02,
+  "conditions": [
+    {
+      "name": "mixed",
+      "n": 32,
+      "velocity": "forward",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 6996771.0,
+          "public_ns": 8659645.5,
+          "paired_median": 1.2295546861263547,
+          "ck_first": 1.234112513527657,
+          "public_first": 1.2258707622810303,
+          "interval_95": [
+            1.2167908847215818,
+            1.234112513527657
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121700
+        },
+        {
+          "ck_ns": 6876729.0,
+          "public_ns": 8553188.0,
+          "paired_median": 1.2428341353589842,
+          "ck_first": 1.2405180300095675,
+          "public_first": 1.2445207540781895,
+          "interval_95": [
+            1.2399367168257736,
+            1.2469158762811527
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121800
+        }
+      ],
+      "decision": "CK faster"
+    },
+    {
+      "name": "mixed",
+      "n": 32,
+      "velocity": "reverse",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 7064146.0,
+          "public_ns": 8716291.5,
+          "paired_median": 1.2313117717709778,
+          "ck_first": 1.2336085674197828,
+          "public_first": 1.2257090339799972,
+          "interval_95": [
+            1.2215321011345655,
+            1.238954317097326
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121701
+        },
+        {
+          "ck_ns": 6882979.5,
+          "public_ns": 8565354.0,
+          "paired_median": 1.242774106110465,
+          "ck_first": 1.2443277864966578,
+          "public_first": 1.2408115795893166,
+          "interval_95": [
+            1.2395685801556255,
+            1.2449580473244535
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121801
+        }
+      ],
+      "decision": "CK faster"
+    },
+    {
+      "name": "patch",
+      "n": 32,
+      "velocity": "forward",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 7007645.5,
+          "public_ns": 8679708.5,
+          "paired_median": 1.2329862844106478,
+          "ck_first": 1.2340391447250827,
+          "public_first": 1.2329862844106478,
+          "interval_95": [
+            1.229557337151038,
+            1.2407604832977968
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121702
+        },
+        {
+          "ck_ns": 6874562.0,
+          "public_ns": 8549687.0,
+          "paired_median": 1.2420167230049288,
+          "ck_first": 1.2409774461659144,
+          "public_first": 1.2420186575040497,
+          "interval_95": [
+            1.2389584459736098,
+            1.2453821509445433
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121802
+        }
+      ],
+      "decision": "CK faster"
+    },
+    {
+      "name": "patch",
+      "n": 32,
+      "velocity": "reverse",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 7081499.5,
+          "public_ns": 8657375.0,
+          "paired_median": 1.2183669335377614,
+          "ck_first": 1.2159695961549635,
+          "public_first": 1.226182727731642,
+          "interval_95": [
+            1.2142113876770826,
+            1.2349752737107587
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121703
+        },
+        {
+          "ck_ns": 6884125.0,
+          "public_ns": 8584979.0,
+          "paired_median": 1.2422622376944545,
+          "ck_first": 1.2412642083241785,
+          "public_first": 1.243764454291619,
+          "interval_95": [
+            1.2389906932570312,
+            1.243764454291619
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121803
+        }
+      ],
+      "decision": "CK faster"
+    },
+    {
+      "name": "mixed",
+      "n": 64,
+      "velocity": "forward",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 163983792.0,
+          "public_ns": 189209083.5,
+          "paired_median": 1.1424397816823297,
+          "ck_first": 1.14149978561267,
+          "public_first": 1.1433032698438272,
+          "interval_95": [
+            1.1392814683571488,
+            1.1469840877592417
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121704
+        },
+        {
+          "ck_ns": 164644021.0,
+          "public_ns": 188687666.5,
+          "paired_median": 1.1443603789723955,
+          "ck_first": 1.1439342657133043,
+          "public_first": 1.1463289180284149,
+          "interval_95": [
+            1.139233890710111,
+            1.1484011433950752
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121804
+        }
+      ],
+      "decision": "CK faster"
+    },
+    {
+      "name": "mixed",
+      "n": 64,
+      "velocity": "reverse",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 163481292.0,
+          "public_ns": 187237125.0,
+          "paired_median": 1.1412060882537358,
+          "ck_first": 1.1397472060380942,
+          "public_first": 1.145319563457627,
+          "interval_95": [
+            1.1370937582113663,
+            1.1497661207298513
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121705
+        },
+        {
+          "ck_ns": 165002958.5,
+          "public_ns": 188500000.5,
+          "paired_median": 1.1424296062245962,
+          "ck_first": 1.1423857584071127,
+          "public_first": 1.1424296062245962,
+          "interval_95": [
+            1.1375347322674352,
+            1.143825927419008
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121805
+        }
+      ],
+      "decision": "CK faster"
+    },
+    {
+      "name": "patch",
+      "n": 64,
+      "velocity": "forward",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 162751270.5,
+          "public_ns": 187419395.5,
+          "paired_median": 1.147081056286959,
+          "ck_first": 1.1404394938524316,
+          "public_first": 1.1535718784945213,
+          "interval_95": [
+            1.1371713021925416,
+            1.1534295301414847
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121706
+        },
+        {
+          "ck_ns": 164297146.5,
+          "public_ns": 188226250.5,
+          "paired_median": 1.1442882252401843,
+          "ck_first": 1.1450009591003723,
+          "public_first": 1.1432479029227347,
+          "interval_95": [
+            1.1425055283892571,
+            1.1466995740573824
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121806
+        }
+      ],
+      "decision": "CK faster"
+    },
+    {
+      "name": "patch",
+      "n": 64,
+      "velocity": "reverse",
+      "path": "raw",
+      "runs": [
+        {
+          "ck_ns": 164364896.0,
+          "public_ns": 189768646.0,
+          "paired_median": 1.142843453567612,
+          "ck_first": 1.14301164921882,
+          "public_first": 1.142810416821943,
+          "interval_95": [
+            1.1404896522711647,
+            1.1459740009095891
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121707
+        },
+        {
+          "ck_ns": 164407354.0,
+          "public_ns": 187954458.0,
+          "paired_median": 1.1424083763491009,
+          "ck_first": 1.1382866294931948,
+          "public_first": 1.1445774722886222,
+          "interval_95": [
+            1.1354936741977455,
+            1.1459690684450767
+          ],
+          "max_gap": 0.0,
+          "interval_seed": 2026121807
+        }
+      ],
+      "decision": "CK faster"
+    }
+  ],
+  "withheld": [
+    {
+      "name": "mixed",
+      "n": 32,
+      "velocity": "partial",
+      "path": "guarded",
+      "decision": "withheld",
+      "reason": "bulk zero in guarded sweep"
+    },
+    {
+      "name": "patch",
+      "n": 32,
+      "velocity": "partial",
+      "path": "guarded",
+      "decision": "withheld",
+      "reason": "bulk zero in guarded sweep"
+    },
+    {
+      "name": "mixed",
+      "n": 64,
+      "velocity": "partial",
+      "path": "guarded",
+      "decision": "withheld",
+      "reason": "bulk zero in guarded sweep"
+    },
+    {
+      "name": "patch",
+      "n": 64,
+      "velocity": "partial",
+      "path": "guarded",
+      "decision": "withheld",
+      "reason": "bulk zero in guarded sweep"
+    }
+  ],
+  "archive_sha256": [
+    "db2fd702faf9e151a64c1babacd8a34a288bb09ee4b32933e033f0f0b128f8d3",
+    "568b5e10f9b28ecaf59e9daec31c26278178bb44d8fde63e0a6a340614ce00f2"
+  ]
+}

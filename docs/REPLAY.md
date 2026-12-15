@@ -69,6 +69,14 @@ burgers="$cache/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/impleme
 vlasov="$cache/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations"
 mhd="$cache/IdealMHD/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations"
 python3 "$suite/ad3/verify.py" --cache "$cache" --timing-fixtures --results "$out/ad3.json"
+advection="$cache/AdvectionDiffusion/71d2724e9d5bee03913a5a0fd151255f0478feed/implementations/linear_advection_3d.c"
+python3 tools/generate_transport_cube.py --flux burgers --check
+python3 tools/generate_transport_cube.py --flux advection --check
+python3 tools/synthesize_advection_cube.py --pin "$advection" --output "$out/transport-symbolic.json"
+cmp "$out/transport-symbolic.json" "$suite/advection_cube/synthesis.json"
+python3 "$suite/advection_cube/verify.py" --source "$advection" --output "$out/advection-cube.json"
+python3 -B -m unittest discover -s "$suite/advection_cube"
+python3 tools/test_advection_cube_records.py
 python3 tools/generate_burgers_plane.py --check
 python3 tools/synthesize_burgers_plane.py --pin "$burgers/inviscid_burgers_2d.c" --output "$out/plane-symbolic.json"
 cmp "$out/plane-symbolic.json" "$suite/burgers_plane/synthesis.json"

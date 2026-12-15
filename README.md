@@ -34,6 +34,15 @@ rounding the initial cell averages affects the symmetry of a vortex.
 [Lean](CourantKernel/MHDPlane.lean) proves half-turn symmetry for
 the real discrete update with a prescribed sequence of step sizes.
 
+## Generate a transport solver
+
+The [3D transport study](benchmarks/lanyon/advection_cube/README.md)
+uses one generator for Burgers flow and signed linear advection.
+An exact search selects division-free expressions for the two
+directions of travel at a cell face. Lean checks conservation and
+range bounds for the real update. A separate test compares the
+compiled results with translated cell averages.
+
 ## Verify a Maxwell wave
 
 The [Maxwell guide](docs/MAXWELL.md) follows both propagation directions
