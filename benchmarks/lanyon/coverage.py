@@ -32,6 +32,8 @@ CASES = {
     "inviscid_burgers_2d": ("burgers_plane", "Unsplit finite volume with periodic and copied endpoints"),
     "inviscid_burgers_3d": ("burgers_cube", "Periodic cube with line, wave and rational checks"),
     "viscous_burgers_isotropic_1d": ("viscous_line", "Periodic line with constant scalar viscosity"),
+    "viscous_burgers_isotropic_2d": ("viscous_grids", "Periodic square with axial and diagonal reference fields"),
+    "viscous_burgers_isotropic_3d": ("viscous_grids", "Periodic cube with axial and diagonal reference fields"),
     "viscous_burgers_full_1d": ("viscous_line", "Same four problems with the full viscosity file"),
     "inviscid_burgers_1d": ("burgers", "Sine shock and open pulse"),
     "hyperbolic_ideal_mhd_2d": ("mhd2", "Orszag–Tang, symmetry and wave speed failures"),

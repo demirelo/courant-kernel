@@ -1,3 +1,4 @@
+import CourantKernel.ViscousGrids
 import CourantKernel.ColeHopf
 import CourantKernel.ViscousLine
 import CourantKernel.AdvectionCube
@@ -78,7 +79,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 469 :
+audit_axioms 486 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -548,5 +549,22 @@ audit_axioms 469 :
   CourantKernel.ColeHopf.pi_div_sixteen_lt_quarter
   CourantKernel.ColeHopf.cell_average_speed_deviation
   CourantKernel.ColeHopf.initial_speed_bound
+  CourantKernel.ViscousGrids.line_admissible
+  CourantKernel.ViscousGrids.euler_eq_mean
+  CourantKernel.ViscousGrids.directionalChange_eq_flux_difference
+  CourantKernel.ViscousGrids.euler_eq_flux_divergences
+  CourantKernel.ViscousGrids.euler_periodic_mass
+  CourantKernel.ViscousGrids.ssprk2_periodic_mass
+  CourantKernel.ViscousGrids.iterate_periodic_mass
+  CourantKernel.ViscousGrids.euler_inRange
+  CourantKernel.ViscousGrids.ssprk2_inRange
+  CourantKernel.ViscousGrids.iterate_bounded
+  CourantKernel.ViscousGrids.iterate_inRange
+  CourantKernel.ViscousGrids.axis_pde
+  CourantKernel.ViscousGrids.diagonal_time_deriv
+  CourantKernel.ViscousGrids.diagonal_spatial_derivs
+  CourantKernel.ViscousGrids.diagonal_pde
+  CourantKernel.ViscousGrids.axis_field_speed_bound
+  CourantKernel.ViscousGrids.diagonal_field_speed_bound
 
 end CourantKernel

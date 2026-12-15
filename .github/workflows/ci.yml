@@ -303,3 +303,22 @@ jobs:
           "$py" -B -m unittest discover -s "$line" -v
           "$py" -B "$line/verify.py" --source "$pins" --output .lake/viscous-line.json --preflight .lake/viscous-shifts.json
           "$py" -B tools/test_viscous_line_records.py
+      - name: Verify viscous Burgers flow on periodic squares and cubes
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/viscous_grids
+          pins="$PWD/.lake/public-pde/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations"
+          "$py" -B tools/generate_viscous_grids.py --check
+          CK_VISCOUS_GRIDS_SOURCE_DIR="$pins" "$py" -B tools/test_synthesize_viscous_grids.py
+          "$py" -B tools/synthesize_viscous_grids.py --source-dir "$pins" --output .lake/grid-symbolic.json
+          cmp .lake/grid-symbolic.json "$line/synthesis.json"
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
+            -Isolver -I"$line" -DCK_VISCOUS_GRIDS_2D_PIN="\"$pins/viscous_burgers_isotropic_2d.c\"" \
+            -DCK_VISCOUS_GRIDS_3D_PIN="\"$pins/viscous_burgers_isotropic_3d.c\"" solver/viscous_grids.c \
+            "$line/adapter.c" "$line/adapter_2d.c" "$line/adapter_3d.c" "$line/clock.c" "$line/test_native.c" \
+            -lm -o .lake/grids-test
+          .lake/grids-test
+          "$py" -B -m unittest discover -s "$line" -v
+          "$py" -B "$line/verify.py" --source "$pins" --output .lake/viscous-grids.json --preflight .lake/viscous-grids-shifts.json
+          "$py" -B tools/test_viscous_grids_records.py

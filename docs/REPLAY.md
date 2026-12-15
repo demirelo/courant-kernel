@@ -105,6 +105,23 @@ Some programs record disagreements as data. Read each report before
 interpreting a successful exit. The [comparison index](../benchmarks/lanyon/README.md)
 lists failed controls and the differences from the public examples.
 
+## Check viscous Burgers flow on periodic squares and cubes
+
+Use the same pinned Burgers directory and Python environment as the
+line study. The [grid study](../benchmarks/lanyon/viscous_grids/README.md)
+describes the clock and the machine code checks.
+
+```sh
+grid="$suite/viscous_grids"
+python3 -B tools/generate_viscous_grids.py --check
+CK_VISCOUS_GRIDS_SOURCE_DIR="$burgers" python3 -B tools/test_synthesize_viscous_grids.py
+python3 -B tools/synthesize_viscous_grids.py --source-dir "$burgers" --output "$out/grid-proof.json"
+cmp "$out/grid-proof.json" "$grid/synthesis.json"
+python3 -B -m unittest discover -s "$grid" -v
+python3 -B "$grid/verify.py" --source "$burgers" --output "$out/grid-checks.json" --preflight "$out/grid-shifts.json"
+python3 -B tools/test_viscous_grids_records.py
+```
+
 ## Recalculate the timing decisions
 
 These commands check archived observations. They do not repeat the timings.

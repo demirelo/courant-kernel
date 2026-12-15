@@ -58,6 +58,12 @@ with the initial cell averages used by the
 generated update against two public viscosity implementations and
 checks every stage before timing.
 
+On [periodic squares and cubes](benchmarks/lanyon/viscous_grids/README.md),
+the solver adds changes from all directions before each stage.
+[Lean proves](CourantKernel/ViscousGrids.lean) mass conservation and
+range preservation under the step condition. The test suite checks
+63 analytic cases and 36 small grids against separate calculations.
+
 ## Verify Burgers flow through a shock
 
 The [periodic cube](benchmarks/lanyon/burgers_cube/README.md)
@@ -281,7 +287,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R32Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R33Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 

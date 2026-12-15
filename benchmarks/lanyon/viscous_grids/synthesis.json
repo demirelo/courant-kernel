@@ -1,0 +1,1619 @@
+{
+  "assumptions": [
+    "dx > 0",
+    "viscosity > 0",
+    "alpha = max(abs(left), abs(right))"
+  ],
+  "diffusion_variables": [
+    "left",
+    "right",
+    "viscosity",
+    "dx",
+    "x"
+  ],
+  "directions": {
+    "2d": {
+      "x": {
+        "gradient_coefficients_over_dx": {
+          "x": {
+            "f_Lx": "-1",
+            "f_Rx": "1"
+          },
+          "y": {
+            "f_Lx_Ly": "-1/4",
+            "f_Lx_Ry": "1/4",
+            "f_Rx_Ly": "-1/4",
+            "f_Rx_Ry": "1/4"
+          }
+        },
+        "normal_component": "x",
+        "selected_forms": {
+          "diffusion": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1,
+                  -1,
+                  0
+                ],
+                "1"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1,
+                  -1,
+                  0
+                ],
+                "-1"
+              ]
+            ],
+            "selected": "1.0 * viscosity * (right - left) / dx"
+          },
+          "minus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left - alpha * (right - left))",
+            "zero_pair": "0"
+          },
+          "plus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left + alpha * (right - left))",
+            "zero_pair": "0"
+          }
+        }
+      },
+      "y": {
+        "gradient_coefficients_over_dx": {
+          "x": {
+            "f_Ly_Lx": "-1/4",
+            "f_Ly_Rx": "1/4",
+            "f_Ry_Lx": "-1/4",
+            "f_Ry_Rx": "1/4"
+          },
+          "y": {
+            "f_Ly": "-1",
+            "f_Ry": "1"
+          }
+        },
+        "normal_component": "y",
+        "selected_forms": {
+          "diffusion": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1,
+                  -1,
+                  0
+                ],
+                "1"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1,
+                  -1,
+                  0
+                ],
+                "-1"
+              ]
+            ],
+            "selected": "1.0 * viscosity * (right - left) / dx"
+          },
+          "minus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left - alpha * (right - left))",
+            "zero_pair": "0"
+          },
+          "plus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left + alpha * (right - left))",
+            "zero_pair": "0"
+          }
+        }
+      }
+    },
+    "3d": {
+      "x": {
+        "gradient_coefficients_over_dx": {
+          "x": {
+            "f_Lx": "-1",
+            "f_Rx": "1"
+          },
+          "y": {
+            "f_Lx_Ly": "-1/4",
+            "f_Lx_Ry": "1/4",
+            "f_Rx_Ly": "-1/4",
+            "f_Rx_Ry": "1/4"
+          },
+          "z": {
+            "f_Lx_Lz": "-1/4",
+            "f_Lx_Rz": "1/4",
+            "f_Rx_Lz": "-1/4",
+            "f_Rx_Rz": "1/4"
+          }
+        },
+        "normal_component": "x",
+        "selected_forms": {
+          "diffusion": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1,
+                  -1,
+                  0
+                ],
+                "1"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1,
+                  -1,
+                  0
+                ],
+                "-1"
+              ]
+            ],
+            "selected": "1.0 * viscosity * (right - left) / dx"
+          },
+          "minus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left - alpha * (right - left))",
+            "zero_pair": "0"
+          },
+          "plus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left + alpha * (right - left))",
+            "zero_pair": "0"
+          }
+        }
+      },
+      "y": {
+        "gradient_coefficients_over_dx": {
+          "x": {
+            "f_Ly_Lx": "-1/4",
+            "f_Ly_Rx": "1/4",
+            "f_Ry_Lx": "-1/4",
+            "f_Ry_Rx": "1/4"
+          },
+          "y": {
+            "f_Ly": "-1",
+            "f_Ry": "1"
+          },
+          "z": {
+            "f_Ly_Lz": "-1/4",
+            "f_Ly_Rz": "1/4",
+            "f_Ry_Lz": "-1/4",
+            "f_Ry_Rz": "1/4"
+          }
+        },
+        "normal_component": "y",
+        "selected_forms": {
+          "diffusion": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1,
+                  -1,
+                  0
+                ],
+                "1"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1,
+                  -1,
+                  0
+                ],
+                "-1"
+              ]
+            ],
+            "selected": "1.0 * viscosity * (right - left) / dx"
+          },
+          "minus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left - alpha * (right - left))",
+            "zero_pair": "0"
+          },
+          "plus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left + alpha * (right - left))",
+            "zero_pair": "0"
+          }
+        }
+      },
+      "z": {
+        "gradient_coefficients_over_dx": {
+          "x": {
+            "f_Lz_Lx": "-1/4",
+            "f_Lz_Rx": "1/4",
+            "f_Rz_Lx": "-1/4",
+            "f_Rz_Rx": "1/4"
+          },
+          "y": {
+            "f_Lz_Ly": "-1/4",
+            "f_Lz_Ry": "1/4",
+            "f_Rz_Ly": "-1/4",
+            "f_Rz_Ry": "1/4"
+          },
+          "z": {
+            "f_Lz": "-1",
+            "f_Rz": "1"
+          }
+        },
+        "normal_component": "z",
+        "selected_forms": {
+          "diffusion": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1,
+                  -1,
+                  0
+                ],
+                "1"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1,
+                  -1,
+                  0
+                ],
+                "-1"
+              ]
+            ],
+            "selected": "1.0 * viscosity * (right - left) / dx"
+          },
+          "minus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left - alpha * (right - left))",
+            "zero_pair": "0"
+          },
+          "plus": {
+            "laurent_terms": [
+              [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                "1/2"
+              ],
+              [
+                [
+                  0,
+                  2,
+                  0
+                ],
+                "1/4"
+              ],
+              [
+                [
+                  1,
+                  0,
+                  1
+                ],
+                "-1/2"
+              ],
+              [
+                [
+                  2,
+                  0,
+                  0
+                ],
+                "-1/4"
+              ]
+            ],
+            "maximum_branches": {
+              "+left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-3/4"
+                ]
+              ],
+              "+right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "3/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ],
+              "-left": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "-1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "1/4"
+                ]
+              ],
+              "-right": [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  "-1/4"
+                ],
+                [
+                  [
+                    1,
+                    1
+                  ],
+                  "1/2"
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  "-1/4"
+                ]
+              ]
+            },
+            "selected": "0.5 * (0.5 * right * right - 0.5 * left * left + alpha * (right - left))",
+            "zero_pair": "0"
+          }
+        }
+      }
+    }
+  },
+  "lf_maximum_branch_variables": [
+    "left",
+    "right"
+  ],
+  "limits": "Source algebra only. No binary64, compiler or compiled-code proof is asserted.",
+  "normal_coordinates": [
+    "0",
+    "dx"
+  ],
+  "pin_revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+  "pins": {
+    "2d": {
+      "blob": "7ae54ba56bd80a054202304bb3c9d9350e3ece22",
+      "path": "viscous_burgers_isotropic_2d.c",
+      "sha256": "1183c5b175aeca8bcb5987f9a7e51d492b8a937a3ff51dfa8606932b0cc1e45b"
+    },
+    "3d": {
+      "blob": "0940e3ff261436cab1fc4e2819e5a0bad2e15f8d",
+      "path": "viscous_burgers_isotropic_3d.c",
+      "sha256": "8b874c110f95ed8955e843f7a9ec614182292ddb8ff6a25c3dd90ce7d18c528e"
+    }
+  },
+  "regeneration_checked": true,
+  "scope": "R33 exact real component identities and active source bindings",
+  "signed_lf_variables": [
+    "left",
+    "right",
+    "alpha"
+  ],
+  "source_sha256": {
+    "benchmarks/lanyon/viscous_grids/adapter.c": "e233ef676bdbe3fccac044b933a11eaef7a33d2160ab25a43e44dd5beb545cd1",
+    "benchmarks/lanyon/viscous_grids/adapter_2d.c": "d33fa60ab8a5b9d5cdfb5bd336cf758a60075f83f93978a69e13297b2d7d38b4",
+    "benchmarks/lanyon/viscous_grids/adapter_3d.c": "09a9ed2593e40b0b54fa22e72b476e93867c8202e96ecf90c0d5db89b2e717db",
+    "benchmarks/lanyon/viscous_grids/adapter_gradient.inc": "c3d883953fe315d997a422755e75aea6979d1a6bce5263fe164292f9cfa953f5",
+    "benchmarks/lanyon/viscous_grids/adapter_pin.inc": "2879a7d1ca5bebbadae71ca396fd90df84f2e847f0ccf1d91955fc20e746b769",
+    "solver/viscous_grids.c": "c59c3520de8db13c706cec7202e2488a31dc43d27dad7e2f5a422a32a124be9c",
+    "solver/viscous_grids_generated.h": "33b6fef4d929e689dc1f0dbf56ef2880132174f5b20b16a41034e20dd65f0774",
+    "solver/viscous_grids_internal.h": "e3132715fe28a47caf9533ed6f1301c3fc06f5db79fd9d628e747e815bf19654",
+    "solver/viscous_grids_spatial.inc": "2f8b1bb2b45b76159e2713f17d5df40b4e11a3d69868e50fb23bfd686b6b3787",
+    "tools/generate_burgers_cube.py": "70b722c566cbd3e105530c8884705b98159e3b54d6241e370327fae9243119b1",
+    "tools/generate_viscous_grids.py": "0695e220a12cb82189b47f9276a040c3f1d6f76ae133274edf23f19da0cf2414",
+    "tools/generate_viscous_line.py": "68c0ad7cf701a9283cd86a27661781bb3151961b1b5a2ecb79279e4e7c2afd0b",
+    "tools/synthesize_burgers_plane.py": "2070a72d7a42329aab44d4bcf347a19dd040dba5be0a03dc23e4693617e9140d",
+    "tools/synthesize_viscous_grids.py": "a2de1934305c422e2dd185cc3906c466f3258e1b1573eb9fe2da1dc803a6f89f",
+    "tools/synthesize_viscous_line.py": "29a68b76ad897ecb6ad9c52e7e1209d102638eba0901fa18a29e9b6c5d7d2b34"
+  },
+  "standard_adapter": "CK_VG_NORMAL_ONLY undefined",
+  "transverse_offsets": [
+    "-dx",
+    "dx"
+  ]
+}

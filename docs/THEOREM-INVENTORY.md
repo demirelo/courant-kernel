@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 469 public theorems. The repository includes 33 statement bundles.
+The inventory covers 486 public theorems. The repository includes 34 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -613,3 +613,17 @@ therefore satisfy the bound |b| + 1/4 required by the R31 tests.
 The proof gives no error rate for the discrete scheme.
 
 SHA-256 `73d50c1961eb2d61e18baf367809dd302566919034a65f742ab9122475d59a49`.
+
+## R33 · Viscous Burgers flow in two and three dimensions
+
+The [statements](../specs/R33-STATEMENTS-v1.txt) cover one
+[unsplit update](../CourantKernel/ViscousGrids.lean) on periodic
+squares and cubes. Lean relates the sum of flux differences to the
+average of directional Euler steps of length d Δt. The real update
+preserves mass. Under the step bound, repeated SSPRK2 steps preserve
+the initial range. Lean also proves that the axial and diagonal
+reference fields satisfy the continuous PDE and have the stated
+speed bound. The numerical quadrature and the compiled code remain
+outside the proof.
+
+SHA-256 `c6c32689479cf91fc1b05baf83b1d432d340e194c2f164745fda7f40feac49cb`.

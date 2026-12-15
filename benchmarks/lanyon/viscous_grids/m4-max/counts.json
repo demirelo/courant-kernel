@@ -1,0 +1,1132 @@
+{
+  "build": {
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/viscous-grids.dylib",
+      "-DCK_VG_COUNT",
+      "-I",
+      "solver",
+      "-DCK_VISCOUS_GRIDS_2D_PIN=\"$BUILD/viscous_burgers_isotropic_2d.c\"",
+      "-DCK_VISCOUS_GRIDS_3D_PIN=\"$BUILD/viscous_burgers_isotropic_3d.c\"",
+      "solver/viscous_grids.c",
+      "benchmarks/lanyon/viscous_grids/adapter.c",
+      "benchmarks/lanyon/viscous_grids/adapter_2d.c",
+      "benchmarks/lanyon/viscous_grids/adapter_3d.c",
+      "benchmarks/lanyon/viscous_grids/clock.c",
+      "-lm",
+      "-o",
+      "$BUILD/viscous-grids.dylib"
+    ],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "flags": [
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "-Wl,-install_name,@rpath/viscous-grids.dylib",
+      "-DCK_VG_COUNT"
+    ],
+    "library_sha256": "c02b29648a5147cb3079a42873b348e9278920d8e2728c6292c800472b787070",
+    "normal_only": false,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "public_pins": {
+      "2d": {
+        "convective_flux_lines": [
+          54,
+          66
+        ],
+        "git_blob_sha1": "7ae54ba56bd80a054202304bb3c9d9350e3ece22",
+        "gradient_lines": [
+          [
+            832,
+            834
+          ],
+          [
+            863,
+            866
+          ]
+        ],
+        "path": "implementations/viscous_burgers_isotropic_2d.c",
+        "repository": "lanyonai/BurgersEquation",
+        "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+        "sha256": "1183c5b175aeca8bcb5987f9a7e51d492b8a937a3ff51dfa8606932b0cc1e45b",
+        "viscous_flux_lines": [
+          153,
+          167
+        ]
+      },
+      "3d": {
+        "convective_flux_lines": [
+          58,
+          71,
+          84
+        ],
+        "git_blob_sha1": "0940e3ff261436cab1fc4e2819e5a0bad2e15f8d",
+        "gradient_lines": [
+          [
+            1211,
+            1213,
+            1216
+          ],
+          [
+            1257,
+            1260,
+            1262
+          ],
+          [
+            1303,
+            1306,
+            1309
+          ]
+        ],
+        "path": "implementations/viscous_burgers_isotropic_3d.c",
+        "repository": "lanyonai/BurgersEquation",
+        "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+        "sha256": "8b874c110f95ed8955e843f7a9ec614182292ddb8ff6a25c3dd90ce7d18c528e",
+        "viscous_flux_lines": [
+          195,
+          211,
+          227
+        ]
+      }
+    },
+    "sources_sha256": {
+      "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+      "benchmarks/lanyon/viscous_grids/adapter.c": "e233ef676bdbe3fccac044b933a11eaef7a33d2160ab25a43e44dd5beb545cd1",
+      "benchmarks/lanyon/viscous_grids/adapter.h": "e2941aef7c735fe799a3cba591ab79a0d675c00bd1b387d2993ce86b85cf2c5b",
+      "benchmarks/lanyon/viscous_grids/adapter_2d.c": "d33fa60ab8a5b9d5cdfb5bd336cf758a60075f83f93978a69e13297b2d7d38b4",
+      "benchmarks/lanyon/viscous_grids/adapter_3d.c": "09a9ed2593e40b0b54fa22e72b476e93867c8202e96ecf90c0d5db89b2e717db",
+      "benchmarks/lanyon/viscous_grids/adapter_gradient.inc": "c3d883953fe315d997a422755e75aea6979d1a6bce5263fe164292f9cfa953f5",
+      "benchmarks/lanyon/viscous_grids/adapter_pin.inc": "2879a7d1ca5bebbadae71ca396fd90df84f2e847f0ccf1d91955fc20e746b769",
+      "benchmarks/lanyon/viscous_grids/clock.c": "ceb78e56366da8cf69606f5d33e6ac82f0d1e0d409ecba355a83702584a07586",
+      "benchmarks/lanyon/viscous_grids/native.py": "78457531930708e771160d5a2901536875cba6062f8f5266a3a6af035a82dd27",
+      "docs/VISCOUS-GRIDS-PRD.md": "32bcb690e9eed6f8b97dd80f19d05c7fc044e141290d053fd6a341f8206957b7",
+      "solver/viscous_grids.c": "c59c3520de8db13c706cec7202e2488a31dc43d27dad7e2f5a422a32a124be9c",
+      "solver/viscous_grids.h": "97a230baae6b698559ffda31f97c94885c623f7e8f2957c2ea059185000148d4",
+      "solver/viscous_grids_cfl.h": "c12658d9513667ab88e0f950c97e4561cc9791fb2e6d3e6f797c8033613d5a75",
+      "solver/viscous_grids_generated.h": "33b6fef4d929e689dc1f0dbf56ef2880132174f5b20b16a41034e20dd65f0774",
+      "solver/viscous_grids_internal.h": "e3132715fe28a47caf9533ed6f1301c3fc06f5db79fd9d628e747e815bf19654",
+      "solver/viscous_grids_spatial.inc": "2f8b1bb2b45b76159e2713f17d5df40b4e11a3d69868e50fb23bfd686b6b3787",
+      "tools/generate_burgers_cube.py": "70b722c566cbd3e105530c8884705b98159e3b54d6241e370327fae9243119b1",
+      "tools/generate_viscous_grids.py": "0695e220a12cb82189b47f9276a040c3f1d6f76ae133274edf23f19da0cf2414",
+      "tools/generate_viscous_line.py": "68c0ad7cf701a9283cd86a27661781bb3151961b1b5a2ecb79279e4e7c2afd0b"
+    },
+    "target": "arm64-apple-macosx27.2.0"
+  },
+  "columns": [
+    "stages",
+    "reconstructions",
+    "wave_faces",
+    "diffusion_faces",
+    "updates"
+  ],
+  "count_program_sha256": "491239b82e6ec50900c1f5ee0178757d03ace3815848f9bcbfd2197f163f3b67",
+  "format": 1,
+  "pass": true,
+  "rows": [
+    {
+      "accepted_steps": 38,
+      "background": -0.5,
+      "d": 2,
+      "dt": 0.001644736842105263,
+      "expected": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "e1d7727787c2ae2b7fd415a7a04f9ede7019b3a99299ba962e8c1bc265da900f",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "28b5851fc6d4cd8ebe627d7f44068b4d5886c1fc3556a1854464cec01a338853",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 76,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 38,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 38,
+      "background": -0.5,
+      "d": 2,
+      "dt": 0.001644736842105263,
+      "expected": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "e1d7727787c2ae2b7fd415a7a04f9ede7019b3a99299ba962e8c1bc265da900f",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "691343c89cba44973c660a8bd767b037189ff757755f480cf08e394c753a01d9",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 76,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 38,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 38,
+      "background": 0.5,
+      "d": 2,
+      "dt": 0.001644736842105263,
+      "expected": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "4111b556a95a979c0394eabefc4c66cfe35aa8b0adce750eab96385a0efc40a5",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "e7136a00dab899bc7f55468b1d83e2579fae274aa8203a74b55192469ac0e03b",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 76,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 38,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 38,
+      "background": 0.5,
+      "d": 2,
+      "dt": 0.001644736842105263,
+      "expected": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "4111b556a95a979c0394eabefc4c66cfe35aa8b0adce750eab96385a0efc40a5",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "y": {
+          "diffusion_faces": 311296,
+          "reconstructions": 311296,
+          "stages": 76,
+          "updates": 311296,
+          "wave_faces": 311296
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "6d749466c0f429554aec9b84af985ba409b2c31b5307115395506cc67ed590b2",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 76,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 38,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 112,
+      "background": -0.5,
+      "d": 2,
+      "dt": 0.0005580357142857143,
+      "expected": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "515b41b177c167e6b506f84d4de206a7c2b665f291b40e97c7a790fb73e4029a",
+      "n": 128,
+      "observed": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "2b6ef5724da5bafa10f43118d343f62eaa6c59ece0a73f757792de46e5547ac5",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 224,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 112,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 112,
+      "background": -0.5,
+      "d": 2,
+      "dt": 0.0005580357142857143,
+      "expected": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "515b41b177c167e6b506f84d4de206a7c2b665f291b40e97c7a790fb73e4029a",
+      "n": 128,
+      "observed": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "7a77a5038a64cdfc250a918cf066bfdfd7902c92f7f92350fe907f2e6eb0ba78",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 224,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 112,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 112,
+      "background": 0.5,
+      "d": 2,
+      "dt": 0.0005580357142857143,
+      "expected": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "e7f0066ff70a7570f84edc248c86265bafb72239e98798086d82e8bcfba4cb40",
+      "n": 128,
+      "observed": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "5224f7f17cdd5297db2d7e23a3da0c0982ddac87d3963df41e354138d9ac67be",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 224,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 112,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 112,
+      "background": 0.5,
+      "d": 2,
+      "dt": 0.0005580357142857143,
+      "expected": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "initial_sha256": "e7f0066ff70a7570f84edc248c86265bafb72239e98798086d82e8bcfba4cb40",
+      "n": 128,
+      "observed": {
+        "x": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "y": {
+          "diffusion_faces": 3670016,
+          "reconstructions": 3670016,
+          "stages": 224,
+          "updates": 3670016,
+          "wave_faces": 3670016
+        },
+        "z": {
+          "diffusion_faces": 0,
+          "reconstructions": 0,
+          "stages": 0,
+          "updates": 0,
+          "wave_faces": 0
+        }
+      },
+      "output_sha256": "ba4b330482db87a124e98655c374664b112c0970e8f7ec97f7c01baf9dae7b33",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 224,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 112,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 22,
+      "background": -0.5,
+      "d": 3,
+      "dt": 0.002840909090909091,
+      "expected": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "initial_sha256": "2df390fa4e3165ef920a8c00e534258fec9f97df184889a0361a866527cc4541",
+      "n": 32,
+      "observed": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "output_sha256": "a3bbb8eb436634a4d31cb94dff91b98ff3146c75fc699498fc5ab11f95be99f8",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 44,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 22,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 22,
+      "background": -0.5,
+      "d": 3,
+      "dt": 0.002840909090909091,
+      "expected": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "initial_sha256": "2df390fa4e3165ef920a8c00e534258fec9f97df184889a0361a866527cc4541",
+      "n": 32,
+      "observed": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "output_sha256": "097c6e512af8441851c1bea114688d8e1236b4ce7ca15a522ca8438ac3cd14b0",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 44,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 22,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 22,
+      "background": 0.5,
+      "d": 3,
+      "dt": 0.002840909090909091,
+      "expected": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "initial_sha256": "02dc475aadd4d450f82fc42257215d48ef304be5e1ca4e976291ff52782fa80a",
+      "n": 32,
+      "observed": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "output_sha256": "4a2d82cf00d87ba52f85b143f1eaaa8dfb510668462d40024e4de7d4f3cbd902",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 44,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 22,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 22,
+      "background": 0.5,
+      "d": 3,
+      "dt": 0.002840909090909091,
+      "expected": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "initial_sha256": "02dc475aadd4d450f82fc42257215d48ef304be5e1ca4e976291ff52782fa80a",
+      "n": 32,
+      "observed": {
+        "x": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "y": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        },
+        "z": {
+          "diffusion_faces": 1441792,
+          "reconstructions": 1441792,
+          "stages": 44,
+          "updates": 1441792,
+          "wave_faces": 1441792
+        }
+      },
+      "output_sha256": "865fc698bce5095bb464b0605c9e6e5b57111b31397437a4403f7d7e0c119442",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 44,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 22,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 57,
+      "background": -0.5,
+      "d": 3,
+      "dt": 0.0010964912280701754,
+      "expected": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "initial_sha256": "b378bf794bce710119b117fb6d3cbcb2be54e4956e6117e936f0bfd53ee59763",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "output_sha256": "4c6e5bed25fc6717df05639641cf3c93573ef157b2c003ebfe18b7819dfe93d3",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 114,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 57,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 57,
+      "background": -0.5,
+      "d": 3,
+      "dt": 0.0010964912280701754,
+      "expected": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "initial_sha256": "b378bf794bce710119b117fb6d3cbcb2be54e4956e6117e936f0bfd53ee59763",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "output_sha256": "4a09603d0af7da06d544eb2a0e8d8f7a5b8ccbf05dc397621043d9bb42260be9",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 114,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 57,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 57,
+      "background": 0.5,
+      "d": 3,
+      "dt": 0.0010964912280701754,
+      "expected": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "initial_sha256": "4e308c8a6d7aeb90f1045112c81f430ad976f3d5a1e340f12d01841b4f2970d8",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "output_sha256": "bcbd2dd503fcc52df2853925caab8c9a35b2ec1fca716a7adebb460688f262a7",
+      "pass": true,
+      "provider": "generated",
+      "rhs_evaluations": 114,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 57,
+      "viscosity": 0.015625
+    },
+    {
+      "accepted_steps": 57,
+      "background": 0.5,
+      "d": 3,
+      "dt": 0.0010964912280701754,
+      "expected": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "initial_sha256": "4e308c8a6d7aeb90f1045112c81f430ad976f3d5a1e340f12d01841b4f2970d8",
+      "n": 64,
+      "observed": {
+        "x": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "y": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        },
+        "z": {
+          "diffusion_faces": 29884416,
+          "reconstructions": 29884416,
+          "stages": 114,
+          "updates": 29884416,
+          "wave_faces": 29884416
+        }
+      },
+      "output_sha256": "c8eb5cf63276d0e9a8d32959fe7999c52572dce4b12c1dee3131d794a592da16",
+      "pass": true,
+      "provider": "raw",
+      "rhs_evaluations": 114,
+      "solve_status": 0,
+      "speed_bound": 0.75,
+      "steps": 57,
+      "viscosity": 0.015625
+    }
+  ]
+}

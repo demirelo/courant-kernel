@@ -165,7 +165,7 @@ scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.p
 ## Source inventory and outstanding work
 
 The [component table](COVERAGE.md) separates formula checks from
-the additional numerical studies for 31 components. The independent
+the additional numerical studies for 33 components. The independent
 [flux audit](flux_audit/README.md) covers 144 directions across 72
 pinned C files. The 132 nonrelativistic directions matched the stated
 convective formulas. The 12 relativistic directions matched a local
