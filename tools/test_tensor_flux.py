@@ -1,4 +1,5 @@
 """Check every C term against the rational map evaluated by Lean."""
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from itertools import combinations_with_replacement
 from pathlib import Path
@@ -80,6 +81,17 @@ class TensorFluxTests(unittest.TestCase):
     def test_reproducible(self):
         subprocess.run([sys.executable, "tools/synthesize_burgers2.py", "--check"],
                        cwd=ROOT, check=True)
+
+    def test_gauss_weight_products(self):
+        with localcontext() as ctx:
+            ctx.prec = 80
+            outer = (18 - Decimal(30).sqrt()) / 36
+            inner = (18 + Decimal(30).sqrt()) / 36
+            weights = [outer, inner, inner, outer]
+            reference = [float(x * y / 2).hex() for y in weights for x in weights]
+        code = (ROOT / "solver/burgers2_volume.c").read_text()
+        table = code.split("flux_weight4[16] = {", 1)[1].split("};", 1)[0]
+        self.assertEqual(table.replace(",", " ").split(), reference)
 
     def test_mutations(self):
         for old, new in [

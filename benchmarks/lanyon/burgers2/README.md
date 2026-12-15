@@ -1,6 +1,6 @@
 # Two-dimensional inviscid Burgers DG
 
-Courant Kernel solves $u_t+(u^2/2)_x+(u^2/2)_y=0$ on the periodic unit square with modal discontinuous Galerkin methods of degrees 1 and 2. Both volume paths passed the independent residual and convergence checks. The generated volume and the exact Gauss volume agreed within $8.89\times10^{-16}$ in maximum absolute modal coefficient difference across all 18 complete solves.
+Courant Kernel solves $u_t+(u^2/2)_x+(u^2/2)_y=0$ on the periodic unit square with modal discontinuous Galerkin methods of degrees 1 and 2. Both volume paths passed the independent residual and convergence checks. The generated volume and the exact Gauss volume agreed within $7.86\times10^{-16}$ in maximum absolute modal coefficient difference across all 18 complete solves.
 
 ## Reproduce
 
@@ -17,7 +17,7 @@ The [Apple M4 Max archive](results-m4-max.json) records the compiler, flags, sou
 
 Store each cell in row-major order with the x index varying fastest. Within each cell, store the coefficient of $P_i(\xi) P_j(\eta)$ at $i+(p+1)j$. The [generator](../../../tools/synthesize_burgers2.py) integrates Legendre products by exact rational convolution. It combines symmetric input pairs before it rounds coefficients to binary64. The [generated code](../../../solver/burgers2_volume_generated.h) evaluates the two directional weak volumes. The [tensor flux formalization](../../../CourantKernel/TensorFlux.lean) and [coefficient test](../../../tools/test_tensor_flux.py) cover the exact real formulas and emitted coefficient positions. The numerical checks below cover the floating-point implementation.
 
-The Gauss path uses precomputed nodes, weights, basis values, and derivatives. It shares a sum-factorized evaluation of $u^2/2$ at $2\times2$ points for degree 1 and $4\times4$ points for degree 2, then tests the flux against both directional bases. The driver integrates local Lax–Friedrichs flux at four transverse nodes on each periodic east or north face. Both neighboring cells use the same face moments. It applies $2/\Delta x$ and $2/\Delta y$ to the directional residuals, then multiplies their sum by the inverse tensor Legendre mass.
+The Gauss path uses precomputed nodes, half-weight products, basis values, and derivatives. It rounds each exact half-weight product once to binary64. Both kernels use disjoint modal input and volume output buffers. It shares a sum-factorized evaluation of $u^2/2$ at $2\times2$ points for degree 1 and $4\times4$ points for degree 2, then tests the flux against both directional bases. The driver integrates local Lax–Friedrichs flux at four transverse nodes on each periodic east or north face. Both neighboring cells use the same face moments. It applies $2/\Delta x$ and $2/\Delta y$ to the directional residuals, then multiplies their sum by the inverse tensor Legendre mass.
 
 The time integrator uses unsplit SSPRK3 and $N=\lceil (T/0.08)(n_x+n_y)\rceil$, with $\Delta t=T/N$. This binary64 order of operations gives 30, 60 and 120 steps for $T=0.1$ on the three square grids. The code checks that every coefficient is finite and that the sum of absolute modal coefficients in each cell stays at or below one at initialization and after every stage. It records maximum absolute drift of the integral of $u$. The solver has no limiter or retries. Its test cases end before shock formation.
 
@@ -26,7 +26,7 @@ The time integrator uses unsplit SSPRK3 and $N=\lceil (T/0.08)(n_x+n_y)\rceil$, 
 | Degree | Single basis inputs | Pair sums | Signed random inputs | Largest scaled volume error, either path | Largest scaled stencil difference, either path |
 |---|---:|---:|---:|---:|---:|
 | 1 | 4 | 6 | 256 | $1.40\times10^{-15}$ | $8.89\times10^{-16}$ |
-| 2 | 9 | 36 | 256 | $3.07\times10^{-15}$ | $5.89\times10^{-15}$ |
+| 2 | 9 | 36 | 256 | $3.07\times10^{-15}$ | $6.11\times10^{-15}$ |
 
 The independent volume oracle uses $8\times8$ Gauss quadrature. It scales each mode's absolute difference by the larger of one and the sum of absolute input-pair contributions. All errors meet the $10^{-12}$ threshold. Both paths pass the $10^{-11}$ threshold for signed $5\times3$ stencils, independent SSPRK3 steps, constant states, axis exchange, both one-dimensional reductions, and the $1\times1$ periodic grid.
 

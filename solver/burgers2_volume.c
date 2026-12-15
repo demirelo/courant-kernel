@@ -9,8 +9,20 @@ static const burgers2_node gauss2[2] = {
     {1, {1, 0.57735026918962576, 0}, {0, 1, 1.7320508075688773}},
 };
 
-static inline void weak_volume(int width, const double *q, size_t points,
-                               const burgers2_node *nodes, double *vx, double *vy)
+static const double flux_weight2[4] = {0.5, 0.5, 0.5, 0.5};
+
+/* Round each exact w_x*w_y/2 once, with outer/inner weights
+ * (18 - sqrt(30))/36 and (18 + sqrt(30))/36. Rows are transverse y. */
+static const double flux_weight4[16] = {
+    0x1.efa0d5ae1387dp-5, 0x1.d097b425ed098p-4, 0x1.d097b425ed098p-4, 0x1.efa0d5ae1387dp-5,
+    0x1.d097b425ed098p-4, 0x1.b380166e8e149p-3, 0x1.b380166e8e149p-3, 0x1.d097b425ed098p-4,
+    0x1.d097b425ed098p-4, 0x1.b380166e8e149p-3, 0x1.b380166e8e149p-3, 0x1.d097b425ed098p-4,
+    0x1.efa0d5ae1387dp-5, 0x1.d097b425ed098p-4, 0x1.d097b425ed098p-4, 0x1.efa0d5ae1387dp-5,
+};
+
+static inline void weak_volume(int width, const double *restrict q, size_t points,
+                               const burgers2_node *nodes, const double *flux_weights,
+                               double *restrict vx, double *restrict vy)
 {
     double qx[4][3];
     for (size_t x = 0; x < points; ++x) {
@@ -29,34 +41,47 @@ static inline void weak_volume(int width, const double *q, size_t points,
             for (int j = 0; j < width; ++j) {
                 value += qx[x][j] * nodes[y].basis[j];
             }
-            const double flux = (0.5 * value * value) * nodes[x].weight * nodes[y].weight;
+            const double flux = flux_weights[y * points + x] * (value * value);
             for (int i = 0; i < width; ++i) {
                 value_x[y][i] += flux * nodes[x].basis[i];
+            }
+            for (int i = 1; i < width; ++i) {
                 derivative_x[y][i] += flux * nodes[x].derivative[i];
             }
         }
     }
     for (int j = 0; j < width; ++j) {
-        for (int i = 0; i < width; ++i) {
-            double x_volume = 0, y_volume = 0;
+        vx[width * j] = 0;
+        for (int i = 1; i < width; ++i) {
+            double x_volume = 0;
             for (size_t y = 0; y < points; ++y) {
                 x_volume += derivative_x[y][i] * nodes[y].basis[j];
-                y_volume += value_x[y][i] * nodes[y].derivative[j];
             }
             vx[i + width * j] = x_volume;
+        }
+    }
+    for (int i = 0; i < width; ++i) {
+        vy[i] = 0;
+    }
+    for (int j = 1; j < width; ++j) {
+        for (int i = 0; i < width; ++i) {
+            double y_volume = 0;
+            for (size_t y = 0; y < points; ++y) {
+                y_volume += value_x[y][i] * nodes[y].derivative[j];
+            }
             vy[i + width * j] = y_volume;
         }
     }
 }
 
-static void gauss_p1(const double *q, double *vx, double *vy)
+static void gauss_p1(const double *restrict q, double *restrict vx, double *restrict vy)
 {
-    weak_volume(2, q, 2, gauss2, vx, vy);
+    weak_volume(2, q, 2, gauss2, flux_weight2, vx, vy);
 }
 
-static void gauss_p2(const double *q, double *vx, double *vy)
+static void gauss_p2(const double *restrict q, double *restrict vx, double *restrict vy)
 {
-    weak_volume(3, q, 4, burgers2_gauss4, vx, vy);
+    weak_volume(3, q, 4, burgers2_gauss4, flux_weight4, vx, vy);
 }
 
 static inline double trace(const double *q, int width, int axis, int side, double tangent)
