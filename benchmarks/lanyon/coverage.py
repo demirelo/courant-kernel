@@ -118,6 +118,51 @@ def diffusion_axes(report, pins, digest):
     return {name for _, name, _ in seen}, len(seen)
 
 
+def fluctuation_axes(audit, pins, digest):
+    """Count only full, independently checked scalar-direction records."""
+    import gzip
+    from collections import Counter
+
+    if audit["manifest_sha256"] != digest:
+        raise ValueError("fluctuation manifest changed")
+    actual = gzip.decompress((HERE / "lf_audit/samples.json.gz").read_bytes())
+    if hashlib.sha256(actual).hexdigest() != audit["detail_sha256"]:
+        raise ValueError("fluctuation records changed")
+    entries = {(repo, name): (entry["revision"], pair["C"])
+               for repo, entry in pins.items() for name, pair in entry["variants"].items()}
+    classes = {}
+    for item in audit["inventory"]:
+        key = item["repository"], item["variant"]
+        if key in classes or entries.get(key) != (item["revision"], item["git_blob_sha1"]):
+            raise ValueError("wrong fluctuation pin")
+        if tuple(item["axes"]) != axes(key[1]):
+            raise ValueError("fluctuation directions changed")
+        classes[key] = item["classification"]
+    if entries.keys() != classes.keys() or Counter(classes.values()) != {
+        "standard_lf": 65, "scalar_dg_named": 6, "wave_propagation": 1
+    }:
+        raise ValueError("fluctuation inventory changed")
+    expected = {(repo, name, axis) for repo, name in entries
+                if repo in ("BurgersEquation", "AdvectionDiffusion") for axis in axes(name)}
+    seen = set()
+    for row in audit["rows"]:
+        key = row["repository"], row["variant"], row["axis"]
+        if key not in expected or key in seen:
+            raise ValueError("unexpected fluctuation evidence")
+        if row["classification"] != classes[key[:2]]:
+            raise ValueError("wrong fluctuation interface")
+        raw, guarded = row["lines"]["raw"], row["lines"]["guarded"]
+        finite = 1 if key[0] == "BurgersEquation" else 2
+        if raw != {"fail_nonfinite": 1, "pass": finite} or guarded != {"pass": finite + 1}:
+            raise ValueError("unaccounted line failure")
+        if row["raw_nonfinite"] <= 0 or row["guarded_pass"] != row["probes"]:
+            raise ValueError("missing zero-speed witness or guard failure")
+        seen.add(key)
+    if seen != expected:
+        raise ValueError("missing fluctuation direction")
+    return {name for _, name, _ in seen}, len(seen)
+
+
 def render():
     source = (HERE/"upstream.json").read_bytes()
     pins = json.loads(source)
@@ -128,6 +173,8 @@ def render():
     n_flux = raw_fluxes(audit, pins, inventory["manifest_sha256"])
     diff = json.loads((HERE/"diffusion_audit/results.json").read_text())
     diffusion, n_diff = diffusion_axes(diff, pins, inventory["manifest_sha256"])
+    lf_report = json.loads((HERE/"lf_audit/results.json").read_text())
+    lf, n_lf = fluctuation_axes(lf_report, pins, inventory["manifest_sha256"])
     files = {(f["repository"],f["variant"],f["kind"]): f for f in inventory["files"]}
     lines = ["# Public component coverage", "",
              f"The [flux audit](flux_audit/README.md) checked {n_flux} directional formulas",
@@ -142,10 +189,14 @@ def render():
              f"{len(diffusion)} files. It checks scalar gradients and diffusive fluxes.",
              "A file with DG functions can also contain scalar functions. A scalar",
              "pass gives no evidence about modal diffusion or jump terms.", "",
+             f"The [wave audit](lf_audit/README.md) tested {n_lf} scalar directions",
+             f"in {len(lf)} files. Every direction had a raw zero-speed failure.",
+             "The separate guard passed. These are scalar convective components.",
+             "A dash in this column means the study did not test this interface.", "",
              "Each row has a C syntax check and a Lean source check. Lean source presence",
              "does not establish proof validity. The [inventory](CORPUS.md) records warnings.",
              "The [comparison index](README.md) explains outstanding differences.", "",
-             "| Repository | Component | C syntax | Lean file | Convective flux | Scalar diffusion | Additional numerical work |",
+             "| Repository | Component | C syntax | Lean file | Convective flux | Scalar diffusion | LF at zero speed | Additional numerical work |",
              "|---|---|---|---|---|---|"]
     names = set()
     for repo, pin in pins.items():
@@ -166,14 +217,15 @@ def render():
                 ref = f"[{text}]({path}/README.md)"
             url = f"https://github.com/lanyonai/{repo}/blob/{pin['revision']}"
             label = ", ".join(axes(name))
+            wave_label = "Raw NaN, guard passed" if name in lf else "—"
             diff_label = label if name in diffusion else "—"
             if repo == "GeneralRelativisticMaxwell":
                 label += " (convention only)"
             lines.append(f"| {repo} | [`{name}`]({url}/implementations/{name}.c) | "
-                         f"{'Accepted' if ok else 'Failed'} | [Present]({url}/proofs/{name}.lean) | {label} | {diff_label} | {ref} |")
+                         f"{'Accepted' if ok else 'Failed'} | [Present]({url}/proofs/{name}.lean) | {label} | {diff_label} | {wave_label} | {ref} |")
     if len(files)!=len(inventory["files"]) or len(files)!=2*len(names) or CASES.keys()-names:
         raise ValueError("inventory mismatch")
-    lines.insert(2,f"Beyond the two flux audits, numerical work touches {len(CASES)} of {len(names)} component pairs.\n")
+    lines.insert(2,f"Beyond the component audits, numerical studies cover {len(CASES)} of {len(names)} component pairs.\n")
     return "\n".join(lines)+"\n"
 
 

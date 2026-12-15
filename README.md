@@ -18,7 +18,10 @@ Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the
 benchmark results do not establish parity with the hosted Lanyon service.
 
 The [component inventory](benchmarks/lanyon/COVERAGE.md) separates
-checks of individual formulas from time-dependent experiments. See the
+checks of individual formulas from time-dependent experiments. The
+[scalar wave audit](benchmarks/lanyon/lf_audit/README.md) shows why
+a correct physical flux can still give a nonfinite update at zero
+wave speed. See the
 [fixed-field Vlasov study](benchmarks/lanyon/vlasov/README.md) for
 six phase-space configurations, or the [MHD report](benchmarks/lanyon/mhd2/README.md)
 for an example that missed a numerical threshold.

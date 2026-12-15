@@ -31,6 +31,20 @@ class CoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved raw flux"):
             self.count()
 
+    def test_fluctuation_coverage(self):
+        audit = json.loads((HERE / "lf_audit/results.json").read_bytes())
+        scalar, directions = ledger.fluctuation_axes(audit, self.pins, self.digest)
+        self.assertEqual((len(scalar), directions), (42, 72))
+        audit["rows"].pop()
+        with self.assertRaisesRegex(ValueError, "missing fluctuation direction"):
+            ledger.fluctuation_axes(audit, self.pins, self.digest)
+
+    def test_preserve_raw_failures(self):
+        audit = json.loads((HERE / "lf_audit/results.json").read_bytes())
+        audit["rows"][0]["lines"]["raw"] = {"pass": 2}
+        with self.assertRaisesRegex(ValueError, "unaccounted line failure"):
+            ledger.fluctuation_axes(audit, self.pins, self.digest)
+
     def test_diffusion_evidence(self):
         data = json.loads((HERE / "diffusion_audit/results.json").read_text())
         names, count = ledger.diffusion_axes(data, self.pins, self.digest)

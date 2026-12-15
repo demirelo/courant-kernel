@@ -149,6 +149,13 @@ formula convention. A [longitudinal test](../../docs/GR-FLUX-CHECK.md)
 found an eigenvalue of 1/2 where the published spectrum gives 1/4.
 The cause remains open.
 
+The [scalar wave audit](lf_audit/README.md) checks the two
+Lax–Friedrichs fluctuations in 42 Burgers and advection files.
+All 72 directions returned NaNs at zero speed. All 4,104 raw
+nonzero-speed probes passed. A separate guard passed all 5,616
+probes and all 180 directional step tests. The audit retains each
+original failure. It makes no claim about hosted drivers.
+
 The [scalar diffusion study](diffusion_audit/README.md) checks 48 directions
 in 28 advection–diffusion and viscous Burgers files. The tests include
 nonsymmetric tensors, unequal spacing and cancellation. They cover

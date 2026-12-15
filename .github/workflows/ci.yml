@@ -205,6 +205,11 @@ jobs:
           python3 tools/test_burgers_records.py
           "$py" benchmarks/lanyon/burgers_exact/run.py --cc cc --cache .lake/public-pde --out .lake/burgers-exact.json
           "$py" benchmarks/lanyon/burgers_trace/run.py --cc clang --output .lake/burgers-trace.json
+      - name: Check raw zero-speed failures and guarded scalar waves
+        run: |
+          export CK_PDE_CACHE=.lake/public-pde
+          python3 -B benchmarks/lanyon/lf_audit/run.py --cache "$CK_PDE_CACHE" --out .lake/scalar-waves
+          python3 -B -m unittest discover -s benchmarks/lanyon/lf_audit -v
       - name: Check planar Burgers algebra, native steps and timing records
         run: |
           py=.lake/ad2-env/bin/python
