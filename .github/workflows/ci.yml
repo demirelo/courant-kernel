@@ -360,3 +360,16 @@ jobs:
           file=inviscid_burgers_1d.c
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/lanyonai/BurgersEquation/$rev/implementations/$file" -o ".lake/$file"
           "$py" -B benchmarks/lanyon/bw_generated/verify.py --cc clang --source ".lake/$file" --output .lake/bw-replay.json
+      - name: Regenerate Euler components and check the frozen full-grid study
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/eu_generated
+          "$py" -B tools/eu_synthesis.py --check
+          "$py" -B tools/eu_emit_c.py --check
+          "$py" -B tools/eu_emit_lean.py --check --check-mutation
+          "$py" -B "$line/test_synthesis.py"
+          PYTHONPATH="$line" "$py" -B -m unittest -v test_full test_eu_audit
+          rev=a736aa5f8b17efd225c4692404e2442361d06729
+          file=compressible_euler_2d.c
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lanyonai/CompressibleEuler/$rev/implementations/$file" -o ".lake/$file"
+          CC=clang "$py" -B "$line/run_full.py" --source ".lake/$file" --output .lake/euler-full.json

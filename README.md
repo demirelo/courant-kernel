@@ -17,6 +17,11 @@ Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the
 [Euler shock interaction](benchmarks/lanyon/euler/README.md). The
 benchmark results do not establish parity with the hosted Lanyon service.
 
+The [generated Euler components](benchmarks/lanyon/eu_generated/README.md)
+reproduce the original CK solution on an 800 × 800 grid. Lean proves
+the local formulas. All eight local comparisons favored generated CK
+over adapted public C. The median time ratio was 1.082×.
+
 CK can generate two nonlinear Burgers updates. The [shared flux](benchmarks/lanyon/bg_generated/README.md)
 computes each interface once. The [explicit waves](benchmarks/lanyon/bw_generated/README.md)
 preserve the handwritten arithmetic order. Lean proves that the two

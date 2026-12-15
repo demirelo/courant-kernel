@@ -8,6 +8,11 @@ no comparable hosted generation or panel results. The times here measure
 local CPU execution. They answer a narrower question. What changes when
 CK replaces public numerical components in the same driver?
 
+The [generated Euler components](eu_generated/README.md) reproduced
+all 2,560,000 conserved values in the original CK solution. Adapted
+public C took 1.034–1.172× as long in eight pairs. Both paths use
+the same driver and compute a shared numerical flux at each face.
+
 The [generated Burgers flux](bg_generated/README.md) beat adapted public C
 by a factor of 1.84–1.85 across four local cases. The [generated wave
 form](bw_generated/README.md) beat the same comparator by a factor of
