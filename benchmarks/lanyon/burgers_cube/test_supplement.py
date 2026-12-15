@@ -43,6 +43,20 @@ class SupplementControls(unittest.TestCase):
             self.assertEqual(sum(field.flat), sum(q.flat))
             self.assertGreater(verify.max_gap(field.astype(float), exact.astype(float)), 1e-4)
 
+    def test_exact_stage_rejects_a_missing_direction(self):
+        q = fixtures.rational_initial(5)
+        scale = Fraction(1, 16)
+        expected = reference.rational_euler(q, scale)[0]
+        self.assertTrue(np.array_equal(supplement.checked_exact_stage(q, scale), expected))
+        changes = [supplement.x_flux_change(np.swapaxes(q, k, 2)) for k in range(3)]
+        for axis in range(3):
+            with self.subTest(axis=axis):
+                missing = changes.copy()
+                missing[axis] = np.zeros_like(q)
+                with patch.object(supplement, "x_flux_change", side_effect=missing):
+                    with self.assertRaisesRegex(ValueError, "Exact slope stencil"):
+                        supplement.checked_exact_stage(q, scale)
+
     def test_plain_comparison_rejects_a_signed_zero_change(self):
         q = np.zeros((1, 1, 1))
         negative = np.full_like(q, -0.0)

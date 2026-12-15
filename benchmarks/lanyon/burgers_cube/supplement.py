@@ -77,10 +77,13 @@ def audit_accuracy(lib):
     native.require(cursor == len(records) and verified["case_count"] == 28, "Unexpected accuracy coverage")
     guarded = [p for p in records if p["provider"] == "guarded" and not p["case"].startswith("rational-")]
     native.require(len(guarded) == 28, "Guarded independent reference coverage is incomplete")
+    counts = {name: sum(p["provider"] == name for p in records) for name in native.PROVIDERS}
+    native.require(counts == {"generated": 32, "guarded": 32, "raw": 4},
+                   "Incomplete independent provider checks")
     return {"plain_observed_comparisons": records, "plain_observed_count": len(records),
             "accuracy_case_count": verified["case_count"], "rational_case_count": verified["rational_case_count"],
             "guarded_accuracy_cases": len(guarded),
-            "independent_cases_by_provider": {name: sum(p["provider"] == name for p in records) for name in native.PROVIDERS},
+            "independent_cases_by_provider": counts,
             "guarded_accuracy_max_gap_by_phase": {phase: max(row["independent_phase_checks"][phase]["max_reference_gap"]
                                                                for row in guarded) for phase in (1, 2, 3)}}
 
@@ -134,10 +137,18 @@ def x_flux_change(q, *, omit_slope=False):
     return faces - np.roll(faces, 1, axis=2)
 
 
+def checked_exact_stage(state, scale):
+    """Compare all three slope stencils before changing the x direction."""
+    change = sum(np.swapaxes(x_flux_change(np.swapaxes(state, k, 2)), k, 2) for k in range(3))
+    expected = reference.rational_euler(state, scale)[0]
+    native.require(np.array_equal(state - scale * change, expected), "Exact slope stencil differs from reference")
+    return expected
+
+
 def wrong_slope(q, scale):
     """Remove x minmod slopes before both Euler stages, using exact fluxes."""
     def flat_x_euler(state):
-        correct = reference.rational_euler(state, scale)[0]
+        correct = checked_exact_stage(state, scale)
         return correct + scale * (x_flux_change(state) - x_flux_change(state, omit_slope=True))
 
     return (q + flat_x_euler(flat_x_euler(q))) / 2

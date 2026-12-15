@@ -1,5 +1,6 @@
 /* Run the public wrapper contracts with the same arguments as CK. */
 #include "adapter.h"
+#undef NDEBUG
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>

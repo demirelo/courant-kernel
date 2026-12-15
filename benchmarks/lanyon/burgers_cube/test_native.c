@@ -1,6 +1,7 @@
 /* Contract and rollback checks for the x-fast periodic cube. */
 #include "../../../solver/burgers_cube.h"
 
+#undef NDEBUG
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>
