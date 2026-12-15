@@ -1,0 +1,3648 @@
+{
+  "protocol": "LE u64 step + n*n*6 binary64 words, step 0 through final SSPRK2 step",
+  "components": [
+    "Ex",
+    "Ey",
+    "Ez",
+    "Bx",
+    "By",
+    "Bz"
+  ],
+  "time": 0.137,
+  "cfl_limit": 0.4,
+  "dense_seed": 81743929,
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.12",
+    "numpy": "2.5.5"
+  },
+  "sources_sha256": {
+    "solver/mx2.h": "eef1800cf04c0cf1ee45727061a9c2b30abc20db9bb990b07d59216941e1047c",
+    "solver/mx2.c": "55ee3e723b79ace1fbcbaaf1d270faaf7fac179d1671e3d69f276a40abe506a9",
+    "solver/mx2_test.c": "31a3ec2df054b99ef44191b107f2925fe57a673e6f36db505a16fbde001b9887",
+    "solver/mx2_spatial.h": "e79388ee1f3e8840285aebc837ff4184245d95d8d762c09f633661379ce4ce75",
+    "solver/mx2_internal.h": "f44cde25fc750dc591eb1d08871ecc6e0a4ec0e3ca9b5917fc4f86570cfe44ea",
+    "benchmarks/lanyon/maxwell/adapter.c": "3d7763abe5d5c165dc8a84e74f17be871aabb1aeef7452dfaef2b12ec497778a",
+    "benchmarks/lanyon/maxwell/timer.c": "31b12af638babf333b740e91e83b8cb160d86747f591ce1c32f2de7eef843724",
+    "benchmarks/lanyon/maxwell/run.py": "ac2e42174c640c4dce1ac194c088b6c88bb7276fd0104b3354a8bf3d3a40335a",
+    "benchmarks/lanyon/maxwell_trace/MaxwellTrace.lean": "caceb4290ffce6458123b1f5891c0d02b9ff57e43d6427751ee9c12ccc06b27e",
+    "benchmarks/lanyon/maxwell_trace/capture.c": "1b7bbf774f2f284cfe25986392fd22a0f7d0201e5f9e724903b088297aad20ad",
+    "benchmarks/lanyon/maxwell_trace/run.py": "89d3c8938350cfecd20ff299275fef18201a5cf8df7f87793ab818253ac9734c",
+    "benchmarks/lanyon/maxwell_trace/fixtures.py": "98eaa18e05090efcfe35c46d9f81f7ce6c4fbe315aaee9beb0891e9aab8421b3",
+    "benchmarks/lanyon/maxwell_trace/trace.py": "7dec0000c366acfd14c2306c2c2b02e8c28f74a6fa516874b9f58af0f9512807",
+    "benchmarks/lanyon/maxwell_trace/physics.py": "9a338d20dc1cc736317b718507781125fa00d425923f8725cf7c53a13a5da8ce",
+    "benchmarks/lanyon/maxwell_trace/regression.py": "cb0993b295052bd0cd3a450145aaec084f9b26988f893f014119b0e9968410ce",
+    "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+    "docs/MAXWELL-PRD.md": "bde85067b4123ae13a2272ef812415d54a52d1392fa52d2a2f6f1bade6026d9e",
+    "benchmarks/lanyon/maxwell/results-m4-max.json": "cfbbae6b90d0a5f35f7d3e13b56831a78ae17407d70627ecdd84a8d4b3b2e980"
+  },
+  "build": {
+    "native_c": {
+      "compiler_version": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+      "command": [
+        "clang",
+        "-std=c11",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "solver",
+        "benchmarks/lanyon/maxwell_trace/capture.c",
+        "solver/mx2.c",
+        "-lm",
+        "-o",
+        "$BUILD/maxwell-capture"
+      ],
+      "actions": [
+        {
+          "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+          "target": "arm64-apple-macosx27.2.0",
+          "fp_contract": "off",
+          "unsafe_fp_options": [],
+          "fast_math_macro": false,
+          "finite_math_only": false
+        },
+        {
+          "compiler": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+          "target": "arm64-apple-macosx27.2.0",
+          "fp_contract": "off",
+          "unsafe_fp_options": [],
+          "fast_math_macro": false,
+          "finite_math_only": false
+        }
+      ]
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.31.0",
+      "version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+      "generation_command": [
+        "lean",
+        "-DwarningAsError=true",
+        "-c",
+        "$BUILD/MaxwellTrace.c",
+        "benchmarks/lanyon/maxwell_trace/MaxwellTrace.lean"
+      ],
+      "generated_c_sha256": "c5f38d7aa59d10b1dfaf5fc45d68da034a1f932bc4e470279ce8dbbb46124915",
+      "c_compiler_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: $LEAN_PREFIX/bin",
+      "c_command": [
+        "leanc",
+        "-O3",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "$BUILD/MaxwellTrace.c",
+        "-o",
+        "$BUILD/maxwell-trace"
+      ],
+      "actions": [
+        {
+          "compiler": "$LEAN_PREFIX/bin/clang",
+          "target": "arm64-apple-macosx99.0.0",
+          "fp_contract": "off",
+          "unsafe_fp_options": [],
+          "fast_math_macro": false,
+          "finite_math_only": false
+        }
+      ]
+    }
+  },
+  "case_count": 13,
+  "frames_compared": 317,
+  "words_compared": 6441708,
+  "zero_sign_differences": 0,
+  "nonzero_bit_mismatches": 0,
+  "cases": [
+    {
+      "case": "diagonal",
+      "schedule": {
+        "n": 100,
+        "steps": 69,
+        "observer_frames": 70,
+        "dt_bits": "3f6043e9160d980f",
+        "scale_bits": "3fc96a1c32753d97",
+        "cfl_bits": "3fd96a1c32753d97",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9986847452380953,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 553
+      },
+      "initial_sha256": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7",
+      "native_trace_sha256": "d3a6040e325a672a9ac8f025f974667b45006f78889afdd74f7e192a155b825d",
+      "lean_trace_sha256": "d3a6040e325a672a9ac8f025f974667b45006f78889afdd74f7e192a155b825d",
+      "trace_bytes": 33600560,
+      "comparison": {
+        "frames_compared": 70,
+        "words_compared": 4200000,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7",
+            "lean_field_sha256": "41d74332941b885cdd11e52dbb8efbafbf600fd8a88faa01ff8f01a00b6a2ca7"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4f3822152fbeef0f48982dd30310836040a3b996581dee7eb24214d27861b1eb",
+            "lean_field_sha256": "4f3822152fbeef0f48982dd30310836040a3b996581dee7eb24214d27861b1eb"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0d5466d85884f51203624ce94b36c3bd9de04735954fff90b213022f6fdf1dd0",
+            "lean_field_sha256": "0d5466d85884f51203624ce94b36c3bd9de04735954fff90b213022f6fdf1dd0"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "524fc91866043698ef49cf2ef3f7e93d9b24b0842cb576489d8f61c1f3559af0",
+            "lean_field_sha256": "524fc91866043698ef49cf2ef3f7e93d9b24b0842cb576489d8f61c1f3559af0"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "04cd7825701c77b857f46f36e89bfe0d626dd0def1131b2cb3a32d3f82b6ad08",
+            "lean_field_sha256": "04cd7825701c77b857f46f36e89bfe0d626dd0def1131b2cb3a32d3f82b6ad08"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8020c0b3cf4136281214d393ccb691b8be62498a62759af5332e21fe0ab55322",
+            "lean_field_sha256": "8020c0b3cf4136281214d393ccb691b8be62498a62759af5332e21fe0ab55322"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "dfe0c19d060f667d678003dfa4f31015e4821c43519f4e0df11ff4985ba89407",
+            "lean_field_sha256": "dfe0c19d060f667d678003dfa4f31015e4821c43519f4e0df11ff4985ba89407"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fd697da164198e68bf20086f8b51961d4cff88ba3caa8dc4cf71120185f4558b",
+            "lean_field_sha256": "fd697da164198e68bf20086f8b51961d4cff88ba3caa8dc4cf71120185f4558b"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9e2ac04d77784e4b5b4c33f84e32468d9b6e079d650b7a16669dbe24b69734d7",
+            "lean_field_sha256": "9e2ac04d77784e4b5b4c33f84e32468d9b6e079d650b7a16669dbe24b69734d7"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "98775df2a6d322ca222228f8d6e9ebbc54861f8adc196801200fd12aeb48dd3d",
+            "lean_field_sha256": "98775df2a6d322ca222228f8d6e9ebbc54861f8adc196801200fd12aeb48dd3d"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f86414471d45164478e6569ce588c1f10862eb943457d838123a441a35997852",
+            "lean_field_sha256": "f86414471d45164478e6569ce588c1f10862eb943457d838123a441a35997852"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "21898497ab42420a78ee642b4f4162f2a56b1cab47d62a5a85f08458abbba483",
+            "lean_field_sha256": "21898497ab42420a78ee642b4f4162f2a56b1cab47d62a5a85f08458abbba483"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "df3cb82eab46db4a11e4c6830bce0a893466ebfff8e22fcbe8ffd2834b356c2f",
+            "lean_field_sha256": "df3cb82eab46db4a11e4c6830bce0a893466ebfff8e22fcbe8ffd2834b356c2f"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "edf5c0ab1c650a83c192bad83baed9d5e05947c2bb5abb82ceed9ca317600d67",
+            "lean_field_sha256": "edf5c0ab1c650a83c192bad83baed9d5e05947c2bb5abb82ceed9ca317600d67"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0364bed9aa1095f488aaba0200371523d6324869b2ecc7cdb2673e736f69a40c",
+            "lean_field_sha256": "0364bed9aa1095f488aaba0200371523d6324869b2ecc7cdb2673e736f69a40c"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a2890122fc38627b1f3d8c47f37ae40893fad4a43012b41d2043726bddaa9119",
+            "lean_field_sha256": "a2890122fc38627b1f3d8c47f37ae40893fad4a43012b41d2043726bddaa9119"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "424ea2be2065a3a9f553c257d840f21d5967f4a73a758fd667450de72d4960ba",
+            "lean_field_sha256": "424ea2be2065a3a9f553c257d840f21d5967f4a73a758fd667450de72d4960ba"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b8f683d7d1e3e1ae29853e2390954bcf8e71629481160d92d375f1e4ee126158",
+            "lean_field_sha256": "b8f683d7d1e3e1ae29853e2390954bcf8e71629481160d92d375f1e4ee126158"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "755232e977f33b594564e89bca7a248c3e088e9d7a87b5a304662ddaef44f448",
+            "lean_field_sha256": "755232e977f33b594564e89bca7a248c3e088e9d7a87b5a304662ddaef44f448"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4c36fe9f9c2b642d04c8186c94bd26cec552fcff7aae25fad5d6c1439ebabcb9",
+            "lean_field_sha256": "4c36fe9f9c2b642d04c8186c94bd26cec552fcff7aae25fad5d6c1439ebabcb9"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "bfdafd1b83b28f024be452ae0e00847344ad0bd5f4f832c9369102dc7e812c39",
+            "lean_field_sha256": "bfdafd1b83b28f024be452ae0e00847344ad0bd5f4f832c9369102dc7e812c39"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9b541b52b779f7a99fc48f2bacaafc0203a84dc8fe50eb1f2c19d8420a869875",
+            "lean_field_sha256": "9b541b52b779f7a99fc48f2bacaafc0203a84dc8fe50eb1f2c19d8420a869875"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b44b7cab99dfebdd099d086e526585122f22e3320dd8f24b38837f04f1fc5037",
+            "lean_field_sha256": "b44b7cab99dfebdd099d086e526585122f22e3320dd8f24b38837f04f1fc5037"
+          },
+          {
+            "step": 23,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ab14cab00f777cd4a94b73be4c0bd24050d79903e38f526357bebd1d7e59a3ec",
+            "lean_field_sha256": "ab14cab00f777cd4a94b73be4c0bd24050d79903e38f526357bebd1d7e59a3ec"
+          },
+          {
+            "step": 24,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4b28169bf9744854a7669c6d52fa66301c82c934c26e5be26b4a8351b87ab824",
+            "lean_field_sha256": "4b28169bf9744854a7669c6d52fa66301c82c934c26e5be26b4a8351b87ab824"
+          },
+          {
+            "step": 25,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5de6c556377267b1d509e76253cc7d4d784e975a20bde033c5227d55c7d2ad7d",
+            "lean_field_sha256": "5de6c556377267b1d509e76253cc7d4d784e975a20bde033c5227d55c7d2ad7d"
+          },
+          {
+            "step": 26,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2ebf80e5834c8237aa337dfa14c4a1f9670f3f6e8f7f87f6c78311d0bd830e30",
+            "lean_field_sha256": "2ebf80e5834c8237aa337dfa14c4a1f9670f3f6e8f7f87f6c78311d0bd830e30"
+          },
+          {
+            "step": 27,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "dce4d0c4fb286fcfc51af6b358b5d96a618eb4e53230f4c61072cabba1659191",
+            "lean_field_sha256": "dce4d0c4fb286fcfc51af6b358b5d96a618eb4e53230f4c61072cabba1659191"
+          },
+          {
+            "step": 28,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "577da4cfbad2ac984dcac3bf65582e1943bb296ec73286b9b59438653fe65f7b",
+            "lean_field_sha256": "577da4cfbad2ac984dcac3bf65582e1943bb296ec73286b9b59438653fe65f7b"
+          },
+          {
+            "step": 29,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7f269374c8fd15c871ddc641e7669cdd209406bfeb9c0299925a0a5aa7ab03f7",
+            "lean_field_sha256": "7f269374c8fd15c871ddc641e7669cdd209406bfeb9c0299925a0a5aa7ab03f7"
+          },
+          {
+            "step": 30,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b207462c139c6bb33549f0cd47114652ff09fd96c303c03939a96679ec97e7f0",
+            "lean_field_sha256": "b207462c139c6bb33549f0cd47114652ff09fd96c303c03939a96679ec97e7f0"
+          },
+          {
+            "step": 31,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "820ef44fb419b39a5cd955d30080cfd063f1a992666809db06a48a3205e1f4af",
+            "lean_field_sha256": "820ef44fb419b39a5cd955d30080cfd063f1a992666809db06a48a3205e1f4af"
+          },
+          {
+            "step": 32,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c289938a2873d92be99332c816febbd3b1c0844e7bdbd1b78f74a23795e589ea",
+            "lean_field_sha256": "c289938a2873d92be99332c816febbd3b1c0844e7bdbd1b78f74a23795e589ea"
+          },
+          {
+            "step": 33,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "54720e5f17133847d84a12ab66333c621a69259a96e836bff3b141d35cc2156a",
+            "lean_field_sha256": "54720e5f17133847d84a12ab66333c621a69259a96e836bff3b141d35cc2156a"
+          },
+          {
+            "step": 34,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d5793390e098bb6a3a378bece800db8ada4506134507aef1feec9290113a7183",
+            "lean_field_sha256": "d5793390e098bb6a3a378bece800db8ada4506134507aef1feec9290113a7183"
+          },
+          {
+            "step": 35,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6956fe2492a8fe29a3f9fa29d9e06659b3adaf11aea7bf4b91edff5a75d99935",
+            "lean_field_sha256": "6956fe2492a8fe29a3f9fa29d9e06659b3adaf11aea7bf4b91edff5a75d99935"
+          },
+          {
+            "step": 36,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2fe7af793b678d22deb9794f418fdcc197df31b2f0416bbc841bb42e589e7ffd",
+            "lean_field_sha256": "2fe7af793b678d22deb9794f418fdcc197df31b2f0416bbc841bb42e589e7ffd"
+          },
+          {
+            "step": 37,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "90f2fe6b5b45d4a2cd9f77f68eebe3e418d107c2d208cf77a95bbc14d12d6d43",
+            "lean_field_sha256": "90f2fe6b5b45d4a2cd9f77f68eebe3e418d107c2d208cf77a95bbc14d12d6d43"
+          },
+          {
+            "step": 38,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "77a060ce2737b002fa5293ccc9e6ee6bd284002935e9e38fb1cabe7557c85517",
+            "lean_field_sha256": "77a060ce2737b002fa5293ccc9e6ee6bd284002935e9e38fb1cabe7557c85517"
+          },
+          {
+            "step": 39,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "303d1b5e56335659b024e4610e8cb6b26753a4b6b20aeef7497fa0f81365e841",
+            "lean_field_sha256": "303d1b5e56335659b024e4610e8cb6b26753a4b6b20aeef7497fa0f81365e841"
+          },
+          {
+            "step": 40,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "3dff0d23891c89d65794572b2d76c6f283a6ed8f91e27f8049bbcf65ea48f9d6",
+            "lean_field_sha256": "3dff0d23891c89d65794572b2d76c6f283a6ed8f91e27f8049bbcf65ea48f9d6"
+          },
+          {
+            "step": 41,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c9cc95e3669c376416240ee618b00c58d19e072e81b19db1534472da00da3069",
+            "lean_field_sha256": "c9cc95e3669c376416240ee618b00c58d19e072e81b19db1534472da00da3069"
+          },
+          {
+            "step": 42,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d33cfb0000a8b3c7eff79a109c70f72cc9a54612f9b864e6a303eb777dd43e32",
+            "lean_field_sha256": "d33cfb0000a8b3c7eff79a109c70f72cc9a54612f9b864e6a303eb777dd43e32"
+          },
+          {
+            "step": 43,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f9b2652cd3c639cfb34f377e17669fe9979f445700616eb274d7eec73fea6553",
+            "lean_field_sha256": "f9b2652cd3c639cfb34f377e17669fe9979f445700616eb274d7eec73fea6553"
+          },
+          {
+            "step": 44,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fe10900b2209f150646245ba7b53f9f553b08c6e16da9c57cae05eb69250765f",
+            "lean_field_sha256": "fe10900b2209f150646245ba7b53f9f553b08c6e16da9c57cae05eb69250765f"
+          },
+          {
+            "step": 45,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5c0b74a0f92b3e8f4d510c6f436cd43dc27ed6bdfef9c76c47811bb5edacb4eb",
+            "lean_field_sha256": "5c0b74a0f92b3e8f4d510c6f436cd43dc27ed6bdfef9c76c47811bb5edacb4eb"
+          },
+          {
+            "step": 46,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "55f9ad22f5cdb7569f949089b0fc7ab2b2d6fa0eaf243cb8ed6506883c16fca9",
+            "lean_field_sha256": "55f9ad22f5cdb7569f949089b0fc7ab2b2d6fa0eaf243cb8ed6506883c16fca9"
+          },
+          {
+            "step": 47,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5f776f562842fe4e8c1388b93f713084e64f675c63af63d1919ed95158545150",
+            "lean_field_sha256": "5f776f562842fe4e8c1388b93f713084e64f675c63af63d1919ed95158545150"
+          },
+          {
+            "step": 48,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c85df97d8a69bee8a2190cc5d9c8e4850b5fd38b8a838aa99821ffd2344b1cd7",
+            "lean_field_sha256": "c85df97d8a69bee8a2190cc5d9c8e4850b5fd38b8a838aa99821ffd2344b1cd7"
+          },
+          {
+            "step": 49,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "eed4d14ceb10f83036a3ff52943e4b8f1e97896df359f822662375add3430cf2",
+            "lean_field_sha256": "eed4d14ceb10f83036a3ff52943e4b8f1e97896df359f822662375add3430cf2"
+          },
+          {
+            "step": 50,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "89165d6042e14f9c22798b619c1870f6ad27576bd5bb8c50378d0048f3e5df15",
+            "lean_field_sha256": "89165d6042e14f9c22798b619c1870f6ad27576bd5bb8c50378d0048f3e5df15"
+          },
+          {
+            "step": 51,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "01382d5ae99f3ef769b69dc4dcf2c543019bb5d7993dae28e9b76da61086fbea",
+            "lean_field_sha256": "01382d5ae99f3ef769b69dc4dcf2c543019bb5d7993dae28e9b76da61086fbea"
+          },
+          {
+            "step": 52,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5c57e3be9735a84d343ff14c90dae5e5081551ab9db45ebd52590107a6eeba1d",
+            "lean_field_sha256": "5c57e3be9735a84d343ff14c90dae5e5081551ab9db45ebd52590107a6eeba1d"
+          },
+          {
+            "step": 53,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "dded08eabe9a075bd01850cd6b2b68a31e579719224ae98df7beb21a914c34c7",
+            "lean_field_sha256": "dded08eabe9a075bd01850cd6b2b68a31e579719224ae98df7beb21a914c34c7"
+          },
+          {
+            "step": 54,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e1e929f55ac441f3d9c383f4af80802e06c6321faf595114ee45bb4684e13e00",
+            "lean_field_sha256": "e1e929f55ac441f3d9c383f4af80802e06c6321faf595114ee45bb4684e13e00"
+          },
+          {
+            "step": 55,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "3a08ef6b857ac6c516b779722196205e6d2ee1e3be2514292c9ec15a9d71e33c",
+            "lean_field_sha256": "3a08ef6b857ac6c516b779722196205e6d2ee1e3be2514292c9ec15a9d71e33c"
+          },
+          {
+            "step": 56,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5be1699745c1db1e83a0cb0e032862c5610dae5c356dea897cccf40cf61b8087",
+            "lean_field_sha256": "5be1699745c1db1e83a0cb0e032862c5610dae5c356dea897cccf40cf61b8087"
+          },
+          {
+            "step": 57,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fc6a684ea15de00f9929638e99952bd8d44fb57eae205ff5e20bfc78cfcfd8b0",
+            "lean_field_sha256": "fc6a684ea15de00f9929638e99952bd8d44fb57eae205ff5e20bfc78cfcfd8b0"
+          },
+          {
+            "step": 58,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "52537edb96aea2ae8c9e5430fec075b1d1163be9ec5aa53a5cc9626f09bba7bf",
+            "lean_field_sha256": "52537edb96aea2ae8c9e5430fec075b1d1163be9ec5aa53a5cc9626f09bba7bf"
+          },
+          {
+            "step": 59,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8c0fd79350e7792668c4be5a85d9b57c1f2982aabb1ef7f4e7e2ef6f760c96b7",
+            "lean_field_sha256": "8c0fd79350e7792668c4be5a85d9b57c1f2982aabb1ef7f4e7e2ef6f760c96b7"
+          },
+          {
+            "step": 60,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "78eb586ce635a9cc43580db9662a7bda8b30003d5f620190ce5ab0affab8051b",
+            "lean_field_sha256": "78eb586ce635a9cc43580db9662a7bda8b30003d5f620190ce5ab0affab8051b"
+          },
+          {
+            "step": 61,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "58c57a44357c5e6ca78b5390e1f2d9839bacb36b6720635ac2456abf00d32eb5",
+            "lean_field_sha256": "58c57a44357c5e6ca78b5390e1f2d9839bacb36b6720635ac2456abf00d32eb5"
+          },
+          {
+            "step": 62,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e03683a280e4257edf403213d4d0a85af3c354130875b28ed47f0175cffd6880",
+            "lean_field_sha256": "e03683a280e4257edf403213d4d0a85af3c354130875b28ed47f0175cffd6880"
+          },
+          {
+            "step": 63,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "83cccb147549169ac20c227100de6402a4a1918e838a82d917d1da8a4f36a57d",
+            "lean_field_sha256": "83cccb147549169ac20c227100de6402a4a1918e838a82d917d1da8a4f36a57d"
+          },
+          {
+            "step": 64,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f0fccce67cad07d9a7e617690a1cab25167986aa834164a8c3827a95adce6bc7",
+            "lean_field_sha256": "f0fccce67cad07d9a7e617690a1cab25167986aa834164a8c3827a95adce6bc7"
+          },
+          {
+            "step": 65,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "cf18889c87cc3d30e3a4ccee9c5cdd6075450f59168df467425efd23e635c5b2",
+            "lean_field_sha256": "cf18889c87cc3d30e3a4ccee9c5cdd6075450f59168df467425efd23e635c5b2"
+          },
+          {
+            "step": 66,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d4448347a064305e345aa570a6e2f320bc0516c82e5b4a0e2c00ba99f129371e",
+            "lean_field_sha256": "d4448347a064305e345aa570a6e2f320bc0516c82e5b4a0e2c00ba99f129371e"
+          },
+          {
+            "step": 67,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2514b666c688080bc797af3f56a64b3761bf35877d1cb6ac98af176aa62ec635",
+            "lean_field_sha256": "2514b666c688080bc797af3f56a64b3761bf35877d1cb6ac98af176aa62ec635"
+          },
+          {
+            "step": 68,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9a859ff140b87d6e773d3f56a261ac15105c170bd7243ae2c5d6d86e3f18e724",
+            "lean_field_sha256": "9a859ff140b87d6e773d3f56a261ac15105c170bd7243ae2c5d6d86e3f18e724"
+          },
+          {
+            "step": 69,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494",
+            "lean_field_sha256": "0ce80660cb6e50ac4cf1090d8417a943c8954c5a84b32c7b7a1dcef19d8f7494"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          0.0,
+          1.7630341631047485e-17,
+          8.809619700400616e-18,
+          1.2398415627501437e-17,
+          0.0
+        ],
+        "component_l1": [
+          0.0,
+          0.0,
+          0.013718120893525074,
+          0.009545618702118336,
+          0.009545618702118355,
+          0.0
+        ],
+        "reverse_phase_l1": 0.8166535576088894,
+        "diagonal_energy_history": [
+          0.4986856101856395,
+          0.4985830650440348,
+          0.49848029569562513,
+          0.49837707178688545,
+          0.4982736849530932,
+          0.4981703489529883,
+          0.49806658965841477,
+          0.49796250383052876,
+          0.49785858167899216,
+          0.49775444345110836,
+          0.4976498250282756,
+          0.49754517125469694,
+          0.4974405920146018,
+          0.49733558261124583,
+          0.49723031247286215,
+          0.4971253127725423,
+          0.49702010946623043,
+          0.49691443984657674,
+          0.496808851240962,
+          0.4967034300502755,
+          0.49659759470336023,
+          0.4964914885358396,
+          0.49638568359055446,
+          0.4962799614142603,
+          0.49617396139052306,
+          0.4960675888035534,
+          0.49596029249930745,
+          0.4958524351338021,
+          0.49574468164530133,
+          0.49563759888058484,
+          0.4955300242955782,
+          0.4954217588939393,
+          0.49531361490217296,
+          0.4952062444440854,
+          0.49509905069919913,
+          0.49499143421742936,
+          0.49488392124634517,
+          0.49477716165977725,
+          0.4946705409169561,
+          0.49456365977335653,
+          0.49445710363139644,
+          0.4943507047541609,
+          0.4942441586321088,
+          0.49413739073725954,
+          0.4940302612769075,
+          0.4939230111395244,
+          0.4938151694663303,
+          0.4937068763678062,
+          0.49359875551651694,
+          0.4934900367831151,
+          0.49338055943280085,
+          0.49327107414313914,
+          0.49316171564572414,
+          0.49305160459923275,
+          0.4929409162332564,
+          0.4928305380400383,
+          0.4927201756060569,
+          0.4926089892137657,
+          0.4924973922644788,
+          0.4923862939479535,
+          0.4922750754811923,
+          0.492162958997378,
+          0.4920505518828504,
+          0.49193877197262337,
+          0.49182686303846784,
+          0.49171407868900013,
+          0.4916010950391976,
+          0.4914888256081114,
+          0.4913764576820633,
+          0.4912632440351552
+        ],
+        "max_diagonal_energy_increase": 0.0,
+        "max_inactive_abs": 0.0
+      }
+    },
+    {
+      "case": "axis_x_tm_positive",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553986,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "e9236033b1c44066492b08399c3736e8d25e0612ff50b5fdf9b3f53fafc38de6",
+      "native_trace_sha256": "3736fa3a9964506326071eaa5186af34974912535e436b1eefeea5caec9b89fe",
+      "lean_trace_sha256": "3736fa3a9964506326071eaa5186af34974912535e436b1eefeea5caec9b89fe",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e9236033b1c44066492b08399c3736e8d25e0612ff50b5fdf9b3f53fafc38de6",
+            "lean_field_sha256": "e9236033b1c44066492b08399c3736e8d25e0612ff50b5fdf9b3f53fafc38de6"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f2a9c92a548ffa93d2e4e51979ed0107fedd36037fc32bfda0139c08b8474708",
+            "lean_field_sha256": "f2a9c92a548ffa93d2e4e51979ed0107fedd36037fc32bfda0139c08b8474708"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "383463aea022c15be7da3b3ee1fe1d09f15d95b081804f6b9a72d22fec52ecfe",
+            "lean_field_sha256": "383463aea022c15be7da3b3ee1fe1d09f15d95b081804f6b9a72d22fec52ecfe"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "866075d8acd0ba95bf70dbe90c2ee5ec869f90310ec136018e07eb01fec3b7cd",
+            "lean_field_sha256": "866075d8acd0ba95bf70dbe90c2ee5ec869f90310ec136018e07eb01fec3b7cd"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c59283b9bdd682c48207b68f9a3bd35f64917603efe964a83c3af98fd69811b7",
+            "lean_field_sha256": "c59283b9bdd682c48207b68f9a3bd35f64917603efe964a83c3af98fd69811b7"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "730375d77384b105600868e039195d0cc4cbf66c9e15c430c36d2be19c102a0e",
+            "lean_field_sha256": "730375d77384b105600868e039195d0cc4cbf66c9e15c430c36d2be19c102a0e"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ce11eab34746cfc12a2ed5515a09e37353952f6470f78f48d748232affa09445",
+            "lean_field_sha256": "ce11eab34746cfc12a2ed5515a09e37353952f6470f78f48d748232affa09445"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "301a7a6eecf9f045b79bf37591698611a6a14c8cfcc6cef2936d3fc87477f346",
+            "lean_field_sha256": "301a7a6eecf9f045b79bf37591698611a6a14c8cfcc6cef2936d3fc87477f346"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "cdc95713dba602c75d89a19b6354f7341a4e352546d0dd101a2f662071384d92",
+            "lean_field_sha256": "cdc95713dba602c75d89a19b6354f7341a4e352546d0dd101a2f662071384d92"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2a17340f9a1b5549e212ce0879f64fe4c8bfb8942fa89a5d5e94395250d52f31",
+            "lean_field_sha256": "2a17340f9a1b5549e212ce0879f64fe4c8bfb8942fa89a5d5e94395250d52f31"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7dd92397f123ff24723153d14c67ab6e94727e6a2b5649643b3cb29ac3bada71",
+            "lean_field_sha256": "7dd92397f123ff24723153d14c67ab6e94727e6a2b5649643b3cb29ac3bada71"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ef87bc6bfe67df2956b9f99f7b52ad58b7f5066f4274e40dff29f4f507c30d91",
+            "lean_field_sha256": "ef87bc6bfe67df2956b9f99f7b52ad58b7f5066f4274e40dff29f4f507c30d91"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5d1199130519eb6fc8fc78ac06ff017244a46b3b1ebf00e320c6aa72cb1e668b",
+            "lean_field_sha256": "5d1199130519eb6fc8fc78ac06ff017244a46b3b1ebf00e320c6aa72cb1e668b"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a560505253cde7e48e7231ac1cf7d071e657d1fbeb1093b73037391a2add34df",
+            "lean_field_sha256": "a560505253cde7e48e7231ac1cf7d071e657d1fbeb1093b73037391a2add34df"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2237c4fa0b14fa3d72baa37545ba2e020aaa393e669e18b99025974c220d05e2",
+            "lean_field_sha256": "2237c4fa0b14fa3d72baa37545ba2e020aaa393e669e18b99025974c220d05e2"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "71250cd1118c2c90326564c09e0370323bd3c223c4c086e02adb4ac26a1243b4",
+            "lean_field_sha256": "71250cd1118c2c90326564c09e0370323bd3c223c4c086e02adb4ac26a1243b4"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c63cea751baab2ca888886ed6b13bbc6b8b4805a343b8c162824866497092449",
+            "lean_field_sha256": "c63cea751baab2ca888886ed6b13bbc6b8b4805a343b8c162824866497092449"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8e9035c5e0eed936faf5208c7361aadf31e13d852b3524a9252d0c3fa050198d",
+            "lean_field_sha256": "8e9035c5e0eed936faf5208c7361aadf31e13d852b3524a9252d0c3fa050198d"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6a3cd30811e805c35b807a9a9f5aa78f401877e50222689086928aca6e7905bd",
+            "lean_field_sha256": "6a3cd30811e805c35b807a9a9f5aa78f401877e50222689086928aca6e7905bd"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9b46c8c34a17e562f99f75987642c21402f6bb02d4894b539abd5ca52a59ba22",
+            "lean_field_sha256": "9b46c8c34a17e562f99f75987642c21402f6bb02d4894b539abd5ca52a59ba22"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4cdebd974bc480455a6e3616da4de03841f578783980ea8b308a1e136bc80297",
+            "lean_field_sha256": "4cdebd974bc480455a6e3616da4de03841f578783980ea8b308a1e136bc80297"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "05658c638d75773bd628a0363e4a6c19aac09d04271a6f05a245e31f52da08b0",
+            "lean_field_sha256": "05658c638d75773bd628a0363e4a6c19aac09d04271a6f05a245e31f52da08b0"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9ca2973447a1cb8f6d5ec6d7d61dc2e85b3110b37a02d70fcd129aa973328af3",
+            "lean_field_sha256": "9ca2973447a1cb8f6d5ec6d7d61dc2e85b3110b37a02d70fcd129aa973328af3"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          0.0,
+          5.5294310796760726e-17,
+          0.0,
+          5.5294310796760726e-17,
+          0.0
+        ],
+        "component_l1": [
+          0.0,
+          0.0,
+          0.056328623023884944,
+          0.0,
+          0.056328623023884944,
+          0.0
+        ],
+        "reverse_phase_l1": 1.209290009559041,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.897069154486378,
+              15.755383454958722,
+              15.575295459606892,
+              15.353067680221821,
+              15.252040188190767,
+              15.220040443752803,
+              15.154257830487484,
+              15.049960745008061,
+              14.902479891808545,
+              14.752716966440797,
+              14.736930426802514,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189237,
+              14.346877684437356,
+              14.332279619922858,
+              14.300519248309229,
+              14.239989278243403,
+              14.144921516425857,
+              14.009263255535869,
+              13.976861101201031,
+              13.950762677422672,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107972,
+              1.9871336443107972
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "axis_x_tm_negative",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553987,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "2f54cae0102978e689caf932e9dd1274f86ffe08587910e5e9eb2cc9f0fa9d8a",
+      "native_trace_sha256": "70be31ee67630c8625e7e4b9827db2f2e0a70f7baee9e8a449d900e2dbacda0f",
+      "lean_trace_sha256": "70be31ee67630c8625e7e4b9827db2f2e0a70f7baee9e8a449d900e2dbacda0f",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2f54cae0102978e689caf932e9dd1274f86ffe08587910e5e9eb2cc9f0fa9d8a",
+            "lean_field_sha256": "2f54cae0102978e689caf932e9dd1274f86ffe08587910e5e9eb2cc9f0fa9d8a"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "da1584c9172b223e118d16936de818f5f0d65384507db6dcb2c8f8b289d51e9d",
+            "lean_field_sha256": "da1584c9172b223e118d16936de818f5f0d65384507db6dcb2c8f8b289d51e9d"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "35680d298e77930bbf18628b9af9cece5f5ba9a9b7142346675920e116ef6b64",
+            "lean_field_sha256": "35680d298e77930bbf18628b9af9cece5f5ba9a9b7142346675920e116ef6b64"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "04d73471dea54639c9dc79637e38feb48fd021595cf2ea6ddfb3d9c44ac686f7",
+            "lean_field_sha256": "04d73471dea54639c9dc79637e38feb48fd021595cf2ea6ddfb3d9c44ac686f7"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "1acc929185d190d012fcc2e6baa8702af269be0420eeb7d44d11c62b1a5c4373",
+            "lean_field_sha256": "1acc929185d190d012fcc2e6baa8702af269be0420eeb7d44d11c62b1a5c4373"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "69c49cb19c5b48edefd6f5c50f844611b3eddec2e6f06f25ea072ae044588ffc",
+            "lean_field_sha256": "69c49cb19c5b48edefd6f5c50f844611b3eddec2e6f06f25ea072ae044588ffc"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "39f6f895487829c9a29f9df86a10e58aaa3ca0c642fe8b2db5b8dbc9f909caba",
+            "lean_field_sha256": "39f6f895487829c9a29f9df86a10e58aaa3ca0c642fe8b2db5b8dbc9f909caba"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d99c50b0fd55e5209a71141658d962f30baceaa2c4438f3b6cee6b7e59e018ad",
+            "lean_field_sha256": "d99c50b0fd55e5209a71141658d962f30baceaa2c4438f3b6cee6b7e59e018ad"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4c189041364ccec124de8d4eabc37544d298132d732944d9c2fd1864046dd40a",
+            "lean_field_sha256": "4c189041364ccec124de8d4eabc37544d298132d732944d9c2fd1864046dd40a"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6e92cf80f1031fe54da6638f755a4b4e97b9308c19c195fb74feccdfd89090fd",
+            "lean_field_sha256": "6e92cf80f1031fe54da6638f755a4b4e97b9308c19c195fb74feccdfd89090fd"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "157fde7d275a34039d7c7c7eceb60057b67cd239a114355bb3e5326df951c127",
+            "lean_field_sha256": "157fde7d275a34039d7c7c7eceb60057b67cd239a114355bb3e5326df951c127"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a1a7d3ac98c26534d59dd6cc7f6253d6b1bff137bdf21aecc8cb86622089dd41",
+            "lean_field_sha256": "a1a7d3ac98c26534d59dd6cc7f6253d6b1bff137bdf21aecc8cb86622089dd41"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7117f38dd6fc197ab7b159542e16309db1fd26fd370b433e265ed0d1bbc0d393",
+            "lean_field_sha256": "7117f38dd6fc197ab7b159542e16309db1fd26fd370b433e265ed0d1bbc0d393"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "bb77b831f4bd41b1a5360ab3ff6d2045313a1bd0af6e164ed726f7dc31bf1c07",
+            "lean_field_sha256": "bb77b831f4bd41b1a5360ab3ff6d2045313a1bd0af6e164ed726f7dc31bf1c07"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "36473c9c56f7c1589d14b7235622270bbb6042be243fea954a2f6cc7550753aa",
+            "lean_field_sha256": "36473c9c56f7c1589d14b7235622270bbb6042be243fea954a2f6cc7550753aa"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "47e078b8d8d0825a69703426bdce025f52bae9f7e8c7f61a8eb3c2e93ea90ac0",
+            "lean_field_sha256": "47e078b8d8d0825a69703426bdce025f52bae9f7e8c7f61a8eb3c2e93ea90ac0"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a8da1e524896a015f99cb7204035000dc50e0445622173c400496d9801c949b8",
+            "lean_field_sha256": "a8da1e524896a015f99cb7204035000dc50e0445622173c400496d9801c949b8"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "81f07febd2f0e174f7dd9e900db09c4ddc048da0dbe8bb951a330122e9194ab9",
+            "lean_field_sha256": "81f07febd2f0e174f7dd9e900db09c4ddc048da0dbe8bb951a330122e9194ab9"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f9201e6ab6d4989b22d2f99601c46bc6396bbc1cb92cf23f30c85d789be190ec",
+            "lean_field_sha256": "f9201e6ab6d4989b22d2f99601c46bc6396bbc1cb92cf23f30c85d789be190ec"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e5af351ef8db3a404fa57871f9dfc596de1a690f55518cc9cf87443b79426e1e",
+            "lean_field_sha256": "e5af351ef8db3a404fa57871f9dfc596de1a690f55518cc9cf87443b79426e1e"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d5d33463e72fff941c3a1e6a204456cdf69dc378e397899a3f4ec394ff58f26f",
+            "lean_field_sha256": "d5d33463e72fff941c3a1e6a204456cdf69dc378e397899a3f4ec394ff58f26f"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a0bf9326e3f59415fc41240600f8c5ece560a86a40db399b90ae1c5999c26976",
+            "lean_field_sha256": "a0bf9326e3f59415fc41240600f8c5ece560a86a40db399b90ae1c5999c26976"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "12901136770df29d3e3a186893284e23fb29b47d0fa9102245c9fc345c32ee53",
+            "lean_field_sha256": "12901136770df29d3e3a186893284e23fb29b47d0fa9102245c9fc345c32ee53"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          0.0,
+          5.561957144850638e-17,
+          0.0,
+          5.561957144850638e-17,
+          0.0
+        ],
+        "component_l1": [
+          0.0,
+          0.0,
+          0.05632862302388489,
+          0.0,
+          0.05632862302388489,
+          0.0
+        ],
+        "reverse_phase_l1": 1.2092900095590413,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.89706915448638,
+              15.755383454958722,
+              15.575295459606894,
+              15.353067680221825,
+              15.252040188190769,
+              15.220040443752804,
+              15.154257830487486,
+              15.049960745008063,
+              14.902479891808543,
+              14.752716966440797,
+              14.736930426802516,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189239,
+              14.346877684437358,
+              14.332279619922858,
+              14.300519248309227,
+              14.239989278243405,
+              14.14492151642586,
+              14.009263255535869,
+              13.976861101201033,
+              13.950762677422674,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107974,
+              1.9871336443107974
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "axis_x_te_positive",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553986,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "7ca4dfeb022a7dcb2e13aeb8831f8e7c613a074e916664fdd530763e83829082",
+      "native_trace_sha256": "f1a467d6b1bae554176419fd581350c271afd930ddc3042aaadc190466fd8fe5",
+      "lean_trace_sha256": "f1a467d6b1bae554176419fd581350c271afd930ddc3042aaadc190466fd8fe5",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7ca4dfeb022a7dcb2e13aeb8831f8e7c613a074e916664fdd530763e83829082",
+            "lean_field_sha256": "7ca4dfeb022a7dcb2e13aeb8831f8e7c613a074e916664fdd530763e83829082"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9b50cb430b41e1b39737b911d98d0eca7f8d0029b20fc960e4d117f06c47567f",
+            "lean_field_sha256": "9b50cb430b41e1b39737b911d98d0eca7f8d0029b20fc960e4d117f06c47567f"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ae8dddc71857d06de619b88f3ffa0ccc206037fa36fa2e66626920c69b66285e",
+            "lean_field_sha256": "ae8dddc71857d06de619b88f3ffa0ccc206037fa36fa2e66626920c69b66285e"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "14b7f41b61028214d51682cb878c2c5b514ec3f8eaad87b18bac6ca559095fac",
+            "lean_field_sha256": "14b7f41b61028214d51682cb878c2c5b514ec3f8eaad87b18bac6ca559095fac"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "1207a9f8a01a37928495a52c18129585736a8d0a9477c1cba911b6f95eaaf80a",
+            "lean_field_sha256": "1207a9f8a01a37928495a52c18129585736a8d0a9477c1cba911b6f95eaaf80a"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5790c18c58f9dc7a835b3ffb03d534f4082b4fe60c94b5fff2b1af1c26296468",
+            "lean_field_sha256": "5790c18c58f9dc7a835b3ffb03d534f4082b4fe60c94b5fff2b1af1c26296468"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "256d862972b2e2e0d2b965ccde6c0e1559d8ee9ddf8a4e5dce73796e19beddd6",
+            "lean_field_sha256": "256d862972b2e2e0d2b965ccde6c0e1559d8ee9ddf8a4e5dce73796e19beddd6"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5990b886801251adf0eda05ab5189644f5b472b61effa3f7e6d86f16308a13f4",
+            "lean_field_sha256": "5990b886801251adf0eda05ab5189644f5b472b61effa3f7e6d86f16308a13f4"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "470895eb20b99d45e738c4f579837d783285ed47bed9954726258e0fd1f82f0d",
+            "lean_field_sha256": "470895eb20b99d45e738c4f579837d783285ed47bed9954726258e0fd1f82f0d"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "75bf6e2e1846a9e38eccecc683a26c78c8b0fb65afb19bd36cbc9a4db6e487a6",
+            "lean_field_sha256": "75bf6e2e1846a9e38eccecc683a26c78c8b0fb65afb19bd36cbc9a4db6e487a6"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "311bac72f1d6bb6d18715d1160d2a3cf6011b3c69850215f6a99ea81672a1041",
+            "lean_field_sha256": "311bac72f1d6bb6d18715d1160d2a3cf6011b3c69850215f6a99ea81672a1041"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f5d052b918c0a3bc35ccf33ffec10ddffd889454e360ed5af5a3cc600f5e199e",
+            "lean_field_sha256": "f5d052b918c0a3bc35ccf33ffec10ddffd889454e360ed5af5a3cc600f5e199e"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "31fff1564fa7ce107a35116c7e50eaffb55e821d549c2dd9dd389e1df98428c5",
+            "lean_field_sha256": "31fff1564fa7ce107a35116c7e50eaffb55e821d549c2dd9dd389e1df98428c5"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8d29e84f091c64fd5c28adc1ce8141075b975c96ca61be5c1f01c7f74c479ee1",
+            "lean_field_sha256": "8d29e84f091c64fd5c28adc1ce8141075b975c96ca61be5c1f01c7f74c479ee1"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "3eeaac8e944748eed69a4045f3a254c54c22a7a01af9929218be6985ed427f15",
+            "lean_field_sha256": "3eeaac8e944748eed69a4045f3a254c54c22a7a01af9929218be6985ed427f15"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "cd5a073edca85a1e141b714a4a1aaf1a70419ac18897e21a5e0934e3a379f972",
+            "lean_field_sha256": "cd5a073edca85a1e141b714a4a1aaf1a70419ac18897e21a5e0934e3a379f972"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "64a4be63eaeab1187cac7b64e91b3c7722868111ecddae65e1ce02e4a2201f4b",
+            "lean_field_sha256": "64a4be63eaeab1187cac7b64e91b3c7722868111ecddae65e1ce02e4a2201f4b"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "29ebb2cc94608a91468eec4a419b56b2761ead9be83b51617cc0e385b73af7dd",
+            "lean_field_sha256": "29ebb2cc94608a91468eec4a419b56b2761ead9be83b51617cc0e385b73af7dd"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "266d52002cba249454680b7f759ead1070128a529ff91db004f0d50529616f27",
+            "lean_field_sha256": "266d52002cba249454680b7f759ead1070128a529ff91db004f0d50529616f27"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "74d0bd8baca0e18de1ba052cff96ad02e3b15ab24974550b24bab3919321b8e5",
+            "lean_field_sha256": "74d0bd8baca0e18de1ba052cff96ad02e3b15ab24974550b24bab3919321b8e5"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c28a06f3705fef367704a0865f811f8a01800668566f2374849fea2dc9606177",
+            "lean_field_sha256": "c28a06f3705fef367704a0865f811f8a01800668566f2374849fea2dc9606177"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c4cab6a93fd59e4b0ea02c395bca0a436e88a25541c9c1ad9b24f2ea4a95dc1b",
+            "lean_field_sha256": "c4cab6a93fd59e4b0ea02c395bca0a436e88a25541c9c1ad9b24f2ea4a95dc1b"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e45e6c295144d819cf10ea902cd7d8623697b22c5073b258c1273016a5b022e7",
+            "lean_field_sha256": "e45e6c295144d819cf10ea902cd7d8623697b22c5073b258c1273016a5b022e7"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          5.5294310796760726e-17,
+          0.0,
+          0.0,
+          0.0,
+          5.5294310796760726e-17
+        ],
+        "component_l1": [
+          0.0,
+          0.056328623023884944,
+          0.0,
+          0.0,
+          0.0,
+          0.056328623023884944
+        ],
+        "reverse_phase_l1": 1.209290009559041,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.897069154486378,
+              15.755383454958722,
+              15.575295459606892,
+              15.353067680221821,
+              15.252040188190767,
+              15.220040443752803,
+              15.154257830487484,
+              15.049960745008061,
+              14.902479891808545,
+              14.752716966440797,
+              14.736930426802514,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189237,
+              14.346877684437356,
+              14.332279619922858,
+              14.300519248309229,
+              14.239989278243403,
+              14.144921516425857,
+              14.009263255535869,
+              13.976861101201031,
+              13.950762677422672,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107972,
+              1.9871336443107972
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "axis_x_te_negative",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553987,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "2685e987871c12ee4054474580e77dba45ec79d83da9be64eba868d1aeac5394",
+      "native_trace_sha256": "32e22426a93a8296fe13b3c04ccea43157873edb96dc798df2fb07b6fbde4096",
+      "lean_trace_sha256": "32e22426a93a8296fe13b3c04ccea43157873edb96dc798df2fb07b6fbde4096",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2685e987871c12ee4054474580e77dba45ec79d83da9be64eba868d1aeac5394",
+            "lean_field_sha256": "2685e987871c12ee4054474580e77dba45ec79d83da9be64eba868d1aeac5394"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5476511b7f5dde2e0d50a5685553823b9bc2c16f1e66858ae745dc725b47f9b4",
+            "lean_field_sha256": "5476511b7f5dde2e0d50a5685553823b9bc2c16f1e66858ae745dc725b47f9b4"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "364d9c2455237c8896457216a6bf7da6309ed06cba3446c174b5dcc5d2e1e87b",
+            "lean_field_sha256": "364d9c2455237c8896457216a6bf7da6309ed06cba3446c174b5dcc5d2e1e87b"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0f588d60299703bf5bbc53daff4e10a6e49e6e7419ffb97f7322974376fd566f",
+            "lean_field_sha256": "0f588d60299703bf5bbc53daff4e10a6e49e6e7419ffb97f7322974376fd566f"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d4f9238738b876dec7b635b78c16357db206017c475b20408848ae58e8c608f9",
+            "lean_field_sha256": "d4f9238738b876dec7b635b78c16357db206017c475b20408848ae58e8c608f9"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "379dab1615713b69bdac0697f4a0373cc66bbfcfc89419098a9537d9c6c8c278",
+            "lean_field_sha256": "379dab1615713b69bdac0697f4a0373cc66bbfcfc89419098a9537d9c6c8c278"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b63a47d35ccaed9c48e3a3f1921e07b95c33b4999d8d0722de2d1068f44efea4",
+            "lean_field_sha256": "b63a47d35ccaed9c48e3a3f1921e07b95c33b4999d8d0722de2d1068f44efea4"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ff5f2c386ea218ceb71dfa2c029ce9ae8019893f9afd2cad3cafb1969af4192e",
+            "lean_field_sha256": "ff5f2c386ea218ceb71dfa2c029ce9ae8019893f9afd2cad3cafb1969af4192e"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9de338d36ce0b810188a97f31e9438f25c51f62eda6ef6ac630a0b01aab4a178",
+            "lean_field_sha256": "9de338d36ce0b810188a97f31e9438f25c51f62eda6ef6ac630a0b01aab4a178"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "77d5b59b2af027f61d62960a5bf12566fd6da3c1e5b30ec216cb08bb6239860c",
+            "lean_field_sha256": "77d5b59b2af027f61d62960a5bf12566fd6da3c1e5b30ec216cb08bb6239860c"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9cf641223d72ea40447b7301b11daaf20ed957858656528cc584fe352391cbc7",
+            "lean_field_sha256": "9cf641223d72ea40447b7301b11daaf20ed957858656528cc584fe352391cbc7"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f1718ae42c84a09db9669d461d85ae4f402fcac07b1010c30ddeb5215ef203b3",
+            "lean_field_sha256": "f1718ae42c84a09db9669d461d85ae4f402fcac07b1010c30ddeb5215ef203b3"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ec3c0a139875618a3e1fb133c425dcab128be985353b9f7e19dc8d596852a03f",
+            "lean_field_sha256": "ec3c0a139875618a3e1fb133c425dcab128be985353b9f7e19dc8d596852a03f"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "137efba0242c88ad999023906101f91e623455aefcad966ff8f6d3cdeaa0053e",
+            "lean_field_sha256": "137efba0242c88ad999023906101f91e623455aefcad966ff8f6d3cdeaa0053e"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9ff4a25d87d2c57e306dcf48356fbf515e306276f80673e4ca231c5dd1a0a204",
+            "lean_field_sha256": "9ff4a25d87d2c57e306dcf48356fbf515e306276f80673e4ca231c5dd1a0a204"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b36ad70b87cc5ad7e94eef9a3868e455fb3957941ae96daa922951f63a175dbb",
+            "lean_field_sha256": "b36ad70b87cc5ad7e94eef9a3868e455fb3957941ae96daa922951f63a175dbb"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4bfd0295f877657a98c8bea61b268baf5557ef5e98c37642e2d633fce547e86e",
+            "lean_field_sha256": "4bfd0295f877657a98c8bea61b268baf5557ef5e98c37642e2d633fce547e86e"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "69889915869c31de6c7b86e89854b35df5eb9ae133a375a05e2219a283225c5d",
+            "lean_field_sha256": "69889915869c31de6c7b86e89854b35df5eb9ae133a375a05e2219a283225c5d"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9f664977bf6ba454bf8381ca3a5b45981fd51000961647f513198bbecc0d417b",
+            "lean_field_sha256": "9f664977bf6ba454bf8381ca3a5b45981fd51000961647f513198bbecc0d417b"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "606cf34c8b619a761f019bb53a59bea795b1b7abfd73a52f5e5963eb4697d337",
+            "lean_field_sha256": "606cf34c8b619a761f019bb53a59bea795b1b7abfd73a52f5e5963eb4697d337"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f187877c48d488f97b03d7dfa0a31689bac10800a7fdd48937ad2c9d5ccff0c8",
+            "lean_field_sha256": "f187877c48d488f97b03d7dfa0a31689bac10800a7fdd48937ad2c9d5ccff0c8"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a433b5e6e5bdfcb790083b5fb77f9355e8231786f89a179c38df3b2fab183309",
+            "lean_field_sha256": "a433b5e6e5bdfcb790083b5fb77f9355e8231786f89a179c38df3b2fab183309"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2cec3164c7faf9056456066408c92c19f70726552a238bab9eb8f49a2d2261e0",
+            "lean_field_sha256": "2cec3164c7faf9056456066408c92c19f70726552a238bab9eb8f49a2d2261e0"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          5.561957144850638e-17,
+          0.0,
+          0.0,
+          0.0,
+          5.561957144850638e-17
+        ],
+        "component_l1": [
+          0.0,
+          0.05632862302388489,
+          0.0,
+          0.0,
+          0.0,
+          0.05632862302388489
+        ],
+        "reverse_phase_l1": 1.2092900095590413,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.89706915448638,
+              15.755383454958722,
+              15.575295459606894,
+              15.353067680221825,
+              15.252040188190769,
+              15.220040443752804,
+              15.154257830487486,
+              15.049960745008063,
+              14.902479891808543,
+              14.752716966440797,
+              14.736930426802516,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189239,
+              14.346877684437358,
+              14.332279619922858,
+              14.300519248309227,
+              14.239989278243405,
+              14.14492151642586,
+              14.009263255535869,
+              13.976861101201033,
+              13.950762677422674,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107974,
+              1.9871336443107974
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "axis_y_tm_positive",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553986,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "fe646ab1d1b9d1da0956e6e046fd9d77db0c8ff49de98b82ac2ae1668d8fdefe",
+      "native_trace_sha256": "75bfbd03a3ec7c0caf1ea98d6a7596a57f2ad4d08dda45bdd892516a0ef37724",
+      "lean_trace_sha256": "75bfbd03a3ec7c0caf1ea98d6a7596a57f2ad4d08dda45bdd892516a0ef37724",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fe646ab1d1b9d1da0956e6e046fd9d77db0c8ff49de98b82ac2ae1668d8fdefe",
+            "lean_field_sha256": "fe646ab1d1b9d1da0956e6e046fd9d77db0c8ff49de98b82ac2ae1668d8fdefe"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a4b902507a8dc8860e14eaa3d783100214b15fb410d103b386146b70848e0e58",
+            "lean_field_sha256": "a4b902507a8dc8860e14eaa3d783100214b15fb410d103b386146b70848e0e58"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ec90518ce05bd7f942cc43accd89141893d474fc54391218102bebc49845f9f8",
+            "lean_field_sha256": "ec90518ce05bd7f942cc43accd89141893d474fc54391218102bebc49845f9f8"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c52e559c9757945598f4eea29fb405378c86a9b930908bb826ca958be0c95b6f",
+            "lean_field_sha256": "c52e559c9757945598f4eea29fb405378c86a9b930908bb826ca958be0c95b6f"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4b6049db1c5bc5e63be926e125462c7a1b5702986d14a9370ab120df59e6c44a",
+            "lean_field_sha256": "4b6049db1c5bc5e63be926e125462c7a1b5702986d14a9370ab120df59e6c44a"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "52f8f76f0d4353d8e4ca5dd7a02218740559ff6019c7870d44bf1e300d35a2c1",
+            "lean_field_sha256": "52f8f76f0d4353d8e4ca5dd7a02218740559ff6019c7870d44bf1e300d35a2c1"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0a33ef8206310f4b56b9e29392d5d31e1d97a6e9c187e64567e18960511d8b81",
+            "lean_field_sha256": "0a33ef8206310f4b56b9e29392d5d31e1d97a6e9c187e64567e18960511d8b81"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "71d083fae3c62a7670bf991f8297483f56301cb370360af152c15e2b7449a130",
+            "lean_field_sha256": "71d083fae3c62a7670bf991f8297483f56301cb370360af152c15e2b7449a130"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8767099cdddc62612c2cb9da4fe156bdd81204ec0652b306fcf7ddbf18512e15",
+            "lean_field_sha256": "8767099cdddc62612c2cb9da4fe156bdd81204ec0652b306fcf7ddbf18512e15"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e3be3d7d603ab61a914559e9dea022dbf2d742d6d5ee17c605499bc5839507c2",
+            "lean_field_sha256": "e3be3d7d603ab61a914559e9dea022dbf2d742d6d5ee17c605499bc5839507c2"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "433fafc3ad1d7fd112cbd95d0b5885e7a0c5c96198cc88e2f00c9f3892f251c1",
+            "lean_field_sha256": "433fafc3ad1d7fd112cbd95d0b5885e7a0c5c96198cc88e2f00c9f3892f251c1"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "91434050a64f04d0906384479308374f9ac358622b5b835b4945b667c826adc1",
+            "lean_field_sha256": "91434050a64f04d0906384479308374f9ac358622b5b835b4945b667c826adc1"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4b8c7503b4741566c197ba14c7b4dfe27c9f228d16ce81ede3d709d7f848d21d",
+            "lean_field_sha256": "4b8c7503b4741566c197ba14c7b4dfe27c9f228d16ce81ede3d709d7f848d21d"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c93b777a2a089f2708b10ff1b8be88a535d07a055c0b03fb1ee8046be4f6d5fa",
+            "lean_field_sha256": "c93b777a2a089f2708b10ff1b8be88a535d07a055c0b03fb1ee8046be4f6d5fa"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2cd4684db3b6ee4cb5bd698bde2d41f10d9f92db8e914abf2cabf9741be6b2aa",
+            "lean_field_sha256": "2cd4684db3b6ee4cb5bd698bde2d41f10d9f92db8e914abf2cabf9741be6b2aa"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ba98a6d3b78c5aa50d2ce387c31b7ac46ef6d8bdfa5156134e8ec10091cf4dbe",
+            "lean_field_sha256": "ba98a6d3b78c5aa50d2ce387c31b7ac46ef6d8bdfa5156134e8ec10091cf4dbe"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b27bb1a68c10eb449e68e5fe3f167de4df834c9b27fed17fc0790a671c0b8ef3",
+            "lean_field_sha256": "b27bb1a68c10eb449e68e5fe3f167de4df834c9b27fed17fc0790a671c0b8ef3"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5593d835dc18fa8629924f1faeecfebb469361ae11d63f15a566b2e093826a3d",
+            "lean_field_sha256": "5593d835dc18fa8629924f1faeecfebb469361ae11d63f15a566b2e093826a3d"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8cf664029de4c24fba7b84a2cac57d92dff54afc9a7358a2c1890ca92c12aa21",
+            "lean_field_sha256": "8cf664029de4c24fba7b84a2cac57d92dff54afc9a7358a2c1890ca92c12aa21"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e8615da03c773a9e3b091af5787d5a1e6756715a9168793228220e007bcc7e64",
+            "lean_field_sha256": "e8615da03c773a9e3b091af5787d5a1e6756715a9168793228220e007bcc7e64"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "290f720addaff481d6476836b1262ed81a34afad3ea3a9591e5349b06df60d64",
+            "lean_field_sha256": "290f720addaff481d6476836b1262ed81a34afad3ea3a9591e5349b06df60d64"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "01f140466b5e497e7f25c4087f64eae53175b05e96e0014a3321cd611128fcbb",
+            "lean_field_sha256": "01f140466b5e497e7f25c4087f64eae53175b05e96e0014a3321cd611128fcbb"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0574bc4d90b7384586bbc56269170dbac864ef0fb40c00fd1721fac9221cf88e",
+            "lean_field_sha256": "0574bc4d90b7384586bbc56269170dbac864ef0fb40c00fd1721fac9221cf88e"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          0.0,
+          1.780802068307441e-15,
+          1.780802068307441e-15,
+          0.0,
+          0.0
+        ],
+        "component_l1": [
+          0.0,
+          0.0,
+          0.05632862302388498,
+          0.05632862302388498,
+          0.0,
+          0.0
+        ],
+        "reverse_phase_l1": 1.209290009559041,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.897069154486378,
+              15.755383454958722,
+              15.575295459606892,
+              15.353067680221821,
+              15.252040188190767,
+              15.220040443752803,
+              15.154257830487484,
+              15.049960745008061,
+              14.902479891808545,
+              14.752716966440797,
+              14.736930426802514,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189237,
+              14.346877684437356,
+              14.332279619922858,
+              14.300519248309229,
+              14.239989278243403,
+              14.144921516425857,
+              14.009263255535869,
+              13.976861101201031,
+              13.950762677422672,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107972,
+              1.9871336443107972
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "axis_y_tm_negative",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553987,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "67fe5ec1e3e49b6decb0ce653f272cb29926cf13b40d2405b33ba4785767e8bf",
+      "native_trace_sha256": "335f43803623de6575319841de2369e139c6ac085db4669a1f563d355ece7f97",
+      "lean_trace_sha256": "335f43803623de6575319841de2369e139c6ac085db4669a1f563d355ece7f97",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "67fe5ec1e3e49b6decb0ce653f272cb29926cf13b40d2405b33ba4785767e8bf",
+            "lean_field_sha256": "67fe5ec1e3e49b6decb0ce653f272cb29926cf13b40d2405b33ba4785767e8bf"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "afcbfaaa24eaaafbe7a1172fe250c594bddd98caeb3980de1d62d50b714aa352",
+            "lean_field_sha256": "afcbfaaa24eaaafbe7a1172fe250c594bddd98caeb3980de1d62d50b714aa352"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "72493e3bdd6a9699e4adf04cf9ab7b62d2b82db8ca42c7bcc959a540827eb81e",
+            "lean_field_sha256": "72493e3bdd6a9699e4adf04cf9ab7b62d2b82db8ca42c7bcc959a540827eb81e"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e3d12588e4f4d6fde814101e3cbfd572886acb9db9d3560dfe1bc0dd471961e6",
+            "lean_field_sha256": "e3d12588e4f4d6fde814101e3cbfd572886acb9db9d3560dfe1bc0dd471961e6"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "147123029958749857a36b7218dc304c39f50498accb3436e6437f688d910a3f",
+            "lean_field_sha256": "147123029958749857a36b7218dc304c39f50498accb3436e6437f688d910a3f"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "1bcaaff705d0e2ecd8eebddfd591c799212cb2dd575461e4016d083123a4760f",
+            "lean_field_sha256": "1bcaaff705d0e2ecd8eebddfd591c799212cb2dd575461e4016d083123a4760f"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8e1521c6044f49d3b5c32e354e1c46afe937ba4922d762d029a3238c67e24566",
+            "lean_field_sha256": "8e1521c6044f49d3b5c32e354e1c46afe937ba4922d762d029a3238c67e24566"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ab6d335adbad6ef05c7702f2476bf400dcf703a9cb01f6cf0b99061a32855c49",
+            "lean_field_sha256": "ab6d335adbad6ef05c7702f2476bf400dcf703a9cb01f6cf0b99061a32855c49"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "3483196fb4119c42fa90bc0b8e797a06803f728230bf536cce617a800888cdee",
+            "lean_field_sha256": "3483196fb4119c42fa90bc0b8e797a06803f728230bf536cce617a800888cdee"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7cbc7341719d5166995f99094d49a4bf40e85c86772df709bd4b5a98c79b262c",
+            "lean_field_sha256": "7cbc7341719d5166995f99094d49a4bf40e85c86772df709bd4b5a98c79b262c"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4dba999ad4923112d2657a20a79a2fbe9a01deb1d684732a5d2d4440715de790",
+            "lean_field_sha256": "4dba999ad4923112d2657a20a79a2fbe9a01deb1d684732a5d2d4440715de790"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fe6966d7d0136f045ccbb997fef37ba653a7c66e2f31d0a54197bf0dcc6af43d",
+            "lean_field_sha256": "fe6966d7d0136f045ccbb997fef37ba653a7c66e2f31d0a54197bf0dcc6af43d"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a668c25bcc0d29326d32ad11c4dfb9736cd15ed255c39c1390efb28235ee7963",
+            "lean_field_sha256": "a668c25bcc0d29326d32ad11c4dfb9736cd15ed255c39c1390efb28235ee7963"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0d24c2b3a1e7a728cde9de77a8832a6c6774f198e3fc66b8263e741f195f5eb6",
+            "lean_field_sha256": "0d24c2b3a1e7a728cde9de77a8832a6c6774f198e3fc66b8263e741f195f5eb6"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "53511126669cd42788d9e01c3db7290d9081fbcc25bf3121d5a3d55c55ae0528",
+            "lean_field_sha256": "53511126669cd42788d9e01c3db7290d9081fbcc25bf3121d5a3d55c55ae0528"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "bbbd6ed0a1304ee24b5f56a433586e0b8b42119f9bea882c09ebc7d85a036309",
+            "lean_field_sha256": "bbbd6ed0a1304ee24b5f56a433586e0b8b42119f9bea882c09ebc7d85a036309"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "288fdf09ab5e7837875bbe4e708d4831cc9a794ede159df87f3c002f548a509a",
+            "lean_field_sha256": "288fdf09ab5e7837875bbe4e708d4831cc9a794ede159df87f3c002f548a509a"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5696ef3ac8945ad0cb4155c5ae2226b2e44c319bfbf8c5721c3a570a2b15c2ac",
+            "lean_field_sha256": "5696ef3ac8945ad0cb4155c5ae2226b2e44c319bfbf8c5721c3a570a2b15c2ac"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "83b7c636fe06fae348e3706b697569425ef747d9a08ac30a8a070cd40f6be935",
+            "lean_field_sha256": "83b7c636fe06fae348e3706b697569425ef747d9a08ac30a8a070cd40f6be935"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4fd39b394018e6eb75f04288056e7d580ae939f0545b56cdf44369e5f191cac1",
+            "lean_field_sha256": "4fd39b394018e6eb75f04288056e7d580ae939f0545b56cdf44369e5f191cac1"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f33314eccaa2287e1b1689d6d9956732184f92a52ec2c8a643bfcf8d94464aef",
+            "lean_field_sha256": "f33314eccaa2287e1b1689d6d9956732184f92a52ec2c8a643bfcf8d94464aef"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "245f3967d91a3ddbc86565ce0a392619912f74c1a02d27dae47a4bec022d0125",
+            "lean_field_sha256": "245f3967d91a3ddbc86565ce0a392619912f74c1a02d27dae47a4bec022d0125"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "98cae36fce35c9d4292bea20d007d9ab5bd3b631f3f8d54a75e1d423e6b83c74",
+            "lean_field_sha256": "98cae36fce35c9d4292bea20d007d9ab5bd3b631f3f8d54a75e1d423e6b83c74"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          0.0,
+          2.39044894989604e-15,
+          2.39044894989604e-15,
+          0.0,
+          0.0
+        ],
+        "component_l1": [
+          0.0,
+          0.0,
+          0.0563286230238848,
+          0.0563286230238848,
+          0.0,
+          0.0
+        ],
+        "reverse_phase_l1": 1.2092900095590409,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.89706915448638,
+              15.755383454958722,
+              15.575295459606894,
+              15.353067680221825,
+              15.252040188190769,
+              15.220040443752804,
+              15.154257830487486,
+              15.049960745008063,
+              14.902479891808543,
+              14.752716966440797,
+              14.736930426802516,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189239,
+              14.346877684437358,
+              14.332279619922858,
+              14.300519248309227,
+              14.239989278243405,
+              14.14492151642586,
+              14.009263255535869,
+              13.976861101201033,
+              13.950762677422674,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107974,
+              1.9871336443107974
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "axis_y_te_positive",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553986,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "e541c955b5f9e70cb8b2d216ea67bcc78faae3d0c0128adabce25863038c1649",
+      "native_trace_sha256": "ea96b9283681b56c7303550fd662cbde193c1df099a213fdcc6b5a0049f0e3fc",
+      "lean_trace_sha256": "ea96b9283681b56c7303550fd662cbde193c1df099a213fdcc6b5a0049f0e3fc",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e541c955b5f9e70cb8b2d216ea67bcc78faae3d0c0128adabce25863038c1649",
+            "lean_field_sha256": "e541c955b5f9e70cb8b2d216ea67bcc78faae3d0c0128adabce25863038c1649"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6fca9fb4b7e3a2c7f01b7a72b98b7463d2f1ce600837f433479a33458db79898",
+            "lean_field_sha256": "6fca9fb4b7e3a2c7f01b7a72b98b7463d2f1ce600837f433479a33458db79898"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4456c7a65a32b002eaba3d259890cb6be1587a02aac9f1f3c159948253e05c33",
+            "lean_field_sha256": "4456c7a65a32b002eaba3d259890cb6be1587a02aac9f1f3c159948253e05c33"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9885c9a2a59f9b4575aae550b384cbe25bb3c9c4c196cfa9551e8a143b3382a3",
+            "lean_field_sha256": "9885c9a2a59f9b4575aae550b384cbe25bb3c9c4c196cfa9551e8a143b3382a3"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2e84912cdcfdef455b2bdbf6bfc37be85be003e6e719d9bd55ade9bdddeaf3b6",
+            "lean_field_sha256": "2e84912cdcfdef455b2bdbf6bfc37be85be003e6e719d9bd55ade9bdddeaf3b6"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e0ce9133e147b486c19f53dcc9c8ae0fbca7efe53e3d78e24dbf3e444d3107a7",
+            "lean_field_sha256": "e0ce9133e147b486c19f53dcc9c8ae0fbca7efe53e3d78e24dbf3e444d3107a7"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8b9bfac77d5e7427a5a765a0588b6dc9ddf7acd3f368b16a4cd11a4fcb236b6f",
+            "lean_field_sha256": "8b9bfac77d5e7427a5a765a0588b6dc9ddf7acd3f368b16a4cd11a4fcb236b6f"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6821491f4d2dcdc0d6051292f5aead3a1e1583b31560c6de3e06b6cf0886e29d",
+            "lean_field_sha256": "6821491f4d2dcdc0d6051292f5aead3a1e1583b31560c6de3e06b6cf0886e29d"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "79dbb195626d6e873371e3a002bcee7176e4c96ace8f3b0f5fe0649976984b6c",
+            "lean_field_sha256": "79dbb195626d6e873371e3a002bcee7176e4c96ace8f3b0f5fe0649976984b6c"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "929a56011f2903bbea05aa35d5a275a42c32d970d119e979284190308726ce98",
+            "lean_field_sha256": "929a56011f2903bbea05aa35d5a275a42c32d970d119e979284190308726ce98"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e592e228992f8b031c4eea5251d213649aed71a75441340fd3fc14d6f5aaf106",
+            "lean_field_sha256": "e592e228992f8b031c4eea5251d213649aed71a75441340fd3fc14d6f5aaf106"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "27e9888d3879322987d61f149f5e342b5fe36a90bb118ca1ac14f991acfe6133",
+            "lean_field_sha256": "27e9888d3879322987d61f149f5e342b5fe36a90bb118ca1ac14f991acfe6133"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "178d28f63114803dfba83947bf460a244281918b59373433d68c8a7d0edefe01",
+            "lean_field_sha256": "178d28f63114803dfba83947bf460a244281918b59373433d68c8a7d0edefe01"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9c088c4fc1be0d30974fd624d6e34a3317df157a5de3482ca770b9832b372fc0",
+            "lean_field_sha256": "9c088c4fc1be0d30974fd624d6e34a3317df157a5de3482ca770b9832b372fc0"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fc5d73a98891047fb81f2e2c3d7fe3ccae5beb7bdeb619e624dfe8d0ae79049e",
+            "lean_field_sha256": "fc5d73a98891047fb81f2e2c3d7fe3ccae5beb7bdeb619e624dfe8d0ae79049e"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6d9fec454f4f21127fda8336dc0785b487e02453f59f90d3b935110157a0dd39",
+            "lean_field_sha256": "6d9fec454f4f21127fda8336dc0785b487e02453f59f90d3b935110157a0dd39"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "276b62a0582095c2d91dc1478e25bc53bb17f0db010eb8c809bc73aa76f259fb",
+            "lean_field_sha256": "276b62a0582095c2d91dc1478e25bc53bb17f0db010eb8c809bc73aa76f259fb"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "513ceb45141687b7e58297e4022510827f684cad1801bf403938ddd8b607d2f5",
+            "lean_field_sha256": "513ceb45141687b7e58297e4022510827f684cad1801bf403938ddd8b607d2f5"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9d3ad5cd6dc63d7d8a39329486e18ebe05f607ad3161cd727d463cc2e5f3995c",
+            "lean_field_sha256": "9d3ad5cd6dc63d7d8a39329486e18ebe05f607ad3161cd727d463cc2e5f3995c"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "deff22121fef3e4bc2f3c5b20a2877cf9c8709ea0f13e2ea4877907449cc711d",
+            "lean_field_sha256": "deff22121fef3e4bc2f3c5b20a2877cf9c8709ea0f13e2ea4877907449cc711d"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "86383a1392713eef4121c4a8557dafe57f435c124705d812a8b60cff51734392",
+            "lean_field_sha256": "86383a1392713eef4121c4a8557dafe57f435c124705d812a8b60cff51734392"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7636647362fd9f70a9ba4af7f62bbff127d495ffb44cc0ef3ede01b0b2668b27",
+            "lean_field_sha256": "7636647362fd9f70a9ba4af7f62bbff127d495ffb44cc0ef3ede01b0b2668b27"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7a4d6f1389d567794ac883522f4baffe5050880368509a29effcafe2357079bd",
+            "lean_field_sha256": "7a4d6f1389d567794ac883522f4baffe5050880368509a29effcafe2357079bd"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          1.780802068307441e-15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.780802068307441e-15
+        ],
+        "component_l1": [
+          0.05632862302388498,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.05632862302388498
+        ],
+        "reverse_phase_l1": 1.209290009559041,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.897069154486378,
+              15.755383454958722,
+              15.575295459606892,
+              15.353067680221821,
+              15.252040188190767,
+              15.220040443752803,
+              15.154257830487484,
+              15.049960745008061,
+              14.902479891808545,
+              14.752716966440797,
+              14.736930426802514,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189237,
+              14.346877684437356,
+              14.332279619922858,
+              14.300519248309229,
+              14.239989278243403,
+              14.144921516425857,
+              14.009263255535869,
+              13.976861101201031,
+              13.950762677422672,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107972,
+              1.9871336443107972
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "axis_y_te_negative",
+      "schedule": {
+        "n": 32,
+        "steps": 22,
+        "observer_frames": 23,
+        "dt_bits": "3f7981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9935668221553987,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 177
+      },
+      "initial_sha256": "aee1c7f7485b88f6986f2b32ce1d7f5c707bd65365168d75955e66db305dfb6a",
+      "native_trace_sha256": "a8eda616d60658064169dadf08778d9d356d5efd1abf72fa01974bc4e28ec319",
+      "lean_trace_sha256": "a8eda616d60658064169dadf08778d9d356d5efd1abf72fa01974bc4e28ec319",
+      "trace_bytes": 1130680,
+      "comparison": {
+        "frames_compared": 23,
+        "words_compared": 141312,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "aee1c7f7485b88f6986f2b32ce1d7f5c707bd65365168d75955e66db305dfb6a",
+            "lean_field_sha256": "aee1c7f7485b88f6986f2b32ce1d7f5c707bd65365168d75955e66db305dfb6a"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b0d2448c7820b7b891f866b05659b446d6e386fa249eac42707e22aa1e74b058",
+            "lean_field_sha256": "b0d2448c7820b7b891f866b05659b446d6e386fa249eac42707e22aa1e74b058"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ee31abee8d9459aa70f071ee2eb3a94f9a9397eea32550b084ac2b43cafdf9d5",
+            "lean_field_sha256": "ee31abee8d9459aa70f071ee2eb3a94f9a9397eea32550b084ac2b43cafdf9d5"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "78a5edecda761c69faf5dc53e2d261f208b5be5c9083032e2574adeb819d13c5",
+            "lean_field_sha256": "78a5edecda761c69faf5dc53e2d261f208b5be5c9083032e2574adeb819d13c5"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "082d6780cadd8f7d467d9dd4c086350ad6ca3396a9d8f56e4eed777dc5f5b48d",
+            "lean_field_sha256": "082d6780cadd8f7d467d9dd4c086350ad6ca3396a9d8f56e4eed777dc5f5b48d"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "7dd722e82f49d770b20447ab8097ed0916d98c994b5e307901e6436a63388b54",
+            "lean_field_sha256": "7dd722e82f49d770b20447ab8097ed0916d98c994b5e307901e6436a63388b54"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ed54bfee01696e3c3c7dedc0a196e40e9d956618e97c98b0a0419666923eb454",
+            "lean_field_sha256": "ed54bfee01696e3c3c7dedc0a196e40e9d956618e97c98b0a0419666923eb454"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f7cda78984b9bbf8e6fdcaded01acc53668b9a728e4b61c40dc8df633335ef9e",
+            "lean_field_sha256": "f7cda78984b9bbf8e6fdcaded01acc53668b9a728e4b61c40dc8df633335ef9e"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "54748e2697fe3d78acf7b134bcf661847a67b93d905cc8abec3f7fbb845eedba",
+            "lean_field_sha256": "54748e2697fe3d78acf7b134bcf661847a67b93d905cc8abec3f7fbb845eedba"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "3a82d50480b22d420b76e11b5037253d0a10776b5fb28a2a21b45a4b59f981af",
+            "lean_field_sha256": "3a82d50480b22d420b76e11b5037253d0a10776b5fb28a2a21b45a4b59f981af"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "45e0b21006fbae989ea6f0a6736ecb525bf7d557d612dbc1fe65b7f1b9a5039c",
+            "lean_field_sha256": "45e0b21006fbae989ea6f0a6736ecb525bf7d557d612dbc1fe65b7f1b9a5039c"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e826b4afa0476eaf77e2c39ca3164ca3f2d39c5f0965156baf8d03411fff1976",
+            "lean_field_sha256": "e826b4afa0476eaf77e2c39ca3164ca3f2d39c5f0965156baf8d03411fff1976"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d472e4e8619abc79000a505c365714a55041f11f61c55c7c4cb0bde9bf865d03",
+            "lean_field_sha256": "d472e4e8619abc79000a505c365714a55041f11f61c55c7c4cb0bde9bf865d03"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "39ba7942744afdbe4f8559cd8b4f351d5a677fc71d51550a1a7dc967eeacd7e6",
+            "lean_field_sha256": "39ba7942744afdbe4f8559cd8b4f351d5a677fc71d51550a1a7dc967eeacd7e6"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "63a153c14d3f08fbb96bfa387718a8f21707010993a5233d24a19f10fa935974",
+            "lean_field_sha256": "63a153c14d3f08fbb96bfa387718a8f21707010993a5233d24a19f10fa935974"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6d99d558585612aa014cd59d28565e864f97aa9e5aefc7ec1cf7c42d0ef34f30",
+            "lean_field_sha256": "6d99d558585612aa014cd59d28565e864f97aa9e5aefc7ec1cf7c42d0ef34f30"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e2eae6fe257b5ede233374d1e13c8277591d4f07248a381e52d9665ed5c627b4",
+            "lean_field_sha256": "e2eae6fe257b5ede233374d1e13c8277591d4f07248a381e52d9665ed5c627b4"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5740aab47d4ea7fd652a001335845acde3af7b05b229786462e5dff532b5d4e2",
+            "lean_field_sha256": "5740aab47d4ea7fd652a001335845acde3af7b05b229786462e5dff532b5d4e2"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a496778077fb3f5d67116103891521032e2c665dd7e2a017029f18f87b54ad7e",
+            "lean_field_sha256": "a496778077fb3f5d67116103891521032e2c665dd7e2a017029f18f87b54ad7e"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "99c311c0ab7e44553551e0ae2ddd55b153cc5eec3ae27098e4a832d64723671c",
+            "lean_field_sha256": "99c311c0ab7e44553551e0ae2ddd55b153cc5eec3ae27098e4a832d64723671c"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9539f736aeed1b23e524f0e2e73a2ba0c75c2ab5589951794546974e4f458c4c",
+            "lean_field_sha256": "9539f736aeed1b23e524f0e2e73a2ba0c75c2ab5589951794546974e4f458c4c"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2f1fb9d66a9f99899c76fc0a289fad83591e14bae5383cbb2f9245065d122b96",
+            "lean_field_sha256": "2f1fb9d66a9f99899c76fc0a289fad83591e14bae5383cbb2f9245065d122b96"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a5916c19391ab2cd4b842599f4ec0c338e4139073abd68f723b42a694ad5c290",
+            "lean_field_sha256": "a5916c19391ab2cd4b842599f4ec0c338e4139073abd68f723b42a694ad5c290"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          2.39044894989604e-15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.39044894989604e-15
+        ],
+        "component_l1": [
+          0.0563286230238848,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0563286230238848
+        ],
+        "reverse_phase_l1": 1.2092900095590409,
+        "orthogonal_variation": 0.0,
+        "stationary_longitudinal_abs_change": 0.0,
+        "characteristics": {
+          "1": {
+            "max_scalar_replay_abs_error": 0.0,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "observed_range": [
+              0.0,
+              0.0
+            ]
+          },
+          "-1": {
+            "max_scalar_replay_abs_error": 1.1102230246251565e-16,
+            "max_tv_increase": 0.0,
+            "tv_history": [
+              15.89706915448638,
+              15.755383454958722,
+              15.575295459606894,
+              15.353067680221825,
+              15.252040188190769,
+              15.220040443752804,
+              15.154257830487486,
+              15.049960745008063,
+              14.902479891808543,
+              14.752716966440797,
+              14.736930426802516,
+              14.693926361834597,
+              14.618279589803691,
+              14.504476423189239,
+              14.346877684437358,
+              14.332279619922858,
+              14.300519248309227,
+              14.239989278243405,
+              14.14492151642586,
+              14.009263255535869,
+              13.976861101201033,
+              13.950762677422674,
+              13.898508915745223
+            ],
+            "observed_range": [
+              -1.9871336443107974,
+              1.9871336443107974
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "mixed",
+      "schedule": {
+        "n": 64,
+        "steps": 44,
+        "observer_frames": 45,
+        "dt_bits": "3f6981c4cb4f7fe9",
+        "scale_bits": "3fc981c4cb4f7fe9",
+        "cfl_bits": "3fd981c4cb4f7fe9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.9967913640449608,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 353
+      },
+      "initial_sha256": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9",
+      "native_trace_sha256": "9116aff8401963684b482bbb1b49bac17d19465390a953b0003c250ff2953019",
+      "lean_trace_sha256": "9116aff8401963684b482bbb1b49bac17d19465390a953b0003c250ff2953019",
+      "trace_bytes": 8847720,
+      "comparison": {
+        "frames_compared": 45,
+        "words_compared": 1105920,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9",
+            "lean_field_sha256": "8d4cdad5899808d26fb6323a3dbb39b493533f0b30648f6171ad0216fb5edfa9"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "70258a11e090b6c22748bb64dad8f22461153e5bfefbe6a50ec02f44bed1c764",
+            "lean_field_sha256": "70258a11e090b6c22748bb64dad8f22461153e5bfefbe6a50ec02f44bed1c764"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b5d8458e00170bbe829907f64ee275ef5e4c1cdf2aae8fa2446a7f3b95974063",
+            "lean_field_sha256": "b5d8458e00170bbe829907f64ee275ef5e4c1cdf2aae8fa2446a7f3b95974063"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ab8a6f1f11e3cae5a63aea759097b6aa771421557e17e46956223b8a21dc2430",
+            "lean_field_sha256": "ab8a6f1f11e3cae5a63aea759097b6aa771421557e17e46956223b8a21dc2430"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "39ad8e3b7c86653e5f6fd3bab85daa41bde987d8391d530155f59c8f7c65c5ce",
+            "lean_field_sha256": "39ad8e3b7c86653e5f6fd3bab85daa41bde987d8391d530155f59c8f7c65c5ce"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2458d8df0e7ac3acfb0b58a7a77bbb1157fbecaa376711fb1201150011a733eb",
+            "lean_field_sha256": "2458d8df0e7ac3acfb0b58a7a77bbb1157fbecaa376711fb1201150011a733eb"
+          },
+          {
+            "step": 6,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "87c22a4c4c61ffb30088c91ef6a1c6a51c7348a2e42efd896dfd6b697127f687",
+            "lean_field_sha256": "87c22a4c4c61ffb30088c91ef6a1c6a51c7348a2e42efd896dfd6b697127f687"
+          },
+          {
+            "step": 7,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4cd8d4abcd7d67af249aa2783d7d6afbb44b83c5d7c57470da016abf7ca51a5c",
+            "lean_field_sha256": "4cd8d4abcd7d67af249aa2783d7d6afbb44b83c5d7c57470da016abf7ca51a5c"
+          },
+          {
+            "step": 8,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d72ea404c9b49c5bbb3cf635c7e017cb44137cd35cdcd9a549e5a7643bc59c3c",
+            "lean_field_sha256": "d72ea404c9b49c5bbb3cf635c7e017cb44137cd35cdcd9a549e5a7643bc59c3c"
+          },
+          {
+            "step": 9,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d55f28cfb0c7fa6be09efe1940270c38c1dd80112bb09d22876e872d6b864a12",
+            "lean_field_sha256": "d55f28cfb0c7fa6be09efe1940270c38c1dd80112bb09d22876e872d6b864a12"
+          },
+          {
+            "step": 10,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "178449d859daf7c79720cfa9ae0bf251b1da2fe7e4c00a5ee55da1804b6b46ea",
+            "lean_field_sha256": "178449d859daf7c79720cfa9ae0bf251b1da2fe7e4c00a5ee55da1804b6b46ea"
+          },
+          {
+            "step": 11,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c44a6f26c143a26fba434b3c5e15aaa771169ed62778d7005b59083ec32ce6bb",
+            "lean_field_sha256": "c44a6f26c143a26fba434b3c5e15aaa771169ed62778d7005b59083ec32ce6bb"
+          },
+          {
+            "step": 12,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2deaf48b667c6573720a5bf647ebd08a60b8ca8a5b50cd9648d320856df491fd",
+            "lean_field_sha256": "2deaf48b667c6573720a5bf647ebd08a60b8ca8a5b50cd9648d320856df491fd"
+          },
+          {
+            "step": 13,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "046b75d1456f959e69b0d8ad490036603912789d42dcf67ce857ccb7e6813ae6",
+            "lean_field_sha256": "046b75d1456f959e69b0d8ad490036603912789d42dcf67ce857ccb7e6813ae6"
+          },
+          {
+            "step": 14,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6759b3f6c07e8a36a132ebed974634e8d057200e08bc316c59ee1c6a122214b0",
+            "lean_field_sha256": "6759b3f6c07e8a36a132ebed974634e8d057200e08bc316c59ee1c6a122214b0"
+          },
+          {
+            "step": 15,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ad0e9a0516e59d7b788f20917fef24a3e8859a91ddd507f45d1538d20c5f4097",
+            "lean_field_sha256": "ad0e9a0516e59d7b788f20917fef24a3e8859a91ddd507f45d1538d20c5f4097"
+          },
+          {
+            "step": 16,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "99f23936a5d7eaeebebaf48ec5a7e5430bfbf3278501f3aa3a90dc39eb6bc4d5",
+            "lean_field_sha256": "99f23936a5d7eaeebebaf48ec5a7e5430bfbf3278501f3aa3a90dc39eb6bc4d5"
+          },
+          {
+            "step": 17,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "89b3580680fbd31a2fc27d79c196074e86280bb9c3b0b5ad31c56301befe8441",
+            "lean_field_sha256": "89b3580680fbd31a2fc27d79c196074e86280bb9c3b0b5ad31c56301befe8441"
+          },
+          {
+            "step": 18,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "80d5dc93aaa7365660f6f43ec1e27814d4ceb5e1e230058738c91524ad095726",
+            "lean_field_sha256": "80d5dc93aaa7365660f6f43ec1e27814d4ceb5e1e230058738c91524ad095726"
+          },
+          {
+            "step": 19,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "eeece189cbb26433260ecb7f39029b9e123628f896198f4c74e940c0eb9705c6",
+            "lean_field_sha256": "eeece189cbb26433260ecb7f39029b9e123628f896198f4c74e940c0eb9705c6"
+          },
+          {
+            "step": 20,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "2d53541f7855c11f7f6c6b6489a20ba593ea1ac7247eecad08d49a157aa88ae0",
+            "lean_field_sha256": "2d53541f7855c11f7f6c6b6489a20ba593ea1ac7247eecad08d49a157aa88ae0"
+          },
+          {
+            "step": 21,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d99c8b629cde2a95c476fbe906f96dfcc50565535790d8ae85b3f75fc1050534",
+            "lean_field_sha256": "d99c8b629cde2a95c476fbe906f96dfcc50565535790d8ae85b3f75fc1050534"
+          },
+          {
+            "step": 22,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a18f48660808dad3c1c11e07deb9eec07ae9a71f0986db1d760cb181145b8683",
+            "lean_field_sha256": "a18f48660808dad3c1c11e07deb9eec07ae9a71f0986db1d760cb181145b8683"
+          },
+          {
+            "step": 23,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c2b508bd98557a19cf7f1c38be9cc8e804a9c11eea9bd9e50f8dcbc9413069c3",
+            "lean_field_sha256": "c2b508bd98557a19cf7f1c38be9cc8e804a9c11eea9bd9e50f8dcbc9413069c3"
+          },
+          {
+            "step": 24,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "50644839da0ebb4b685c705dda3caca4b5fc411c4685e87fcee72e15a31cb1d5",
+            "lean_field_sha256": "50644839da0ebb4b685c705dda3caca4b5fc411c4685e87fcee72e15a31cb1d5"
+          },
+          {
+            "step": 25,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5d1328fa161e9673d03c60129f16d120d37da43e5ddccf187b3b272c5301fcc7",
+            "lean_field_sha256": "5d1328fa161e9673d03c60129f16d120d37da43e5ddccf187b3b272c5301fcc7"
+          },
+          {
+            "step": 26,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ec19fa71571f72c4ca4c6d1da4a9be53baf8e535cb4ac845034194ee48852b86",
+            "lean_field_sha256": "ec19fa71571f72c4ca4c6d1da4a9be53baf8e535cb4ac845034194ee48852b86"
+          },
+          {
+            "step": 27,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "1c4949c03254c8e92fb09ef4dbc893a2f4e3752d250289ef7118dae0acd4d00e",
+            "lean_field_sha256": "1c4949c03254c8e92fb09ef4dbc893a2f4e3752d250289ef7118dae0acd4d00e"
+          },
+          {
+            "step": 28,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6b9b21f287749cd4a5a0a1d152ee560b1d9d566548de2473ea3e0b0f08ed62eb",
+            "lean_field_sha256": "6b9b21f287749cd4a5a0a1d152ee560b1d9d566548de2473ea3e0b0f08ed62eb"
+          },
+          {
+            "step": 29,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f82f9696e2f73d568fcbc9ac9fefc930b5edf80c4e62e86e28c171c32bb674ec",
+            "lean_field_sha256": "f82f9696e2f73d568fcbc9ac9fefc930b5edf80c4e62e86e28c171c32bb674ec"
+          },
+          {
+            "step": 30,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "e4eb46e24877d9b184a53d845cc0f7631d4cd7f7026ced9e8e98a25da53c5661",
+            "lean_field_sha256": "e4eb46e24877d9b184a53d845cc0f7631d4cd7f7026ced9e8e98a25da53c5661"
+          },
+          {
+            "step": 31,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "43b006e80f18bd2225f7a6c4ad0f5b4ce7878db527cb03c84d448a45dec8e025",
+            "lean_field_sha256": "43b006e80f18bd2225f7a6c4ad0f5b4ce7878db527cb03c84d448a45dec8e025"
+          },
+          {
+            "step": 32,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "94d0f0d14602463add424c13b010e36abd931b9314e4e94b0315c9321b1d9545",
+            "lean_field_sha256": "94d0f0d14602463add424c13b010e36abd931b9314e4e94b0315c9321b1d9545"
+          },
+          {
+            "step": 33,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "cef510c608aa1637323f3054b855a46408db8a2c0dbe15e076d49d0b2d6cab81",
+            "lean_field_sha256": "cef510c608aa1637323f3054b855a46408db8a2c0dbe15e076d49d0b2d6cab81"
+          },
+          {
+            "step": 34,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "f010bd32ae37561d45ce699b22a3d26740f0772b712a49beec63b9e0260f73d3",
+            "lean_field_sha256": "f010bd32ae37561d45ce699b22a3d26740f0772b712a49beec63b9e0260f73d3"
+          },
+          {
+            "step": 35,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "007bf28c62fad8d53bfab8f33d33422b704afbfea242b0984ea55c596379f1ca",
+            "lean_field_sha256": "007bf28c62fad8d53bfab8f33d33422b704afbfea242b0984ea55c596379f1ca"
+          },
+          {
+            "step": 36,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ef2b2763ed1a35a5d268d013119856954f003bc28c260c9dfc7cd7ecc9350b06",
+            "lean_field_sha256": "ef2b2763ed1a35a5d268d013119856954f003bc28c260c9dfc7cd7ecc9350b06"
+          },
+          {
+            "step": 37,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fd9d59caaf1ee653afaa53462c871b836ff884fa40f848a277dc9bab4f8f8176",
+            "lean_field_sha256": "fd9d59caaf1ee653afaa53462c871b836ff884fa40f848a277dc9bab4f8f8176"
+          },
+          {
+            "step": 38,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b6a0fff616c705fe405cbc5e18317e34f56b3a0073844c2b69cdd103a9aaf3ee",
+            "lean_field_sha256": "b6a0fff616c705fe405cbc5e18317e34f56b3a0073844c2b69cdd103a9aaf3ee"
+          },
+          {
+            "step": 39,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "fe5efab400900831b868e43818e94d17d674ed65e4a876b0250a2973c6e46249",
+            "lean_field_sha256": "fe5efab400900831b868e43818e94d17d674ed65e4a876b0250a2973c6e46249"
+          },
+          {
+            "step": 40,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c96ffed132a51b5e3145e282c9fc2debf2b54dc0f5a3dcdc1d4904f0de2046ef",
+            "lean_field_sha256": "c96ffed132a51b5e3145e282c9fc2debf2b54dc0f5a3dcdc1d4904f0de2046ef"
+          },
+          {
+            "step": 41,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "b8d82918d9caabb4e5aca2676ec775af5d89099bfcba75a543ada2a8bb69bf65",
+            "lean_field_sha256": "b8d82918d9caabb4e5aca2676ec775af5d89099bfcba75a543ada2a8bb69bf65"
+          },
+          {
+            "step": 42,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "73db4e66a3a45bb754115eabe376fd6e0bb5b8e5f64dcd2ab60a1416d810ebc7",
+            "lean_field_sha256": "73db4e66a3a45bb754115eabe376fd6e0bb5b8e5f64dcd2ab60a1416d810ebc7"
+          },
+          {
+            "step": 43,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0c29188ce57faafb9d2e3f16d8f03e805081d136e9026551b031f426dd9dc6fa",
+            "lean_field_sha256": "0c29188ce57faafb9d2e3f16d8f03e805081d136e9026551b031f426dd9dc6fa"
+          },
+          {
+            "step": 44,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9",
+            "lean_field_sha256": "4033f7b4d8e4e85a46a6848cee4ebefce08efb8cb253eb62bd36f7f576221eb9"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          2.7945310995813877e-17,
+          7.65209564549535e-18,
+          2.6054733457542278e-17,
+          2.7538735181131813e-17,
+          2.778268066994105e-17,
+          2.1385887852276575e-17
+        ],
+        "component_l1": [
+          0.03563940390714821,
+          0.010984139162749288,
+          0.029716315840866585,
+          0.02096587792344117,
+          0.020965877923441185,
+          0.03654069969023715
+        ],
+        "minimum_component_peak_magnitude": 0.1981390411983941
+      }
+    },
+    {
+      "case": "periodic_corner_impulse",
+      "schedule": {
+        "n": 7,
+        "steps": 5,
+        "observer_frames": 6,
+        "dt_bits": "3f9c0ebedfa43fe6",
+        "scale_bits": "3fc88ce703afb7e9",
+        "cfl_bits": "3fd88ce703afb7e9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 1.0,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 41
+      },
+      "initial_sha256": "6329bf535bad704ba9f52d55daaa50965da31387e8982e032aec6b3252dc5c2b",
+      "native_trace_sha256": "7fc3b09373384fb504fa0afee8258cf4e38e1e469b8cae75eeba1ed494bec1b1",
+      "lean_trace_sha256": "7fc3b09373384fb504fa0afee8258cf4e38e1e469b8cae75eeba1ed494bec1b1",
+      "trace_bytes": 14160,
+      "comparison": {
+        "frames_compared": 6,
+        "words_compared": 1764,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "6329bf535bad704ba9f52d55daaa50965da31387e8982e032aec6b3252dc5c2b",
+            "lean_field_sha256": "6329bf535bad704ba9f52d55daaa50965da31387e8982e032aec6b3252dc5c2b"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "10f8d7f31f64ff5afaf7602c2fbc7effeed8c825731aeaa0cd636a9b963a6e64",
+            "lean_field_sha256": "10f8d7f31f64ff5afaf7602c2fbc7effeed8c825731aeaa0cd636a9b963a6e64"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "86df77fa0b1df31ff4712d391a9fa6bc012b5b639ec57aa62c1fb5a9905217dd",
+            "lean_field_sha256": "86df77fa0b1df31ff4712d391a9fa6bc012b5b639ec57aa62c1fb5a9905217dd"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "c76bc543ea92cc9a3fed700b6161bdcb68cbf4e8eb977dd627bd4b397e031f23",
+            "lean_field_sha256": "c76bc543ea92cc9a3fed700b6161bdcb68cbf4e8eb977dd627bd4b397e031f23"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0a1c4ee47ef94f415873f219615cce28719554c7cfce0ebe98f165528838e298",
+            "lean_field_sha256": "0a1c4ee47ef94f415873f219615cce28719554c7cfce0ebe98f165528838e298"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "0b2b11c37f142a41902444dfb59a0cf4852513552d53d418d2499504233a8e04",
+            "lean_field_sha256": "0b2b11c37f142a41902444dfb59a0cf4852513552d53d418d2499504233a8e04"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          6.938893903907228e-18,
+          1.734723475976807e-18,
+          6.938893903907228e-18,
+          3.469446951953614e-18,
+          6.938893903907228e-18,
+          2.6020852139652106e-18
+        ],
+        "wrapped_neighbor_peak_magnitudes_at_step_one": [
+          0.13448656375,
+          0.1139603675
+        ]
+      }
+    },
+    {
+      "case": "seeded_dense",
+      "schedule": {
+        "n": 7,
+        "steps": 5,
+        "observer_frames": 6,
+        "dt_bits": "3f9c0ebedfa43fe6",
+        "scale_bits": "3fc88ce703afb7e9",
+        "cfl_bits": "3fd88ce703afb7e9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 1.0,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 41
+      },
+      "initial_sha256": "a6ebe4ce499bbcef3305a9b72c794a3e4e6d7577dc8c0ec4fb10ef0681b4dc2c",
+      "native_trace_sha256": "87913af6d0c8584394368c631b1d6ec6f370b135c64f11e607a8951b36403de7",
+      "lean_trace_sha256": "87913af6d0c8584394368c631b1d6ec6f370b135c64f11e607a8951b36403de7",
+      "trace_bytes": 14160,
+      "comparison": {
+        "frames_compared": 6,
+        "words_compared": 1764,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "a6ebe4ce499bbcef3305a9b72c794a3e4e6d7577dc8c0ec4fb10ef0681b4dc2c",
+            "lean_field_sha256": "a6ebe4ce499bbcef3305a9b72c794a3e4e6d7577dc8c0ec4fb10ef0681b4dc2c"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "9a36b0686cf6a762366107f93c027dac011ae39dc78916db7315b445a7b43fd8",
+            "lean_field_sha256": "9a36b0686cf6a762366107f93c027dac011ae39dc78916db7315b445a7b43fd8"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "5f1b5cf70c8606b5e47acedff38243f432a017a505ed80e3027a6a04869a9bfa",
+            "lean_field_sha256": "5f1b5cf70c8606b5e47acedff38243f432a017a505ed80e3027a6a04869a9bfa"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "930cdc03c3dcea26c893fba8e0927b55fddf78c8bb06734971efbdf514c629c2",
+            "lean_field_sha256": "930cdc03c3dcea26c893fba8e0927b55fddf78c8bb06734971efbdf514c629c2"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "ed11cf52f84b2957071040b82ff1eff82f4187fe45c5a1545b2b4997a742017a",
+            "lean_field_sha256": "ed11cf52f84b2957071040b82ff1eff82f4187fe45c5a1545b2b4997a742017a"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "d74dec01a4e336dbb65d1cafd6ae8f6628b665847debe2d5810dacbab5b620df",
+            "lean_field_sha256": "d74dec01a4e336dbb65d1cafd6ae8f6628b665847debe2d5810dacbab5b620df"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          1.3877787807814457e-17,
+          1.0408340855860843e-17,
+          2.7755575615628914e-17,
+          2.7755575615628914e-17,
+          4.163336342344337e-17,
+          2.7755575615628914e-17
+        ]
+      }
+    },
+    {
+      "case": "signed_zero",
+      "schedule": {
+        "n": 7,
+        "steps": 5,
+        "observer_frames": 6,
+        "dt_bits": "3f9c0ebedfa43fe6",
+        "scale_bits": "3fc88ce703afb7e9",
+        "cfl_bits": "3fd88ce703afb7e9",
+        "time_bits": "3fc189374bc6a7f0",
+        "cfl_limit_bits": "3fd999999999999a"
+      },
+      "observed_and_unobserved_native_outputs_match": true,
+      "finite_fixture_bound": {
+        "starting_max_abs": 0.0,
+        "euler_growth_bound": 16,
+        "upper_bound_binary_exponent": 41
+      },
+      "initial_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae",
+      "native_trace_sha256": "e4f6a99c91f515e1f0f4bccf0494d7dd459b5e11a59640c759aff908e417e4d9",
+      "lean_trace_sha256": "e4f6a99c91f515e1f0f4bccf0494d7dd459b5e11a59640c759aff908e417e4d9",
+      "trace_bytes": 14160,
+      "comparison": {
+        "frames_compared": 6,
+        "words_compared": 1764,
+        "nonzero_bit_mismatches": 0,
+        "zero_sign_differences": 0,
+        "frames": [
+          {
+            "step": 0,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae",
+            "lean_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae"
+          },
+          {
+            "step": 1,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae",
+            "lean_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae"
+          },
+          {
+            "step": 2,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae",
+            "lean_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae"
+          },
+          {
+            "step": 3,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae",
+            "lean_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae"
+          },
+          {
+            "step": 4,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae",
+            "lean_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae"
+          },
+          {
+            "step": 5,
+            "native_negative_lean_positive": 0,
+            "native_positive_lean_negative": 0,
+            "native_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae",
+            "lean_field_sha256": "8c6999ead8a60ab4f680c30bd83de9deaac84da3143e776883c60ca450b827ae"
+          }
+        ]
+      },
+      "physics": {
+        "max_abs_component_mean_drift": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "regression": {
+        "protocol": {
+          "truncated_word": "Incomplete or trailing trace data: truncated_word.bin",
+          "missing_record": "Incomplete or trailing trace data: missing_record.bin",
+          "trailing_byte": "Incomplete or trailing trace data: trailing_byte.bin",
+          "duplicate_ordinal": "Missing, repeated or altered step ordinal: duplicate_ordinal.bin",
+          "wrong_ordinal": "Missing, repeated or altered step ordinal: wrong_ordinal.bin",
+          "nonfinite_word": "Nonfinite comparison state: nonfinite_word.bin",
+          "altered_finite_word": "Nonzero bit mismatch at step 1, y=0, x=0, Ex (native 0x0000000000000000, Lean 0x0000000000000001)",
+          "zero_sign_mutation": {
+            "accepted": true,
+            "zero_sign_count_change": 1
+          },
+          "altered_plan_scale": "Observed time plan differs from the checked schedule: {'n': 7, 'steps': 5, 'observer_frames': 6, 'dt_bits': '3f9c0ebedfa43fe6', 'scale_bits': '3fc88ce703afb7e8', 'cfl_bits': '3fd88ce703afb7e9', 'time_bits': '3fc189374bc6a7f0', 'cfl_limit_bits': '3fd999999999999a'}"
+        },
+        "input_rejections": {
+          "missing_byte": {
+            "native": {
+              "exit_code": 1,
+              "message": "Could not read a complete finite Maxwell field"
+            },
+            "lean": {
+              "exit_code": 1,
+              "message": "uncaught exception: input must contain exactly six binary64 words per cell"
+            }
+          },
+          "trailing_byte": {
+            "native": {
+              "exit_code": 1,
+              "message": "Could not read a complete finite Maxwell field"
+            },
+            "lean": {
+              "exit_code": 1,
+              "message": "uncaught exception: input must contain exactly six binary64 words per cell"
+            }
+          },
+          "nonfinite_word": {
+            "native": {
+              "exit_code": 1,
+              "message": "Could not read a complete finite Maxwell field"
+            },
+            "lean": {
+              "exit_code": 1,
+              "message": "uncaught exception: nonfinite or out-of-range replay state"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

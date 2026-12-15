@@ -195,3 +195,7 @@ jobs:
             .lake/ck_ad3_fused.c solver/ck_ad3_fourier.c solver/test_ad3.c -lm -o .lake/test_ad3_fused
           .lake/test_ad3_fused
           "$py" -m unittest -v tools/test_fuse_ad3.py tools/test_select_ad3.py
+      - name: Check Maxwell variation and replay all 13 native cases in Lean
+        run: |
+          python3 -m unittest -v tools/test_maxwell_line.py tools/test_maxwell_records.py
+          .lake/ad2-env/bin/python benchmarks/lanyon/maxwell_trace/run.py --cc clang --output .lake/maxwell-trace.json
