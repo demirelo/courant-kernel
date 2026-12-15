@@ -1,0 +1,181 @@
+{
+  "dispatch": [
+    {
+      "velocity": 1,
+      "method": "generated",
+      "calls": 143,
+      "final_sha256": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283"
+    },
+    {
+      "velocity": 1,
+      "method": "wave1",
+      "calls": 143,
+      "final_sha256": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283"
+    },
+    {
+      "velocity": 1,
+      "method": "adapted",
+      "calls": 143,
+      "final_sha256": "b0db4c1c3f022490c9b51713164b56114ccfd3a52ac067c574a18ca1b6cb0267"
+    },
+    {
+      "velocity": -1,
+      "method": "generated",
+      "calls": 143,
+      "final_sha256": "d592431b28b4c3b78aeade07ce76438fdf8cfa7ed1c54c823de031a16b3b2169"
+    },
+    {
+      "velocity": -1,
+      "method": "wave1",
+      "calls": 143,
+      "final_sha256": "d592431b28b4c3b78aeade07ce76438fdf8cfa7ed1c54c823de031a16b3b2169"
+    },
+    {
+      "velocity": -1,
+      "method": "adapted",
+      "calls": 143,
+      "final_sha256": "0120aedddc6db581d3b9587308208170a27acb79274946a5284d628fd6601853"
+    }
+  ],
+  "dead_control": {
+    "rejected_by": "update dispatch",
+    "callback_rejected": true,
+    "mutation_sha256": "52878153088a1b2ea112ce08be941641b2244c8e2cbe8e39ab62766d6476da43",
+    "assembly_sha256": "dbdebb4051f113ba2c579642ab4553b9a5238ddfd6e31e778de44026f2740e28"
+  },
+  "build": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "library_sha256": "dd1e1ec990dca0589825d8cd615103cb6752193e0407f7a874d8e2db50465a73",
+    "command": [
+      "clang",
+      "-std=c11",
+      "-O3",
+      "-flto",
+      "-fPIC",
+      "-shared",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-fno-math-errno",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wpedantic",
+      "-Wl,-install_name,@rpath/pulse.dylib",
+      "-Isolver",
+      "-isystem",
+      "$BUILD/public",
+      "solver/wave1.c",
+      "benchmarks/lanyon/wave1/lanyon_wave.c",
+      "benchmarks/lanyon/pulse/batch.c",
+      "$BUILD/pulse.c",
+      "-lm",
+      "-o",
+      "$BUILD/pulse.dylib"
+    ],
+    "public": {
+      "revision": "71d2724e9d5bee03913a5a0fd151255f0478feed",
+      "git_blob": "597445c4c479a34bc49d1fc0b6ef78fd1f1723b0",
+      "sha256": "40d6a9e706071f94db96916bf9e4a4927fc1b0724bdc5b8e0da52ca240495b43"
+    }
+  },
+  "assembly": {
+    "addresses": {
+      "generated": 5304,
+      "wave1": 960,
+      "adapted": 3340
+    },
+    "identity": {
+      "wave1": false,
+      "adapted": false
+    },
+    "merged": {
+      "wave1": false,
+      "adapted": false
+    },
+    "kernels": {
+      "generated": {
+        "symbol": "ck_pulse_update",
+        "instructions": 318,
+        "backedges": 20,
+        "alignment_mod64": 56,
+        "normalized_sha256": "8f27066fadc75c17b131427c24d4d172d30f785a1d6eeb625916af668237fb3f",
+        "vector_fp_sites": 40,
+        "division_sites": 0
+      },
+      "wave1": {
+        "symbol": "wave1_native_update",
+        "instructions": 320,
+        "backedges": 20,
+        "alignment_mod64": 0,
+        "normalized_sha256": "ceed37f7de6cd133e4fd1a0d139653598d04a18f6d75b810a4ed3a5ad48565e2",
+        "vector_fp_sites": 40,
+        "division_sites": 0
+      },
+      "adapted": {
+        "symbol": "wave1_upstream_update",
+        "instructions": 323,
+        "backedges": 11,
+        "alignment_mod64": 12,
+        "normalized_sha256": "651fe199a67a526727eb224c1dd258bc3641e9cec1c6b9473b9b77236d944373",
+        "vector_fp_sites": 45,
+        "division_sites": 2
+      }
+    }
+  },
+  "host": {
+    "cpu": "Apple M4 Max",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.12",
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "threads": 1
+  },
+  "sources": {
+    "benchmarks/lanyon/pulse/batch.c": "5e9f956857521a95355eb137b0ba2adfa778fba8434783876fd4a3456cbbad8b",
+    "benchmarks/lanyon/pulse/pulse_native.py": "67ceef53b69d0cb5361b22e63209f1e67c460ab3a352ff366c0b7358b13e7785",
+    "benchmarks/lanyon/pulse/pulse_measure.py": "b519865db7fc5aa7104700f4cb4097a71603fb2afb0fb8a9d251aa7a778f8c81",
+    "benchmarks/lanyon/pulse/pulse_machine.py": "2951046b1898272e6f37226ebe1f107604c87d20276892aca5aad5832de78dee",
+    "benchmarks/lanyon/pulse/pulse_protocol.py": "52b1786852b047a42ef88b7a318fd931a7c8b4358b29f7c45adb70c7119fe5af",
+    "benchmarks/lanyon/pulse/reproduce.py": "45087233892530cd90f2ddc900193d1f34e867b7d43c278668f7c40952d99915",
+    "benchmarks/lanyon/burgers_plane/analysis.py": "98d69c25c08c35920caa82ee29d2663254252dd85ca7be73a2e94dbd60cf01eb",
+    "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+    "benchmarks/lanyon/wave1/lanyon_wave.c": "04c603e7214b737dc752aef65f8925d188a1060344b74632a5b5855b7dfcd4d6",
+    "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+    "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+    "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+    "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+    "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+    "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+    "specs/R34-STATEMENTS-v1.txt": "85c03e816e27a81846c50d3f46703202db5d3cf5bcf06b30c013d5e313607f90",
+    "Tests/PulseDeployment.lean": "67f39b91afdfd1397c505577fadcb42f23835430c410ccc331936a53cf592d36",
+    "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+    "docs/BURGERS-PLANE-PRD.md": "71cb66639084d4ae1cf5812e031ec7e9b8236fe130f9c9dbf7188ef8188934ea",
+    "examples/pulse-short.json": "762b78aaa6aba4c2b2ef298fddbf4af4595d329732c7e091928e77e7ef8c4345",
+    "examples/pulse-explicit.json": "b7b1d81b4333e0dd4423e0fe34ee56b4c00982f1460ee8fe9b44b96ceefb42a5",
+    "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+    "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+    "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+    "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1",
+    "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec"
+  },
+  "records": {
+    "accuracy.json": "79898fc1338015b495056b601c09117f54d14166bfd7785dfe789c8af7b4fd15",
+    "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+    "pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+    "pulse.s": "ece44ab506d621594ef43786231968e85e40fadef6abc280f6cecffe738a687a",
+    "reproducibility.json": "99a54b5160e98d600e6c44dfd6c3ff1907d7ad090e2033818db35e45f4cd7a92",
+    "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f"
+  },
+  "input_sha256": "67ab526b8118675de9001a66815413e15cbe6cbe19686092934fa817073bf53d",
+  "fields": {
+    "generated-1": "19ec17b2904ce4d1f3df4bfb42d8f60d8bfc5b426e8f5b3da7f4305e4b80b182",
+    "wave1-1": "19ec17b2904ce4d1f3df4bfb42d8f60d8bfc5b426e8f5b3da7f4305e4b80b182",
+    "adapted-1": "47076bbf5d998dde8e4465a4686f8aeba33c34567f3b9c0323e813e107528e87",
+    "generated--1": "5e26df1e18e5de1bc252bed784bbff1387d238f3722584dd12710b09f7d46f9a",
+    "wave1--1": "5e26df1e18e5de1bc252bed784bbff1387d238f3722584dd12710b09f7d46f9a",
+    "adapted--1": "86f71e9bd4b4547135c7a8577ea5d7f84617c2572ce1e7d1c03173087a820850"
+  },
+  "gap": {
+    "1": 4.440892098500626e-16,
+    "-1": 4.440892098500626e-16
+  }
+}

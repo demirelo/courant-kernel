@@ -1,0 +1,2990 @@
+{
+  "builds": [
+    {
+      "form": "short",
+      "trial": 1,
+      "input_sha256": "762b78aaa6aba4c2b2ef298fddbf4af4595d329732c7e091928e77e7ef8c4345",
+      "elapsed_ns": 13125556167,
+      "manifest": {
+        "artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "costs.json": "cb8cb2fba04eff0133ec644785189cc66f3ed8c8ab3cbbf0b71dffeff3697d80",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "input.json": "762b78aaa6aba4c2b2ef298fddbf4af4595d329732c7e091928e77e7ef8c4345",
+          "pulse": "b169a8f7e326832f39149b7d2232633fcc9434489d1d24cdaa18a0f8b5075cea",
+          "pulse.dylib": "40e5eba6367f78db93ba541f5fc9d222912b2d1cf3ab960879d4d77c40481397",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "format": 1,
+        "lean_float": {
+          "backend_flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off"
+          ],
+          "backend_source_sha256": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "binary_sha256": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "cc1": {
+            "fp_flags": [
+              "-ffp-contract=off",
+              "-fno-rounding-math"
+            ],
+            "triple": "arm64-apple-macosx99.0.0"
+          },
+          "input_sha256": "a393c7384e7bda9ebe4abc5f0d2d4cbd2981ee68b540a2f4864b3e6507db6256",
+          "lean_flags": [
+            "-DwarningAsError=true"
+          ],
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "leanc_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0",
+          "output_sha256": "afb2067fc80ee1aa3c8591c22659eb2fdd2c2b5e8069e7e40249c6f33901c6b7",
+          "source_sha256": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120"
+        },
+        "mode": "build",
+        "native_build": {
+          "builds": {
+            "pulse": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-DCK_PULSE_MAIN",
+                "-o",
+                "pulse",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            },
+            "pulse.dylib": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-fPIC",
+                "-shared",
+                "-o",
+                "pulse.dylib",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            }
+          },
+          "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+        },
+        "proof": {
+          "generated": {
+            "axioms": {
+              "CourantKernel.Pulse.advance_eq_limitedWave": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_mass": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_step_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "lean_flags": [
+              "-DwarningAsError=true"
+            ],
+            "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+            "source_sha256": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46"
+          },
+          "standard": {
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "-DwarningAsError=true",
+              "CourantKernel/AxiomAudit.lean"
+            ],
+            "passed": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "reproducible_artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "reproduction_key": "680053bc83a838b21f645b376fc0049a362729d687f5b3e2797dbcfe61f9a547",
+        "sources": {
+          "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+          "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+          "CourantKernel/AxiomAudit.lean": "d6a9dd17a22f6d09c2fca7d962265911f133fd99d1a6d363405b3fda946de8fc",
+          "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+          "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+          "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+          "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+          "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+          "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+          "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+          "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+          "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+          "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+          "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+          "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+          "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+          "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+          "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+          "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+          "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+          "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+          "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+          "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+          "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+          "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+          "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+          "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+          "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+          "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+          "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+          "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+          "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+          "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+          "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+          "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+          "CourantKernel/Prelude.lean": "dbce81dc60857e8006b6041ec6a5db98165284e3b8763d29f18da7bdbeeab1c5",
+          "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+          "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+          "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+          "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+          "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+          "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+          "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+          "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+          "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+          "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+          "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+          "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+          "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+          "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+          "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+          "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+          "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+          "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+          "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+          "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+          "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+          "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+          "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec",
+          "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+          "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+          "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+          "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1"
+        },
+        "toolchain": {
+          "lean_toolchain": "leanprover/lean4:v4.31.0",
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "mathlib_revision": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+          "refresh_command": [
+            "lake",
+            "build",
+            "--wfail",
+            "CourantKernel"
+          ],
+          "reused": [
+            "Lean toolchain",
+            "Mathlib package and compiled modules",
+            "CourantKernel compiled dependency modules"
+          ]
+        }
+      },
+      "costs": {
+        "demo_execution_ns": 147685667,
+        "dependency_refresh_ns": 1373932417,
+        "generated_proof_check_ns": 2857965875,
+        "generation_ns": 2291583,
+        "lean_float_detail": {
+          "check_seconds": 0.9380264169885777,
+          "compile_seconds": 1.0936069160234183,
+          "emit_seconds": 0.00048087502364069223,
+          "execute_seconds": 0.17454054194968194
+        },
+        "lean_float_total_ns": 4400567875,
+        "native_compilation_ns": 397224292,
+        "native_execution_ns": 2280083,
+        "standard_axiom_check_ns": 3155951083,
+        "verification_ns": 7649125
+      }
+    },
+    {
+      "form": "explicit",
+      "trial": 1,
+      "input_sha256": "b7b1d81b4333e0dd4423e0fe34ee56b4c00982f1460ee8fe9b44b96ceefb42a5",
+      "elapsed_ns": 12750646583,
+      "manifest": {
+        "artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "costs.json": "ee9f49a254d1e7b264b8d91fb2bfc0d59f0d83cbf08a698bb6634a604ec836ab",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "input.json": "b7b1d81b4333e0dd4423e0fe34ee56b4c00982f1460ee8fe9b44b96ceefb42a5",
+          "pulse": "b169a8f7e326832f39149b7d2232633fcc9434489d1d24cdaa18a0f8b5075cea",
+          "pulse.dylib": "40e5eba6367f78db93ba541f5fc9d222912b2d1cf3ab960879d4d77c40481397",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "format": 1,
+        "lean_float": {
+          "backend_flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off"
+          ],
+          "backend_source_sha256": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "binary_sha256": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "cc1": {
+            "fp_flags": [
+              "-ffp-contract=off",
+              "-fno-rounding-math"
+            ],
+            "triple": "arm64-apple-macosx99.0.0"
+          },
+          "input_sha256": "a393c7384e7bda9ebe4abc5f0d2d4cbd2981ee68b540a2f4864b3e6507db6256",
+          "lean_flags": [
+            "-DwarningAsError=true"
+          ],
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "leanc_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0",
+          "output_sha256": "afb2067fc80ee1aa3c8591c22659eb2fdd2c2b5e8069e7e40249c6f33901c6b7",
+          "source_sha256": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120"
+        },
+        "mode": "build",
+        "native_build": {
+          "builds": {
+            "pulse": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-DCK_PULSE_MAIN",
+                "-o",
+                "pulse",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            },
+            "pulse.dylib": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-fPIC",
+                "-shared",
+                "-o",
+                "pulse.dylib",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            }
+          },
+          "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+        },
+        "proof": {
+          "generated": {
+            "axioms": {
+              "CourantKernel.Pulse.advance_eq_limitedWave": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_mass": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_step_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "lean_flags": [
+              "-DwarningAsError=true"
+            ],
+            "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+            "source_sha256": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46"
+          },
+          "standard": {
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "-DwarningAsError=true",
+              "CourantKernel/AxiomAudit.lean"
+            ],
+            "passed": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "reproducible_artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "reproduction_key": "680053bc83a838b21f645b376fc0049a362729d687f5b3e2797dbcfe61f9a547",
+        "sources": {
+          "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+          "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+          "CourantKernel/AxiomAudit.lean": "d6a9dd17a22f6d09c2fca7d962265911f133fd99d1a6d363405b3fda946de8fc",
+          "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+          "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+          "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+          "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+          "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+          "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+          "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+          "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+          "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+          "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+          "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+          "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+          "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+          "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+          "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+          "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+          "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+          "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+          "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+          "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+          "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+          "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+          "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+          "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+          "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+          "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+          "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+          "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+          "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+          "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+          "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+          "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+          "CourantKernel/Prelude.lean": "dbce81dc60857e8006b6041ec6a5db98165284e3b8763d29f18da7bdbeeab1c5",
+          "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+          "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+          "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+          "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+          "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+          "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+          "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+          "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+          "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+          "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+          "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+          "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+          "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+          "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+          "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+          "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+          "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+          "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+          "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+          "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+          "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+          "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+          "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec",
+          "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+          "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+          "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+          "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1"
+        },
+        "toolchain": {
+          "lean_toolchain": "leanprover/lean4:v4.31.0",
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "mathlib_revision": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+          "refresh_command": [
+            "lake",
+            "build",
+            "--wfail",
+            "CourantKernel"
+          ],
+          "reused": [
+            "Lean toolchain",
+            "Mathlib package and compiled modules",
+            "CourantKernel compiled dependency modules"
+          ]
+        }
+      },
+      "costs": {
+        "demo_execution_ns": 45754458,
+        "dependency_refresh_ns": 1349154792,
+        "generated_proof_check_ns": 2926050167,
+        "generation_ns": 2322792,
+        "lean_float_detail": {
+          "check_seconds": 0.9436483329627663,
+          "compile_seconds": 1.0728874169872142,
+          "emit_seconds": 0.00047141703544184566,
+          "execute_seconds": 0.08916049997787923
+        },
+        "lean_float_total_ns": 4236684667,
+        "native_compilation_ns": 300456209,
+        "native_execution_ns": 2334583,
+        "standard_axiom_check_ns": 3099173791,
+        "verification_ns": 7597584
+      }
+    },
+    {
+      "form": "explicit",
+      "trial": 2,
+      "input_sha256": "b7b1d81b4333e0dd4423e0fe34ee56b4c00982f1460ee8fe9b44b96ceefb42a5",
+      "elapsed_ns": 12537478208,
+      "manifest": {
+        "artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "costs.json": "bd75bd76f1b56c6db2fc4506894c3121d7981226e2de279d829c9bc40ab4cb88",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "input.json": "b7b1d81b4333e0dd4423e0fe34ee56b4c00982f1460ee8fe9b44b96ceefb42a5",
+          "pulse": "b169a8f7e326832f39149b7d2232633fcc9434489d1d24cdaa18a0f8b5075cea",
+          "pulse.dylib": "40e5eba6367f78db93ba541f5fc9d222912b2d1cf3ab960879d4d77c40481397",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "format": 1,
+        "lean_float": {
+          "backend_flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off"
+          ],
+          "backend_source_sha256": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "binary_sha256": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "cc1": {
+            "fp_flags": [
+              "-ffp-contract=off",
+              "-fno-rounding-math"
+            ],
+            "triple": "arm64-apple-macosx99.0.0"
+          },
+          "input_sha256": "a393c7384e7bda9ebe4abc5f0d2d4cbd2981ee68b540a2f4864b3e6507db6256",
+          "lean_flags": [
+            "-DwarningAsError=true"
+          ],
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "leanc_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0",
+          "output_sha256": "afb2067fc80ee1aa3c8591c22659eb2fdd2c2b5e8069e7e40249c6f33901c6b7",
+          "source_sha256": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120"
+        },
+        "mode": "build",
+        "native_build": {
+          "builds": {
+            "pulse": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-DCK_PULSE_MAIN",
+                "-o",
+                "pulse",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            },
+            "pulse.dylib": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-fPIC",
+                "-shared",
+                "-o",
+                "pulse.dylib",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            }
+          },
+          "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+        },
+        "proof": {
+          "generated": {
+            "axioms": {
+              "CourantKernel.Pulse.advance_eq_limitedWave": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_mass": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_step_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "lean_flags": [
+              "-DwarningAsError=true"
+            ],
+            "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+            "source_sha256": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46"
+          },
+          "standard": {
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "-DwarningAsError=true",
+              "CourantKernel/AxiomAudit.lean"
+            ],
+            "passed": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "reproducible_artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "reproduction_key": "680053bc83a838b21f645b376fc0049a362729d687f5b3e2797dbcfe61f9a547",
+        "sources": {
+          "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+          "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+          "CourantKernel/AxiomAudit.lean": "d6a9dd17a22f6d09c2fca7d962265911f133fd99d1a6d363405b3fda946de8fc",
+          "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+          "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+          "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+          "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+          "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+          "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+          "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+          "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+          "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+          "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+          "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+          "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+          "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+          "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+          "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+          "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+          "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+          "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+          "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+          "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+          "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+          "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+          "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+          "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+          "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+          "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+          "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+          "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+          "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+          "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+          "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+          "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+          "CourantKernel/Prelude.lean": "dbce81dc60857e8006b6041ec6a5db98165284e3b8763d29f18da7bdbeeab1c5",
+          "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+          "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+          "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+          "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+          "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+          "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+          "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+          "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+          "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+          "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+          "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+          "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+          "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+          "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+          "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+          "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+          "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+          "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+          "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+          "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+          "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+          "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+          "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec",
+          "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+          "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+          "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+          "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1"
+        },
+        "toolchain": {
+          "lean_toolchain": "leanprover/lean4:v4.31.0",
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "mathlib_revision": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+          "refresh_command": [
+            "lake",
+            "build",
+            "--wfail",
+            "CourantKernel"
+          ],
+          "reused": [
+            "Lean toolchain",
+            "Mathlib package and compiled modules",
+            "CourantKernel compiled dependency modules"
+          ]
+        }
+      },
+      "costs": {
+        "demo_execution_ns": 40350125,
+        "dependency_refresh_ns": 1315773375,
+        "generated_proof_check_ns": 2834691625,
+        "generation_ns": 2131875,
+        "lean_float_detail": {
+          "check_seconds": 0.9383522910065949,
+          "compile_seconds": 1.0375602089916356,
+          "emit_seconds": 0.0005079580005258322,
+          "execute_seconds": 0.07303508301265538
+        },
+        "lean_float_total_ns": 4156713125,
+        "native_compilation_ns": 292425958,
+        "native_execution_ns": 2345250,
+        "standard_axiom_check_ns": 3089606833,
+        "verification_ns": 7759458
+      }
+    },
+    {
+      "form": "short",
+      "trial": 2,
+      "input_sha256": "762b78aaa6aba4c2b2ef298fddbf4af4595d329732c7e091928e77e7ef8c4345",
+      "elapsed_ns": 13004658792,
+      "manifest": {
+        "artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "costs.json": "e6633c7c51705b787b287e25bf343476fbadd16c9a2fb3f52eba9ce9007ca219",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "input.json": "762b78aaa6aba4c2b2ef298fddbf4af4595d329732c7e091928e77e7ef8c4345",
+          "pulse": "b169a8f7e326832f39149b7d2232633fcc9434489d1d24cdaa18a0f8b5075cea",
+          "pulse.dylib": "40e5eba6367f78db93ba541f5fc9d222912b2d1cf3ab960879d4d77c40481397",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "format": 1,
+        "lean_float": {
+          "backend_flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off"
+          ],
+          "backend_source_sha256": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "binary_sha256": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "cc1": {
+            "fp_flags": [
+              "-ffp-contract=off",
+              "-fno-rounding-math"
+            ],
+            "triple": "arm64-apple-macosx99.0.0"
+          },
+          "input_sha256": "a393c7384e7bda9ebe4abc5f0d2d4cbd2981ee68b540a2f4864b3e6507db6256",
+          "lean_flags": [
+            "-DwarningAsError=true"
+          ],
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "leanc_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0",
+          "output_sha256": "afb2067fc80ee1aa3c8591c22659eb2fdd2c2b5e8069e7e40249c6f33901c6b7",
+          "source_sha256": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120"
+        },
+        "mode": "build",
+        "native_build": {
+          "builds": {
+            "pulse": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-DCK_PULSE_MAIN",
+                "-o",
+                "pulse",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            },
+            "pulse.dylib": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-fPIC",
+                "-shared",
+                "-o",
+                "pulse.dylib",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            }
+          },
+          "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+        },
+        "proof": {
+          "generated": {
+            "axioms": {
+              "CourantKernel.Pulse.advance_eq_limitedWave": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_mass": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_step_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "lean_flags": [
+              "-DwarningAsError=true"
+            ],
+            "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+            "source_sha256": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46"
+          },
+          "standard": {
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "-DwarningAsError=true",
+              "CourantKernel/AxiomAudit.lean"
+            ],
+            "passed": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "reproducible_artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "reproduction_key": "680053bc83a838b21f645b376fc0049a362729d687f5b3e2797dbcfe61f9a547",
+        "sources": {
+          "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+          "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+          "CourantKernel/AxiomAudit.lean": "d6a9dd17a22f6d09c2fca7d962265911f133fd99d1a6d363405b3fda946de8fc",
+          "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+          "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+          "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+          "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+          "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+          "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+          "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+          "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+          "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+          "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+          "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+          "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+          "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+          "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+          "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+          "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+          "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+          "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+          "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+          "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+          "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+          "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+          "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+          "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+          "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+          "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+          "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+          "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+          "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+          "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+          "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+          "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+          "CourantKernel/Prelude.lean": "dbce81dc60857e8006b6041ec6a5db98165284e3b8763d29f18da7bdbeeab1c5",
+          "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+          "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+          "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+          "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+          "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+          "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+          "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+          "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+          "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+          "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+          "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+          "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+          "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+          "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+          "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+          "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+          "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+          "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+          "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+          "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+          "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+          "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+          "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec",
+          "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+          "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+          "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+          "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1"
+        },
+        "toolchain": {
+          "lean_toolchain": "leanprover/lean4:v4.31.0",
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "mathlib_revision": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+          "refresh_command": [
+            "lake",
+            "build",
+            "--wfail",
+            "CourantKernel"
+          ],
+          "reused": [
+            "Lean toolchain",
+            "Mathlib package and compiled modules",
+            "CourantKernel compiled dependency modules"
+          ]
+        }
+      },
+      "costs": {
+        "demo_execution_ns": 50826833,
+        "dependency_refresh_ns": 1304597041,
+        "generated_proof_check_ns": 3050632542,
+        "generation_ns": 2348333,
+        "lean_float_detail": {
+          "check_seconds": 0.944395708036609,
+          "compile_seconds": 1.0561526250094175,
+          "emit_seconds": 0.0005224999622441828,
+          "execute_seconds": 0.07498495897743851
+        },
+        "lean_float_total_ns": 4280438833,
+        "native_compilation_ns": 295238959,
+        "native_execution_ns": 2260583,
+        "standard_axiom_check_ns": 3258333291,
+        "verification_ns": 7670666
+      }
+    },
+    {
+      "form": "short",
+      "trial": 3,
+      "input_sha256": "762b78aaa6aba4c2b2ef298fddbf4af4595d329732c7e091928e77e7ef8c4345",
+      "elapsed_ns": 12769536959,
+      "manifest": {
+        "artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "costs.json": "33812479afc272178b9a8f4bf28295e4fcd3fe0cdb2b776dc80d558a864b45fc",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "input.json": "762b78aaa6aba4c2b2ef298fddbf4af4595d329732c7e091928e77e7ef8c4345",
+          "pulse": "b169a8f7e326832f39149b7d2232633fcc9434489d1d24cdaa18a0f8b5075cea",
+          "pulse.dylib": "40e5eba6367f78db93ba541f5fc9d222912b2d1cf3ab960879d4d77c40481397",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "format": 1,
+        "lean_float": {
+          "backend_flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off"
+          ],
+          "backend_source_sha256": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "binary_sha256": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "cc1": {
+            "fp_flags": [
+              "-ffp-contract=off",
+              "-fno-rounding-math"
+            ],
+            "triple": "arm64-apple-macosx99.0.0"
+          },
+          "input_sha256": "a393c7384e7bda9ebe4abc5f0d2d4cbd2981ee68b540a2f4864b3e6507db6256",
+          "lean_flags": [
+            "-DwarningAsError=true"
+          ],
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "leanc_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0",
+          "output_sha256": "afb2067fc80ee1aa3c8591c22659eb2fdd2c2b5e8069e7e40249c6f33901c6b7",
+          "source_sha256": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120"
+        },
+        "mode": "build",
+        "native_build": {
+          "builds": {
+            "pulse": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-DCK_PULSE_MAIN",
+                "-o",
+                "pulse",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            },
+            "pulse.dylib": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-fPIC",
+                "-shared",
+                "-o",
+                "pulse.dylib",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            }
+          },
+          "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+        },
+        "proof": {
+          "generated": {
+            "axioms": {
+              "CourantKernel.Pulse.advance_eq_limitedWave": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_mass": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_step_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "lean_flags": [
+              "-DwarningAsError=true"
+            ],
+            "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+            "source_sha256": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46"
+          },
+          "standard": {
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "-DwarningAsError=true",
+              "CourantKernel/AxiomAudit.lean"
+            ],
+            "passed": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "reproducible_artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "reproduction_key": "680053bc83a838b21f645b376fc0049a362729d687f5b3e2797dbcfe61f9a547",
+        "sources": {
+          "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+          "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+          "CourantKernel/AxiomAudit.lean": "d6a9dd17a22f6d09c2fca7d962265911f133fd99d1a6d363405b3fda946de8fc",
+          "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+          "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+          "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+          "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+          "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+          "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+          "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+          "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+          "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+          "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+          "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+          "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+          "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+          "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+          "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+          "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+          "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+          "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+          "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+          "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+          "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+          "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+          "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+          "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+          "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+          "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+          "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+          "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+          "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+          "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+          "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+          "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+          "CourantKernel/Prelude.lean": "dbce81dc60857e8006b6041ec6a5db98165284e3b8763d29f18da7bdbeeab1c5",
+          "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+          "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+          "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+          "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+          "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+          "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+          "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+          "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+          "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+          "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+          "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+          "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+          "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+          "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+          "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+          "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+          "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+          "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+          "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+          "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+          "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+          "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+          "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec",
+          "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+          "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+          "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+          "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1"
+        },
+        "toolchain": {
+          "lean_toolchain": "leanprover/lean4:v4.31.0",
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "mathlib_revision": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+          "refresh_command": [
+            "lake",
+            "build",
+            "--wfail",
+            "CourantKernel"
+          ],
+          "reused": [
+            "Lean toolchain",
+            "Mathlib package and compiled modules",
+            "CourantKernel compiled dependency modules"
+          ]
+        }
+      },
+      "costs": {
+        "demo_execution_ns": 48558125,
+        "dependency_refresh_ns": 1365387875,
+        "generated_proof_check_ns": 2911041084,
+        "generation_ns": 2427833,
+        "lean_float_detail": {
+          "check_seconds": 0.9401543340063654,
+          "compile_seconds": 1.064798083039932,
+          "emit_seconds": 0.0005034999921917915,
+          "execute_seconds": 0.07635208300780505
+        },
+        "lean_float_total_ns": 4260290584,
+        "native_compilation_ns": 288142625,
+        "native_execution_ns": 2395875,
+        "standard_axiom_check_ns": 3119419417,
+        "verification_ns": 12313291
+      }
+    },
+    {
+      "form": "explicit",
+      "trial": 3,
+      "input_sha256": "b7b1d81b4333e0dd4423e0fe34ee56b4c00982f1460ee8fe9b44b96ceefb42a5",
+      "elapsed_ns": 12680392666,
+      "manifest": {
+        "artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "costs.json": "9433d35bd371c14228d799ed88f58271b79e36eb5fd393adb39fcbbe926de968",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "input.json": "b7b1d81b4333e0dd4423e0fe34ee56b4c00982f1460ee8fe9b44b96ceefb42a5",
+          "pulse": "b169a8f7e326832f39149b7d2232633fcc9434489d1d24cdaa18a0f8b5075cea",
+          "pulse.dylib": "40e5eba6367f78db93ba541f5fc9d222912b2d1cf3ab960879d4d77c40481397",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "format": 1,
+        "lean_float": {
+          "backend_flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off"
+          ],
+          "backend_source_sha256": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "binary_sha256": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+          "cc1": {
+            "fp_flags": [
+              "-ffp-contract=off",
+              "-fno-rounding-math"
+            ],
+            "triple": "arm64-apple-macosx99.0.0"
+          },
+          "input_sha256": "a393c7384e7bda9ebe4abc5f0d2d4cbd2981ee68b540a2f4864b3e6507db6256",
+          "lean_flags": [
+            "-DwarningAsError=true"
+          ],
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "leanc_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0",
+          "output_sha256": "afb2067fc80ee1aa3c8591c22659eb2fdd2c2b5e8069e7e40249c6f33901c6b7",
+          "source_sha256": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120"
+        },
+        "mode": "build",
+        "native_build": {
+          "builds": {
+            "pulse": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-DCK_PULSE_MAIN",
+                "-o",
+                "pulse",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            },
+            "pulse.dylib": {
+              "command": [
+                "clang",
+                "-std=c11",
+                "-O3",
+                "-fno-fast-math",
+                "-ffp-contract=off",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Werror",
+                "-I",
+                ".",
+                "-fPIC",
+                "-shared",
+                "-o",
+                "pulse.dylib",
+                "Pulse.c",
+                "wave1.c",
+                "-lm"
+              ],
+              "fp_contract": "off",
+              "target": "arm64-apple-macosx27.2.0",
+              "translation_units": 2
+            }
+          },
+          "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+        },
+        "proof": {
+          "generated": {
+            "axioms": {
+              "CourantKernel.Pulse.advance_eq_limitedWave": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_mass": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_step_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "CourantKernel.Pulse.iterate_tvd": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "lean_flags": [
+              "-DwarningAsError=true"
+            ],
+            "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+            "source_sha256": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46"
+          },
+          "standard": {
+            "command": [
+              "lake",
+              "env",
+              "lean",
+              "-DwarningAsError=true",
+              "CourantKernel/AxiomAudit.lean"
+            ],
+            "passed": true,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "reproducible_artifacts": {
+          "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+          "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+          "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+          "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+          "README.md": "3fc6ec5cded417a259cda6874c6249b862dfbd4aa3c70044e02b799f24795250",
+          "demo.sh": "bdfc11b21e0a318b6ae6f478d41d1bec80b09552f0699ff88c7bc1073f6a9ba0",
+          "final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "specification.json": "d19da2922b0122fbc6f6f8bfb25095623ff9d590896c366ddaa4c91dfef4233f",
+          "trace-demo.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "verification.json": "35e6bff3a9216707713ed4b1ae4ba8c1d4a2ca5d4733f9c7d4c2280014c02e1b",
+          "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+        },
+        "reproduction_key": "680053bc83a838b21f645b376fc0049a362729d687f5b3e2797dbcfe61f9a547",
+        "sources": {
+          "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+          "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+          "CourantKernel/AxiomAudit.lean": "d6a9dd17a22f6d09c2fca7d962265911f133fd99d1a6d363405b3fda946de8fc",
+          "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+          "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+          "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+          "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+          "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+          "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+          "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+          "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+          "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+          "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+          "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+          "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+          "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+          "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+          "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+          "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+          "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+          "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+          "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+          "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+          "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+          "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+          "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+          "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+          "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+          "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+          "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+          "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+          "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+          "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+          "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+          "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+          "CourantKernel/Prelude.lean": "dbce81dc60857e8006b6041ec6a5db98165284e3b8763d29f18da7bdbeeab1c5",
+          "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+          "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+          "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+          "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+          "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+          "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+          "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+          "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+          "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+          "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+          "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+          "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+          "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+          "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+          "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+          "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+          "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+          "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+          "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+          "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+          "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+          "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+          "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+          "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+          "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+          "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+          "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec",
+          "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+          "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+          "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+          "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1"
+        },
+        "toolchain": {
+          "lean_toolchain": "leanprover/lean4:v4.31.0",
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "mathlib_revision": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+          "refresh_command": [
+            "lake",
+            "build",
+            "--wfail",
+            "CourantKernel"
+          ],
+          "reused": [
+            "Lean toolchain",
+            "Mathlib package and compiled modules",
+            "CourantKernel compiled dependency modules"
+          ]
+        }
+      },
+      "costs": {
+        "demo_execution_ns": 52165459,
+        "dependency_refresh_ns": 1346229750,
+        "generated_proof_check_ns": 2827843208,
+        "generation_ns": 2363791,
+        "lean_float_detail": {
+          "check_seconds": 0.9587834170088172,
+          "compile_seconds": 1.0901055409922265,
+          "emit_seconds": 0.0005331250140443444,
+          "execute_seconds": 0.07088545802980661
+        },
+        "lean_float_total_ns": 4269746792,
+        "native_compilation_ns": 296669791,
+        "native_execution_ns": 2230625,
+        "standard_axiom_check_ns": 3094399583,
+        "verification_ns": 7610875
+      }
+    }
+  ],
+  "suite": {
+    "elapsed_ns": 16859621958,
+    "manifest": {
+      "artifacts": {
+        "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+        "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+        "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+        "PulseFloat": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+        "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+        "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+        "cases/constant/final.f64le": "38f26a36e231535a1ec145cb34cddc29c6273fe72b7dfb1eb4e7db5afa628676",
+        "cases/constant/initial.f64le": "38f26a36e231535a1ec145cb34cddc29c6273fe72b7dfb1eb4e7db5afa628676",
+        "cases/constant/trace-generated.f64le": "2a5ee34e94fa167815d23a286fbcead185dd3d313f4c2c3c896236f83e2f88aa",
+        "cases/constant/trace-lean.f64le": "2a5ee34e94fa167815d23a286fbcead185dd3d313f4c2c3c896236f83e2f88aa",
+        "cases/constant/trace-wave1.f64le": "2a5ee34e94fa167815d23a286fbcead185dd3d313f4c2c3c896236f83e2f88aa",
+        "cases/constant/verification.json": "06c0663a579c4fb3fca29e15b2ca760e602f2fa8bb900a45db5321c46f35256c",
+        "cases/deployment_negative/final.f64le": "d592431b28b4c3b78aeade07ce76438fdf8cfa7ed1c54c823de031a16b3b2169",
+        "cases/deployment_negative/initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+        "cases/deployment_negative/trace-generated.f64le": "cc1b25cfe0ecdc13079142f509e7635ce19f223a2f3c81aa2eb5a8a52e6cafeb",
+        "cases/deployment_negative/trace-lean.f64le": "cc1b25cfe0ecdc13079142f509e7635ce19f223a2f3c81aa2eb5a8a52e6cafeb",
+        "cases/deployment_negative/trace-wave1.f64le": "cc1b25cfe0ecdc13079142f509e7635ce19f223a2f3c81aa2eb5a8a52e6cafeb",
+        "cases/deployment_negative/verification.json": "4a65120bdac228c53b8c88802da81b1bce8c5969063760874d4cd4fd778621d3",
+        "cases/deployment_positive/final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+        "cases/deployment_positive/initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+        "cases/deployment_positive/trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+        "cases/deployment_positive/trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+        "cases/deployment_positive/trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+        "cases/deployment_positive/verification.json": "34ed859d5b845405ac070442ccd02b0430069378520230c2a3ea0e7422d264be",
+        "cases/limiter_ties/final.f64le": "6619855ee344d7422994a7b7b0de8684d4bd50575d37b9c53fdaef9e376a18ba",
+        "cases/limiter_ties/initial.f64le": "5dcf9de1f98f05eb1db172f94ae52452d991e33eb6cbc78c774225dedda01f26",
+        "cases/limiter_ties/trace-generated.f64le": "2391d839793f5b1e2271d09e8eb5ebe0b944c573301a404d25eed04f7ee66ba9",
+        "cases/limiter_ties/trace-lean.f64le": "2391d839793f5b1e2271d09e8eb5ebe0b944c573301a404d25eed04f7ee66ba9",
+        "cases/limiter_ties/trace-wave1.f64le": "2391d839793f5b1e2271d09e8eb5ebe0b944c573301a404d25eed04f7ee66ba9",
+        "cases/limiter_ties/verification.json": "d5c1474319973073cf29c48cfafb20d35df78dbca321d0144cb15ca3e0640c82",
+        "cases/nonsymmetric_3/final.f64le": "7c9ce296827df7d9791920b19ac79be00968bdd9e939038e3964f4cdb7cb92f6",
+        "cases/nonsymmetric_3/initial.f64le": "9f417e7e47ef197cf7ac41c5338806f462abdd7ea9db59b7daf31b8b43257d8a",
+        "cases/nonsymmetric_3/trace-generated.f64le": "6fd5910ad8abea1826c1c79914d69e91fdc89cf992adbaf3cc4fa51cb3dc7246",
+        "cases/nonsymmetric_3/trace-lean.f64le": "6fd5910ad8abea1826c1c79914d69e91fdc89cf992adbaf3cc4fa51cb3dc7246",
+        "cases/nonsymmetric_3/trace-wave1.f64le": "6fd5910ad8abea1826c1c79914d69e91fdc89cf992adbaf3cc4fa51cb3dc7246",
+        "cases/nonsymmetric_3/verification.json": "7b0b05cb0a5285de503a5e3b0e59ca0ddc1b06cb632c2738c788980c01760353",
+        "cases/nonsymmetric_5/final.f64le": "2d1be33c2db95bddf2da788d746060abc7b467eab1e15726eac7fbc3d7a81c53",
+        "cases/nonsymmetric_5/initial.f64le": "4d47c776315b3ab689b4a61dc16e3f4a12fb363d53d655eaf73ff50a813d256d",
+        "cases/nonsymmetric_5/trace-generated.f64le": "40aae93b77c7be0ab4469cb405d5e9f32dfbfc4874e78fa60a2cddb4273e17b2",
+        "cases/nonsymmetric_5/trace-lean.f64le": "40aae93b77c7be0ab4469cb405d5e9f32dfbfc4874e78fa60a2cddb4273e17b2",
+        "cases/nonsymmetric_5/trace-wave1.f64le": "40aae93b77c7be0ab4469cb405d5e9f32dfbfc4874e78fa60a2cddb4273e17b2",
+        "cases/nonsymmetric_5/verification.json": "3bc50647f17c8dc95c6a204fbe549c127deca21742a17296d680df198546c913",
+        "cases/seam_crossing/final.f64le": "0ce0479941aa429825701bf467c22e390c2fa32fd65ba7b98a76359c91dbf496",
+        "cases/seam_crossing/initial.f64le": "74736e5c99e93138187b5f04bec0c2688b95284c8eeebba9b3af739b36a35b6f",
+        "cases/seam_crossing/trace-generated.f64le": "33234bb006ef4c495473af207bb3db5a330cead7a142972556817ef50322b969",
+        "cases/seam_crossing/trace-lean.f64le": "33234bb006ef4c495473af207bb3db5a330cead7a142972556817ef50322b969",
+        "cases/seam_crossing/trace-wave1.f64le": "33234bb006ef4c495473af207bb3db5a330cead7a142972556817ef50322b969",
+        "cases/seam_crossing/verification.json": "8fd76332a6988d563358f43b0941e9107c8e170b5d343fbb9189e4cfe09eaa6e",
+        "cases/seam_initial/final.f64le": "2c957d8e9df55aefbd081a48c67ab7d8a35abfe1fac9401a9862a916c609f840",
+        "cases/seam_initial/initial.f64le": "c799c2edd5a0c4932d461a66c7d4957135b0dee1828062a9dd36728e9ecc4cef",
+        "cases/seam_initial/trace-generated.f64le": "69fa4f30472ee2f3abc43ddf11e422048c7c7fab32894f4d4cd119166b90e5ac",
+        "cases/seam_initial/trace-lean.f64le": "69fa4f30472ee2f3abc43ddf11e422048c7c7fab32894f4d4cd119166b90e5ac",
+        "cases/seam_initial/trace-wave1.f64le": "69fa4f30472ee2f3abc43ddf11e422048c7c7fab32894f4d4cd119166b90e5ac",
+        "cases/seam_initial/verification.json": "edabff78b3140578c69eb2bc994c1c418d8eb641033ad20ecf3ff15353995cb1",
+        "cases/sine_negative_128/final.f64le": "04e1e43b2f077a21fc01ce8f7c7a2811dd084adf57c1dcc160102d58643af4ec",
+        "cases/sine_negative_128/initial.f64le": "0182df84c0e81d8b11b901d69789044797098881e7fdfc7ae527809d762c056b",
+        "cases/sine_negative_128/trace-generated.f64le": "af1838028509e440766d51864ba640a58f00f537ac286d9847770c22a47e5eec",
+        "cases/sine_negative_128/trace-lean.f64le": "af1838028509e440766d51864ba640a58f00f537ac286d9847770c22a47e5eec",
+        "cases/sine_negative_128/trace-wave1.f64le": "af1838028509e440766d51864ba640a58f00f537ac286d9847770c22a47e5eec",
+        "cases/sine_negative_128/verification.json": "26105eab04cabd0938601b86b70bdb8d4c1044fb5755cd4aeb75e36adacb3762",
+        "cases/sine_negative_256/final.f64le": "44ddb66a8cb03b95b4db8feece1685bae352b0e99958cad649dd9bb307f7bf32",
+        "cases/sine_negative_256/initial.f64le": "e86b8c9f2b0840836a3c05cfc719f67ddb0fe1f61614ba8e0fbf47b605d1acaa",
+        "cases/sine_negative_256/trace-generated.f64le": "b302382141980cd60dc1a2d05ecf21212d853c117df8682520457f6801d661a0",
+        "cases/sine_negative_256/trace-lean.f64le": "b302382141980cd60dc1a2d05ecf21212d853c117df8682520457f6801d661a0",
+        "cases/sine_negative_256/trace-wave1.f64le": "b302382141980cd60dc1a2d05ecf21212d853c117df8682520457f6801d661a0",
+        "cases/sine_negative_256/verification.json": "ea3efda9b757dda3b12993fb899809d5ebca8110d78e7cd780da517ca1e2c8ec",
+        "cases/sine_negative_32/final.f64le": "e64110c3fc210fc98f666cf4a645afc13f03d72c07bab0f27e4a3de9bf8718bb",
+        "cases/sine_negative_32/initial.f64le": "de8f136f0d22343967249d5a487e32ff5c072fb5614812ef78dddfeab5ee9ec8",
+        "cases/sine_negative_32/trace-generated.f64le": "0ea0e6a1b41384aa242d0af94584745d8df9489edadf33f30cc98062a19a2757",
+        "cases/sine_negative_32/trace-lean.f64le": "0ea0e6a1b41384aa242d0af94584745d8df9489edadf33f30cc98062a19a2757",
+        "cases/sine_negative_32/trace-wave1.f64le": "0ea0e6a1b41384aa242d0af94584745d8df9489edadf33f30cc98062a19a2757",
+        "cases/sine_negative_32/verification.json": "c4d040f7add4cbd08bbfef8cec6e2beea505497c2bfb25c59dadbdf60dbd7c07",
+        "cases/sine_negative_64/final.f64le": "d29856e12b54f3de079ac68a0ba0feb57ae73df2e107b3b8bea685311ac9da1c",
+        "cases/sine_negative_64/initial.f64le": "571de2beacceba8facaca78208281a540bc0b65b8716cf8f7d82f0442b50a59a",
+        "cases/sine_negative_64/trace-generated.f64le": "a9d22f527ba3344291032592a785d300d046f60581227e8f353e2623c09ef831",
+        "cases/sine_negative_64/trace-lean.f64le": "a9d22f527ba3344291032592a785d300d046f60581227e8f353e2623c09ef831",
+        "cases/sine_negative_64/trace-wave1.f64le": "a9d22f527ba3344291032592a785d300d046f60581227e8f353e2623c09ef831",
+        "cases/sine_negative_64/verification.json": "888be667c57bbebbeae5b5f55897f7a504b621617abb24ea34c56c8b7288412b",
+        "cases/sine_positive_128/final.f64le": "e41a6d9c7e7175ded83a2676fa59d7bf03d22d7c7636be37c1795bbcbb5bf5a2",
+        "cases/sine_positive_128/initial.f64le": "0182df84c0e81d8b11b901d69789044797098881e7fdfc7ae527809d762c056b",
+        "cases/sine_positive_128/trace-generated.f64le": "31fcd6de0ee8f7ecd4fe61536fb1f112d9a8aa1a944ece5a7564033ebaf4cbb9",
+        "cases/sine_positive_128/trace-lean.f64le": "31fcd6de0ee8f7ecd4fe61536fb1f112d9a8aa1a944ece5a7564033ebaf4cbb9",
+        "cases/sine_positive_128/trace-wave1.f64le": "31fcd6de0ee8f7ecd4fe61536fb1f112d9a8aa1a944ece5a7564033ebaf4cbb9",
+        "cases/sine_positive_128/verification.json": "fa8d573ec581c9b16aaf2c0dd6dd0ed04825ecbd5cfc302a2f3adea6663d24d4",
+        "cases/sine_positive_256/final.f64le": "2cbb314fbd36d58d89961eb9de8078fac69e486ee067dcde032e26a0da5b3f96",
+        "cases/sine_positive_256/initial.f64le": "e86b8c9f2b0840836a3c05cfc719f67ddb0fe1f61614ba8e0fbf47b605d1acaa",
+        "cases/sine_positive_256/trace-generated.f64le": "a2047112255815cb8de12be7114db42807ef28ee9bc0634ca9f3c190b22f70c0",
+        "cases/sine_positive_256/trace-lean.f64le": "a2047112255815cb8de12be7114db42807ef28ee9bc0634ca9f3c190b22f70c0",
+        "cases/sine_positive_256/trace-wave1.f64le": "a2047112255815cb8de12be7114db42807ef28ee9bc0634ca9f3c190b22f70c0",
+        "cases/sine_positive_256/verification.json": "aee31d1a0de2cd1c63bc14d8d5824305c09f49c9205e8ac7477cb45051a64e64",
+        "cases/sine_positive_32/final.f64le": "cc094d2ba51019cf234c174b003299bad219c6afae20e89a6d3564be5b0d686a",
+        "cases/sine_positive_32/initial.f64le": "de8f136f0d22343967249d5a487e32ff5c072fb5614812ef78dddfeab5ee9ec8",
+        "cases/sine_positive_32/trace-generated.f64le": "eb16c0d7766feed3f59710001fb92a4de90c5670b8063c2d7606bc929c2c098f",
+        "cases/sine_positive_32/trace-lean.f64le": "eb16c0d7766feed3f59710001fb92a4de90c5670b8063c2d7606bc929c2c098f",
+        "cases/sine_positive_32/trace-wave1.f64le": "eb16c0d7766feed3f59710001fb92a4de90c5670b8063c2d7606bc929c2c098f",
+        "cases/sine_positive_32/verification.json": "3e89dde7aaf124b8e8a17d6f6fd1a9244d8265f40e641032a7c7341d2fe265d8",
+        "cases/sine_positive_64/final.f64le": "0910b0686e49adcb57012c2124eb748404e43455e5b0d99e19e80a14833faf50",
+        "cases/sine_positive_64/initial.f64le": "571de2beacceba8facaca78208281a540bc0b65b8716cf8f7d82f0442b50a59a",
+        "cases/sine_positive_64/trace-generated.f64le": "fbdce9c3e9fb1c16307d5a97ac396b5d3eca9310c028da13000e4b2d63ca6620",
+        "cases/sine_positive_64/trace-lean.f64le": "fbdce9c3e9fb1c16307d5a97ac396b5d3eca9310c028da13000e4b2d63ca6620",
+        "cases/sine_positive_64/trace-wave1.f64le": "fbdce9c3e9fb1c16307d5a97ac396b5d3eca9310c028da13000e4b2d63ca6620",
+        "cases/sine_positive_64/verification.json": "3b0d4e59c0184228ba4d37bfc5ba6b2cacc655a291d89e73978af1e234ca5ede",
+        "cases/zero_velocity/final.f64le": "c4f8354b636909507f5822a6fcf896288807fee554e3a23d222c5cc06b9fbae7",
+        "cases/zero_velocity/initial.f64le": "b290ea51514eee965a3457b81a49e3d40d20cdb35e7fdb2191ed87459320efb4",
+        "cases/zero_velocity/trace-generated.f64le": "970e05e035230d43dae1412cd67a78f059efdab1414cd3bcf8b755d59d46a4d4",
+        "cases/zero_velocity/trace-lean.f64le": "970e05e035230d43dae1412cd67a78f059efdab1414cd3bcf8b755d59d46a4d4",
+        "cases/zero_velocity/trace-wave1.f64le": "970e05e035230d43dae1412cd67a78f059efdab1414cd3bcf8b755d59d46a4d4",
+        "cases/zero_velocity/verification.json": "9c7a86d4eec8df0d4130252e4eef1721deb83a024135cd08356362e6b58e56c7",
+        "costs.json": "bd473f6dfb2dd642365e2fb558c5a910cbe8fbb2a04c7eeea8b85e8d9196dbbf",
+        "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+        "pulse": "b169a8f7e326832f39149b7d2232633fcc9434489d1d24cdaa18a0f8b5075cea",
+        "pulse.dylib": "40e5eba6367f78db93ba541f5fc9d222912b2d1cf3ab960879d4d77c40481397",
+        "suite.json": "881a2d9032392f45e98c60746e60899dac46ba3025cfc9d7e1ee002888c353e2",
+        "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+        "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+        "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+        "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+      },
+      "format": 1,
+      "lean_float": {
+        "backend_flags": [
+          "-O3",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "backend_source_sha256": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+        "binary_sha256": "9259ed84e4e58555b6fb22bd65a27d9329c77a8280d87e75cbfb69af034967b7",
+        "cc1": {
+          "fp_flags": [
+            "-ffp-contract=off",
+            "-fno-rounding-math"
+          ],
+          "triple": "arm64-apple-macosx99.0.0"
+        },
+        "input_sha256": "7628f235f82a22f86f3375f1119fd85be548ecbcd53d0628eb8aa139af075f93",
+        "lean_flags": [
+          "-DwarningAsError=true"
+        ],
+        "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+        "leanc_version": "clang version 22.1.4 (https://github.com/llvm/llvm-project 35990504507d79e0b9deb809c8ee5e1b34ceef20)\nTarget: arm64-apple-darwin27.2.0",
+        "output_sha256": "c077e563c9935e21cc731726078aa615052517cf1d631ca6e795bb6ee33c27f4",
+        "source_sha256": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120"
+      },
+      "mode": "suite",
+      "native_build": {
+        "builds": {
+          "pulse": {
+            "command": [
+              "clang",
+              "-std=c11",
+              "-O3",
+              "-fno-fast-math",
+              "-ffp-contract=off",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-I",
+              ".",
+              "-DCK_PULSE_MAIN",
+              "-o",
+              "pulse",
+              "Pulse.c",
+              "wave1.c",
+              "-lm"
+            ],
+            "fp_contract": "off",
+            "target": "arm64-apple-macosx27.2.0",
+            "translation_units": 2
+          },
+          "pulse.dylib": {
+            "command": [
+              "clang",
+              "-std=c11",
+              "-O3",
+              "-fno-fast-math",
+              "-ffp-contract=off",
+              "-Wall",
+              "-Wextra",
+              "-Wpedantic",
+              "-Werror",
+              "-I",
+              ".",
+              "-fPIC",
+              "-shared",
+              "-o",
+              "pulse.dylib",
+              "Pulse.c",
+              "wave1.c",
+              "-lm"
+            ],
+            "fp_contract": "off",
+            "target": "arm64-apple-macosx27.2.0",
+            "translation_units": 2
+          }
+        },
+        "version": "Apple clang version 21.0.0 (clang-2100.5.3.3)"
+      },
+      "proof": {
+        "generated": {
+          "axioms": {
+            "CourantKernel.Pulse.advance_eq_limitedWave": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "CourantKernel.Pulse.iterate_mass": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "CourantKernel.Pulse.iterate_step_tvd": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "CourantKernel.Pulse.iterate_tvd": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "lean_flags": [
+            "-DwarningAsError=true"
+          ],
+          "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+          "source_sha256": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46"
+        },
+        "standard": {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-DwarningAsError=true",
+            "CourantKernel/AxiomAudit.lean"
+          ],
+          "passed": true,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "reproducible_artifacts": {
+        "Pulse.c": "1e6f4648c42c036c5ae3a7aa846d8f3bdcd5dbe62bfa02cc0542431c7e74d5ed",
+        "Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+        "PulseAudit.lean": "8057badd0dce9466e03dd6fd4a6a95bac9affcd8ddaa024a1510fbc1e90974dd",
+        "PulseFloat.c": "f256a9de43dbb130c3fdc4f37833facb871f8d4ad9da137dc109bfbe289c7b46",
+        "PulseFloat.lean": "8fc61038d2ec60c1aa87d1bb857dff160ef3383246c670f7f0217cea2839b120",
+        "cases/constant/final.f64le": "38f26a36e231535a1ec145cb34cddc29c6273fe72b7dfb1eb4e7db5afa628676",
+        "cases/constant/initial.f64le": "38f26a36e231535a1ec145cb34cddc29c6273fe72b7dfb1eb4e7db5afa628676",
+        "cases/constant/trace-generated.f64le": "2a5ee34e94fa167815d23a286fbcead185dd3d313f4c2c3c896236f83e2f88aa",
+        "cases/constant/trace-lean.f64le": "2a5ee34e94fa167815d23a286fbcead185dd3d313f4c2c3c896236f83e2f88aa",
+        "cases/constant/trace-wave1.f64le": "2a5ee34e94fa167815d23a286fbcead185dd3d313f4c2c3c896236f83e2f88aa",
+        "cases/constant/verification.json": "06c0663a579c4fb3fca29e15b2ca760e602f2fa8bb900a45db5321c46f35256c",
+        "cases/deployment_negative/final.f64le": "d592431b28b4c3b78aeade07ce76438fdf8cfa7ed1c54c823de031a16b3b2169",
+        "cases/deployment_negative/initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+        "cases/deployment_negative/trace-generated.f64le": "cc1b25cfe0ecdc13079142f509e7635ce19f223a2f3c81aa2eb5a8a52e6cafeb",
+        "cases/deployment_negative/trace-lean.f64le": "cc1b25cfe0ecdc13079142f509e7635ce19f223a2f3c81aa2eb5a8a52e6cafeb",
+        "cases/deployment_negative/trace-wave1.f64le": "cc1b25cfe0ecdc13079142f509e7635ce19f223a2f3c81aa2eb5a8a52e6cafeb",
+        "cases/deployment_negative/verification.json": "4a65120bdac228c53b8c88802da81b1bce8c5969063760874d4cd4fd778621d3",
+        "cases/deployment_positive/final.f64le": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+        "cases/deployment_positive/initial.f64le": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+        "cases/deployment_positive/trace-generated.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+        "cases/deployment_positive/trace-lean.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+        "cases/deployment_positive/trace-wave1.f64le": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+        "cases/deployment_positive/verification.json": "34ed859d5b845405ac070442ccd02b0430069378520230c2a3ea0e7422d264be",
+        "cases/limiter_ties/final.f64le": "6619855ee344d7422994a7b7b0de8684d4bd50575d37b9c53fdaef9e376a18ba",
+        "cases/limiter_ties/initial.f64le": "5dcf9de1f98f05eb1db172f94ae52452d991e33eb6cbc78c774225dedda01f26",
+        "cases/limiter_ties/trace-generated.f64le": "2391d839793f5b1e2271d09e8eb5ebe0b944c573301a404d25eed04f7ee66ba9",
+        "cases/limiter_ties/trace-lean.f64le": "2391d839793f5b1e2271d09e8eb5ebe0b944c573301a404d25eed04f7ee66ba9",
+        "cases/limiter_ties/trace-wave1.f64le": "2391d839793f5b1e2271d09e8eb5ebe0b944c573301a404d25eed04f7ee66ba9",
+        "cases/limiter_ties/verification.json": "d5c1474319973073cf29c48cfafb20d35df78dbca321d0144cb15ca3e0640c82",
+        "cases/nonsymmetric_3/final.f64le": "7c9ce296827df7d9791920b19ac79be00968bdd9e939038e3964f4cdb7cb92f6",
+        "cases/nonsymmetric_3/initial.f64le": "9f417e7e47ef197cf7ac41c5338806f462abdd7ea9db59b7daf31b8b43257d8a",
+        "cases/nonsymmetric_3/trace-generated.f64le": "6fd5910ad8abea1826c1c79914d69e91fdc89cf992adbaf3cc4fa51cb3dc7246",
+        "cases/nonsymmetric_3/trace-lean.f64le": "6fd5910ad8abea1826c1c79914d69e91fdc89cf992adbaf3cc4fa51cb3dc7246",
+        "cases/nonsymmetric_3/trace-wave1.f64le": "6fd5910ad8abea1826c1c79914d69e91fdc89cf992adbaf3cc4fa51cb3dc7246",
+        "cases/nonsymmetric_3/verification.json": "7b0b05cb0a5285de503a5e3b0e59ca0ddc1b06cb632c2738c788980c01760353",
+        "cases/nonsymmetric_5/final.f64le": "2d1be33c2db95bddf2da788d746060abc7b467eab1e15726eac7fbc3d7a81c53",
+        "cases/nonsymmetric_5/initial.f64le": "4d47c776315b3ab689b4a61dc16e3f4a12fb363d53d655eaf73ff50a813d256d",
+        "cases/nonsymmetric_5/trace-generated.f64le": "40aae93b77c7be0ab4469cb405d5e9f32dfbfc4874e78fa60a2cddb4273e17b2",
+        "cases/nonsymmetric_5/trace-lean.f64le": "40aae93b77c7be0ab4469cb405d5e9f32dfbfc4874e78fa60a2cddb4273e17b2",
+        "cases/nonsymmetric_5/trace-wave1.f64le": "40aae93b77c7be0ab4469cb405d5e9f32dfbfc4874e78fa60a2cddb4273e17b2",
+        "cases/nonsymmetric_5/verification.json": "3bc50647f17c8dc95c6a204fbe549c127deca21742a17296d680df198546c913",
+        "cases/seam_crossing/final.f64le": "0ce0479941aa429825701bf467c22e390c2fa32fd65ba7b98a76359c91dbf496",
+        "cases/seam_crossing/initial.f64le": "74736e5c99e93138187b5f04bec0c2688b95284c8eeebba9b3af739b36a35b6f",
+        "cases/seam_crossing/trace-generated.f64le": "33234bb006ef4c495473af207bb3db5a330cead7a142972556817ef50322b969",
+        "cases/seam_crossing/trace-lean.f64le": "33234bb006ef4c495473af207bb3db5a330cead7a142972556817ef50322b969",
+        "cases/seam_crossing/trace-wave1.f64le": "33234bb006ef4c495473af207bb3db5a330cead7a142972556817ef50322b969",
+        "cases/seam_crossing/verification.json": "8fd76332a6988d563358f43b0941e9107c8e170b5d343fbb9189e4cfe09eaa6e",
+        "cases/seam_initial/final.f64le": "2c957d8e9df55aefbd081a48c67ab7d8a35abfe1fac9401a9862a916c609f840",
+        "cases/seam_initial/initial.f64le": "c799c2edd5a0c4932d461a66c7d4957135b0dee1828062a9dd36728e9ecc4cef",
+        "cases/seam_initial/trace-generated.f64le": "69fa4f30472ee2f3abc43ddf11e422048c7c7fab32894f4d4cd119166b90e5ac",
+        "cases/seam_initial/trace-lean.f64le": "69fa4f30472ee2f3abc43ddf11e422048c7c7fab32894f4d4cd119166b90e5ac",
+        "cases/seam_initial/trace-wave1.f64le": "69fa4f30472ee2f3abc43ddf11e422048c7c7fab32894f4d4cd119166b90e5ac",
+        "cases/seam_initial/verification.json": "edabff78b3140578c69eb2bc994c1c418d8eb641033ad20ecf3ff15353995cb1",
+        "cases/sine_negative_128/final.f64le": "04e1e43b2f077a21fc01ce8f7c7a2811dd084adf57c1dcc160102d58643af4ec",
+        "cases/sine_negative_128/initial.f64le": "0182df84c0e81d8b11b901d69789044797098881e7fdfc7ae527809d762c056b",
+        "cases/sine_negative_128/trace-generated.f64le": "af1838028509e440766d51864ba640a58f00f537ac286d9847770c22a47e5eec",
+        "cases/sine_negative_128/trace-lean.f64le": "af1838028509e440766d51864ba640a58f00f537ac286d9847770c22a47e5eec",
+        "cases/sine_negative_128/trace-wave1.f64le": "af1838028509e440766d51864ba640a58f00f537ac286d9847770c22a47e5eec",
+        "cases/sine_negative_128/verification.json": "26105eab04cabd0938601b86b70bdb8d4c1044fb5755cd4aeb75e36adacb3762",
+        "cases/sine_negative_256/final.f64le": "44ddb66a8cb03b95b4db8feece1685bae352b0e99958cad649dd9bb307f7bf32",
+        "cases/sine_negative_256/initial.f64le": "e86b8c9f2b0840836a3c05cfc719f67ddb0fe1f61614ba8e0fbf47b605d1acaa",
+        "cases/sine_negative_256/trace-generated.f64le": "b302382141980cd60dc1a2d05ecf21212d853c117df8682520457f6801d661a0",
+        "cases/sine_negative_256/trace-lean.f64le": "b302382141980cd60dc1a2d05ecf21212d853c117df8682520457f6801d661a0",
+        "cases/sine_negative_256/trace-wave1.f64le": "b302382141980cd60dc1a2d05ecf21212d853c117df8682520457f6801d661a0",
+        "cases/sine_negative_256/verification.json": "ea3efda9b757dda3b12993fb899809d5ebca8110d78e7cd780da517ca1e2c8ec",
+        "cases/sine_negative_32/final.f64le": "e64110c3fc210fc98f666cf4a645afc13f03d72c07bab0f27e4a3de9bf8718bb",
+        "cases/sine_negative_32/initial.f64le": "de8f136f0d22343967249d5a487e32ff5c072fb5614812ef78dddfeab5ee9ec8",
+        "cases/sine_negative_32/trace-generated.f64le": "0ea0e6a1b41384aa242d0af94584745d8df9489edadf33f30cc98062a19a2757",
+        "cases/sine_negative_32/trace-lean.f64le": "0ea0e6a1b41384aa242d0af94584745d8df9489edadf33f30cc98062a19a2757",
+        "cases/sine_negative_32/trace-wave1.f64le": "0ea0e6a1b41384aa242d0af94584745d8df9489edadf33f30cc98062a19a2757",
+        "cases/sine_negative_32/verification.json": "c4d040f7add4cbd08bbfef8cec6e2beea505497c2bfb25c59dadbdf60dbd7c07",
+        "cases/sine_negative_64/final.f64le": "d29856e12b54f3de079ac68a0ba0feb57ae73df2e107b3b8bea685311ac9da1c",
+        "cases/sine_negative_64/initial.f64le": "571de2beacceba8facaca78208281a540bc0b65b8716cf8f7d82f0442b50a59a",
+        "cases/sine_negative_64/trace-generated.f64le": "a9d22f527ba3344291032592a785d300d046f60581227e8f353e2623c09ef831",
+        "cases/sine_negative_64/trace-lean.f64le": "a9d22f527ba3344291032592a785d300d046f60581227e8f353e2623c09ef831",
+        "cases/sine_negative_64/trace-wave1.f64le": "a9d22f527ba3344291032592a785d300d046f60581227e8f353e2623c09ef831",
+        "cases/sine_negative_64/verification.json": "888be667c57bbebbeae5b5f55897f7a504b621617abb24ea34c56c8b7288412b",
+        "cases/sine_positive_128/final.f64le": "e41a6d9c7e7175ded83a2676fa59d7bf03d22d7c7636be37c1795bbcbb5bf5a2",
+        "cases/sine_positive_128/initial.f64le": "0182df84c0e81d8b11b901d69789044797098881e7fdfc7ae527809d762c056b",
+        "cases/sine_positive_128/trace-generated.f64le": "31fcd6de0ee8f7ecd4fe61536fb1f112d9a8aa1a944ece5a7564033ebaf4cbb9",
+        "cases/sine_positive_128/trace-lean.f64le": "31fcd6de0ee8f7ecd4fe61536fb1f112d9a8aa1a944ece5a7564033ebaf4cbb9",
+        "cases/sine_positive_128/trace-wave1.f64le": "31fcd6de0ee8f7ecd4fe61536fb1f112d9a8aa1a944ece5a7564033ebaf4cbb9",
+        "cases/sine_positive_128/verification.json": "fa8d573ec581c9b16aaf2c0dd6dd0ed04825ecbd5cfc302a2f3adea6663d24d4",
+        "cases/sine_positive_256/final.f64le": "2cbb314fbd36d58d89961eb9de8078fac69e486ee067dcde032e26a0da5b3f96",
+        "cases/sine_positive_256/initial.f64le": "e86b8c9f2b0840836a3c05cfc719f67ddb0fe1f61614ba8e0fbf47b605d1acaa",
+        "cases/sine_positive_256/trace-generated.f64le": "a2047112255815cb8de12be7114db42807ef28ee9bc0634ca9f3c190b22f70c0",
+        "cases/sine_positive_256/trace-lean.f64le": "a2047112255815cb8de12be7114db42807ef28ee9bc0634ca9f3c190b22f70c0",
+        "cases/sine_positive_256/trace-wave1.f64le": "a2047112255815cb8de12be7114db42807ef28ee9bc0634ca9f3c190b22f70c0",
+        "cases/sine_positive_256/verification.json": "aee31d1a0de2cd1c63bc14d8d5824305c09f49c9205e8ac7477cb45051a64e64",
+        "cases/sine_positive_32/final.f64le": "cc094d2ba51019cf234c174b003299bad219c6afae20e89a6d3564be5b0d686a",
+        "cases/sine_positive_32/initial.f64le": "de8f136f0d22343967249d5a487e32ff5c072fb5614812ef78dddfeab5ee9ec8",
+        "cases/sine_positive_32/trace-generated.f64le": "eb16c0d7766feed3f59710001fb92a4de90c5670b8063c2d7606bc929c2c098f",
+        "cases/sine_positive_32/trace-lean.f64le": "eb16c0d7766feed3f59710001fb92a4de90c5670b8063c2d7606bc929c2c098f",
+        "cases/sine_positive_32/trace-wave1.f64le": "eb16c0d7766feed3f59710001fb92a4de90c5670b8063c2d7606bc929c2c098f",
+        "cases/sine_positive_32/verification.json": "3e89dde7aaf124b8e8a17d6f6fd1a9244d8265f40e641032a7c7341d2fe265d8",
+        "cases/sine_positive_64/final.f64le": "0910b0686e49adcb57012c2124eb748404e43455e5b0d99e19e80a14833faf50",
+        "cases/sine_positive_64/initial.f64le": "571de2beacceba8facaca78208281a540bc0b65b8716cf8f7d82f0442b50a59a",
+        "cases/sine_positive_64/trace-generated.f64le": "fbdce9c3e9fb1c16307d5a97ac396b5d3eca9310c028da13000e4b2d63ca6620",
+        "cases/sine_positive_64/trace-lean.f64le": "fbdce9c3e9fb1c16307d5a97ac396b5d3eca9310c028da13000e4b2d63ca6620",
+        "cases/sine_positive_64/trace-wave1.f64le": "fbdce9c3e9fb1c16307d5a97ac396b5d3eca9310c028da13000e4b2d63ca6620",
+        "cases/sine_positive_64/verification.json": "3b0d4e59c0184228ba4d37bfc5ba6b2cacc655a291d89e73978af1e234ca5ede",
+        "cases/zero_velocity/final.f64le": "c4f8354b636909507f5822a6fcf896288807fee554e3a23d222c5cc06b9fbae7",
+        "cases/zero_velocity/initial.f64le": "b290ea51514eee965a3457b81a49e3d40d20cdb35e7fdb2191ed87459320efb4",
+        "cases/zero_velocity/trace-generated.f64le": "970e05e035230d43dae1412cd67a78f059efdab1414cd3bcf8b755d59d46a4d4",
+        "cases/zero_velocity/trace-lean.f64le": "970e05e035230d43dae1412cd67a78f059efdab1414cd3bcf8b755d59d46a4d4",
+        "cases/zero_velocity/trace-wave1.f64le": "970e05e035230d43dae1412cd67a78f059efdab1414cd3bcf8b755d59d46a4d4",
+        "cases/zero_velocity/verification.json": "9c7a86d4eec8df0d4130252e4eef1721deb83a024135cd08356362e6b58e56c7",
+        "graph.json": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+        "suite.json": "881a2d9032392f45e98c60746e60899dac46ba3025cfc9d7e1ee002888c353e2",
+        "wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+        "wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+        "wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+        "wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6"
+      },
+      "reproduction_key": "0cf8451371b32a696bae31930ca2f4551156216c8d43eef59b1ca7bd4d2a83cd",
+      "sources": {
+        "CourantKernel/AdvectionCube.lean": "0095bd3067c59e29a8e465e182f61e79c70eb2eba37ab158f3cd9059c2229be2",
+        "CourantKernel/AdvectionDiffusion.lean": "fa2ba68a6f7c265115355a984b22419c697c569162bfc3ecdc652d27b14b7893",
+        "CourantKernel/AxiomAudit.lean": "d6a9dd17a22f6d09c2fca7d962265911f133fd99d1a6d363405b3fda946de8fc",
+        "CourantKernel/Binary64.lean": "7f7f7ba70a3178ead4f738ac20a3e5419fbcf76e097f08df57614f04abd50ad8",
+        "CourantKernel/Binary64Bounds.lean": "ca2185c2641cc04af8c4490827cb91fdecf2615e614c905adc7854da4fc923a5",
+        "CourantKernel/BurgersCube.lean": "357d701ebcc6aac63a7c0290a5d022c3b63910b73d4dfea062388d877cae75de",
+        "CourantKernel/BurgersDG.lean": "616101c41427b9635485f91f7c20faf6b638c414ba0608812985e31c65b46945",
+        "CourantKernel/BurgersEvolution.lean": "836388d7958c2258fc5cde2393c6b332b6d1c678ab94bbd6d2e8395710ba9370",
+        "CourantKernel/BurgersLine.lean": "bf4ee5c03448a4f7a842416b6c5b8c916c462c358fc4f59c5ca552ccb9c53af0",
+        "CourantKernel/BurgersPlane.lean": "ce444ef38ada641e915c28568ff07aba18b55caf03bdb8eb8b33f7c581e348dd",
+        "CourantKernel/CenteredAD2.lean": "070ec600876a11f9df8c5be589c9f900fc3629cca5ff39a20b99aeabd3d65c1e",
+        "CourantKernel/Chebyshev.lean": "ac43d6a7f051491761d3a8e6499be27ca31cd38364ac48d865222d3a8b2e0b1d",
+        "CourantKernel/ColeHopf.lean": "973243c7b9ef5a7d64f82fcc6a76c500210a6480b609b6f2051520376a787232",
+        "CourantKernel/Convergence.lean": "7124d5886d1e21d3738f7e9bdf389712d6ff6af2d17191a4273a5cb000b2e10b",
+        "CourantKernel/ConvergenceSigned.lean": "7f7549befff635a626b7fd317df4629f3a22930da454826c04cec9fc68e72242",
+        "CourantKernel/ConvexUpdate.lean": "9353cc1f0f71a07b6032b2bf5668b1b2c28347b7fd952a7d8c9ca9b88a0bbc71",
+        "CourantKernel/ErrorPropagation.lean": "8c76bf59943528ecc744bce3f7fa05af55811bc4317752c17620c07ba2687af2",
+        "CourantKernel/Examples.lean": "d346f12e4342d756486b5d558d79ebc9b543dae0eab4315dd4c2729e4f0afbac",
+        "CourantKernel/FastWave.lean": "72d4bd4d4b3e2c52c9f0f11e9ea027ee7e39888c24928caa3457d94b6a5eaad9",
+        "CourantKernel/FloatBridge.lean": "953d6961e70a82d9236a151df411853276f1d3cd3b366510ca340bc00b558230",
+        "CourantKernel/FloatBridgeMultiStep.lean": "6cc4b4d0497e48845de94b1a477e5f75a762ba9c441e8810b5a73bd096742408",
+        "CourantKernel/Fluid.lean": "5559bdcf7b2480de42d5425322f5b594a1f098600cd90e3f06f1f8fb8d2109a1",
+        "CourantKernel/Grid.lean": "23537d8531575a5682aeb0d5c1269e198226002a2a6d6b5e2a976b33c3583a3d",
+        "CourantKernel/Harten.lean": "701f881c375f677c53873dbc102287e3477186290d3f0ba86a3a75850ce2a5e1",
+        "CourantKernel/Lanyon/LinearAdvection1D.lean": "d5493f70ace873de10f4addcbf69fdcd94d5c50b548b3c028e3a1f12022d4e0b",
+        "CourantKernel/LimitedWave.lean": "02023de1e58c660f56cd6586480e341e9fffab8cf362580941636e628ef8635b",
+        "CourantKernel/MHDFlux.lean": "26f69dcae079cf8f9af451cd0d9aa4cf1b1470c7cd0ccccfd3c2a97bbc4c19e5",
+        "CourantKernel/MHDPlane.lean": "6ec12b6be528c9d192188ac602db83c3953e70d760fd84108eb10867489d902b",
+        "CourantKernel/MHDState.lean": "7cf1b3e4deaef93943f535a460a0dc92a6170f33294b26a9734ac5447d524102",
+        "CourantKernel/MHDTraces.lean": "3093f9479624e08f2f7a2204a6700c57a037274133529dca3011c69c79fab3b3",
+        "CourantKernel/MaxwellLine.lean": "cf9ddb0c8c29dcd7a11682c894f4e66ea1cd59f5612cead3dbdae111cda576f4",
+        "CourantKernel/MaxwellPlane.lean": "75530b7b95447349f87206b20b19705b1bfbf91f91d84302eb29bdf116398d10",
+        "CourantKernel/Minmod.lean": "af1a7fa6ada09870e5981b9701ef84f65f53523e37fc3407c29247cff2863599",
+        "CourantKernel/ModalFlux.lean": "64bcc4dde9f9cac3caa69759586e73c89aecc0118a00a2771f4d1c3cd7507369",
+        "CourantKernel/Phase.lean": "de49ffa7fb7ce7ac1b80572a3a6ea731bdc52d1e8c3706af43bf55e7b73ef8fb",
+        "CourantKernel/Prelude.lean": "dbce81dc60857e8006b6041ec6a5db98165284e3b8763d29f18da7bdbeeab1c5",
+        "CourantKernel/Pulse.lean": "cf1946fcf10d000666818098e3454d83998726d51be7baa298f15e57b7ebfd46",
+        "CourantKernel/Refinement.lean": "93bd67c4271c912b1da16866429cc70fb2a51234d342d41e153b53d37d978b9f",
+        "CourantKernel/Residual.lean": "fc68e4b9ad7cdbb45d90cf6e17ecc8c3ffa7b345661b8b396548f3e28b50fa7c",
+        "CourantKernel/Spectral.lean": "33e5de0345f2b0c00e7afce42487256bab48f146dd4c7ecdafa4431da7d19c6e",
+        "CourantKernel/Stencil.lean": "56955d996adfde196670e254eb334285e308cae24ec811517d32687b7b7da196",
+        "CourantKernel/Surrogate.lean": "c46775760dcf05c48b286b66a2d19aed6f4b273cefc96d0f3dd4b633d73700e2",
+        "CourantKernel/TensorFlux.lean": "5660dea1dc49ebdda274ab0a1ef4b144ca35836fdb8337f334d502f147e1a0e1",
+        "CourantKernel/TensorStep.lean": "cbc3db808de9eaff90e68b0e3881e7704db763add87693fcd6c9ac6f39316aaa",
+        "CourantKernel/TotalError.lean": "2ac16f93fcd2b1147a021ef2af3824f80ce41538f636d8d13427716732383640",
+        "CourantKernel/Trace.lean": "25842fe1695b8f0471dda4ed850ebd428f99b78eb210acca57328ac2e338eac8",
+        "CourantKernel/Transport.lean": "62e4d0d524bc9c201c314347c7ed7bbd36ce1cfa17cdc8361b7e92d7a978c030",
+        "CourantKernel/Upwind.lean": "045a6176a6f972706b5bdf64316e85c6e49f5b0717dc4b3a76f532886ee99ea7",
+        "CourantKernel/ViscousGrids.lean": "50124daf179a62e7dbd2a12fcc0f9923af6819e50e150e5233268bf068e128c5",
+        "CourantKernel/ViscousLine.lean": "b17755433ad66b4763223dfebea7756c84b9601caee36800269386eb69311801",
+        "CourantKernel/Walk.lean": "61bfed308d1d104d9785a48b7c029da18fd3baddbc1db391e1b0f1887a21b137",
+        "CourantKernel/WaveFV.lean": "e07d54a38aa65ec1aca4c0b44d60c66beab6664a1e48bfd16b97ced14381d465",
+        "CourantKernel/WaveSystems.lean": "cb3036c179b9db7cabba18918b33abf5c3c308f198e52a5d1cd0cc623f45736b",
+        "docs/PULSE-COMPILER-PRD.md": "5f9ba49f5a92de60c29268157944ec8b67784f06dd2238b723db5e03a51550c3",
+        "lake-manifest.json": "53a4ee890cfc1f67a0d90d58123267eb14174317f6401b7c33d6f6413dffb94a",
+        "lakefile.toml": "fa011de59e51b5155ecbc2a83bfaa24f2be37de5d1f8839353dad137b7ba8c72",
+        "lean-toolchain": "efac0b94923b2d8b6840cd35be9177ad0fc5ab2332f4f4311c98712cee92fdee",
+        "solver/wave1.c": "2f9514669daf51e87a4027127107feacdbe5540ffb01a4a08043661972441d42",
+        "solver/wave1.h": "506655810e58abd438192f266b70100e84629d7b439bf3cc26fffe0be0891897",
+        "solver/wave1_internal.h": "0e007cfb42a65cb3ddbace3a000d201b65a5ed47548ee763b540e555e8498140",
+        "solver/wave1_spatial.h": "3889cb7844f5d2a1531bcfe404d6e90506c4653ef9d1fc54e2cb95a2d1606af6",
+        "tools/check_axiom_manifest.py": "2cde73873056f8756d702e58176b21dfe955a35c1731fb26331b144312a49d99",
+        "tools/compile_pulse.py": "83d3d9a788c34cdba17327f6bb2e68e90579f638105f0ae391a07dd308770aec",
+        "tools/pulse_c.py": "e14ac00eda9e68acd3c2a5b55cff40ef74f6f9f9ba763b6b72d358680e57806e",
+        "tools/pulse_graph.py": "ae57056dcfaf128efe78e5bf13b00d10e521688ae474ddb2014bf602c3e39f6d",
+        "tools/pulse_lean.py": "8f5be43cc206863370bb2a059c799195bb650c74b9637aef0fe9dd4c3d3af6de",
+        "tools/pulse_verification.py": "1929b2856de5391ff99dc70469a2ce57ecebd31245711d351304cea863b711b1"
+      },
+      "toolchain": {
+        "lean_toolchain": "leanprover/lean4:v4.31.0",
+        "lean_version": "Lean (version 4.31.0, arm64-apple-darwin24.6.0, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+        "mathlib_revision": "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f",
+        "refresh_command": [
+          "lake",
+          "build",
+          "--wfail",
+          "CourantKernel"
+        ],
+        "reused": [
+          "Lean toolchain",
+          "Mathlib package and compiled modules",
+          "CourantKernel compiled dependency modules"
+        ]
+      }
+    },
+    "costs": {
+      "dependency_refresh_ns": 1335769167,
+      "generated_proof_check_ns": 2941155292,
+      "generation_ns": 2210625,
+      "lean_float_detail": {
+        "check_seconds": 0.9814359169686213,
+        "compile_seconds": 1.08445899997605,
+        "emit_seconds": 0.0005286670057103038,
+        "execute_seconds": 0.0791162500390783
+      },
+      "lean_float_total_ns": 4376587333,
+      "native_compilation_ns": 304649875,
+      "native_execution_ns": 19662458,
+      "standard_axiom_check_ns": 3177752500,
+      "verification_ns": 3903010833
+    },
+    "data": {
+      "case_count": 17,
+      "cases": [
+        {
+          "cells": 64,
+          "exact_stored_cfl_dt_over_dx": [
+            8062388144103825,
+            9007199254740992
+          ],
+          "exact_stored_cfl_scale": [
+            8062388144103825,
+            9007199254740992
+          ],
+          "final_sha256": "1dbb7ae79c2206805756fad3c1dd7c48188e99cb9b7d6c3aa2bdd60a69e77283",
+          "final_time": 2.0,
+          "final_tv": 1.9979170315867643,
+          "frames": 144,
+          "initial_sha256": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "initial_tv": 2.0,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 4.440892098500626e-16,
+          "max_mean_drift": 0.0,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 2.220446049250313e-16,
+          "mean_absolute_error": 0.04822284703112387,
+          "name": "deployment_positive",
+          "plan_bits": {
+            "c": 4606237607689380241,
+            "dt": 4579216009925157265,
+            "dx": 4580160821035794432,
+            "negative_speed": 0,
+            "positive_speed": 4607182418800017408,
+            "predictor": 4592222909548262264,
+            "scale": 4606237607689380241,
+            "steps": 143
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "velocity": 1.0,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 64,
+          "exact_stored_cfl_dt_over_dx": [
+            8062388144103825,
+            9007199254740992
+          ],
+          "exact_stored_cfl_scale": [
+            8062388144103825,
+            9007199254740992
+          ],
+          "final_sha256": "d592431b28b4c3b78aeade07ce76438fdf8cfa7ed1c54c823de031a16b3b2169",
+          "final_time": 2.0,
+          "final_tv": 1.9979170315867643,
+          "frames": 144,
+          "initial_sha256": "da3bc2da0612c98ec3bc1da3304eba01c8d666e12ec0344b8836b91ac3822892",
+          "initial_tv": 2.0,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 4.440892098500626e-16,
+          "max_mean_drift": 0.0,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 2.220446049250313e-16,
+          "mean_absolute_error": 0.04822284703112387,
+          "name": "deployment_negative",
+          "plan_bits": {
+            "c": 4606237607689380241,
+            "dt": 4579216009925157265,
+            "dx": 4580160821035794432,
+            "negative_speed": 13830554455654793216,
+            "positive_speed": 0,
+            "predictor": 4592222909548262264,
+            "scale": 4606237607689380241,
+            "steps": 143
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "cc1b25cfe0ecdc13079142f509e7635ce19f223a2f3c81aa2eb5a8a52e6cafeb",
+          "velocity": -1.0,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 17,
+          "exact_stored_cfl_dt_over_dx": [
+            1125899906842624,
+            1412894000743685
+          ],
+          "exact_stored_cfl_scale": [
+            51,
+            64
+          ],
+          "final_sha256": "0ce0479941aa429825701bf467c22e390c2fa32fd65ba7b98a76359c91dbf496",
+          "final_time": 0.375,
+          "final_tv": 1.5185267330663987,
+          "frames": 7,
+          "initial_sha256": "74736e5c99e93138187b5f04bec0c2688b95284c8eeebba9b3af739b36a35b6f",
+          "initial_tv": 2.0,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 1.1102230246251565e-16,
+          "max_mean_drift": 2.7755575615628914e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.030460048186355754,
+          "name": "seam_crossing",
+          "plan_bits": {
+            "c": 4605352831451398144,
+            "dt": 4589168020290535424,
+            "dx": 4588638185040256542,
+            "negative_speed": 0,
+            "positive_speed": 4604930618986332160,
+            "predictor": 4596486369685012480,
+            "scale": 4607463893776728064,
+            "steps": 6
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "33234bb006ef4c495473af207bb3db5a330cead7a142972556817ef50322b969",
+          "velocity": 0.75,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 17,
+          "exact_stored_cfl_dt_over_dx": [
+            1125899906842624,
+            1412894000743685
+          ],
+          "exact_stored_cfl_scale": [
+            51,
+            64
+          ],
+          "final_sha256": "2c957d8e9df55aefbd081a48c67ab7d8a35abfe1fac9401a9862a916c609f840",
+          "final_time": 0.125,
+          "final_tv": 2.0,
+          "frames": 3,
+          "initial_sha256": "c799c2edd5a0c4932d461a66c7d4957135b0dee1828062a9dd36728e9ecc4cef",
+          "initial_tv": 2.0,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 0.0,
+          "max_mean_drift": 0.0,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.013977636090096305,
+          "name": "seam_initial",
+          "plan_bits": {
+            "c": 4605352831451398144,
+            "dt": 4589168020290535424,
+            "dx": 4588638185040256542,
+            "negative_speed": 13828302655841107968,
+            "positive_speed": 0,
+            "predictor": 4596486369685012480,
+            "scale": 4607463893776728064,
+            "steps": 2
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "69fa4f30472ee2f3abc43ddf11e422048c7c7fab32894f4d4cd119166b90e5ac",
+          "velocity": -0.75,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 5,
+          "exact_stored_cfl_dt_over_dx": [
+            0,
+            1
+          ],
+          "exact_stored_cfl_scale": [
+            0,
+            1
+          ],
+          "final_sha256": "c4f8354b636909507f5822a6fcf896288807fee554e3a23d222c5cc06b9fbae7",
+          "final_time": 0.37,
+          "final_tv": 2.5,
+          "frames": 2,
+          "initial_sha256": "b290ea51514eee965a3457b81a49e3d40d20cdb35e7fdb2191ed87459320efb4",
+          "initial_tv": 2.5,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 0.0,
+          "max_mean_drift": 0.0,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.0,
+          "name": "zero_velocity",
+          "plan_bits": {
+            "c": 0,
+            "dt": 4600336947366414254,
+            "dx": 4596373779694328218,
+            "negative_speed": 0,
+            "positive_speed": 0,
+            "predictor": 4607182418800017408,
+            "scale": 4611010478483282329,
+            "steps": 1
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "970e05e035230d43dae1412cd67a78f059efdab1414cd3bcf8b755d59d46a4d4",
+          "velocity": 0.0,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 3,
+          "exact_stored_cfl_dt_over_dx": [
+            2501999792983609,
+            5337599558365032
+          ],
+          "exact_stored_cfl_scale": [
+            16888498602639363,
+            36028797018963968
+          ],
+          "final_sha256": "38f26a36e231535a1ec145cb34cddc29c6273fe72b7dfb1eb4e7db5afa628676",
+          "final_time": 0.625,
+          "final_tv": 0.0,
+          "frames": 4,
+          "initial_sha256": "38f26a36e231535a1ec145cb34cddc29c6273fe72b7dfb1eb4e7db5afa628676",
+          "initial_tv": 0.0,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 0.0,
+          "max_mean_drift": 0.0,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.0,
+          "name": "constant",
+          "plan_bits": {
+            "c": 4602115869219225602,
+            "dt": 4596674019669486251,
+            "dx": 4599676419421066581,
+            "negative_speed": 13828302655841107968,
+            "positive_speed": 0,
+            "predictor": 4602960294149357567,
+            "scale": 4603804719079489537,
+            "steps": 3
+          },
+          "target_cfl": 0.5,
+          "trace_sha256": "2a5ee34e94fa167815d23a286fbcead185dd3d313f4c2c3c896236f83e2f88aa",
+          "velocity": -0.75,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 3,
+          "exact_stored_cfl_dt_over_dx": [
+            2501999792983609,
+            5337599558365032
+          ],
+          "exact_stored_cfl_scale": [
+            16888498602639363,
+            36028797018963968
+          ],
+          "final_sha256": "7c9ce296827df7d9791920b19ac79be00968bdd9e939038e3964f4cdb7cb92f6",
+          "final_time": 0.625,
+          "final_tv": 0.436056941514835,
+          "frames": 4,
+          "initial_sha256": "9f417e7e47ef197cf7ac41c5338806f462abdd7ea9db59b7daf31b8b43257d8a",
+          "initial_tv": 2.0,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 5.551115123125783e-17,
+          "max_mean_drift": 1.3877787807814457e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": null,
+          "name": "nonsymmetric_3",
+          "plan_bits": {
+            "c": 4602115869219225602,
+            "dt": 4596674019669486251,
+            "dx": 4599676419421066581,
+            "negative_speed": 0,
+            "positive_speed": 4604930618986332160,
+            "predictor": 4602960294149357567,
+            "scale": 4603804719079489537,
+            "steps": 3
+          },
+          "target_cfl": 0.5,
+          "trace_sha256": "6fd5910ad8abea1826c1c79914d69e91fdc89cf992adbaf3cc4fa51cb3dc7246",
+          "velocity": 0.75,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 5,
+          "exact_stored_cfl_dt_over_dx": [
+            1688849860263936,
+            3602879701896397
+          ],
+          "exact_stored_cfl_scale": [
+            15,
+            32
+          ],
+          "final_sha256": "2d1be33c2db95bddf2da788d746060abc7b467eab1e15726eac7fbc3d7a81c53",
+          "final_time": 0.625,
+          "final_tv": 1.2547308613591088,
+          "frames": 6,
+          "initial_sha256": "4d47c776315b3ab689b4a61dc16e3f4a12fb363d53d655eaf73ff50a813d256d",
+          "initial_tv": 2.75,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 0.0,
+          "max_mean_drift": 0.0,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": null,
+          "name": "nonsymmetric_5",
+          "plan_bits": {
+            "c": 4602115869219225600,
+            "dt": 4593671619917905920,
+            "dx": 4596373779694328218,
+            "negative_speed": 13828302655841107968,
+            "positive_speed": 0,
+            "predictor": 4602960294149357568,
+            "scale": 4603804719079489536,
+            "steps": 5
+          },
+          "target_cfl": 0.5,
+          "trace_sha256": "40aae93b77c7be0ab4469cb405d5e9f32dfbfc4874e78fa60a2cddb4273e17b2",
+          "velocity": -0.75,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 17,
+          "exact_stored_cfl_dt_over_dx": [
+            1080863910568919,
+            1695472800892422
+          ],
+          "exact_stored_cfl_scale": [
+            2871044762448691,
+            4503599627370496
+          ],
+          "final_sha256": "6619855ee344d7422994a7b7b0de8684d4bd50575d37b9c53fdaef9e376a18ba",
+          "final_time": 0.375,
+          "final_tv": 2.70784030228076,
+          "frames": 6,
+          "initial_sha256": "5dcf9de1f98f05eb1db172f94ae52452d991e33eb6cbc78c774225dedda01f26",
+          "initial_tv": 4.5,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 2.7755575615628914e-17,
+          "max_mean_drift": 6.938893903907228e-18,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": null,
+          "name": "limiter_ties",
+          "plan_bits": {
+            "c": 4603917309070173798,
+            "dt": 4590068740216009523,
+            "dx": 4588638185040256542,
+            "negative_speed": 13826050856027422720,
+            "positive_speed": 0,
+            "predictor": 4600201839377593140,
+            "scale": 4608420908697544294,
+            "steps": 5
+          },
+          "target_cfl": 0.75,
+          "trace_sha256": "2391d839793f5b1e2271d09e8eb5ebe0b944c573301a404d25eed04f7ee66ba9",
+          "velocity": -0.5,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 32,
+          "exact_stored_cfl_dt_over_dx": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "exact_stored_cfl_scale": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "final_sha256": "cc094d2ba51019cf234c174b003299bad219c6afae20e89a6d3564be5b0d686a",
+          "final_time": 0.37,
+          "final_tv": 3.9386982240319024,
+          "frames": 11,
+          "initial_sha256": "de8f136f0d22343967249d5a487e32ff5c072fb5614812ef78dddfeab5ee9ec8",
+          "initial_tv": 3.9743474045768235,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 5.551115123125783e-16,
+          "max_mean_drift": 1.9081958235744878e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.0028439156669013005,
+          "name": "sine_positive_32",
+          "plan_bits": {
+            "c": 4605960322005134150,
+            "dt": 4585493082994601099,
+            "dx": 4584664420663164928,
+            "negative_speed": 0,
+            "positive_speed": 4604750475001237340,
+            "predictor": 4594056407470068456,
+            "scale": 4608011081131453579,
+            "steps": 10
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "eb16c0d7766feed3f59710001fb92a4de90c5670b8063c2d7606bc929c2c098f",
+          "velocity": 0.73,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 64,
+          "exact_stored_cfl_dt_over_dx": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "exact_stored_cfl_scale": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "final_sha256": "0910b0686e49adcb57012c2124eb748404e43455e5b0d99e19e80a14833faf50",
+          "final_time": 0.37,
+          "final_tv": 3.976585651039451,
+          "frames": 21,
+          "initial_sha256": "571de2beacceba8facaca78208281a540bc0b65b8716cf8f7d82f0442b50a59a",
+          "initial_tv": 3.9935775721424736,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 8.881784197001252e-16,
+          "max_mean_drift": 1.6696713456276768e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.0007948053217403595,
+          "name": "sine_positive_64",
+          "plan_bits": {
+            "c": 4605960322005134150,
+            "dt": 4580989483367230603,
+            "dx": 4580160821035794432,
+            "negative_speed": 0,
+            "positive_speed": 4604750475001237340,
+            "predictor": 4594056407470068456,
+            "scale": 4608011081131453579,
+            "steps": 20
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "fbdce9c3e9fb1c16307d5a97ac396b5d3eca9310c028da13000e4b2d63ca6620",
+          "velocity": 0.73,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 128,
+          "exact_stored_cfl_dt_over_dx": [
+            8989996035193955149271149398945,
+            10141204801825835211973625643008
+          ],
+          "exact_stored_cfl_scale": [
+            8989996035193955149271149398945,
+            10141204801825835211973625643008
+          ],
+          "final_sha256": "e41a6d9c7e7175ded83a2676fa59d7bf03d22d7c7636be37c1795bbcbb5bf5a2",
+          "final_time": 0.37,
+          "final_tv": 3.991365529685285,
+          "frames": 40,
+          "initial_sha256": "0182df84c0e81d8b11b901d69789044797098881e7fdfc7ae527809d762c056b",
+          "initial_tv": 3.9983938125987164,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 1.3322676295501878e-15,
+          "max_mean_drift": 1.3633842319005218e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.00017304970679168515,
+          "name": "sine_positive_128",
+          "plan_bits": {
+            "c": 4606159940016925375,
+            "dt": 4576622608405470535,
+            "dx": 4575657221408423936,
+            "negative_speed": 0,
+            "positive_speed": 4604750475001237340,
+            "predictor": 4592844250927901192,
+            "scale": 4608147805797064007,
+            "steps": 39
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "31fcd6de0ee8f7ecd4fe61536fb1f112d9a8aa1a944ece5a7564033ebaf4cbb9",
+          "velocity": 0.73,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 256,
+          "exact_stored_cfl_dt_over_dx": [
+            1138343653807026761696446450025,
+            1267650600228229401496703205376
+          ],
+          "exact_stored_cfl_scale": [
+            1138343653807026761696446450025,
+            1267650600228229401496703205376
+          ],
+          "final_sha256": "2cbb314fbd36d58d89961eb9de8078fac69e486ee067dcde032e26a0da5b3f96",
+          "final_time": 0.37,
+          "final_tv": 3.996802977273553,
+          "frames": 78,
+          "initial_sha256": "e86b8c9f2b0840836a3c05cfc719f67ddb0fe1f61614ba8e0fbf47b605d1acaa",
+          "initial_tv": 3.999598416864567,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 1.7763568394002505e-15,
+          "max_mean_drift": 1.0042422622646985e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 4.1254926246983926e-05,
+          "name": "sine_positive_256",
+          "plan_bits": {
+            "c": 4606263637685388348,
+            "dt": 4572190034578417144,
+            "dx": 4571153621781053440,
+            "negative_speed": 0,
+            "positive_speed": 4604750475001237340,
+            "predictor": 4592014669580197408,
+            "scale": 4608218831597381112,
+            "steps": 77
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "a2047112255815cb8de12be7114db42807ef28ee9bc0634ca9f3c190b22f70c0",
+          "velocity": 0.73,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 32,
+          "exact_stored_cfl_dt_over_dx": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "exact_stored_cfl_scale": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "final_sha256": "e64110c3fc210fc98f666cf4a645afc13f03d72c07bab0f27e4a3de9bf8718bb",
+          "final_time": 0.37,
+          "final_tv": 3.9386982240319024,
+          "frames": 11,
+          "initial_sha256": "de8f136f0d22343967249d5a487e32ff5c072fb5614812ef78dddfeab5ee9ec8",
+          "initial_tv": 3.9743474045768235,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 4.440892098500626e-16,
+          "max_mean_drift": 9.540979117872439e-18,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.002843915666901284,
+          "name": "sine_negative_32",
+          "plan_bits": {
+            "c": 4605960322005134150,
+            "dt": 4585493082994601099,
+            "dx": 4584664420663164928,
+            "negative_speed": 13828122511856013148,
+            "positive_speed": 0,
+            "predictor": 4594056407470068456,
+            "scale": 4608011081131453579,
+            "steps": 10
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "0ea0e6a1b41384aa242d0af94584745d8df9489edadf33f30cc98062a19a2757",
+          "velocity": -0.73,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 64,
+          "exact_stored_cfl_dt_over_dx": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "exact_stored_cfl_scale": [
+            8765246134314105243155705670077,
+            10141204801825835211973625643008
+          ],
+          "final_sha256": "d29856e12b54f3de079ac68a0ba0feb57ae73df2e107b3b8bea685311ac9da1c",
+          "final_time": 0.37,
+          "final_tv": 3.976585651039451,
+          "frames": 21,
+          "initial_sha256": "571de2beacceba8facaca78208281a540bc0b65b8716cf8f7d82f0442b50a59a",
+          "initial_tv": 3.9935775721424736,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 9.992007221626409e-16,
+          "max_mean_drift": 1.2793585635328952e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.0007948053217403806,
+          "name": "sine_negative_64",
+          "plan_bits": {
+            "c": 4605960322005134150,
+            "dt": 4580989483367230603,
+            "dx": 4580160821035794432,
+            "negative_speed": 13828122511856013148,
+            "positive_speed": 0,
+            "predictor": 4594056407470068456,
+            "scale": 4608011081131453579,
+            "steps": 20
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "a9d22f527ba3344291032592a785d300d046f60581227e8f353e2623c09ef831",
+          "velocity": -0.73,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 128,
+          "exact_stored_cfl_dt_over_dx": [
+            8989996035193955149271149398945,
+            10141204801825835211973625643008
+          ],
+          "exact_stored_cfl_scale": [
+            8989996035193955149271149398945,
+            10141204801825835211973625643008
+          ],
+          "final_sha256": "04e1e43b2f077a21fc01ce8f7c7a2811dd084adf57c1dcc160102d58643af4ec",
+          "final_time": 0.37,
+          "final_tv": 3.991365529685285,
+          "frames": 40,
+          "initial_sha256": "0182df84c0e81d8b11b901d69789044797098881e7fdfc7ae527809d762c056b",
+          "initial_tv": 3.9983938125987164,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 7.771561172376096e-16,
+          "max_mean_drift": 6.965998958219366e-18,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 0.00017304970679168019,
+          "name": "sine_negative_128",
+          "plan_bits": {
+            "c": 4606159940016925375,
+            "dt": 4576622608405470535,
+            "dx": 4575657221408423936,
+            "negative_speed": 13828122511856013148,
+            "positive_speed": 0,
+            "predictor": 4592844250927901192,
+            "scale": 4608147805797064007,
+            "steps": 39
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "af1838028509e440766d51864ba640a58f00f537ac286d9847770c22a47e5eec",
+          "velocity": -0.73,
+          "wave1_bits_equal": true
+        },
+        {
+          "cells": 256,
+          "exact_stored_cfl_dt_over_dx": [
+            1138343653807026761696446450025,
+            1267650600228229401496703205376
+          ],
+          "exact_stored_cfl_scale": [
+            1138343653807026761696446450025,
+            1267650600228229401496703205376
+          ],
+          "final_sha256": "44ddb66a8cb03b95b4db8feece1685bae352b0e99958cad649dd9bb307f7bf32",
+          "final_time": 0.37,
+          "final_tv": 3.996802977273553,
+          "frames": 78,
+          "initial_sha256": "e86b8c9f2b0840836a3c05cfc719f67ddb0fe1f61614ba8e0fbf47b605d1acaa",
+          "initial_tv": 3.999598416864567,
+          "lean_float_bits_equal": true,
+          "max_field_gap": 1.9984014443252818e-15,
+          "max_mean_drift": 1.202109158743303e-17,
+          "max_range_excess": 0.0,
+          "max_tv_growth": 0.0,
+          "mean_absolute_error": 4.125492624698508e-05,
+          "name": "sine_negative_256",
+          "plan_bits": {
+            "c": 4606263637685388348,
+            "dt": 4572190034578417144,
+            "dx": 4571153621781053440,
+            "negative_speed": 13828122511856013148,
+            "positive_speed": 0,
+            "predictor": 4592014669580197408,
+            "scale": 4608218831597381112,
+            "steps": 77
+          },
+          "target_cfl": 0.9,
+          "trace_sha256": "b302382141980cd60dc1a2d05ecf21212d853c117df8682520457f6801d661a0",
+          "velocity": -0.73,
+          "wave1_bits_equal": true
+        }
+      ],
+      "convergence": [
+        {
+          "grids": [
+            32,
+            64,
+            128,
+            256
+          ],
+          "mean_absolute_errors": [
+            0.0028439156669013005,
+            0.0007948053217403595,
+            0.00017304970679168515,
+            4.1254926246983926e-05
+          ],
+          "orders": [
+            1.839205246586445,
+            2.199415035342582,
+            2.068548190221437
+          ],
+          "velocity": 0.73
+        },
+        {
+          "grids": [
+            32,
+            64,
+            128,
+            256
+          ],
+          "mean_absolute_errors": [
+            0.002843915666901284,
+            0.0007948053217403806,
+            0.00017304970679168019,
+            4.125492624698508e-05
+          ],
+          "orders": [
+            1.8392052465863982,
+            2.199415035342662,
+            2.0685481902213554
+          ],
+          "velocity": -0.73
+        }
+      ],
+      "field_tolerance": 1e-11,
+      "mean_tolerance": 1e-12,
+      "mutations": {
+        "manifest": {
+          "changed_field": "artifacts.graph.json",
+          "reason": "Artifact contents differ from manifest",
+          "rejected": true
+        },
+        "offset": {
+          "mutant_graph_sha256": "87696320995c4f012b6185c1f08af7c049cca40dbdc8e90cea374a6ca8d7acf6",
+          "mutant_source_sha256": "f5a7e162faa64a0f2fecc4b43e1492b69ecef8660df22bc87aa674556aca1322",
+          "reference_gaps": {
+            "limiter_ties": 0.0767303884646513,
+            "nonsymmetric_5": 0.10685848314444835,
+            "seam_crossing": 0.09025989617638752,
+            "seam_initial": 0.03214532509446144
+          },
+          "rejected": true,
+          "trace_mismatch_cases": [
+            "nonsymmetric_5",
+            "limiter_ties",
+            "seam_initial",
+            "seam_crossing"
+          ]
+        },
+        "predictor": {
+          "mutant_graph_sha256": "f782e98e8f5860dc3da71c5d0511bb468321d52766b6a70b341028d22b7f0765",
+          "mutant_source_sha256": "2a54f573b85686add489614d6a5f056c55fcfce61a8a9f443d88b141db1eafde",
+          "reference_gaps": {
+            "limiter_ties": 0.45352939537230796,
+            "nonsymmetric_5": 0.40645282166961694,
+            "seam_crossing": 0.6439023755708975,
+            "seam_initial": 0.2575473301112652
+          },
+          "rejected": true,
+          "trace_mismatch_cases": [
+            "nonsymmetric_5",
+            "limiter_ties",
+            "seam_initial",
+            "seam_crossing"
+          ]
+        },
+        "proof": {
+          "mutant_source_sha256": "0a9ee36f51fd59d07ffc83a939793f95f76ae9109e373a9497c63c779387ae12",
+          "rejected": true
+        },
+        "seam": {
+          "mutant_graph_sha256": "2a6186eff1e264fdc735bea2a424d446b3b5952b061de15974fc2935a819fbe8",
+          "mutant_source_sha256": "332eb6b82566385094e82d42dfac8b96d759f7e5d0fcbc13b51c99275359a87e",
+          "reference_gaps": {
+            "limiter_ties": 0.28983887465500824,
+            "nonsymmetric_5": 0.4363632855606525,
+            "seam_crossing": 0.778531487792072,
+            "seam_initial": 0.5234882198274136
+          },
+          "rejected": true,
+          "trace_mismatch_cases": [
+            "nonsymmetric_5",
+            "limiter_ties",
+            "seam_initial",
+            "seam_crossing"
+          ]
+        },
+        "sign": {
+          "mutant_graph_sha256": "9f7dc64c2b6d23e2b8850b1903b80a100893270697e7b95c12744f2c02f12c1b",
+          "mutant_source_sha256": "c03a0e51b46256ece7001999cdc891412a6f70156f36e1d46916f0c4d890f72a",
+          "reference_gaps": {
+            "limiter_ties": 12.075418881670716,
+            "nonsymmetric_5": 8.878018782744112,
+            "seam_crossing": 33.17113609408902,
+            "seam_initial": 2.8228614013642073
+          },
+          "rejected": true,
+          "trace_mismatch_cases": [
+            "nonsymmetric_5",
+            "limiter_ties",
+            "seam_initial",
+            "seam_crossing"
+          ]
+        },
+        "slope": {
+          "mutant_graph_sha256": "0fbd7a2736d033e0dbbb31c9250600a8f76b376d86242b50b5ad11a81f2d284f",
+          "mutant_source_sha256": "7bb8a527a4c1c8d7b70bc82937c0252b5398bbc132475fc3ecde8449627d33df",
+          "reference_gaps": {
+            "limiter_ties": 0.11866866483711225,
+            "nonsymmetric_5": 0.14783405531204608,
+            "seam_crossing": 0.1653925933070249,
+            "seam_initial": 0.06101560592651367
+          },
+          "rejected": true,
+          "trace_mismatch_cases": [
+            "nonsymmetric_5",
+            "limiter_ties",
+            "seam_initial",
+            "seam_crossing"
+          ]
+        },
+        "stored_bit": {
+          "cell": 0,
+          "mutant_sha256": "22307199bb26f82495baac72987bb09698011203098d464e8ccfbcc239fed84a",
+          "original_sha256": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910",
+          "references": {
+            "lean": {
+              "reason": "lean step 1 cell 0 differs in binary64 bits",
+              "rejected": true,
+              "sha256": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910"
+            },
+            "wave1": {
+              "reason": "wave1 step 1 cell 0 differs in binary64 bits",
+              "rejected": true,
+              "sha256": "c2fa1a43f0a80e576d5687d8ff0bbb789a5c3a9bd09438579d52cc6040545910"
+            }
+          },
+          "rejected": true,
+          "step": 1,
+          "xor_mask": 1
+        },
+        "within_cell": {
+          "mutant_graph_sha256": "28f772a3f66a9fc8ffba8ffb3a9fbef970c063e343eb94cf8841f9d4a589c058",
+          "mutant_source_sha256": "f325728c6dc73e1e9f72e2bca0de99bdb583bd436a60301af4475180580e6ff6",
+          "reference_gaps": {
+            "limiter_ties": 0.3893574332666734,
+            "nonsymmetric_5": 0.46700260504069196,
+            "seam_crossing": 0.3280720768086482,
+            "seam_initial": 0.12203121185302734
+          },
+          "rejected": true,
+          "trace_mismatch_cases": [
+            "nonsymmetric_5",
+            "limiter_ties",
+            "seam_initial",
+            "seam_crossing"
+          ]
+        }
+      },
+      "passed": true,
+      "range_tolerance": 1e-12,
+      "tv_tolerance": 3e-13
+    }
+  }
+}

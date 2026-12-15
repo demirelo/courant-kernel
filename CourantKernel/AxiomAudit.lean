@@ -1,3 +1,4 @@
+import CourantKernel.Pulse
 import CourantKernel.ViscousGrids
 import CourantKernel.ColeHopf
 import CourantKernel.ViscousLine
@@ -79,7 +80,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 486 :
+audit_axioms 490 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -566,5 +567,9 @@ audit_axioms 486 :
   CourantKernel.ViscousGrids.diagonal_pde
   CourantKernel.ViscousGrids.axis_field_speed_bound
   CourantKernel.ViscousGrids.diagonal_field_speed_bound
+  CourantKernel.Pulse.advance_eq_limitedWave
+  CourantKernel.Pulse.iterate_mass
+  CourantKernel.Pulse.iterate_step_tvd
+  CourantKernel.Pulse.iterate_tvd
 
 end CourantKernel

@@ -1,6 +1,6 @@
 # Theorem inventory
 
-The inventory covers 486 public theorems. The repository includes 34 statement bundles.
+The inventory covers 490 public theorems. The repository includes 35 statement bundles.
 The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
@@ -627,3 +627,14 @@ speed bound. The numerical quadrature and the compiled code remain
 outside the proof.
 
 SHA-256 `c6c32689479cf91fc1b05baf83b1d432d340e194c2f164745fda7f40feac49cb`.
+
+## R34 · Generated periodic advection
+
+The [statements](../specs/R34-STATEMENTS-v1.txt) refer to the
+[generated real update](../CourantKernel/Pulse.lean). Lean proves
+that it equals the independent limited wave method on every periodic
+state. Repeated steps conserve mass and do not increase periodic
+variation under the real Courant condition. The executable field
+comparisons cover only the checked binary64 traces.
+
+SHA-256 `85c03e816e27a81846c50d3f46703202db5d3cf5bcf06b30c013d5e313607f90`.
