@@ -32,6 +32,7 @@ does not measure the original algorithm.
 | [2D finite volume](fv2/README.md) | Rotating hump and Y-only Gaussian diffusion | The public validator rejects exactly zero X diffusion. The Y test compares arithmetic only. |
 | [2D discontinuous Galerkin](dg2/README.md) | Rotating hump on 16², 32² and 64² grids | Eight volume rows differed from the weak-form checks. The timed paths share CK volume terms and compare face components only. |
 | [Maxwell cavity](pec/README.md) | Gaussian reflected by conducting walls with eight fields | The 50² to 100² post-reflection order of 1.454 missed the preset 1.5 threshold. The timing gate remains closed. |
+| [Third-order Maxwell cavity](cavity3/README.md) | Same Gaussian and walls plus a test of all eight fields | CK only. All 62 checks passed. The original failure remains in the row above. |
 | [1D ideal MHD](mhd1/README.md) | Brio–Wu shock tube on five grids through 16,384 cells | The pinned flux and limiter passed. Wave speeds differed on all 256 sampled interfaces. No speed ratio. |
 | [Steady variable flow](../chebyshev/README.md) | Vortex and shear with two sources of coefficients | CK-designed algorithm test. [Arnoldi trial](../krylov/README.md) retained separately. |
 
