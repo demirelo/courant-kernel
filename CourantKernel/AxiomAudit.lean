@@ -1,3 +1,4 @@
+import CourantKernel.BurgersEvolution
 import CourantKernel.MaxwellPlane
 import CourantKernel.MaxwellLine
 import CourantKernel.TensorStep
@@ -70,7 +71,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 316 :
+audit_axioms 350 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -387,5 +388,39 @@ audit_axioms 316 :
   CourantKernel.MaxwellPlane.iterate_embed
   CourantKernel.MaxwellPlane.plan_cfl
   CourantKernel.MaxwellPlane.iterate_embed_characteristic_tvd
+  CourantKernel.BurgersLine.difference_eq_zero_at_cut
+  CourantKernel.BurgersLine.coefficients_eq_zero_at_cut
+  CourantKernel.BurgersLine.guarded_public_waves_eq_native
+  CourantKernel.BurgersLine.nativeMinmod_eq_source
+  CourantKernel.BurgersLine.leftRatio_mul_difference
+  CourantKernel.BurgersLine.rightRatio_mul_difference
+  CourantKernel.BurgersLine.face_ratio_bounds
+  CourantKernel.BurgersLine.reconstructed_jump
+  CourantKernel.BurgersLine.volume_eq_cell_times_slope
+  CourantKernel.BurgersLine.open_endpoint_slopes
+  CourantKernel.BurgersLine.euler_eq_incremental
+  CourantKernel.BurgersLine.euler_eq_flux_difference
+  CourantKernel.BurgersLine.reconstructed_speed_le_bound
+  CourantKernel.BurgersLine.abs_secant_le_speed
+  CourantKernel.BurgersLine.coefficient_nonnegative
+  CourantKernel.BurgersLine.face_coefficient_sum_le
+  CourantKernel.BurgersLine.row_coefficient_sum_le
+  CourantKernel.BurgersEvolution.totalVariation_periodic_eq
+  CourantKernel.BurgersEvolution.totalVariation_open_eq
+  CourantKernel.BurgersEvolution.euler_tvd
+  CourantKernel.BurgersEvolution.euler_inRange
+  CourantKernel.BurgersEvolution.euler_bounded
+  CourantKernel.BurgersEvolution.ssprk2_inRange
+  CourantKernel.BurgersEvolution.ssprk2_bounded
+  CourantKernel.BurgersEvolution.ssprk2_tvd
+  CourantKernel.BurgersEvolution.iterate_bounded
+  CourantKernel.BurgersEvolution.iterate_inRange
+  CourantKernel.BurgersEvolution.iterate_tvd
+  CourantKernel.BurgersEvolution.euler_mass_balance
+  CourantKernel.BurgersEvolution.euler_periodic_mass
+  CourantKernel.BurgersEvolution.ssprk2_mass_balance
+  CourantKernel.BurgersEvolution.iterate_mass_balance
+  CourantKernel.BurgersEvolution.ssprk2_periodic_mass
+  CourantKernel.BurgersEvolution.iterate_periodic_mass
 
 end CourantKernel

@@ -1,0 +1,139 @@
+namespace CourantKernel.BurgersLine
+open scoped Classical
+
+theorem difference_eq_zero_at_cut {G : PeriodicGrid} (boundary : Boundary) (u : G.State)
+    (j : G.Cell) (hj : ¬activeFace boundary j) :
+    difference boundary u j = 0
+
+theorem coefficients_eq_zero_at_cut {G : PeriodicGrid} (boundary : Boundary) (u : G.State)
+    (j : G.Cell) (hj : ¬activeFace boundary j) :
+    negativeCoefficient boundary u j = 0 ∧ positiveCoefficient boundary u j = 0
+
+theorem guarded_public_waves_eq_native (left right : ℝ) :
+    guardedPublicMinus left right = nativeMinus left right ∧
+    guardedPublicPlus left right = nativePlus left right
+
+theorem nativeMinmod_eq_source (a b : ℝ) :
+    nativeMinmod a b = Minmod.sourceMinmod a b
+
+theorem leftRatio_mul_difference {G : PeriodicGrid} (boundary : Boundary) (u : G.State) (j : G.Cell) :
+    leftRatio boundary u j * difference boundary u j = slope boundary u j
+
+theorem rightRatio_mul_difference {G : PeriodicGrid} (boundary : Boundary) (u : G.State) (j : G.Cell) :
+    rightRatio boundary u j * difference boundary u j = slope boundary u (j + 1)
+
+theorem face_ratio_bounds {G : PeriodicGrid} (boundary : Boundary) (u : G.State) (j : G.Cell) :
+    (0 ≤ leftRatio boundary u j ∧ leftRatio boundary u j ≤ 1) ∧
+      (0 ≤ rightRatio boundary u j ∧ rightRatio boundary u j ≤ 1)
+
+theorem reconstructed_jump {G : PeriodicGrid} (boundary : Boundary) (u : G.State) (j : G.Cell)
+    (hj : activeFace boundary j) :
+    leftTrace boundary u (j + 1) - rightTrace boundary u j =
+      jumpFactor boundary u j * difference boundary u j
+
+theorem volume_eq_cell_times_slope {G : PeriodicGrid} (boundary : Boundary) (u : G.State) (j : G.Cell) :
+    volume boundary u j = u j * slope boundary u j
+
+theorem open_endpoint_slopes {G : PeriodicGrid} (u : G.State) :
+    slope .openEnds u 0 = 0 ∧ slope .openEnds u (-1) = 0
+
+theorem euler_eq_incremental {G : PeriodicGrid} (boundary : Boundary) (scale : ℝ)
+    (u : G.State) (j : G.Cell) :
+    euler boundary scale u j = u j + scale *
+      (negativeCoefficient boundary u j * difference boundary u j -
+        positiveCoefficient boundary u (j - 1) * difference boundary u (j - 1))
+
+theorem euler_eq_flux_difference {G : PeriodicGrid} (boundary : Boundary) (scale : ℝ)
+    (u : G.State) (j : G.Cell) :
+    euler boundary scale u j = u j -
+      scale * (numericalFlux boundary u j - numericalFlux boundary u (j - 1)) +
+      scale * (if j = 0 then transfer boundary u else 0)
+
+theorem reconstructed_speed_le_bound {G : PeriodicGrid} (boundary : Boundary) {M : ℝ}
+    {u : G.State} (hbound : bounded M u) (j : G.Cell) :
+    speed boundary u j ≤ M
+
+theorem abs_secant_le_speed {G : PeriodicGrid} (boundary : Boundary) (u : G.State) (j : G.Cell) :
+    |secant boundary u j| ≤ speed boundary u j
+
+theorem coefficient_nonnegative {G : PeriodicGrid} (boundary : Boundary) (u : G.State) (j : G.Cell) :
+    0 ≤ negativeCoefficient boundary u j ∧ 0 ≤ positiveCoefficient boundary u j
+
+theorem face_coefficient_sum_le {G : PeriodicGrid} (boundary : Boundary) {M : ℝ}
+    {u : G.State} (hbound : bounded M u) (j : G.Cell) :
+    negativeCoefficient boundary u j + positiveCoefficient boundary u j ≤ 2 * M
+
+theorem row_coefficient_sum_le {G : PeriodicGrid} (boundary : Boundary) {M : ℝ}
+    {u : G.State} (hbound : bounded M u) (j : G.Cell) :
+    negativeCoefficient boundary u j + positiveCoefficient boundary u (j - 1) ≤ 3 * M
+
+end CourantKernel.BurgersLine
+
+namespace CourantKernel.BurgersEvolution
+open PeriodicGrid BurgersLine
+open scoped Classical
+
+theorem totalVariation_periodic_eq {G : PeriodicGrid} (u : State G) :
+    totalVariation .periodic u = PeriodicGrid.totalVariation u
+
+theorem totalVariation_open_eq {G : PeriodicGrid} (u : State G) :
+    totalVariation .openEnds u =
+      ∑ j ∈ Finset.univ.filter (fun j : Cell G => j ≠ -1), |forwardDifference u j|
+
+theorem euler_tvd {G : PeriodicGrid} (boundary : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) :
+    totalVariation boundary (euler boundary scale u) ≤ totalVariation boundary u
+
+theorem euler_inRange {G : PeriodicGrid} (boundary : Boundary) {scale M lower upper : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) (hrange : inRange lower upper u) :
+    inRange lower upper (euler boundary scale u)
+
+theorem euler_bounded {G : PeriodicGrid} (boundary : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) :
+    bounded M (euler boundary scale u)
+
+theorem ssprk2_inRange {G : PeriodicGrid} (boundary : Boundary) {scale M lower upper : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) (hrange : inRange lower upper u) :
+    inRange lower upper (ssprk2 boundary scale u)
+
+theorem ssprk2_bounded {G : PeriodicGrid} (boundary : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) :
+    bounded M (ssprk2 boundary scale u)
+
+theorem ssprk2_tvd {G : PeriodicGrid} (boundary : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) :
+    totalVariation boundary (ssprk2 boundary scale u) ≤ totalVariation boundary u
+
+theorem iterate_bounded {G : PeriodicGrid} (boundary : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) (steps : ℕ) :
+    bounded M (iterate boundary scale steps u)
+
+theorem iterate_inRange {G : PeriodicGrid} (boundary : Boundary) {scale M lower upper : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u)
+    (hrange : inRange lower upper u) (steps : ℕ) :
+    inRange lower upper (iterate boundary scale steps u)
+
+theorem iterate_tvd {G : PeriodicGrid} (boundary : Boundary) {scale M : ℝ} {u : State G}
+    (hscale : 0 ≤ scale) (hcfl : scale * M ≤ 1 / 3) (hu : bounded M u) (steps : ℕ) :
+    totalVariation boundary (iterate boundary scale steps u) ≤ totalVariation boundary u
+
+theorem euler_mass_balance {G : PeriodicGrid} (boundary : Boundary) (dt dx : ℝ) (hdx : 0 < dx) (u : State G) :
+    mass dx (euler boundary (dt / dx) u) = mass dx u + dt * transfer boundary u
+
+theorem euler_periodic_mass {G : PeriodicGrid} (dt dx : ℝ) (hdx : 0 < dx) (u : State G) :
+    mass dx (euler .periodic (dt / dx) u) = mass dx u
+
+theorem ssprk2_mass_balance {G : PeriodicGrid} (boundary : Boundary) (dt dx : ℝ) (hdx : 0 < dx) (u : State G) :
+    mass dx (ssprk2 boundary (dt / dx) u) = mass dx u + transferIncrement boundary dt dx u
+
+theorem iterate_mass_balance {G : PeriodicGrid} (boundary : Boundary) (dt dx : ℝ) (hdx : 0 < dx) (u : State G) (steps : ℕ) :
+    mass dx (iterate boundary (dt / dx) steps u) = mass dx u +
+      ∑ k ∈ Finset.range steps, transferIncrement boundary dt dx (iterate boundary (dt / dx) k u)
+
+theorem ssprk2_periodic_mass {G : PeriodicGrid} (dt dx : ℝ) (hdx : 0 < dx) (u : State G) :
+    mass dx (ssprk2 .periodic (dt / dx) u) = mass dx u
+
+theorem iterate_periodic_mass {G : PeriodicGrid} (dt dx : ℝ) (hdx : 0 < dx) (u : State G) (steps : ℕ) :
+    mass dx (iterate .periodic (dt / dx) steps u) = mass dx u
+
+end CourantKernel.BurgersEvolution

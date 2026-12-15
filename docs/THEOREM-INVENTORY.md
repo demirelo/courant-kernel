@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 316 public theorems. The 25 statement bundles and their
-extensions cover 313. The worked example adds three. The contract checker
+The inventory covers 350 public theorems. The 26 statement bundles and their
+extensions cover 347. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -508,3 +508,18 @@ update. The total variation bound applies to these embedded lines under
 the scalar CFL bound. These are exact arithmetic results.
 
 SHA-256 `04383e67b3c0c5d0f6bf6943f51dc18e43180fb5001c58967201f7ee750014c8`.
+
+## R25 · Repeated finite-volume Burgers steps
+
+The [R25 statements](../specs/R25-STATEMENTS-v1.txt) cover the
+[line update](../CourantKernel/BurgersLine.lean) and its
+[evolution](../CourantKernel/BurgersEvolution.lean). For periodic and
+copied endpoints, each stage preserves the initial range and cannot
+increase total variation when |u| ≤ M initially and 0 ≤ Δt/Δx with
+M Δt/Δx ≤ 1/3. Open-line variation omits the difference between the
+endpoints. The mass change equals the accumulated physical boundary
+flux, with equal weights for both stages. It vanishes for periodic data.
+The results apply to real arithmetic. The [test plan](BURGERS-VERIFY-PRD.md)
+describes the separate checks on compiled code.
+
+SHA-256 `634978379fa984d0e070844b6b871d120a5e4eafdf2392e5971fdc7bcc3a2f38`.

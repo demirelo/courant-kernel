@@ -142,6 +142,7 @@ hypotheses. The binary64 evidence covers the submitted execution only.
 | Convex updates | Range, positivity, monotonicity, sup-norm, and conservation contracts |
 | Signed upwind | Stability and mass preservation when `∣ν∣ ≤ 1` (the usual CFL condition) |
 | Advection–diffusion | Stability when `∣ν∣ + 2μ ≤ 1` |
+| [1D Burgers](docs/BURGERS-VERIFY-PRD.md) | Each real finite-volume step preserves the range and cannot increase total variation under M Δt/Δx ≤ 1/3 with initial speed bound M. Mass changes by the net boundary transfer. |
 | Harten interface | TVD from state-dependent incremental coefficients |
 | Minmod scheme | TVD when `3 ∣a∣ Δt / Δx ≤ 2`, periodic mass preservation, and an exact boundary family |
 | 1D exact upwind | For periodic C² data and exact initial samples, the sup error is at most `(M/2)(1−ν) ∣a∣ (n Δt) Δx`. This gives zero error at ν = 1. |
@@ -231,7 +232,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R24Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R25Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 
