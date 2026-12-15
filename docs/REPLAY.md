@@ -20,6 +20,8 @@ out=$(mktemp -d .lake/replay.XXXXXXXX)
 python3 tools/check_repo_contracts.py
 python3 tools/check_axiom_manifest.py
 python3 tools/check_methodology_events.py
+python3 tools/test_burgers_records.py
+python3 benchmarks/lanyon/burgers_trace/run.py --output "$out/burgers-trace.json"
 python3 tools/test_maxwell_line.py
 python3 tools/test_maxwell_records.py
 python3 benchmarks/lanyon/maxwell_trace/run.py --output "$out/maxwell-trace.json"
@@ -65,6 +67,7 @@ burgers="$cache/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/impleme
 vlasov="$cache/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations"
 mhd="$cache/IdealMHD/beeff1a31d5b738edb877b08d8a32ce390509cb2/implementations"
 python3 "$suite/ad3/verify.py" --cache "$cache" --timing-fixtures --results "$out/ad3.json"
+python3 "$suite/burgers_exact/run.py" --cache "$cache" --out "$out/burgers-exact.json"
 python3 "$suite/burgers_dg/verify.py" --source-dir "$burgers" --output "$out/dg.json"
 python3 "$suite/dg_synthesis/verify.py" --source-dir "$burgers" --output "$out/generated.json"
 python3 "$suite/burgers2/verify.py" --output "$out/burgers2.json"

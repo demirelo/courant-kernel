@@ -199,3 +199,9 @@ jobs:
         run: |
           python3 -m unittest -v tools/test_maxwell_line.py tools/test_maxwell_records.py
           .lake/ad2-env/bin/python benchmarks/lanyon/maxwell_trace/run.py --cc clang --output .lake/maxwell-trace.json
+      - name: Check Burgers against exact fractions and replay native steps in Lean
+        run: |
+          py=.lake/ad2-env/bin/python
+          python3 tools/test_burgers_records.py
+          "$py" benchmarks/lanyon/burgers_exact/run.py --cc cc --cache .lake/public-pde --out .lake/burgers-exact.json
+          "$py" benchmarks/lanyon/burgers_trace/run.py --cc clang --output .lake/burgers-trace.json

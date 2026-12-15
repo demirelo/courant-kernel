@@ -29,6 +29,15 @@ The [Maxwell guide](docs/MAXWELL.md) follows both propagation directions
 from physical fluxes to the limited scalar waves. It also shows why a
 one-dimensional variation bound does not extend to arbitrary 2D fields.
 
+## Verify Burgers flow through a shock
+
+The [line proof](CourantKernel/BurgersEvolution.lean) covers repeated
+steps with periodic or open boundaries. The [small-grid tests](benchmarks/lanyon/burgers_exact/README.md)
+compare both implementations with exact fractions. The [floating-point
+replay](benchmarks/lanyon/burgers_trace/README.md) compares every completed
+step on 25 cases. These checks apply to the discrete method. They do
+not establish convergence to the entropy solution.
+
 ## Generate and verify Burgers DG terms
 
 The [volume generator](tools/synthesize_burgers.py) integrates polynomial

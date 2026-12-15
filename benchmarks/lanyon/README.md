@@ -12,6 +12,12 @@ The [Maxwell guide](../../docs/MAXWELL.md) separates exact conservation
 and characteristic variation results from a [binary64 replay](maxwell_trace/README.md)
 of every completed step on 13 native CK cases.
 
+The [Burgers proof](../../docs/BURGERS-VERIFY-PRD.md) covers variation,
+range and mass for the real finite-volume method. The [fraction
+tests](burgers_exact/README.md) compare 15,500 small-grid solves per
+implementation. The [binary64 replay](burgers_trace/README.md) checks
+the original 16 CK schedules and nine additional cases.
+
 ## Published benchmark problems
 
 | Problem | What CK checked | Remaining limit |
@@ -128,7 +134,7 @@ scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.p
 ## Source inventory and outstanding work
 
 The [component table](COVERAGE.md) separates formula checks from
-the additional numerical studies for 24 components. The independent
+the additional numerical studies for 26 components. The independent
 [flux audit](flux_audit/README.md) covers 144 directions across 72
 pinned C files. The 132 nonrelativistic directions matched the stated
 convective formulas. The 12 relativistic directions matched a local
