@@ -1,6 +1,17 @@
 # Generated Euler components on a four-region gas flow
 
-**Generated CK ran faster in all pairs.** The median ratio of adapted public C time to generated CK time
+**Consistent win in all eight local pairs.** R38 used a shared flux
+against adapted Lanyon C. The explicit two-wave mode and Lanyon's
+hosted benchmark require separate comparisons.
+Ratios use the original nanosecond observations before rounding.
+Each of the 16 timed solves reproduced the entire input, output and
+diagnostic record of its own preflight. Seeds 811620 and 403207
+determined the two process orders. The [raw logs](#full-size-comparison)
+record both seeds, execution order, library and preflight hashes and
+all output digests. The one-minute load average rose from 8.15 to 13.24.
+The frozen code calls this result “Generated faster in all pairs.”
+
+The median ratio of adapted public C time to generated CK time
 was 1.082× on the 800 × 800 grid. The eight ratios ranged from
 1.034× to 1.172×. The median was 1.082× with CK first and 1.082×
 with adapted C first.
