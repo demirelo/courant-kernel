@@ -1,0 +1,36 @@
+{
+  "gates": {
+    "euler_error_recorded": true,
+    "solve_error_recorded": true,
+    "blob_error_recorded": true,
+    "unaffected_variants_identical": true,
+    "unaffected_native_checks_identical": true,
+    "unaffected_pinned_probes_identical": true,
+    "aggregate_failure_recorded": true
+  },
+  "first_euler_failure": {
+    "pass": false,
+    "status": "error",
+    "error": "Injected Euler stage failure",
+    "error_type": "KernelError",
+    "kernel_status": 3
+  },
+  "full_solve_failure": {
+    "pass": false,
+    "status": "error",
+    "error": "Injected SSPRK2 solve failure",
+    "error_type": "KernelError",
+    "kernel_status": 4
+  },
+  "pinned_blob_failure": {
+    "url": "https://raw.githubusercontent.com/lanyonai/ElectrostaticVlasov/f43676e2eb1c39917747ef373b8402aa60867016/implementations/es_vlasov_2x3v.c",
+    "expected_git_blob": "b8a65b256d5e2f3ca2250ece5353af01afd96597",
+    "pass": false,
+    "status": "error",
+    "failure": "Git blob mismatch (1e301f0b5bfff06ce8a8955868d2815cc81628b5 instead of b8a65b256d5e2f3ca2250ece5353af01afd96597)",
+    "error_type": "ValueError"
+  },
+  "baseline_exit_status": 0,
+  "injected_exit_status": 1,
+  "pass": true
+}

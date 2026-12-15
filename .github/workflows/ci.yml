@@ -137,3 +137,20 @@ jobs:
           clang -std=c11 -O3 -ffp-contract=off -fno-fast-math -Wall -Wextra -Wpedantic -Werror \
             solver/mhd2_test.c -lm -o .lake/ck-mhd2-test
           .lake/ck-mhd2-test
+      - name: Check generated volume identities, DG shocks and fixed-field kinetic transport
+        run: |
+          py=.lake/ad2-env/bin/python
+          python3 -m unittest -v tools/test_burgers_volume.py
+          CC=clang "$py" benchmarks/lanyon/burgers_dg/verify.py --output .lake/burgers-dg.json
+          CC=clang "$py" benchmarks/lanyon/vlasov/run.py --output .lake/vlasov.json
+          CC=clang "$py" benchmarks/lanyon/vlasov/failure_test.py --output .lake/vlasov-failure.json
+          CC=clang "$py" benchmarks/lanyon/mhd2/audit.py --output .lake/ck-mhd2-audit.json
+          CC=clang "$py" benchmarks/lanyon/dg_synthesis/verify.py --output .lake/burgers-generated.json
+          dg=benchmarks/lanyon/dg_synthesis
+          "$py" "$dg/highres/compare.py" "$dg"/timing-m4-max-{1,2}.json \
+            "$dg"/highres/timing-m4-max-{1,2}.json --output .lake/dg-timing-review.json
+          cmp "$dg/highres/four-run-m4-max.json" .lake/dg-timing-review.json
+      - name: Check flux audit controls and ledger coverage
+        run: |
+          python3 benchmarks/lanyon/test_coverage.py
+          python3 -B -m unittest discover -s benchmarks/lanyon/flux_audit -v

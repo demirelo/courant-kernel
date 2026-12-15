@@ -14,6 +14,28 @@ Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the
 [Euler shock interaction](benchmarks/lanyon/euler/README.md). The
 benchmark results do not establish parity with the hosted Lanyon service.
 
+The [component inventory](benchmarks/lanyon/COVERAGE.md) separates
+checks of individual formulas from time-dependent experiments. See the
+[fixed-field Vlasov study](benchmarks/lanyon/vlasov/README.md) for
+six phase-space configurations, or the [MHD report](benchmarks/lanyon/mhd2/README.md)
+for an example that missed a numerical threshold.
+
+## Generate and verify Burgers DG terms
+
+The [volume generator](tools/synthesize_burgers.py) integrates polynomial
+products exactly and emits C for Legendre degrees one and two. The
+[Lean proof](CourantKernel/ModalFlux.lean) evaluates the integrals. A
+test reads the emitted C expressions and checks their rational forms in
+Lean. It also tests a changed constant and a misplaced product. The
+[numerical report](benchmarks/lanyon/dg_synthesis/README.md) checks the
+floating-point outputs and measures the cost of these terms alone.
+
+```sh
+lake build CourantKernel.ModalFlux
+python3 tools/synthesize_burgers.py --check
+python3 -m unittest -v tools/test_burgers_volume.py
+```
+
 ## Synthesize a final-time solver
 
 [Generate a plan](docs/SYNTHESIS.md) for a periodic 2D advection–diffusion

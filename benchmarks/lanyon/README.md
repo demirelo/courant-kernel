@@ -23,6 +23,33 @@ input reuse, integration, timing boundaries and controller policy. Adapter
 costs count toward the adapted method. A result for a modified adapter
 does not measure the original algorithm.
 
+## Local execution times
+
+Each ratio divides the elapsed time with the adapted public components
+by CK time on the same Apple M4 Max. Larger than one favors CK.
+A reused plan still computes a new solution. The reports document
+the arithmetic, integration and adapter costs for each comparison.
+
+| Test | Fresh plan | Reused plan | Interpretation |
+|---|---:|---:|---|
+| [1D pulse](wave1/README.md) | 2.81× | 2.82× | Same predictor with a different reconstruction and fluctuation implementation |
+| [Maxwell](maxwell/README.md) | 1.357× | 1.354× | Both paths apply characteristic projection |
+| [Burgers](burgers/README.md) | 1.416–1.423× | 1.416–1.423× | Range of paired medians across four conditions |
+
+The [Euler trial](euler/README.md) compared complete 800² solves in
+both execution orders. The original native version took longer in
+both pairs. After a limiter rewrite, the two ratios were 1.173× and
+1.063×. The gap changed with order. Two pairs on one machine do not
+establish a general speed advantage.
+
+The [Burgers volume experiment](dg_synthesis/highres/README.md) uses
+different timing boundaries. It measures only the volume terms.
+After a 512 MiB sweep, the median of public Gauss time divided by
+generated CK time was 1.23× for degree one and 1.50× for degree two.
+All 48 pairs per degree favored the generated code. The small batches
+gave inconclusive results under the combined two-tick rule. These
+numbers cannot predict complete solve times.
+
 ## Additional numerical tests
 
 | Public example | Evidence | Scope |
@@ -35,6 +62,9 @@ does not measure the original algorithm.
 | [Third-order Maxwell cavity](cavity3/README.md) | Same Gaussian and walls plus a test of all eight fields | CK only. All 62 checks passed. The original failure remains in the row above. |
 | [1D ideal MHD](mhd1/README.md) | Brio–Wu shock tube on five grids through 16,384 cells | The pinned flux and limiter passed. Wave speeds differed on all 256 sampled interfaces. No speed ratio. |
 | [2D ideal MHD](mhd2/README.md) | Orszag–Tang on four grids to 1,024² | The finest grid missed the symmetry limit. A separate run with reflected initial averages preserved symmetry. Wave speed probes failed. |
+| [Burgers DG](burgers_dg/README.md) | Sine and open pulse, degrees one and two | The adapted interface evaluates zero flux on two zero states. The raw routines returned nonfinite fluctuations. |
+| [Synthesized DG terms](dg_synthesis/README.md) | Degree-one and degree-two weak volume integrals | The timing comparison covers only the volume calculation. |
+| [Fixed electrostatic Vlasov](vlasov/README.md) | 18 transport cases across six variants, plus a double well | Only raw fluxes use public code. The double well uses local parameters. |
 | [Steady variable flow](../chebyshev/README.md) | Vortex and shear with two sources of coefficients | CK-designed algorithm test. [Arnoldi trial](../krylov/README.md) retained separately. |
 
 ## Mathematical checks
@@ -46,13 +76,29 @@ result up to one, and conservation. [WaveSystems](../../CourantKernel/WaveSystem
 connects the real step-count inequalities and the finite-volume flux
 identities. It covers periodic component balance, the scalar Burgers shock
 speed, transverse Maxwell eigenmodes and the two-stage balance formula.
+[Phase](../../CourantKernel/Phase.lean) bounds the scalar real upwind
+update in a single cell given admissible neighboring data and stage
+traces. It also checks energy conservation along an exact double-well
+characteristic. [BurgersDG](../../CourantKernel/BurgersDG.lean) proves
+a cell-average bound under nodal and time-step assumptions.
+[ModalFlux](../../CourantKernel/ModalFlux.lean) evaluates the exact
+weak volume integrals for the same polynomial basis.
+
 No theorem here proves full nonlinear solver correctness or general
 floating-point stability. The C and Lean Float comparison checks 43,534
 scalar values from ten trajectories. Run `python3 benchmarks/lanyon/check_wave.py`.
 
 ## Source inventory and outstanding work
 
-The [component table](COVERAGE.md) links each pair to available numerical evidence.
+The [component table](COVERAGE.md) separates formula checks from
+the additional numerical studies for 22 components. The independent
+[flux audit](flux_audit/README.md) covers 144 directions across 72
+pinned C files. The 132 nonrelativistic directions matched the stated
+convective formulas. The 12 relativistic directions matched a local
+formula convention. A [longitudinal test](../../docs/GR-FLUX-CHECK.md)
+found an eigenvalue of 1/2 where the published spectrum gives 1/4.
+The cause remains open.
+
 The [corpus report](CORPUS.md) records 72 C and Lean pairs in seven
 repositories. The [pinned index](upstream.json) identifies both files
 in each pair. Compilation and file presence do not imply numerical
@@ -60,11 +106,9 @@ coverage. The seven repositories provide more variants than the four
 benchmark problems above. The separate LanyonScripts repository and
 the gkeyll fork are outside this inventory.
 
-Full coverage remains open. Examples include the [DG Burgers
-runs](https://lanyon.ai/research/burgers-equation/), the [Euler cylinder
+Full coverage remains open. Examples include the [Euler cylinder
 flows](https://lanyon.ai/research/euler-equations/), [relativistic
 Maxwell](https://lanyon.ai/research/gr-maxwell/), [conducting cylinder in ideal
-MHD](https://lanyon.ai/research/ideal-mhd/), [electrostatic
-Vlasov](https://github.com/lanyonai/ElectrostaticVlasov), and the
+MHD](https://lanyon.ai/research/ideal-mhd/), and the
 remaining multidimensional and diffusion variants. Use the linked
 reports to distinguish reproduced settings from local assumptions.
