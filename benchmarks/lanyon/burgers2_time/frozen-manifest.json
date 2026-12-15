@@ -1,0 +1,65 @@
+{
+  "format": "ck-burgers2-timing-freeze-v1",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "flags": [
+    "-std=c11",
+    "-O3",
+    "-mcpu=apple-m4",
+    "-fno-lto",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fPIC",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror"
+  ],
+  "pins": {
+    "1": {
+      "path": "inviscid_burgers_2d_dg_p1.c",
+      "url": "https://raw.githubusercontent.com/lanyonai/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_2d_dg_p1.c",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "git_blob_sha1": "1cecec56777bcfe00ed090afedcb68fe0dfca4ff",
+      "sha256": "6a7c4a89a953e335738945c8859b67270a3fb156e21c69ef342e1b3e38babb10",
+      "adapted_faces_eligible": true,
+      "public_volume_compatible": false
+    },
+    "2": {
+      "path": "inviscid_burgers_2d_dg_p2.c",
+      "url": "https://raw.githubusercontent.com/lanyonai/BurgersEquation/dd9b081228ea598daa1a097726a84246f94c075d/implementations/inviscid_burgers_2d_dg_p2.c",
+      "revision": "dd9b081228ea598daa1a097726a84246f94c075d",
+      "git_blob_sha1": "c9149cee33f87da9220f22e69303ad53d54246ec",
+      "sha256": "bb014a5fea9d7d34bfcb9cfc57d95385e7557cd6f06a197519feebfccc6e1dda",
+      "adapted_faces_eligible": true,
+      "public_volume_compatible": false
+    }
+  },
+  "accuracy": "benchmarks/lanyon/burgers2/results-m4-max.json",
+  "probe": "benchmarks/lanyon/burgers2_probe/results.json",
+  "protocol": "docs/BURGERS2-PRD.md",
+  "files": {
+    "benchmarks/lanyon/burgers2/oracle.py": "afa9853b35afb5be095b85882aba4d098c5b98930c4448581eca9141109a9f0d",
+    "benchmarks/lanyon/burgers2/reference.py": "c5b02dada420586d8215bd503f82d4a3dca8e56715575d6a5d21d75c0c33421d",
+    "benchmarks/lanyon/burgers2/results-m4-max.json": "760ee2ab4c7317b0afa6c563de6e1aa99667e8b103c8a50c085dfe941fbae9d2",
+    "benchmarks/lanyon/burgers2/verify.py": "81b468ade2188a28e74f59b451ab61b2225d726506a15d8b77ac5047a304b4cc",
+    "benchmarks/lanyon/burgers2_probe/public_adapter.c": "0422a5db79b9a73e4b6f89478e5b668c11b4bd240cefca0187df4dfddb8750a5",
+    "benchmarks/lanyon/burgers2_probe/public_adapter.h": "600e889d7b94c28b27c75f836ab48a374edede2fa1598a8c509ce7077ac2f508",
+    "benchmarks/lanyon/burgers2_probe/results.json": "d94767b7c5b95c8fc0b83d1a57131da1188013a2e5590b92ebb253a60d91fcec",
+    "benchmarks/lanyon/burgers2_time/counter.c": "bece45af12b1d7e6ec6b28441f6c0221f5ca13133688a2c724ebae53bfe5117d",
+    "benchmarks/lanyon/burgers2_time/driver.c": "f07b253ae18c93c94e26ac804147c58db2a78e8f28a991f79d7ebbf3bc6cd0b8",
+    "benchmarks/lanyon/burgers2_time/protocol.py": "1bb5bf87c44589b3679c389f2c9af8248787c5a3056c493424fbef05b7237aad",
+    "benchmarks/lanyon/burgers2_time/review.py": "27df028c0a92fd082a44ed84e66fde0a4bfea978d33d2dd51fa264b6c85d7f77",
+    "benchmarks/lanyon/burgers2_time/run.py": "494ca82a3480c87146f3efdb9958b7fb24dff3a463fdeb4f58a32226f783a43e",
+    "benchmarks/lanyon/burgers2_time/timer.c": "1016c8cef1ac333eaebca37f1cae975d47faf310e1c6e7600097b009eba47ca7",
+    "benchmarks/lanyon/upstream.json": "0ad5bbfa7d8cca9e89a916a70ac3822229c35189ea332843a7d0df9b0d16dc32",
+    "docs/BURGERS2-PRD.md": "fbb47776e24e2674b5312f5c2320203f33cf7891cea617235cf3a6b8d0ff2a00",
+    "solver/burgers2.c": "1c6c0b5d94489b1d487a462d280600decef6e9df00e5a2d623cd37721b72d9a5",
+    "solver/burgers2.h": "0b70f8c1d6d5470c0cbae31e86af0dde12d52aa1bed0d4d4c5ba392da8eb1c87",
+    "solver/burgers2_internal.h": "b7c8cb595dc25b02e46cac7a3e2702bdb98dec48160352dda71b7c3b7ab3b980",
+    "solver/burgers2_quadrature.h": "fb9d60763669f22002ac170a197368a7f85fb04f83c5b22b13245fc6e3173d93",
+    "solver/burgers2_volume.c": "2007542bfea428bef83d547e341b0782f5b38e48b68f62ce488b35247c7993b3",
+    "solver/burgers2_volume_generated.h": "fa0a4f39ca12c4b425879bdd7058e62ff76cb7b82f230cbb0e2ccf2b740f04cb",
+    "tools/synthesize_burgers.py": "813a73ecc16c24a93e537a526937ab8a8b298aca0a13a236f310c799c63cdda9",
+    "tools/synthesize_burgers2.py": "fe888fc19db7588a59e112381fd4dada707919f33f36c6251ba93d0b689ea450"
+  }
+}
