@@ -44,6 +44,7 @@ cache=.lake/public-pde
 suite=benchmarks/lanyon
 python3 "$suite/inventory.py" --cache "$cache" --check-c --out "$out/inventory.json"
 python3 "$suite/flux_audit/run.py" --cache "$cache" --results "$out/flux.json" --provenance "$out/compiler.json"
+python3 "$suite/diffusion_audit/run.py" --cache "$cache" --results "$out/diffusion.json"
 python3 "$suite/test_coverage.py"
 python3 -m unittest discover -s "$suite/flux_audit" -v
 ```

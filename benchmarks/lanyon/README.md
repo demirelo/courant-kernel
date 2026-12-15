@@ -112,6 +112,13 @@ formula convention. A [longitudinal test](../../docs/GR-FLUX-CHECK.md)
 found an eigenvalue of 1/2 where the published spectrum gives 1/4.
 The cause remains open.
 
+The [scalar diffusion study](diffusion_audit/README.md) checks 48 directions
+in 28 advection–diffusion and viscous Burgers files. The tests include
+nonsymmetric tensors, unequal spacing and cancellation. They cover
+the scalar interface gradient and diffusive flux functions. The DG
+files also contain these scalar functions. A matching scalar result
+does not verify the DG diffusion method.
+
 The [corpus report](CORPUS.md) records 72 C and Lean pairs in seven
 repositories. The [pinned index](upstream.json) identifies both files
 in each pair. Compilation and file presence do not imply numerical

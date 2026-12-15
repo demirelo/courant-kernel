@@ -81,6 +81,40 @@ def raw_fluxes(audit, pins, digest):
     return len(seen)
 
 
+def diffusion_axes(report, pins, digest):
+    """Keep scalar centered-difference evidence separate from complete solves."""
+    expected = {(repo, name, axis): (pin["revision"], blobs["C"])
+                for repo, pin in pins.items() for name, blobs in pin["variants"].items()
+                if name.startswith(("advection_diffusion_", "viscous_burgers_"))
+                for axis in axes(name)}
+    if report["manifest_sha256"] != digest or report["coverage_issues"]:
+        raise ValueError("diffusion inventory changed")
+    for name in ("model.py", "native.py", "run.py"):
+        actual = hashlib.sha256((HERE/"diffusion_audit"/name).read_bytes()).hexdigest()
+        if report["audit_source_sha256"][name] != actual:
+            raise ValueError("diffusion audit source changed")
+    seen = set()
+    for row in report["rows"]:
+        key = row["repository"], row["variant"], row["axis"]
+        if key not in expected or key in seen:
+            raise ValueError(f"unexpected diffusion evidence for {key}")
+        seen.add(key)
+        revision, blob = expected[key]
+        gradients = row["interface_gradient"]
+        if (row["revision"] != revision or row["git_blob_sha1"] != blob or
+                row["observed_git_blob_sha1"] != blob or row["status"] != "pass" or
+                row["rejected_inputs"] or set(gradients) != set(axes(key[1]))):
+            raise ValueError(f"incomplete diffusion evidence for {key}")
+        for stat in (row["prescribed_flux"], row["interface_flux"], *gradients.values()):
+            if (stat["status"] != "pass" or stat["failed_samples"] or
+                    not stat["observations"] == stat["required"] > 0 or
+                    not 0 <= Fraction(stat["worst_scaled_error"]["value"]) <= Fraction(1, 10**12)):
+                raise ValueError(f"failed diffusion check for {key}")
+    if seen != set(expected):
+        raise ValueError("missing diffusion evidence")
+    return {name for _, name, _ in seen}, len(seen)
+
+
 def render():
     source = (HERE/"upstream.json").read_bytes()
     pins = json.loads(source)
@@ -89,6 +123,8 @@ def render():
         raise ValueError("pinned inventory changed")
     audit = json.loads((HERE/"flux_audit/results.json").read_text())
     n_flux = raw_fluxes(audit, pins, inventory["manifest_sha256"])
+    diff = json.loads((HERE/"diffusion_audit/results.json").read_text())
+    diffusion, n_diff = diffusion_axes(diff, pins, inventory["manifest_sha256"])
     files = {(f["repository"],f["variant"],f["kind"]): f for f in inventory["files"]}
     lines = ["# Public component coverage", "",
              f"The [flux audit](flux_audit/README.md) checked {n_flux} directional formulas",
@@ -99,10 +135,14 @@ def render():
              "specified convective fluxes. Only the final column counts extra experiments.",
              "A raw flux match gives",
              "no evidence about the full solver, diffusion, limiters or speed.", "",
+             f"The [diffusion audit](diffusion_audit/README.md) checked {n_diff} directions in",
+             f"{len(diffusion)} files. It checks scalar gradients and diffusive fluxes.",
+             "A file with DG functions can also contain scalar functions. A scalar",
+             "pass gives no evidence about modal diffusion or jump terms.", "",
              "Each row has a C syntax check and a Lean source check. Lean source presence",
              "does not establish proof validity. The [inventory](CORPUS.md) records warnings.",
              "The [comparison index](README.md) explains outstanding differences.", "",
-             "| Repository | Component | C syntax | Lean file | Raw flux | Additional numerical work |",
+             "| Repository | Component | C syntax | Lean file | Convective flux | Scalar diffusion | Additional numerical work |",
              "|---|---|---|---|---|---|"]
     names = set()
     for repo, pin in pins.items():
@@ -123,13 +163,14 @@ def render():
                 ref = f"[{text}]({path}/README.md)"
             url = f"https://github.com/lanyonai/{repo}/blob/{pin['revision']}"
             label = ", ".join(axes(name))
+            diff_label = label if name in diffusion else "—"
             if repo == "GeneralRelativisticMaxwell":
                 label += " (convention only)"
             lines.append(f"| {repo} | [`{name}`]({url}/implementations/{name}.c) | "
-                         f"{'Accepted' if ok else 'Failed'} | [Present]({url}/proofs/{name}.lean) | {label} | {ref} |")
+                         f"{'Accepted' if ok else 'Failed'} | [Present]({url}/proofs/{name}.lean) | {label} | {diff_label} | {ref} |")
     if len(files)!=len(inventory["files"]) or len(files)!=2*len(names) or CASES.keys()-names:
         raise ValueError("inventory mismatch")
-    lines.insert(2,f"Additional numerical work touches {len(CASES)} of {len(names)} component pairs.\n")
+    lines.insert(2,f"Beyond the two flux audits, numerical work touches {len(CASES)} of {len(names)} component pairs.\n")
     return "\n".join(lines)+"\n"
 
 

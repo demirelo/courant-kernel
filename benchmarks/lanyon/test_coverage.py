@@ -31,6 +31,26 @@ class CoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved raw flux"):
             self.count()
 
+    def test_diffusion_evidence(self):
+        data = json.loads((HERE / "diffusion_audit/results.json").read_text())
+        names, count = ledger.diffusion_axes(data, self.pins, self.digest)
+        self.assertEqual((len(names), count), (28, 48))
+        data["rows"].pop()
+        with self.assertRaisesRegex(ValueError, "missing diffusion evidence"):
+            ledger.diffusion_axes(data, self.pins, self.digest)
+
+    def test_diffusion_failed_sample(self):
+        data = json.loads((HERE / "diffusion_audit/results.json").read_text())
+        data["rows"][0]["interface_flux"]["failed_samples"].append({"sample": "changed sign"})
+        with self.assertRaisesRegex(ValueError, "failed diffusion check"):
+            ledger.diffusion_axes(data, self.pins, self.digest)
+
+    def test_diffusion_missing_gradient(self):
+        data = json.loads((HERE / "diffusion_audit/results.json").read_text())
+        data["rows"][0]["interface_gradient"].pop("x")
+        with self.assertRaisesRegex(ValueError, "incomplete diffusion evidence"):
+            ledger.diffusion_axes(data, self.pins, self.digest)
+
     def test_missing_provenance(self):
         self.audit["compiler_provenance_sha256"] = ""
         with self.assertRaisesRegex(ValueError, "compiler provenance"):

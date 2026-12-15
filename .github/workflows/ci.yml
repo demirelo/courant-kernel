@@ -166,7 +166,10 @@ jobs:
           py=.lake/ad2-env/bin/python
           python3 -m unittest -v tools/test_tensor_flux.py
           python3 -B -m unittest discover -s benchmarks/lanyon/burgers2_probe -v
-          python3 benchmarks/lanyon/burgers2_probe/run.py --results .lake/burgers2-faces.json
+          python3 benchmarks/lanyon/inventory.py --cache .lake/public-pde --out .lake/inventory.json
+          python3 benchmarks/lanyon/burgers2_probe/run.py --cache .lake/public-pde --results .lake/burgers2-faces.json
+          python3 -B -m unittest discover -s benchmarks/lanyon/diffusion_audit -v
+          python3 benchmarks/lanyon/diffusion_audit/run.py --cache .lake/public-pde --results .lake/diffusion.json
           "$py" benchmarks/lanyon/burgers2/verify.py --output .lake/burgers2.json
           clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
             -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=off -Isolver \
