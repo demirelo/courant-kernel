@@ -17,6 +17,11 @@ Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the
 [Euler shock interaction](benchmarks/lanyon/euler/README.md). The
 benchmark results do not establish parity with the hosted Lanyon service.
 
+CK can generate two nonlinear Burgers updates. The [shared flux](benchmarks/lanyon/bg_generated/README.md)
+computes each interface once. The [explicit waves](benchmarks/lanyon/bw_generated/README.md)
+preserve the handwritten arithmetic order. Lean proves that the two
+methods give the same evolution over the reals.
+
 The [component inventory](benchmarks/lanyon/COVERAGE.md) separates
 checks of individual formulas from time-dependent experiments. The
 [scalar wave audit](benchmarks/lanyon/lf_audit/README.md) shows why

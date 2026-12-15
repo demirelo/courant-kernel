@@ -8,6 +8,12 @@ no comparable hosted generation or panel results. The times here measure
 local CPU execution. They answer a narrower question. What changes when
 CK replaces public numerical components in the same driver?
 
+The [generated Burgers flux](bg_generated/README.md) beat adapted public C
+by a factor of 1.84–1.85 across four local cases. The [generated wave
+form](bw_generated/README.md) beat the same comparator by a factor of
+1.41–1.43 and matched handwritten CK. Each campaign used two processes,
+fresh plans, both orders and complete field verification.
+
 The [pulse compiler](pulse/README.md) also measures the cost of
 generating and verifying a solver from two structured inputs. It
 compares the emitted code against handwritten CK and adapted public C

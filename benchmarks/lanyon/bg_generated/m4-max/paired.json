@@ -1,0 +1,292 @@
+{
+  "conditions": [
+    {
+      "case": "sine_pre_shock",
+      "baseline": "native",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 1067604.0,
+          "baseline_ns": 1382541.5,
+          "paired_median": 1.294889246122266,
+          "ck_first": 1.2953750821424839,
+          "baseline_first": 1.2946422600902014,
+          "interval_95": [
+            1.2935277159264034,
+            1.2958774392607757
+          ],
+          "max_gap": 1.2212453270876722e-15,
+          "interval_seed": 441018
+        },
+        {
+          "ck_ns": 1066124.5,
+          "baseline_ns": 1380083.0,
+          "paired_median": 1.294838706854447,
+          "ck_first": 1.2948162142393085,
+          "baseline_first": 1.2950477606677362,
+          "interval_95": [
+            1.2942244677471797,
+            1.2952808803218638
+          ],
+          "max_gap": 1.2212453270876722e-15,
+          "interval_seed": 441118
+        }
+      ]
+    },
+    {
+      "case": "sine_pre_shock",
+      "baseline": "adapted",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 1068229.5,
+          "baseline_ns": 1971437.5,
+          "paired_median": 1.8457968814922028,
+          "ck_first": 1.8447705330188011,
+          "baseline_first": 1.8474785435384016,
+          "interval_95": [
+            1.8408893347019628,
+            1.8493733545749151
+          ],
+          "max_gap": 1.2212453270876722e-15,
+          "interval_seed": 441019
+        },
+        {
+          "ck_ns": 1066646.0,
+          "baseline_ns": 1968521.0,
+          "paired_median": 1.8453122732545055,
+          "ck_first": 1.8453122732545055,
+          "baseline_first": 1.8450719779846545,
+          "interval_95": [
+            1.8397225519413727,
+            1.84777887092996
+          ],
+          "max_gap": 1.2212453270876722e-15,
+          "interval_seed": 441119
+        }
+      ]
+    },
+    {
+      "case": "sine_shocked",
+      "baseline": "native",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 3864979.0,
+          "baseline_ns": 5018583.5,
+          "paired_median": 1.2974437175422349,
+          "ck_first": 1.2961859907589428,
+          "baseline_first": 1.2993580690808793,
+          "interval_95": [
+            1.296100067693294,
+            1.300150491952935
+          ],
+          "max_gap": 7.66053886991358e-15,
+          "interval_seed": 441020
+        },
+        {
+          "ck_ns": 3861646.5,
+          "baseline_ns": 5021021.0,
+          "paired_median": 1.299075155338543,
+          "ck_first": 1.2975796608298558,
+          "baseline_first": 1.3007920637537025,
+          "interval_95": [
+            1.2975702846881567,
+            1.3018077102604513
+          ],
+          "max_gap": 7.66053886991358e-15,
+          "interval_seed": 441120
+        }
+      ]
+    },
+    {
+      "case": "sine_shocked",
+      "baseline": "adapted",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 3867208.0,
+          "baseline_ns": 7168437.5,
+          "paired_median": 1.8530932300198537,
+          "ck_first": 1.85653637669993,
+          "baseline_first": 1.8512986282374644,
+          "interval_95": [
+            1.851044295822429,
+            1.8582656916868174
+          ],
+          "max_gap": 7.66053886991358e-15,
+          "interval_seed": 441021
+        },
+        {
+          "ck_ns": 3867083.0,
+          "baseline_ns": 7170854.5,
+          "paired_median": 1.8540142403706457,
+          "ck_first": 1.853245956069824,
+          "baseline_first": 1.8545932793421964,
+          "interval_95": [
+            1.848010416524264,
+            1.8567640316795322
+          ],
+          "max_gap": 7.66053886991358e-15,
+          "interval_seed": 441121
+        }
+      ]
+    },
+    {
+      "case": "pulse_shock_before_fan",
+      "baseline": "native",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 3205417.0,
+          "baseline_ns": 4172020.5,
+          "paired_median": 1.3011607453976697,
+          "ck_first": 1.3009198465229557,
+          "baseline_first": 1.3014784620116622,
+          "interval_95": [
+            1.2995555051410408,
+            1.3024790688916155
+          ],
+          "max_gap": 2.3592239273284576e-15,
+          "interval_seed": 441022
+        },
+        {
+          "ck_ns": 3202104.5,
+          "baseline_ns": 4173978.5,
+          "paired_median": 1.302949558055004,
+          "ck_first": 1.305527263884811,
+          "baseline_first": 1.3002486740708827,
+          "interval_95": [
+            1.3006851304899052,
+            1.304696158470085
+          ],
+          "max_gap": 2.3592239273284576e-15,
+          "interval_seed": 441122
+        }
+      ]
+    },
+    {
+      "case": "pulse_shock_before_fan",
+      "baseline": "adapted",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 3211437.0,
+          "baseline_ns": 5894854.0,
+          "paired_median": 1.838877323322008,
+          "ck_first": 1.8390249499730236,
+          "baseline_first": 1.8337501319673186,
+          "interval_95": [
+            1.8337501319673186,
+            1.8400188474118535
+          ],
+          "max_gap": 2.3592239273284576e-15,
+          "interval_seed": 441023
+        },
+        {
+          "ck_ns": 3201750.0,
+          "baseline_ns": 5897479.0,
+          "paired_median": 1.84231601663006,
+          "ck_first": 1.841684822999158,
+          "baseline_first": 1.8424628041611633,
+          "interval_95": [
+            1.8390056846511516,
+            1.8442379113641127
+          ],
+          "max_gap": 2.3592239273284576e-15,
+          "interval_seed": 441123
+        }
+      ]
+    },
+    {
+      "case": "pulse_shock_after_fan",
+      "baseline": "native",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 9559375.0,
+          "baseline_ns": 12455271.0,
+          "paired_median": 1.3028472397852395,
+          "ck_first": 1.3046218444705318,
+          "baseline_first": 1.3024578932130062,
+          "interval_95": [
+            1.3012933210416608,
+            1.3046278025572104
+          ],
+          "max_gap": 8.520961713998076e-15,
+          "interval_seed": 441024
+        },
+        {
+          "ck_ns": 9568104.0,
+          "baseline_ns": 12468500.0,
+          "paired_median": 1.303105117884718,
+          "ck_first": 1.3034906248530707,
+          "baseline_first": 1.3021237537982127,
+          "interval_95": [
+            1.2995661351040206,
+            1.3043247492128562
+          ],
+          "max_gap": 8.520961713998076e-15,
+          "interval_seed": 441124
+        }
+      ]
+    },
+    {
+      "case": "pulse_shock_after_fan",
+      "baseline": "adapted",
+      "decision": "Generated faster",
+      "identity": false,
+      "merged": false,
+      "runs": [
+        {
+          "ck_ns": 9560771.0,
+          "baseline_ns": 17591541.5,
+          "paired_median": 1.839912506693664,
+          "ck_first": 1.8404213519262322,
+          "baseline_first": 1.8394237466772472,
+          "interval_95": [
+            1.8381455291672657,
+            1.8412488718559115
+          ],
+          "max_gap": 8.520961713998076e-15,
+          "interval_seed": 441025
+        },
+        {
+          "ck_ns": 9563375.0,
+          "baseline_ns": 17588042.0,
+          "paired_median": 1.8392487172902934,
+          "ck_first": 1.836848295694852,
+          "baseline_first": 1.840869746553658,
+          "interval_95": [
+            1.8363386175476348,
+            1.840869746553658
+          ],
+          "max_gap": 8.520961713998076e-15,
+          "interval_seed": 441125
+        }
+      ]
+    }
+  ],
+  "measured_solves": 98304,
+  "solves_per_block": 128,
+  "ratio": "baseline / generated",
+  "margin": 1.02,
+  "raw_sha256": [
+    "56b63afa6a6a8b1d6f9f53c44a9595de51ee6d4004dacbd9b2d3a6717f8b632b",
+    "9bbc4eb893af49b91266eca8ff04c8fcde9c96cdaf882c9814fd6094f967a17e"
+  ]
+}

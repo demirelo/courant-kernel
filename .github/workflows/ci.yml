@@ -345,3 +345,18 @@ jobs:
           "$py" -B tools/test_mx_emit_lean.py
           "$py" -B -m unittest discover -s "$line" -v
           "$py" -B "$line/verify.py" --cc clang --output .lake/maxwell-operators.json
+      - name: Regenerate the two Burgers schedules and check both stages
+        run: |
+          py=.lake/ad2-env/bin/python
+          for mode in bg bw; do
+            line=benchmarks/lanyon/${mode}_generated
+            "$py" -B tools/${mode}_synthesis.py --check
+            "$py" -B tools/${mode}_emit_c.py --check
+            "$py" -B tools/${mode}_emit_lean.py --check --check-mutation
+            "$py" -B -m unittest discover -s "$line" -v
+          done
+          "$py" -B benchmarks/lanyon/bg_generated/verify.py --cc clang --output .lake/bg-replay.json
+          rev=dd9b081228ea598daa1a097726a84246f94c075d
+          file=inviscid_burgers_1d.c
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lanyonai/BurgersEquation/$rev/implementations/$file" -o ".lake/$file"
+          "$py" -B benchmarks/lanyon/bw_generated/verify.py --cc clang --source ".lake/$file" --output .lake/bw-replay.json
