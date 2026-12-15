@@ -20,6 +20,7 @@ out=$(mktemp -d .lake/replay.XXXXXXXX)
 python3 tools/check_repo_contracts.py
 python3 tools/check_axiom_manifest.py
 python3 tools/check_methodology_events.py
+python3 tools/test_maxwell_line.py
 python3 -m unittest -v tools/test_burgers_volume.py tools/test_tensor_flux.py
 ```
 

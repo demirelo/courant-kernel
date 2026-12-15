@@ -1,0 +1,8 @@
+import CourantKernel.AxiomAudit
+
+audit_protected_axioms
+  CourantKernel.MaxwellLine.project_euler_eq_minmod
+  CourantKernel.MaxwellLine.project_ssprk2_eq_minmod
+  CourantKernel.MaxwellLine.ssprk2_characteristic_tvd
+  CourantKernel.MaxwellLine.ssprk2_pair_mass
+  CourantKernel.MaxwellLine.ssprk2_longitudinal

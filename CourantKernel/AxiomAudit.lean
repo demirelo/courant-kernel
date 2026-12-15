@@ -1,3 +1,4 @@
+import CourantKernel.MaxwellLine
 import CourantKernel.TensorStep
 import CourantKernel.TensorFlux
 import CourantKernel.ModalFlux
@@ -68,7 +69,7 @@ elab "audit_protected_axioms " names:ident* : command => do
     if !unexpected.isEmpty then
       throwError "{name} has unexpected axioms: {unexpected.toList}"
 
-audit_axioms 300 :
+audit_axioms 305 :
   CourantKernel.Examples.shiftForward_orderPreserving
   CourantKernel.Examples.shiftForward_translationEquivariant
   CourantKernel.Examples.shiftForward_supNormNonexpansive
@@ -369,5 +370,10 @@ audit_axioms 300 :
   CourantKernel.TensorStep.diagonal_step
   CourantKernel.TensorStep.synthesize_eq
   CourantKernel.TensorStep.mass
+  CourantKernel.MaxwellLine.project_euler_eq_minmod
+  CourantKernel.MaxwellLine.project_ssprk2_eq_minmod
+  CourantKernel.MaxwellLine.ssprk2_characteristic_tvd
+  CourantKernel.MaxwellLine.ssprk2_pair_mass
+  CourantKernel.MaxwellLine.ssprk2_longitudinal
 
 end CourantKernel

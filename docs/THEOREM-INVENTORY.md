@@ -1,7 +1,7 @@
 # Theorem inventory
 
-The inventory covers 300 public theorems. The 23 statement bundles and their
-extensions cover 297. The worked example adds three. The contract checker
+The inventory covers 305 public theorems. The 24 statement bundles and their
+extensions cover 302. The worked example adds three. The contract checker
 verifies the SHA-256 digests and the Lean signature tests check the types.
 
 A domain note that applies to every total-variation statement: the admissible grid domain
@@ -481,3 +481,18 @@ response to the Kth power. The final theorem proves conservation of the
 sum over the grid. These results hold in exact complex arithmetic.
 It does not give a rounding bound for the FFT or a continuum error bound.
 SHA-256 `f93b4a0844bb5e2a16695125b53b9eb3c19b574913dcad4e4a7da4ff822a309c`.
+
+## R23 · Maxwell waves along one coordinate axis
+
+The [R23 statements](../specs/R23-STATEMENTS-v1.txt) cover both axes,
+both transverse polarizations and both signs. The [line model](../CourantKernel/MaxwellLine.lean)
+applies physical flux fluctuations and the within-cell flux change.
+Projection gives the scalar minmod update at each stage and after the
+SSPRK2 blend. Under the scalar CFL condition, each characteristic has
+nonincreasing total variation. The two transverse component sums stay
+constant and the longitudinal components stay fixed at each cell.
+These real-arithmetic guarantees apply to directional evolution.
+The [two-dimensional counterexample](../tools/test_maxwell_line.py)
+shows why variation in one characteristic can grow in an unsplit solve.
+
+SHA-256 `0710f3d153898f2e3d2c6a1a44a2796d183182b93eed9afb802087069094a06c`.

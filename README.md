@@ -23,6 +23,12 @@ checks of individual formulas from time-dependent experiments. See the
 six phase-space configurations, or the [MHD report](benchmarks/lanyon/mhd2/README.md)
 for an example that missed a numerical threshold.
 
+## Verify a Maxwell wave
+
+The [Maxwell guide](docs/MAXWELL.md) follows both propagation directions
+from physical fluxes to the limited scalar waves. It also shows why a
+one-dimensional variation bound does not extend to arbitrary 2D fields.
+
 ## Generate and verify Burgers DG terms
 
 The [volume generator](tools/synthesize_burgers.py) integrates polynomial
@@ -225,7 +231,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R22Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R23Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 

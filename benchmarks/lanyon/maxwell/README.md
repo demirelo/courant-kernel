@@ -52,3 +52,11 @@ The measured CK `E_z` convergence orders were 1.679 and 1.806. The two matched m
 Measurements use one thread on an Apple M4 Max with 12 pairs per condition. The results file records per-component errors, time-step diagnostics, source hashes and every timed pair. [Raw results](results-m4-max.json)
 
 The paired ratios measure component substitution inside the CK driver. They include the adapter projection work. The unmodified LF path supplies a separate accuracy comparison.
+
+## Directional variation
+
+The [characteristic proof](../../../docs/MAXWELL.md) applies to a periodic
+line. A [4×4 example](../../../tools/test_maxwell_line.py) uses rational
+arithmetic to check a two-dimensional case where transverse coupling
+increases the variation of one characteristic along x. A companion case
+with no transverse variation leaves that characteristic equal to zero.
