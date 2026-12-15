@@ -223,6 +223,12 @@ jobs:
           python3 -B "$folder/euler_audit.py" --cache "$CK_PDE_CACHE" --out .lake/euler-waves
           python3 -B "$folder/euler_audit.py"
           python3 -B -m unittest discover -s "$folder" -v
+      - name: Verify fast speed certificates and replay matched timing records
+        run: |
+          folder=benchmarks/lanyon/vector_fast
+          python3 -B -m unittest discover -s "$folder" -v
+          python3 -B "$folder/verify_fast.py" --out .lake/speed-search.json
+          python3 -B "$folder/audit_times.py"
       - name: Check planar Burgers algebra, native steps and timing records
         run: |
           py=.lake/ad2-env/bin/python

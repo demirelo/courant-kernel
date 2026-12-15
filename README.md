@@ -23,6 +23,8 @@ checks of individual formulas from time-dependent experiments. The
 a correct physical flux can still give a nonfinite update at zero
 wave speed. The [vector tests](benchmarks/lanyon/vector_lf/README.md)
 check the smallest binary64 speed that bounds both endpoint spectra.
+The [faster search](benchmarks/lanyon/vector_fast/README.md) preserved
+all 4,176 recorded results and certificates.
 See the
 [fixed-field Vlasov study](benchmarks/lanyon/vlasov/README.md) for
 six phase-space configurations, or the [MHD report](benchmarks/lanyon/mhd2/README.md)
