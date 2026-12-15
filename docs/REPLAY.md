@@ -84,6 +84,7 @@ python3 "$dg/highres/compare.py" "$dg"/timing-m4-max-{1,2}.json \
   "$dg"/highres/timing-m4-max-{1,2}.json --output "$out/volume-comparison.json"
 cmp "$dg/highres/four-run-m4-max.json" "$out/volume-comparison.json"
 python3 tools/test_dg_step_records.py
+python3 tools/test_tensor_records.py
 steps="$suite/dg_steps"
 python3 "$steps/review.py" "$steps"/timing-m4-max-{1,2}.json --output "$out/step-comparison.json"
 cmp "$steps/paired-m4-max.json" "$out/step-comparison.json"

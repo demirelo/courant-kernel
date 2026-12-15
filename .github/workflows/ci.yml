@@ -176,3 +176,4 @@ jobs:
             solver/burgers2.c solver/burgers2_volume.c benchmarks/lanyon/burgers2/test_native.c \
             -lm -o .lake/burgers2-native
           .lake/burgers2-native
+          "$py" -m unittest -v tools/test_tensor_records.py

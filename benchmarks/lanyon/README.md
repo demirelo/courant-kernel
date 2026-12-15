@@ -52,6 +52,17 @@ had different limiter counts. A separate trial with a target of 0.095
 failed the pre-shock error check on all three degree-two grids.
 We retained the original step rule.
 
+The [2D Burgers study](burgers2_time/README.md) measured six smooth
+48² problems. Replacing adapted public faces with CK faces gave a
+paired median speedup of 1.16× at degree one and 1.43–1.44× at degree
+two. Both paths used CK volume terms. The public volume terms missed
+the weak-integral checks, so this comparison cannot establish a speed
+ratio for a complete public solver. In a separate comparison with CK
+faces, the generated volume gave a 1.24–1.25× speedup at degree one
+and 1.49–1.50× at degree two against shared Gauss integration.
+The [attempt record](../../docs/BURGERS2-ATTEMPTS.md) covers both
+processes and all 432 calls.
+
 The [Burgers volume experiment](dg_synthesis/highres/README.md) uses
 different timing boundaries. It measures only the volume terms.
 After a 512 MiB sweep, the median of public Gauss time divided by

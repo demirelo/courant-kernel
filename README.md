@@ -48,7 +48,8 @@ uses the tensor product of exact moments. The [proof](CourantKernel/TensorFlux.l
 reduces the real integral to those moments. A separate test checks all
 890 coefficient positions against the generated C source. The
 [public component checks](benchmarks/lanyon/burgers2_probe/README.md)
-explain why the comparison uses only the adapted faces.
+explain why the [complete-solve timings](benchmarks/lanyon/burgers2_time/README.md)
+use only the adapted faces from the public implementation.
 
 ```sh
 lake build CourantKernel.TensorFlux

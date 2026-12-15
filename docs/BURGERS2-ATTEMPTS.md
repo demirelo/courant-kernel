@@ -27,3 +27,21 @@ Run seed 79193 first and 83527 second. Retain both records and report
 every failed or inconclusive comparison. If a process fails to write a
 record, log the failure before any new attempt. A preflight with zero
 timed blocks is a validation run. Exclude it from timing statistics.
+
+## Recorded attempts
+
+Commit `35ee5fb` fixed the [version 2 manifest](../benchmarks/lanyon/burgers2_time/frozen-manifest.json)
+and the [dry-run review](../benchmarks/lanyon/burgers2_time/preflight-v2-paired-m4-max.json).
+Both dry runs passed. Together they checked 36 warm-ups and 36 replays
+with callback counts. The table contains every timing attempt.
+
+| Seed | Link and problem order | Timed calls | Outcome |
+|---|---|---:|---|
+| [79193](../benchmarks/lanyon/burgers2_time/timing-m4-max-1.json) | Forward | 216 | All verified |
+| [83527](../benchmarks/lanyon/burgers2_time/timing-m4-max-2.json) | Reverse | 216 | All verified |
+
+The [paired review](../benchmarks/lanyon/burgers2_time/paired-m4-max.json)
+retains all 288 comparisons. Two comparisons share the same generated
+CK call in each block. These comparisons are dependent. Each problem
+and comparison uses 24 pairs. Both the two-tick and 2% margins held for
+every pair. No attempts were discarded or repeated.
