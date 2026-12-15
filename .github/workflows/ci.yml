@@ -322,3 +322,15 @@ jobs:
           "$py" -B -m unittest discover -s "$line" -v
           "$py" -B "$line/verify.py" --source "$pins" --output .lake/viscous-grids.json --preflight .lake/viscous-grids-shifts.json
           "$py" -B tools/test_viscous_grids_records.py
+      - name: Generate the periodic pulse solver and verify all archived comparisons
+        run: |
+          py=.lake/ad2-env/bin/python
+          "$py" -B tools/test_pulse_graph.py
+          "$py" -B tools/test_pulse_lean.py
+          "$py" -B tools/test_compile_pulse.py
+          "$py" -B tools/compile_pulse.py suite --output .lake/pulse-suite
+          "$py" -B tools/compile_pulse.py build examples/pulse-short.json --output .lake/pulse
+          .lake/pulse/demo.sh .lake/demo.f64le
+          cmp .lake/demo.f64le .lake/pulse/trace-generated.f64le
+          "$py" -B tools/compile_pulse.py verify .lake/pulse
+          "$py" -B -m unittest discover -s benchmarks/lanyon/pulse -v

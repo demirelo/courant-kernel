@@ -16,6 +16,49 @@ class Records(unittest.TestCase):
         self.assertEqual(result["measured_solves"], 196608)
         self.assertEqual(len(result["conditions"]), 4)
 
+    def test_decision_before_relabeling(self):
+        f = p.read(FOLDER / "freeze.json")
+        for ratio, expected in [
+            (1.0, "Match"),
+            (1.10, "CK faster"),
+            (0.90, "Baseline faster"),
+            (None, "Inconclusive"),
+        ]:
+            reports = []
+            for i in (1, 2):
+                rows = []
+                for spec in p.schedule(i)[1]:
+                    r = ratio if ratio else (1.1 if spec["first"] == "ck" else 0.9)
+                    rows.append({**spec, "ck": {"ns": 1000000}, "other": {"ns": round(r * 1000000)}})
+                reports.append({"pairs": rows})
+            for c in p.estimates(reports, f)["conditions"]:
+                self.assertEqual(c["decision"], expected)
+                for row in c["runs"]:
+                    self.assertIn("baseline_first", row)
+                    self.assertNotIn("public_first", row)
+
+    def test_historical_run_digests(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            for file in ("freeze.json", "run-1.json", "run-2.json"):
+                (folder / file).write_bytes((FOLDER / file).read_bytes())
+            for file in ("run-1.json", "run-2.json"):
+                (folder / file).write_bytes((FOLDER / file).read_bytes() + b" ")
+                with self.assertRaisesRegex(ValueError, "changed historical measurements"):
+                    p.check_freeze(folder, p.read(folder / "freeze.json"))
+                (folder / file).write_bytes((FOLDER / file).read_bytes())
+
+    def test_reporting_revision_pins(self):
+        import pulse_archive as archive
+        from unittest.mock import patch
+
+        freeze = p.read(FOLDER / "freeze.json")
+        for key in ("FREEZE", "ORIGINAL", "CORRECTED"):
+            with self.subTest(key=key), patch.object(archive, key, "0" * 64), self.assertRaises(ValueError):
+                archive.verify_revision(FOLDER, p.sources(), freeze)
+
     def test_bad_fields(self):
         freeze = p.read(FOLDER / "freeze.json")
         inputs, tables = p.catalogs(FOLDER, freeze)

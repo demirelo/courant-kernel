@@ -36,6 +36,22 @@ the real discrete update with a prescribed sequence of step sizes.
 
 ## Generate a transport solver
 
+The [pulse compiler](benchmarks/lanyon/pulse/README.md) turns
+[a short specification](examples/pulse-short.json) into runnable C,
+a Lean proof and an executable Lean Float check. After you build the
+Lean library, run the following commands with Clang and Python 3.11 or later.
+
+```sh
+python3 tools/compile_pulse.py build examples/pulse-short.json --output .lake/pulse
+.lake/pulse/demo.sh .lake/result.f64le
+python3 tools/compile_pulse.py verify .lake/pulse
+```
+
+The demo writes an initial field and 143 steps. The verifier rebuilds
+the bundle in a new directory. It checks the stored results against the
+new results. The generator currently supports periodic linear advection
+with one limited wave method.
+
 The [3D transport study](benchmarks/lanyon/advection_cube/README.md)
 uses one generator for Burgers flow and signed linear advection.
 An exact search selects division-free expressions for the two
@@ -287,7 +303,7 @@ See the [local timings and benchmark procedure](docs/BUILD-TIMINGS.md).
 
 The Lake package and Lean namespace are `CourantKernel`.
 
-`Tests/R0Signatures.lean` through `Tests/R33Signatures.lean` check the public theorem
+`Tests/R0Signatures.lean` through `Tests/R34Signatures.lean` check the public theorem
 types. Some suites also check selected definition bodies. The signed text bundles and
 their SHA-256 digests identify the frozen statements.
 

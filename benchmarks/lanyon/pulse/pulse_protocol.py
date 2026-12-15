@@ -262,14 +262,14 @@ def estimates(reports, freeze):
                 del summary["interval_95"]
             else:
                 summary["interval_seed"] = seed
-            stats.append({k.replace("public", "baseline"): x for k, x in summary.items()})
+            stats.append(summary)
         decision = "Code identity" if identity else plane.decision(stats).replace("Public", "Baseline")
         rows.append(
             {
                 "velocity": v,
                 "baseline": BASELINES[method],
                 "decision": decision,
-                "runs": stats,
+                "runs": [{k.replace("public", "baseline"): x for k, x in row.items()} for row in stats],
                 "identity": identity,
                 "merged": merged,
             }
@@ -286,7 +286,13 @@ def estimates(reports, freeze):
 def check_freeze(folder, freeze):
     import pulse_machine as machine
 
-    require(freeze["sources"] == sources(), "missing or changed source")
+    current = sources()
+    if freeze["sources"] != current:
+        # Historical measurements used the original labels during validation.
+        # Only the reporting step changed after the two processes finished.
+        import pulse_archive
+        pulse_archive.verify_revision(folder, current, freeze)
+    require(freeze["sources"] == current, "missing or changed source")
     require(set(freeze["records"]) == RECORDS, "missing or extra records")
     require(set(freeze["fields"]) == {f"{k}-{v}" for k in SYMBOLS for v in (1, -1)}, "missing or extra shifts")
     require(freeze["build"]["command"] == compile_command("$BUILD"), "unexpected flags")

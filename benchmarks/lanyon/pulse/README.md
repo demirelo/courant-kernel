@@ -64,6 +64,60 @@ checks apply to the recorded runs. The proof covers real arithmetic.
 It does not certify a compiler, arbitrary floating-point executions or
 the error against the continuous PDE.
 
+## Local pulse results
+
+Generated CK matched handwritten CK within the 2% band in both
+directions on one Apple M4 Max. Against CK's adapter for Lanyon's
+public C components, generated CK took less time in all 96 pairs.
+The median paired ratios were 2.808–2.814. The test measures local
+execution with the same numerical method and driver.
+
+The table gives the median baseline time divided by generated CK
+time for each process. Parentheses give the order-stratified 95%
+bootstrap interval. Each row includes 48 pairs across the two processes.
+
+| Baseline | Velocity | Process 1 | Process 2 | Decision |
+|---|---:|---:|---:|---|
+| Handwritten CK | +1 | 1.0024 (1.0011–1.0054) | 1.0034 (1.0023–1.0065) | Match |
+| Handwritten CK | −1 | 1.0034 (1.0014–1.0057) | 1.0057 (1.0035–1.0073) | Match |
+| Adapted public C | +1 | 2.8125 (2.8072–2.8160) | 2.8077 (2.8056–2.8098) | CK faster |
+| Adapted public C | −1 | 2.8140 (2.8093–2.8308) | 2.8093 (2.8053–2.8115) | CK faster |
+
+The two processes measured 196,608 solves. The shortest batch took
+3.915 ms. Median times per solve ranged from 7.71 to 7.75 µs for
+generated CK and 21.66 to 21.77 µs for adapted public C. The two CK
+kernels had distinct addresses and different instruction sequences.
+
+Generated C, handwritten CK and Lean Float agreed bit for bit across the 620 recorded
+fields in 17 cases. The largest absolute difference from the adapted
+public components was below 1.78 × 10⁻¹⁵. After two trips around the
+unit line the pulse had a mean absolute error of 0.048223 against the
+exact cell averages. Both smooth sine waves showed a final refinement
+order of 2.069.
+
+Six clean output directories gave the same normalized input, graph,
+generated sources and field bits. The full command took 12.54–13.13 s
+with a median of 12.76 s. The median emission time was 2.34 ms.
+The command also refreshed dependency builds, compiled the programs,
+checked the Lean proofs and compared the outputs. These phase costs
+cannot establish hosted generation speed.
+
+### Reporting correction
+
+Both processes finished and all pairs passed validation. The report
+then stopped with a missing `public_first` key. The original formatter
+renamed that key to `baseline_first` before applying the decision rule.
+The correction moves the rename after the decision. It preserves
+the two input files, seeds, bootstrap procedure and 2% threshold.
+No timed solve was repeated or removed. An independent calculation
+reproduced all eight intervals and the four decisions.
+
+See the [original reporting source](m4-max/pulse_protocol.py.txt),
+[archived source and run hashes](pulse_archive.py),
+[frozen inputs](m4-max/freeze.json), [build and proof records](m4-max/reproducibility.json),
+[accuracy checks](m4-max/accuracy.json), [first run](m4-max/run-1.json),
+[second run](m4-max/run-2.json) and [final decisions](m4-max/paired.json).
+
 ## Check the comparison
 
 The [protocol](../../../docs/PULSE-COMPILER-PRD.md) uses the

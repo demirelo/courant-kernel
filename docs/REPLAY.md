@@ -156,3 +156,18 @@ python3 -B -m unittest discover -s benchmarks/lanyon/mhd_rounding -v
 The [rounding study](../benchmarks/lanyon/mhd_rounding/README.md)
 explains how to replay the saved output or repeat all six calculations.
 The full calculation uses eight work partitions on macOS.
+
+## Build and verify a periodic pulse
+
+Use the Python environment and fresh `out` directory from the first
+section. The [pulse guide](../benchmarks/lanyon/pulse/README.md)
+explains the two input forms, compiler output and timing protocol.
+
+```sh
+python3 tools/compile_pulse.py build examples/pulse-explicit.json --output "$out/pulse"
+"$out/pulse/demo.sh" "$out/trace.f64le"
+cmp "$out/trace.f64le" "$out/pulse/trace-generated.f64le"
+python3 tools/compile_pulse.py verify "$out/pulse"
+python3 tools/compile_pulse.py suite --output "$out/pulse-suite"
+python3 -B -m unittest discover -s benchmarks/lanyon/pulse -v
+```

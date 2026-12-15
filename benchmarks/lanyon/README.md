@@ -8,6 +8,11 @@ no comparable hosted generation or panel results. The times here measure
 local CPU execution. They answer a narrower question. What changes when
 CK replaces public numerical components in the same driver?
 
+The [pulse compiler](pulse/README.md) also measures the cost of
+generating and verifying a solver from two structured inputs. It
+compares the emitted code against handwritten CK and adapted public C
+in a shared driver. The six builds test reproducibility.
+
 The [Maxwell guide](../../docs/MAXWELL.md) separates exact conservation
 and characteristic variation results from a [binary64 replay](maxwell_trace/README.md)
 of every completed step on 13 native CK cases.
