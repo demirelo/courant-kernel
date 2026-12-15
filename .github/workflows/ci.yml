@@ -385,7 +385,7 @@ jobs:
           "$py" -B tools/ew_synthesis.py --check --pin "$dir/$file"
           "$py" -B tools/ew_emit_c.py --check
           "$py" -B tools/ew_emit_lean.py --check --check-mutation
-          "$py" -B "$line/ew_verify.py" --source "$dir/$file" --check-report "$line/verification.json"
+          "$py" -B tools/replay_euler_archive.py --source "$dir/$file"
           PYTHONPATH="$line" "$py" -B -m unittest -v test_ew_synthesis test_ew_full
           "$py" -B "$line/ew_full.py" .lake/ew-small --source "$dir/$file"
       - name: Replay the four local wave comparisons
