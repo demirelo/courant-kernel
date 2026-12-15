@@ -17,6 +17,11 @@ Start with the [square pulse](benchmarks/lanyon/wave1/README.md), the
 [Euler shock interaction](benchmarks/lanyon/euler/README.md). The
 benchmark results do not establish parity with the hosted Lanyon service.
 
+The [two-wave Euler solver](benchmarks/lanyon/ew_generated/README.md)
+computes both signed fluctuations and uses each in the cell update.
+It beat adapted Lanyon C in all eight 800 × 800 comparisons. The median
+ratio was 1.739×. The shared-flux study below uses a different adapter.
+
 The [generated Euler components](benchmarks/lanyon/eu_generated/README.md)
 reproduce the original CK solution on an 800 × 800 grid. Lean proves
 the local formulas. All eight local comparisons favored generated CK

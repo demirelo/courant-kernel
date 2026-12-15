@@ -373,3 +373,18 @@ jobs:
           file=compressible_euler_2d.c
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/lanyonai/CompressibleEuler/$rev/implementations/$file" -o ".lake/$file"
           CC=clang "$py" -B "$line/run_full.py" --source ".lake/$file" --output .lake/euler-full.json
+      - name: Regenerate Euler waves and check the full-grid comparison
+        run: |
+          py=.lake/ad2-env/bin/python
+          line=benchmarks/lanyon/ew_generated
+          rev=a736aa5f8b17efd225c4692404e2442361d06729
+          file=compressible_euler_2d.c
+          dir=.lake/public-pde/CompressibleEuler/$rev/implementations
+          mkdir -p "$dir"
+          cp ".lake/$file" "$dir/$file"
+          "$py" -B tools/ew_synthesis.py --check --pin "$dir/$file"
+          "$py" -B tools/ew_emit_c.py --check
+          "$py" -B tools/ew_emit_lean.py --check --check-mutation
+          "$py" -B "$line/ew_verify.py" --source "$dir/$file" --check-report "$line/verification.json"
+          PYTHONPATH="$line" "$py" -B -m unittest -v test_ew_synthesis test_ew_full
+          "$py" -B "$line/ew_full.py" .lake/ew-small --source "$dir/$file"

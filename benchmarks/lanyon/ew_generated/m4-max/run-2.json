@@ -1,0 +1,346 @@
+{
+  "complete": true,
+  "run": 2,
+  "seed": 909241,
+  "host": {
+    "cpu": "Apple M4 Max",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.12",
+    "numpy": "2.5.5",
+    "clock": "CLOCK_MONOTONIC_RAW"
+  },
+  "freeze_sha256": "fda92de5ff3881781076d01ce6f8c4a76feb59229003bf588938f616d60b0ab7",
+  "library_sha256": "869cd825969f4c18a51bf19c3ae4180b354c0831138d1b7e88ab227d31e0e661",
+  "load_before": [
+    12.5869140625,
+    14.81005859375,
+    15.78173828125
+  ],
+  "pairs": [
+    {
+      "order": [
+        "generated",
+        "public"
+      ],
+      "generated": {
+        "status": 0,
+        "ns": 38107920042,
+        "pc": 960,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382248,
+            -0.13698913909270696,
+            -0.13698913909270707,
+            1.4915695736834487
+          ],
+          "balance_residual": [
+            -9.281464485866309e-14,
+            4.98212582300539e-14,
+            -4.707345624410664e-14,
+            -4.973799150320701e-14
+          ],
+          "field_sha256": "bbf2c8747ea59e5a040294bf008d0fe0edbb056c06346e6b9618ecca9295e41f",
+          "report_sha256": "0d0c59d7ff15d67f037514cb8b4dc9199075f7284f0de21ba8654493e98ac044",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      },
+      "public": {
+        "status": 0,
+        "ns": 66894648625,
+        "pc": 2524,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999953,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382223,
+            -0.13698913909270682,
+            -0.13698913909270694,
+            1.4915695736834484
+          ],
+          "balance_residual": [
+            -9.270362255620057e-14,
+            4.98212582300539e-14,
+            -4.7684078907650473e-14,
+            -5.617728504603292e-14
+          ],
+          "field_sha256": "dfd56c11b07402a1fb280de2a90fe59bf3aea29a291f170e7b621fc8e986b246",
+          "report_sha256": "78df976904f249d5c4850395bd885e15ae8c2577c51fb786c00c7af3fcda0491",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      }
+    },
+    {
+      "order": [
+        "public",
+        "generated"
+      ],
+      "public": {
+        "status": 0,
+        "ns": 65767060833,
+        "pc": 2524,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999953,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382223,
+            -0.13698913909270682,
+            -0.13698913909270694,
+            1.4915695736834484
+          ],
+          "balance_residual": [
+            -9.270362255620057e-14,
+            4.98212582300539e-14,
+            -4.7684078907650473e-14,
+            -5.617728504603292e-14
+          ],
+          "field_sha256": "dfd56c11b07402a1fb280de2a90fe59bf3aea29a291f170e7b621fc8e986b246",
+          "report_sha256": "78df976904f249d5c4850395bd885e15ae8c2577c51fb786c00c7af3fcda0491",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      },
+      "generated": {
+        "status": 0,
+        "ns": 39071281958,
+        "pc": 960,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382248,
+            -0.13698913909270696,
+            -0.13698913909270707,
+            1.4915695736834487
+          ],
+          "balance_residual": [
+            -9.281464485866309e-14,
+            4.98212582300539e-14,
+            -4.707345624410664e-14,
+            -4.973799150320701e-14
+          ],
+          "field_sha256": "bbf2c8747ea59e5a040294bf008d0fe0edbb056c06346e6b9618ecca9295e41f",
+          "report_sha256": "0d0c59d7ff15d67f037514cb8b4dc9199075f7284f0de21ba8654493e98ac044",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      }
+    },
+    {
+      "order": [
+        "generated",
+        "public"
+      ],
+      "generated": {
+        "status": 0,
+        "ns": 38437314042,
+        "pc": 960,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382248,
+            -0.13698913909270696,
+            -0.13698913909270707,
+            1.4915695736834487
+          ],
+          "balance_residual": [
+            -9.281464485866309e-14,
+            4.98212582300539e-14,
+            -4.707345624410664e-14,
+            -4.973799150320701e-14
+          ],
+          "field_sha256": "bbf2c8747ea59e5a040294bf008d0fe0edbb056c06346e6b9618ecca9295e41f",
+          "report_sha256": "0d0c59d7ff15d67f037514cb8b4dc9199075f7284f0de21ba8654493e98ac044",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      },
+      "public": {
+        "status": 0,
+        "ns": 65934502083,
+        "pc": 2524,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999953,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382223,
+            -0.13698913909270682,
+            -0.13698913909270694,
+            1.4915695736834484
+          ],
+          "balance_residual": [
+            -9.270362255620057e-14,
+            4.98212582300539e-14,
+            -4.7684078907650473e-14,
+            -5.617728504603292e-14
+          ],
+          "field_sha256": "dfd56c11b07402a1fb280de2a90fe59bf3aea29a291f170e7b621fc8e986b246",
+          "report_sha256": "78df976904f249d5c4850395bd885e15ae8c2577c51fb786c00c7af3fcda0491",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      }
+    },
+    {
+      "order": [
+        "public",
+        "generated"
+      ],
+      "public": {
+        "status": 0,
+        "ns": 65236459750,
+        "pc": 2524,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999953,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382223,
+            -0.13698913909270682,
+            -0.13698913909270694,
+            1.4915695736834484
+          ],
+          "balance_residual": [
+            -9.270362255620057e-14,
+            4.98212582300539e-14,
+            -4.7684078907650473e-14,
+            -5.617728504603292e-14
+          ],
+          "field_sha256": "dfd56c11b07402a1fb280de2a90fe59bf3aea29a291f170e7b621fc8e986b246",
+          "report_sha256": "78df976904f249d5c4850395bd885e15ae8c2577c51fb786c00c7af3fcda0491",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      },
+      "generated": {
+        "status": 0,
+        "ns": 40142988625,
+        "pc": 960,
+        "diagnostics": {
+          "steps": 7591,
+          "retries": 0,
+          "flattened": 0,
+          "workers": 8,
+          "min_density": 0.138,
+          "min_pressure": 0.028999999999999942,
+          "max_stage_cfl": 0.40031808993205126,
+          "boundary_change": [
+            0.5759969481382248,
+            -0.13698913909270696,
+            -0.13698913909270707,
+            1.4915695736834487
+          ],
+          "balance_residual": [
+            -9.281464485866309e-14,
+            4.98212582300539e-14,
+            -4.707345624410664e-14,
+            -4.973799150320701e-14
+          ],
+          "field_sha256": "bbf2c8747ea59e5a040294bf008d0fe0edbb056c06346e6b9618ecca9295e41f",
+          "report_sha256": "0d0c59d7ff15d67f037514cb8b4dc9199075f7284f0de21ba8654493e98ac044",
+          "rho_symmetry": 0.0,
+          "pressure_symmetry": 0.0,
+          "input_sha256": "6fe8a7db622d45bbaa9923f8ec26ce5e68eea5c0ddf84f96e308d4065c188fcd"
+        }
+      }
+    }
+  ],
+  "warm": {
+    "generated": {
+      "steps": 53,
+      "retries": 0,
+      "flattened": 0,
+      "workers": 8,
+      "min_density": 0.138,
+      "min_pressure": 0.028999999999999988,
+      "max_stage_cfl": 0.4002127924662093,
+      "boundary_change": [
+        0.02665509642006871,
+        0.0002650877100510821,
+        0.00026508771005108114,
+        0.06529538147548902
+      ],
+      "balance_residual": [
+        -5.620504062164855e-16,
+        6.483528991463317e-17,
+        1.5276408610320757e-16,
+        -7.355227538141662e-16
+      ],
+      "field_sha256": "505dd1aea6167a3f60f6f8dbcbe43c9b23f5bdc86f207cfabdfc79e907762062",
+      "report_sha256": "421d5ff4da802285ef4fd90e5746a9615c8da3ea5e778e4521311d10f12181d9"
+    },
+    "public": {
+      "steps": 53,
+      "retries": 0,
+      "flattened": 0,
+      "workers": 8,
+      "min_density": 0.138,
+      "min_pressure": 0.028999999999999974,
+      "max_stage_cfl": 0.4002127924662093,
+      "boundary_change": [
+        0.02665509642006871,
+        0.0002650877100510819,
+        0.0002650877100510811,
+        0.06529538147548902
+      ],
+      "balance_residual": [
+        -5.516420653606247e-16,
+        3.165870343657673e-17,
+        1.776465259617499e-16,
+        -7.632783294297951e-16
+      ],
+      "field_sha256": "81e10851a52f65f9893d6d33cd7fe3f4b6f56e79947899e0c72d202095e87621",
+      "report_sha256": "8114d1e12a1261a230fe555f755ce65296f1eb2db47cbb8bc997d3a9acf0dd7c"
+    }
+  },
+  "load_after": [
+    18.82421875,
+    19.87255859375,
+    18.3681640625
+  ]
+}
