@@ -82,6 +82,8 @@ velocity and a constant diffusion tensor. It can combine many time steps
 into one forward and one inverse Fourier transform. The Lean proof covers
 the discrete update in exact arithmetic. The [numerical checks](benchmarks/lanyon/ad3/README.md)
 also test convergence to an exact continuous solution.
+The [matched timing study](benchmarks/lanyon/ad3_fused_time/README.md)
+reports where Fourier won and where direct stepping was faster.
 
 ```sh
 python3 tools/ad3.py --demo 32 --steps 64 --verify --out field.npy

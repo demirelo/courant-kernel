@@ -6,6 +6,12 @@ from pathlib import Path
 from statistics import median
 import unittest
 
+if __package__:
+    from . import select_ad3, fuse_ad3
+else:
+    import select_ad3
+    import fuse_ad3
+
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "benchmarks/lanyon/ad3_time"
 PROVIDERS = {"direct", "public_derived", "fft"}
@@ -69,25 +75,64 @@ class AD3Records(unittest.TestCase):
                    if k.startswith(("solver/", "benchmarks/lanyon/ad3/")) and not k.endswith(".json")}
         self.assertEqual(len(checked), 9)
         self.assertEqual(accuracy["source_sha256"], checked)
-        summary = json.loads((HERE / "paired-m4-max.json").read_text())
-        files = [HERE / f"timing-m4-max-{i}.json" for i in (1, 2)]
+        self.check_records(HERE, "", freeze, CASES, (31159, 74177))
+
+    def test_fused(self):
+        here = HERE.parent / "ad3_fused_time"
+        manifest = here / "frozen-manifest.json"
+        freeze = json.loads(manifest.read_text())
+        for name, expected in freeze["files"].items():
+            self.assertEqual(sha(ROOT / name), expected, name)
+        self.assertEqual(hashlib.sha256(fuse_ad3.render().encode()).hexdigest(),
+                         freeze["rendering"]["generated_sha256"])
+        previous = None
+        training = here / "training-paired-m4-max.json"
+        selection = here / "selection.json"
+        self.assertEqual(select_ad3.encode(select_ad3.predict(training)), selection.read_bytes())
+        for phase, steps in [("training", select_ad3.TRAIN), ("holdout", select_ad3.HOLDOUT)]:
+            cases = list(product((32, 64), ("iso", "full"), steps))
+            runs = self.check_records(here, phase + "-", freeze, cases, select_ad3.SEEDS[steps])
+            if previous is not None:
+                self.assertLessEqual(previous, runs[0]["started_utc"])
+            previous = runs[1]["finished_utc"]
+        result = select_ad3.score(training, selection, here / "holdout-paired-m4-max.json")
+        self.assertEqual(select_ad3.encode(result), (here / "holdout-score.json").read_bytes())
+
+    def check_records(self, folder, prefix, freeze, cases, seeds):
+        manifest = folder / "frozen-manifest.json"
+        summary = json.loads((folder / f"{prefix}paired-m4-max.json").read_text())
+        files = [folder / f"{prefix}timing-m4-max-{i}.json" for i in (1, 2)]
         self.assertEqual(summary["input_archives_sha256"], [sha(path) for path in files])
         self.assertTrue(summary["all_timed_calls_verified"])
-        self.assertEqual(len(summary["cases"]), 16)
+        self.assertEqual(len(summary["cases"]), len(cases))
         runs = [json.loads(f.read_text()) for f in files]
         self.assertNotEqual(runs[0]["process_id"], runs[1]["process_id"])
         self.assertLessEqual(runs[0]["finished_utc"], runs[1]["started_utc"])
         self.assertEqual(runs[0]["build"]["link_order"], runs[1]["build"]["link_order"][::-1])
-        for i, (run, seed) in enumerate(zip(runs, (31159, 74177)), 1):
+        for i, (run, seed) in enumerate(zip(runs, seeds), 1):
             self.assertEqual(run["seed"], seed)
             self.assertEqual(run["evidence"]["manifest_sha256"], sha(manifest))
             self.assertEqual(run["build"]["flags"], freeze["flags"])
             self.assertFalse(run["clock"]["overhead_subtracted"])
             self.assertTrue(0 < run["clock"]["smallest_positive_interval_ns"] < 100)
-            pre = json.loads((HERE / f"preflight-m4-max-{i}.json").read_text())
-            self.assertEqual(pre["evidence"], run["evidence"])
+            pre = json.loads((folder / f"{prefix}preflight-m4-max-{i}.json").read_text())
+            evidence = dict(pre["evidence"])
+            if prefix:
+                for build in (pre["build"], run["build"]):
+                    arguments = [word for line in build["commands"] for word in line]
+                    self.assertEqual(arguments.count("$BUILD/ck_ad3_fused.c"), 1)
+                    self.assertFalse(any("ck_ad3.c" in word for word in arguments))
+                self.assertIsNone(evidence["selection_sha256"])
+                self.assertEqual(evidence["phase"] + "-", prefix)
+                self.assertEqual(evidence["generated_source_sha256"], freeze["rendering"]["generated_sha256"])
+                if prefix == "holdout-":
+                    evidence["selection_sha256"] = sha(folder / "selection.json")
+                self.assertEqual(run["build"]["replacement_translation_unit_sha256"],
+                                 evidence["generated_source_sha256"])
+            self.assertEqual(evidence, run["evidence"])
+            self.assertEqual(evidence, summary["source_evidence"])
             self.assertLessEqual(pre["finished_utc"], run["started_utc"])
-            self.assertEqual(len(pre["cases"]), 16)
+            self.assertEqual(len(pre["cases"]), len(cases))
             for case, expected in zip(run["cases"], pre["cases"], strict=True):
                 self.assertEqual(expected["blocks"], [])
                 for key in expected.keys() - {"blocks"}:
@@ -113,7 +158,7 @@ class AD3Records(unittest.TestCase):
                         self.check_call(provider, call, case)
         wins = {}
         for (n, tensor, k), a, b, result in zip(
-                CASES, runs[0]["cases"], reversed(runs[1]["cases"]), summary["cases"], strict=True):
+                cases, runs[0]["cases"], reversed(runs[1]["cases"]), summary["cases"], strict=True):
             self.assertEqual((a["config"]["n"], a["tensor"], a["config"]["steps"]), (n, tensor, k))
             self.assertEqual((result["n"], result["tensor"], result["steps"]), (n, tensor, k))
             self.assertEqual(a["input_sha256"], b["input_sha256"])
@@ -129,6 +174,7 @@ class AD3Records(unittest.TestCase):
         self.assertEqual(summary["first_tested_fft_win"],
                          [{"n": n, "tensor": t, "steps": wins.get((n, t))}
                           for n, t in product((32, 64), ("iso", "full"))])
+        return runs
 
 
 if __name__ == "__main__":

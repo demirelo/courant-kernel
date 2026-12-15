@@ -188,3 +188,10 @@ jobs:
           printf '%s\n' '#!/bin/sh' 'exec clang -fPIC "$@"' > .lake/ad3-clang
           chmod +x .lake/ad3-clang
           "$py" benchmarks/lanyon/ad3/verify.py --cc .lake/ad3-clang --cache .lake/public-pde --timing-fixtures --results .lake/ad3.json
+          "$py" tools/fuse_ad3.py --output .lake/ck_ad3_fused.c
+          "$py" tools/fuse_ad3.py --check .lake/ck_ad3_fused.c
+          clang -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all \
+            -Wall -Wextra -Wpedantic -Werror -fno-fast-math -ffp-contract=off -Isolver \
+            .lake/ck_ad3_fused.c solver/ck_ad3_fourier.c solver/test_ad3.c -lm -o .lake/test_ad3_fused
+          .lake/test_ad3_fused
+          "$py" -m unittest -v tools/test_fuse_ad3.py tools/test_select_ad3.py

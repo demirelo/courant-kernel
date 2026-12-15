@@ -42,11 +42,13 @@ both pairs. After a limiter rewrite, the two ratios were 1.173× and
 1.063×. The gap changed with order. Two pairs on one machine do not
 establish a general speed advantage.
 
-The [3D advection–diffusion comparison](ad3_time/README.md) checks a
-different algorithm. CK combines the time steps in Fourier space. At 64
-steps, the public-derived direct solver took 4.75 to 38.56 times as long.
-At one step, the CK direct solver beat Fourier on all four inputs.
-Both direct routes use the same optimized update loop.
+The [3D advection–diffusion comparison](ad3_fused_time/README.md) tests
+two algorithms. The Fourier method beat the local public-derived direct
+solver in 17 of 28 cases and lost in 11. At 64 steps the public-derived
+solver took 4.06 to 21.79 times as long. It won all four one-step cases.
+Both direct routes use the same fused loop. The [initial study](ad3_time/README.md)
+kept a separate pass for each stage update and has a different control.
+The method selection rule missed two of twelve cases at reserved step counts.
 
 In the [complete Burgers DG solves](dg_steps/README.md), a generated
 formula replaced volume quadrature. With the original 0.1 step target,

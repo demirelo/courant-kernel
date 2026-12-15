@@ -26,7 +26,7 @@ change in mean. The optional NumPy check repeats the direct update and
 accepts up to 2²³ cell steps. It checks the discrete calculation.
 
 Read the [accuracy report](../benchmarks/lanyon/ad3/README.md) for the
-continuous solution tests. See the [timing study](../benchmarks/lanyon/ad3_time/README.md)
+continuous solution tests. See the [timing study](../benchmarks/lanyon/ad3_fused_time/README.md)
 and [attempt log](AD3-ATTEMPTS.md) for the matched local comparisons.
 
 ## Try the fused direct solver
@@ -48,6 +48,16 @@ in both builds. For the full tensor, the original inner loop ran scalar
 arithmetic. The fused build uses two binary64 lanes for the full tensor
 in both the forward and blend stages. The [comparison plan](AD3-FUSED-PRD.md)
 specifies the selection test and the limits of its interpretation.
+
+### Choose a method on a measured grid
+
+The [paired observations](../benchmarks/lanyon/ad3_fused_time/README.md)
+compare fresh solves with the same grid, coefficients and schedule. On both
+tested grids and tensors, direct stepping beat FFT at one and two steps.
+FFT beat direct stepping at 32 and 64 steps. Intermediate results depended
+on the grid and tensor. The automatic rule uses a conservative estimate.
+An experimental replacement missed two of the twelve held-out cases. For
+a specific application, time both methods on your own inputs.
 
 ## What one step means
 
