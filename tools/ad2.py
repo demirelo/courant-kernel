@@ -98,7 +98,7 @@ class PreparedSolver:
     This class is optional. Its outputs and metrics match those of solve().
     Use a with block or call close(), because each instance owns a C plan.
     Calls on one instance run one at a time. Changes to the face arrays after
-    construction have no effect.
+    construction have no effect. Keep the floating-point environment fixed.
     """
 
     def __init__(self, lib, east, north, diffusivity, final_time, *, batch=1,

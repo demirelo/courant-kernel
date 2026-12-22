@@ -48,7 +48,28 @@ in the positive y direction at the upper face. Negative values reverse flow.
 Time and velocity must use the same time unit. D has units of area per time.
 Integer data convert to binary64 before the solve.
 
-For repeated calls use [the C API](../solver/ck_ad2.h). Create a plan once,
+For repeated Python calls that share a grid, velocity, batch size, diffusivity,
+final time and tolerance, explicitly reuse the plan:
+
+```python
+import tempfile
+from tools import ad2
+
+q, east, north = ad2.demo(128)
+with tempfile.TemporaryDirectory() as folder:
+    lib = ad2.build(folder)
+    with ad2.PreparedSolver(lib, east, north, 0.002, 0.01) as solver:
+        first, first_info = solver.solve(q)
+        second, second_info = solver.solve(q * 0.5)
+```
+
+Each call returns a separate output and the same diagnostics as `ad2.solve`.
+Use the context manager so the native plan is released. Keep the floating-point
+environment fixed while reusing the plan; construct a new one for changed
+configuration. Calls on one instance are serialized. Reuse avoids repeated plan
+construction, not the actual time stepping.
+
+For repeated native calls use [the C API](../solver/ck_ad2.h). Create a plan once,
 call `ck_ad2_solve` for each batch and call `ck_ad2_plan_destroy` when done.
 The plan owns five coefficients per cell and two scratch fields. It permits
 one solve at a time. Distinct plans can run independently. Check every return
