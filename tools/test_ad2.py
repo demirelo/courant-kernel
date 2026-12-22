@@ -1,9 +1,12 @@
 """Native interface checks and independent comparisons, without external downloads."""
+import copy
+import ctypes as ct
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -83,6 +86,57 @@ class SolverTests(unittest.TestCase):
         _, zero = ad2.solve(self.lib, *ad2.demo(64), .002, 1)
         self.assertEqual(zero["sup_growth_factor_estimate_full_run"], 1)
         self.assertEqual(zero["sup_growth_increment_full_run"], 0)
+
+    def test_prepared_solver_parity(self):
+        _, e, v = ad2.demo(64)
+        e[0, 0] += 1e-15
+        east, north = e.copy(), v.copy()
+        fields = np.random.default_rng(4).normal(size=(3, 64, 64, 2))
+        inputs = [*fields, fields[0, ::-1], np.ones((64, 64, 2), dtype=int)]
+        with ad2.PreparedSolver(self.lib, east, north, .002, .1, batch=2) as prepared:
+            east.fill(np.nan)
+            north.fill(np.nan)
+            results = [prepared.solve(q) for q in inputs]
+        for q, (actual, info) in zip(inputs, results):
+            expected, expected_info = ad2.solve(self.lib, q, e, v, .002, .1)
+            np.testing.assert_array_equal(actual, expected)
+            self.assertEqual(info, expected_info)
+        self.assertGreater(info["steps"], 1)
+        self.assertGreater(info["sup_growth_increment_per_step"], 0)
+
+    def test_prepared_solver_errors_and_lifetime(self):
+        q, e, v = ad2.demo(32)
+        destroy = self.lib.ck_ad2_plan_destroy
+        with mock.patch.object(self.lib, "ck_ad2_plan_destroy", wraps=destroy) as spy:
+            for faces, batch in (((e[:3], v), 1), ((e, v[:3]), 1),
+                                 ((e.astype(complex), v), 1), ((e, v), 0),
+                                 ((e, v), ct.c_size_t(-1).value + 2)):
+                with self.assertRaises(ValueError):
+                    ad2.PreparedSolver(self.lib, *faces, .002, .1, batch=batch)
+            with self.assertRaisesRegex(ValueError, "Peclet"):
+                ad2.PreparedSolver(self.lib, e, v, 1e-5, .1)
+            spy.assert_not_called()
+            with self.assertRaisesRegex(RuntimeError, "body"):
+                with ad2.PreparedSolver(self.lib, e, v, .002, .1) as prepared:
+                    for operation in (copy.copy, copy.deepcopy):
+                        with self.assertRaises(TypeError):
+                            operation(prepared)
+                    for bad in (q[:, :, 0], q[:31, :31], np.repeat(q, 2, axis=2),
+                                q[:, :, :0], q.astype(complex), q*np.nan):
+                        with self.assertRaises(ValueError):
+                            prepared.solve(bad)
+                    actual, info = prepared.solve(q)
+                    spy.assert_not_called()
+                    raise RuntimeError("body")
+            spy.assert_called_once()
+            prepared.close()
+            spy.assert_called_once()
+        for action in (prepared.__enter__, lambda: prepared.solve(q)):
+            with self.assertRaisesRegex(ValueError, "closed"):
+                action()
+        expected, expected_info = ad2.solve(self.lib, q, e, v, .002, .1)
+        np.testing.assert_array_equal(actual, expected)
+        self.assertEqual(info, expected_info)
 
     def test_cli(self):
         q, e, v = ad2.demo(32)
