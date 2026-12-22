@@ -3,6 +3,7 @@
 
 import argparse
 import ctypes as ct
+import errno
 import json
 import math
 import os
@@ -10,7 +11,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import numpy as np
+if __name__ != "__main__":  # main() defers this import so --help and usage errors skip it
+    import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ["-std=c11", "-O3", "-fno-lto", "-fno-fast-math", "-ffp-contract=off", "-shared", "-fPIC"]
@@ -181,16 +183,46 @@ def verify(initial, out, cfg):
     return {"max_abs_difference": discrepancy, "tolerance": tolerance}
 
 
+def output_error(exc, path):
+    """Explain an output failure while keeping its errno and exception type."""
+    if isinstance(exc, FileExistsError):
+        hint = "output already exists, choose a new path"
+    else:
+        hint = f"cannot create output ({exc.strerror}); use a valid name in a writable directory that supports hard links"
+    return OSError(exc.errno, hint, str(path))
+
+
+def check_output(path):
+    """Reject an unusable output early; the link in save_new remains the no-clobber gate."""
+    if path.suffix != ".npy":
+        raise ValueError("use a .npy output path")
+    try:
+        if not path.parent.is_dir():
+            raise FileNotFoundError(errno.ENOENT, "output parent is not an existing directory")
+        try:
+            os.lstat(path)
+        except FileNotFoundError:
+            pass
+        else:
+            raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST))
+    except OSError as exc:
+        raise output_error(exc, path) from exc
+
+
 def save_new(path, out):
     if path.suffix != ".npy":
         raise ValueError("use a .npy output path")
-    with tempfile.NamedTemporaryFile(dir=path.parent) as temporary:
-        np.save(temporary, out, allow_pickle=False)
-        temporary.flush()
-        os.link(temporary.name, path)
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent) as temporary:
+            np.save(temporary, out, allow_pickle=False)
+            temporary.flush()
+            os.link(temporary.name, path)
+    except OSError as exc:
+        raise output_error(exc, path) from exc
 
 
 def main():
+    global np
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--input", type=Path, help="cubic [z,y,x] binary64 .npy field")
@@ -206,9 +238,15 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="new .npy output path")
     args = parser.parse_args()
     try:
+        check_output(args.out)
+        if args.input is not None and args.input.suffix != ".npy":
+            raise ValueError("use a .npy input path")
+        if args.demo is not None and not 4 <= args.demo <= 256:
+            raise ValueError("use 4 to 256 cells per side")
+        if not 1 <= args.steps <= MAX_STEPS:
+            raise ValueError(f"use 1 to {MAX_STEPS} steps")
+        import numpy as np
         if args.input is not None:
-            if args.input.suffix != ".npy":
-                raise ValueError("use a .npy input path")
             initial = np.load(args.input, mmap_mode="r", allow_pickle=False)
         else:
             initial = demo(args.demo)
