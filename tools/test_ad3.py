@@ -29,6 +29,33 @@ class SolverTests(unittest.TestCase):
             capture_output=True, text=True,
         )
 
+    def test_preflight_before_numpy(self):
+        # -S removes site packages: these paths must not start NumPy or a C build.
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            target = folder / "existing.npy"
+            target.write_bytes(b"keep")
+            broken = folder / "broken.npy"
+            broken.symlink_to(folder / "absent")
+            command = [sys.executable, "-S", str(ad3.ROOT / "tools" / "ad3.py")]
+            help_result = subprocess.run(command + ["--help"], capture_output=True, text=True)
+            self.assertEqual(help_result.returncode, 0)
+            self.assertIn("usage:", help_result.stdout)
+            for out, expected in (
+                (target, "output already exists"),
+                (broken, "output already exists"),
+                (folder / "wrong.txt", "use a .npy output path"),
+                (folder / "missing" / "data.npy", "output parent is not an existing directory"),
+            ):
+                result = subprocess.run(
+                    command + ["--demo", "4", "--steps", "1", "--out", str(out)],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(expected, result.stderr)
+            self.assertEqual(target.read_bytes(), b"keep")
+            self.assertTrue(broken.is_symlink())
+
     def test_shape_and_dtype(self):
         field = ad3.demo(8)
         cfg = self.configuration(field)

@@ -4,9 +4,11 @@ import argparse
 import ctypes as ct
 import json
 import math
+import operator
 import sys
 import subprocess
 import tempfile
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -88,6 +90,89 @@ def solve(lib, initial, east, north, diffusivity, final_time, tol=sys.float_info
         metrics[f"sup_growth_factor_estimate_{span}"] = (
             math.nextafter(1.0 + increment, math.inf) if increment else 1.0)
     return out, metrics
+
+
+class PreparedSolver:
+    """Reuse one plan for fields that share a grid, faces, time step and tolerance.
+
+    This class is optional. Its outputs and metrics match those of solve().
+    Use a with block or call close(), because each instance owns a C plan.
+    Calls on one instance run one at a time. Changes to the face arrays after
+    construction have no effect. Keep the floating-point environment fixed.
+    """
+
+    def __init__(self, lib, east, north, diffusivity, final_time, *, batch=1,
+                 tol=sys.float_info.max):
+        if any(np.asarray(v).dtype.kind not in "iuf" for v in (east, north)):
+            raise ValueError("use real numeric arrays")
+        east, north = (np.require(v, dtype=np.float64, requirements=["C", "A"])
+                       for v in (east, north))
+        if (east.ndim != 2 or east.shape[0] != east.shape[1] or len(east) < 3
+                or north.shape != east.shape):
+            raise ValueError("expected east and north face arrays of shape [N,N], N >= 3")
+        batch = operator.index(batch)
+        if not 1 <= batch <= ct.c_size_t(-1).value:
+            raise ValueError("expected batch within positive size_t range")
+        self._lock = threading.Lock()
+        self._shape = (*east.shape, batch)
+        lib.ck_ad2_plan_create.argtypes = [ct.POINTER(Config), ct.POINTER(ct.c_void_p)]
+        lib.ck_ad2_plan_info.argtypes = [ct.c_void_p]
+        lib.ck_ad2_plan_info.restype = Info
+        lib.ck_ad2_solve.argtypes = [ct.c_void_p, PTR, PTR]
+        lib.ck_ad2_plan_destroy.argtypes = [ct.c_void_p]
+        lib.ck_ad2_plan_destroy.restype = None
+        cfg = Config(len(east), batch, diffusivity, final_time, tol, ptr(east), ptr(north))
+        plan = ct.c_void_p()
+        rc = lib.ck_ad2_plan_create(ct.byref(cfg), ct.byref(plan))
+        if rc:
+            raise ValueError(ERRORS[rc])
+        self._lib, self._plan = lib, plan
+
+    def __copy__(self):
+        raise TypeError("prepared solver owns a noncopyable C plan")
+
+    def __deepcopy__(self, memo):
+        raise TypeError("prepared solver owns a noncopyable C plan")
+
+    def __enter__(self):
+        if self._plan is None:
+            raise ValueError("solver is closed")
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def close(self):
+        """Release the plan. Further calls have no effect."""
+        with self._lock:
+            plan, self._plan = self._plan, None
+            if plan is not None:
+                self._lib.ck_ad2_plan_destroy(plan)
+
+    def solve(self, initial):
+        """Solve one [y,x,batch] field and return (output, metrics)."""
+        if np.asarray(initial).dtype.kind not in "iuf":
+            raise ValueError("use real numeric arrays")
+        field = np.require(initial, dtype=np.float64, requirements=["C", "A"])
+        if field.shape != self._shape:
+            raise ValueError(f"expected initial shape {list(self._shape)}")
+        out = np.empty_like(field)
+        with self._lock:
+            if self._plan is None:
+                raise ValueError("solver is closed")
+            info = self._lib.ck_ad2_plan_info(self._plan)
+            rc = self._lib.ck_ad2_solve(self._plan, ptr(field), ptr(out))
+        if rc:
+            raise ValueError(ERRORS[rc])
+        # Keep these formulas identical to solve(); the parity test compares them.
+        metrics = {key: getattr(info, key) for key, _ in Info._fields_}
+        per_step = info.dt * info.max_abs_divergence
+        full_run = math.expm1(info.steps * math.log1p(per_step))
+        for span, increment in (("per_step", per_step), ("full_run", full_run)):
+            metrics[f"sup_growth_increment_{span}"] = increment
+            metrics[f"sup_growth_factor_estimate_{span}"] = (
+                math.nextafter(1.0 + increment, math.inf) if increment else 1.0)
+        return out, metrics
 
 
 def demo(n):

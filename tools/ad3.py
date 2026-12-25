@@ -3,6 +3,7 @@
 
 import argparse
 import ctypes as ct
+import errno
 import json
 import math
 import os
@@ -10,7 +11,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-import numpy as np
+if __name__ != "__main__":  # main() defers this import so --help and usage errors skip it
+    import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ["-std=c11", "-O3", "-fno-lto", "-fno-fast-math", "-ffp-contract=off", "-shared", "-fPIC"]
@@ -112,33 +114,63 @@ def demo(n):
     return 0.12 + 0.32 * np.sin(x + 2 * y - z) + 0.19 * np.cos(3 * z - x) - 0.13 * np.sin(y + z)
 
 
+def central_difference(field, axis, out):
+    """Write the next minus the previous periodic neighbor along one axis."""
+    f, o = field.swapaxes(0, axis), out.swapaxes(0, axis)
+    np.subtract(f[2:], f[:-2], out=o[1:-1])
+    np.subtract(f[1], f[-1], out=o[0])
+    np.subtract(f[0], f[-2], out=o[-1])
+
+
+def second_difference(field, axis, out, work):
+    """Write (next - field) + (previous - field) along one periodic axis."""
+    f, o, w = (v.swapaxes(0, axis) for v in (field, out, work))
+    np.subtract(f[1:], f[:-1], out=o[:-1])
+    np.subtract(f[0], f[-1], out=o[-1])
+    np.subtract(f[:-1], f[1:], out=w[1:])
+    np.subtract(f[-1], f[0], out=w[0])
+    np.add(out, work, out=out)
+
+
 def numpy_reference(initial, cfg):
-    """Apply tensor differences via independent periodic array shifts."""
+    """Apply tensor differences via independent periodic slices and reused buffers."""
     if cfg.steps * initial.size > MAX_VERIFY_WORK:
         raise ValueError(f"verification requires at most {MAX_VERIFY_WORK} cell steps")
     axes = (2, 1, 0)
     n = cfg.n
     D = np.array(cfg.D).reshape(3, 3)
 
+    u = np.array(initial, dtype=np.float64, order="C")
+    delta, term, difference, stage = (np.empty_like(u) for _ in range(4))
+
     def rhs(u):
-        delta = np.zeros_like(u)
+        delta.fill(0)
         for i, axis in enumerate(axes):
-            plus, minus = np.roll(u, -1, axis), np.roll(u, 1, axis)
-            delta += (cfg.dt * D[i, i] * n * n) * ((plus - u) + (minus - u))
-            delta -= (cfg.dt * cfg.a[i] * n / 2) * (plus - minus)
+            second_difference(u, axis, term, difference)
+            np.multiply(cfg.dt * D[i, i] * n * n, term, out=term)
+            np.add(delta, term, out=delta)
+            central_difference(u, axis, difference)
+            np.multiply(cfg.dt * cfg.a[i] * n / 2, difference, out=term)
+            np.subtract(delta, term, out=delta)
             for j in range(i + 1, 3):
                 weight = cfg.dt * (D[i, j] + D[j, i]) * n * n / 4
                 if weight:
-                    difference = plus - minus
-                    delta += weight * (np.roll(difference, -1, axes[j]) - np.roll(difference, 1, axes[j]))
+                    central_difference(difference, axes[j], term)
+                    np.multiply(weight, term, out=term)
+                    np.add(delta, term, out=delta)
         return delta
 
-    u = initial.copy()
     with np.errstate(over="raise", invalid="raise"):
         for _ in range(cfg.steps):
-            first = u + rhs(u)
-            second = 0.75 * u + 0.25 * (first + rhs(first))
-            u = u / 3 + (2 / 3) * (second + rhs(second))
+            np.add(u, rhs(u), out=stage)
+            stage += rhs(stage)
+            stage *= 0.25
+            np.multiply(0.75, u, out=term)
+            np.add(term, stage, out=stage)
+            stage += rhs(stage)
+            stage *= 2 / 3
+            u /= 3
+            u += stage
     return u
 
 
@@ -151,16 +183,46 @@ def verify(initial, out, cfg):
     return {"max_abs_difference": discrepancy, "tolerance": tolerance}
 
 
+def output_error(exc, path):
+    """Explain an output failure while keeping its errno and exception type."""
+    if isinstance(exc, FileExistsError):
+        hint = "output already exists, choose a new path"
+    else:
+        hint = f"cannot create output ({exc.strerror}); use a valid name in a writable directory that supports hard links"
+    return OSError(exc.errno, hint, str(path))
+
+
+def check_output(path):
+    """Reject an unusable output early; the link in save_new remains the no-clobber gate."""
+    if path.suffix != ".npy":
+        raise ValueError("use a .npy output path")
+    try:
+        if not path.parent.is_dir():
+            raise FileNotFoundError(errno.ENOENT, "output parent is not an existing directory")
+        try:
+            os.lstat(path)
+        except FileNotFoundError:
+            pass
+        else:
+            raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST))
+    except OSError as exc:
+        raise output_error(exc, path) from exc
+
+
 def save_new(path, out):
     if path.suffix != ".npy":
         raise ValueError("use a .npy output path")
-    with tempfile.NamedTemporaryFile(dir=path.parent) as temporary:
-        np.save(temporary, out, allow_pickle=False)
-        temporary.flush()
-        os.link(temporary.name, path)
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent) as temporary:
+            np.save(temporary, out, allow_pickle=False)
+            temporary.flush()
+            os.link(temporary.name, path)
+    except OSError as exc:
+        raise output_error(exc, path) from exc
 
 
 def main():
+    global np
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--input", type=Path, help="cubic [z,y,x] binary64 .npy field")
@@ -176,9 +238,15 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="new .npy output path")
     args = parser.parse_args()
     try:
+        check_output(args.out)
+        if args.input is not None and args.input.suffix != ".npy":
+            raise ValueError("use a .npy input path")
+        if args.demo is not None and not 4 <= args.demo <= 256:
+            raise ValueError("use 4 to 256 cells per side")
+        if not 1 <= args.steps <= MAX_STEPS:
+            raise ValueError(f"use 1 to {MAX_STEPS} steps")
+        import numpy as np
         if args.input is not None:
-            if args.input.suffix != ".npy":
-                raise ValueError("use a .npy input path")
             initial = np.load(args.input, mmap_mode="r", allow_pickle=False)
         else:
             initial = demo(args.demo)
