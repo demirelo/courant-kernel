@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p .lake
           python3 -m venv .lake/ad2-env
-          .lake/ad2-env/bin/python -m pip install 'numpy>=1.26,<3'
+          .lake/ad2-env/bin/python -m pip install 'numpy>=1.26,<3' 'python-flint==0.9.0'
           python3 benchmarks/lanyon/inventory.py --cache .lake/public-pde --out .lake/inventory.json
       - name: Check numerical reproductions
         if: matrix.shard == 'matrix'
@@ -165,7 +165,6 @@ jobs:
           CC=clang "$py" benchmarks/lanyon/vlasov/run.py --output .lake/vlasov.json
           CC=clang "$py" benchmarks/lanyon/vlasov/failure_test.py --output .lake/vlasov-failure.json
           CC=clang "$py" benchmarks/lanyon/mhd2/audit.py --output .lake/ck-mhd2-audit.json
-          "$py" -m pip install 'python-flint==0.9.0'
           CC=clang "$py" -B -m unittest discover -s benchmarks/lanyon/mhd_rounding -v
           CC=clang "$py" benchmarks/lanyon/dg_synthesis/verify.py --output .lake/burgers-generated.json
           dg=benchmarks/lanyon/dg_synthesis
