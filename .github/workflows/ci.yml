@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  lean:
+  checks:
     runs-on: ubuntu-latest
     strategy:
       # Report each failing area, and not only the first one.
@@ -447,3 +447,12 @@ jobs:
               cmp ".lake/matrix-trial/$case/$artifact" "benchmarks/matrix/trial/$case/$artifact"
             done
           done
+
+  # Branch protection can require this one name for all shards.
+  lean:
+    needs: checks
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every shard
+        run: test '${{ needs.checks.result }}' = success
